@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After you have a custom domain, add your sitemap URL (must be absolute), e.g.:
-# Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://umang-saija.netlify.app/sitemap.xml
