@@ -387,6 +387,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
+  /* Orbs / glow extend past edges; without this they widen the document on phones */
+  overflow-x: clip;
+}
+@supports not (overflow-x: clip) {
+  #hero { overflow-x: hidden; }
 }
 .hero-bg-grid {
   position: absolute;
@@ -2440,7 +2446,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   letter-spacing: 1px;
   z-index: 0;
 }
-.schedule-widget .calendly-inline-widget { position: relative; z-index: 1; }
+.schedule-widget .calendly-inline-widget {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
 .schedule-widget noscript {
   position: absolute;
   inset: 0;
@@ -3132,6 +3145,18 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 768px) {
+  /* Root clip: kills stray horizontal scroll from full-bleed decorations & embeds */
+  html {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  body {
+    max-width: 100%;
+  }
+  @supports not (overflow-x: clip) {
+    html { overflow-x: hidden; }
+  }
+
   #navbar { padding: 18px 0; }
   .nav-inner { padding: 0 20px; }
   .nav-links {
@@ -3161,6 +3186,10 @@ body.modal-open { overflow: hidden; }
     min-height: auto;
     justify-content: flex-start;
   }
+  .hero-inner {
+    min-width: 0;
+    width: 100%;
+  }
   .hero-headline { font-size: 2.4rem; }
   .hero-sub { font-size: 0.95rem; }
   .hero-img-wrap { aspect-ratio: 1 / 1.1; }
@@ -3188,6 +3217,30 @@ body.modal-open { overflow: hidden; }
   .svc-row { gap: 20px; padding: 28px 0; }
   .svc-row:hover { padding-left: 12px; padding-right: 12px; }
   .svc-num { width: 32px; font-size: 0.9rem; }
+
+  /* Sticky stack + root overflow-x interact badly; use normal list on narrow viewports */
+  #services .services-list > .svc-row.svc-stack {
+    position: static;
+    top: auto;
+    min-height: 0;
+    padding: 28px 0;
+    border-top: none;
+    border-bottom: 1px solid var(--border) !important;
+    background-image: none;
+    z-index: auto;
+  }
+  #services .services-list > .svc-row.svc-stack:nth-child(1) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(2) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(3) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(4) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(5) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(6) { z-index: auto; }
+  #services .services-list > .svc-row.svc-stack:nth-child(7) { z-index: auto; }
+  .svc-info h3,
+  .svc-info p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 
   .video-section { padding: 120px 0; }
   .quote-mark { font-size: 5rem; }
@@ -3252,7 +3305,12 @@ body.modal-open { overflow: hidden; }
   /* Schedule */
   #schedule { padding: 100px 0; }
   .schedule-widget { min-height: 600px; }
-  .schedule-widget .calendly-inline-widget { height: 600px !important; }
+  .schedule-widget .calendly-inline-widget {
+    height: 600px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
 
   /* Platforms */
   .platforms-section { padding: 60px 0 50px; }
@@ -4719,12 +4777,10 @@ footer {
 .svc-row.svc-stack::before { z-index: 0; }
 .svc-row.svc-stack > *     { position: relative; z-index: 1; }
 
-/* mobile: slightly taller per row so content stays readable, smaller padding */
+/* Narrow phones: slightly tighter service row padding (rows are non-sticky from 768px down) */
 @media (max-width: 720px) {
-  .svc-row.svc-stack {
-    top: 64px;
-    min-height: 18vh;
-    padding: 16px 14px;
+  #services .services-list > .svc-row.svc-stack {
+    padding: 22px 0;
   }
 }
 
