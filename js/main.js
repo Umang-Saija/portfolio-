@@ -210,9 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ───── Parallax for hero image (subtle) ───── */
+    /* ───── Parallax for hero image (subtle) — desktop only; on phones it fights
+       the dynamic toolbar and feels like the layout is "sinking" while scrolling ───── */
     const heroImg = document.querySelector('.hero-img-wrap');
-    if (heroImg && window.gsap && window.ScrollTrigger) {
+    const enableHeroParallax = window.matchMedia('(min-width: 769px)').matches;
+    if (heroImg && enableHeroParallax && window.gsap && window.ScrollTrigger) {
         gsap.to(heroImg, {
             yPercent: -8,
             ease: 'none',
@@ -576,25 +578,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    /* ───── Form Handler ───── */
+    /* ───── Contact form → Netlify Forms (submissions: Netlify dashboard → Forms) ───── */
     const form = document.getElementById('contact-form');
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = form.querySelector('button');
+            const btn = form.querySelector('button[type="submit"]') || form.querySelector('button');
             const msg = document.getElementById('form-msg');
             const original = btn.innerHTML;
             btn.innerHTML = '<span>Sending...</span>';
             btn.disabled = true;
+            msg.textContent = '';
+            msg.classList.remove('form-msg-err');
 
-            setTimeout(() => {
-                msg.textContent = '✓ Thanks — your message is on its way. I\'ll be in touch shortly.';
-                form.reset();
+            const action = form.getAttribute('action') || '/';
+
+            try {
+                const body = new URLSearchParams(new FormData(form)).toString();
+                const res = await fetch(action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body,
+                });
+                if (res.ok) {
+                    msg.textContent = '✓ Thanks — your message is on its way. I\'ll be in touch shortly.';
+                    form.reset();
+                } else {
+                    msg.textContent = 'That did not go through. Please email saijaumang@gmail.com directly.';
+                    msg.classList.add('form-msg-err');
+                }
+            } catch {
+                msg.textContent = 'Network error — please try again or email saijaumang@gmail.com.';
+                msg.classList.add('form-msg-err');
+            } finally {
                 setTimeout(() => {
                     btn.innerHTML = original;
                     btn.disabled = false;
-                }, 2800);
-            }, 1100);
+                }, 400);
+            }
         });
     }
 });

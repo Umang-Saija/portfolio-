@@ -55,21 +55,40 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
 body {
   background: var(--black);
   color: var(--white);
   font-family: var(--font);
   line-height: 1.6;
+  /* `overflow-x: hidden` on html/body breaks `position: sticky` (services stack).
+     `clip` prevents horizontal bleed without creating the same scrollport issue. */
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   cursor: none;
 }
+@supports (overflow-x: clip) {
+  body {
+    overflow-x: clip;
+  }
+}
 
 @media (max-width: 1024px) {
   body { cursor: auto; }
   .cursor-dot, .cursor-ring { display: none !important; }
+  .svc-row { cursor: pointer; }
+  /* CTAs still had cursor: none — on touch devices that can make taps feel broken */
+  .cta-primary,
+  .cta-secondary,
+  .nav-cta,
+  .nav-toggle,
+  button {
+    cursor: pointer;
+  }
 }
 
 ::selection { background: var(--accent); color: var(--black); }
@@ -137,6 +156,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .page-loader.hidden {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 .loader-text {
   display: flex;
@@ -2261,6 +2281,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   position: relative;
   z-index: 1;
 }
+/* Keep copy + CTAs above the decorative trail layer (avoids rare hit-target issues) */
+.cta-block > :not(.cta-trail) {
+  position: relative;
+  z-index: 5;
+}
 .cta-block .eyebrow {
   margin-left: auto;
   margin-right: auto;
@@ -2478,6 +2503,18 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 40px;
+  position: relative;
+}
+.contact-form-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 #contact-form input,
@@ -2502,6 +2539,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 #contact-form textarea::placeholder { color: var(--gray-500); }
 #contact-form button { align-self: flex-start; margin-top: 8px; }
 #form-msg { font-size: 0.88rem; color: var(--accent); min-height: 20px; }
+#form-msg.form-msg-err { color: var(--accent-pink); }
 
 /* ─────────── FOOTER ─────────── */
 footer {
@@ -3102,6 +3140,7 @@ body.modal-open { overflow: hidden; }
     left: 0;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     background: rgba(0, 0, 0, 0.97);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -3117,7 +3156,11 @@ body.modal-open { overflow: hidden; }
   .nav-links a { font-size: 1.4rem; }
   .nav-toggle { display: block; z-index: 101; cursor: pointer; }
 
-  #hero { padding: 140px 20px 80px; min-height: auto; }
+  #hero {
+    padding: calc(140px + env(safe-area-inset-top, 0px)) 20px calc(80px + env(safe-area-inset-bottom, 0px));
+    min-height: auto;
+    justify-content: flex-start;
+  }
   .hero-headline { font-size: 2.4rem; }
   .hero-sub { font-size: 0.95rem; }
   .hero-img-wrap { aspect-ratio: 1 / 1.1; }
@@ -4659,13 +4702,18 @@ footer {
   border-top: 1px solid var(--border);
   border-bottom: none !important;
   padding: 22px 28px;
-  z-index: 1;
-  /* leading-edge highlight so each row's top is visible as it slides up
-     to cover the row beneath it */
+  /* Leading-edge highlight; z-index per row follows so each card stacks above the previous */
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
     radial-gradient(ellipse at 50% 0%, rgba(200, 255, 0, 0.05) 0%, transparent 60%);
 }
+#services .services-list > .svc-row.svc-stack:nth-child(1) { z-index: 1; }
+#services .services-list > .svc-row.svc-stack:nth-child(2) { z-index: 2; }
+#services .services-list > .svc-row.svc-stack:nth-child(3) { z-index: 3; }
+#services .services-list > .svc-row.svc-stack:nth-child(4) { z-index: 4; }
+#services .services-list > .svc-row.svc-stack:nth-child(5) { z-index: 5; }
+#services .services-list > .svc-row.svc-stack:nth-child(6) { z-index: 6; }
+#services .services-list > .svc-row.svc-stack:nth-child(7) { z-index: 7; }
 
 /* the existing :hover sweep still works — keep content layered above bg */
 .svc-row.svc-stack::before { z-index: 0; }
