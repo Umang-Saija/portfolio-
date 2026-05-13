@@ -24,27 +24,66 @@ document.addEventListener('DOMContentLoaded', () => {
         const dot = document.getElementById('cursor-dot');
         const ring = document.getElementById('cursor-ring');
 
-        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-        let rx = mx, ry = my;
+        if (dot && ring) {
+            let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+            let dx = mx, dy = my;
+            let rx = mx, ry = my;
+            let rafId = null;
+            let needsRender = true;
 
-        document.addEventListener('mousemove', (e) => {
-            mx = e.clientX; my = e.clientY;
-            dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-        });
+            const RING_LERP = 0.28; // quicker catch-up = less "laggy" feeling
+            const DOT_LERP  = 0.55;
 
-        const tick = () => {
-            rx += (mx - rx) * 0.18;
-            ry += (my - ry) * 0.18;
-            ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-            requestAnimationFrame(tick);
-        };
-        tick();
+            const render = () => {
+                if (document.hidden) {
+                    rafId = requestAnimationFrame(render);
+                    return;
+                }
 
-        const hoverables = document.querySelectorAll('[data-cursor="hover"], a, button, input, textarea');
-        hoverables.forEach(el => {
-            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-        });
+                dx += (mx - dx) * DOT_LERP;
+                dy += (my - dy) * DOT_LERP;
+                rx += (mx - rx) * RING_LERP;
+                ry += (my - ry) * RING_LERP;
+
+                dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
+                ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+
+                // keep animating while there is motion remaining, otherwise idle
+                const moving =
+                    Math.abs(mx - dx) > 0.1 || Math.abs(my - dy) > 0.1 ||
+                    Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1;
+                if (moving || needsRender) {
+                    needsRender = false;
+                    rafId = requestAnimationFrame(render);
+                } else {
+                    rafId = null;
+                }
+            };
+
+            const wake = () => {
+                needsRender = true;
+                if (!rafId) rafId = requestAnimationFrame(render);
+            };
+
+            document.addEventListener('pointermove', (e) => {
+                mx = e.clientX;
+                my = e.clientY;
+                wake();
+            }, { passive: true });
+
+            // Delegated hover detection (much cheaper than per-element listeners)
+            const hoverSelector = '[data-cursor="hover"], a, button, input, textarea, select, [role="button"]';
+            document.addEventListener('pointerover', (e) => {
+                const target = e.target instanceof Element ? e.target.closest(hoverSelector) : null;
+                document.body.classList.toggle('cursor-hover', !!target);
+            }, { passive: true });
+            document.addEventListener('pointerout', (e) => {
+                const related = e.relatedTarget instanceof Element ? e.relatedTarget.closest(hoverSelector) : null;
+                if (!related) document.body.classList.remove('cursor-hover');
+            }, { passive: true });
+
+            wake();
+        }
     }
 
     /* ───── Mobile Navigation ───── */
@@ -578,7 +617,162 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    /* ───── Certification flip cards: tap-to-flip + keyboard ───── */
+    /* ───── Certification carousel (v5 — DOM rotation) ─────
+       True infinity-loop using DOM rotation. Each time a card scrolls
+       fully past the left edge, it is *physically moved* to the right
+       end of the track in the DOM. The same trick mirrored for "prev"
+       (last card moves to the front). Because there's always a card on
+       either side of the visible window, empty space is impossible —
+       the next card slides into view the moment the previous one leaves.
+
+       Track always holds 2N cards (N originals + N appended clones)
+       so even the widest viewport sees a continuous strip. */
+    const certWrap  = document.querySelector('[data-cert-scroll]');
+    const certTrack = certWrap?.querySelector('.cert-scroll-track');
+    if (certWrap && certTrack) {
+        const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+        if (!reduced && !touchOnly) {
+            const prepareCertCard = (card, isClone = false) => {
+                // Carousel cards are dynamically moved/cloned, so they must not
+                // depend on the one-time reveal observer to become visible.
+                card.classList.remove('reveal');
+                card.classList.add('visible');
+                if (isClone) {
+                    card.setAttribute('aria-hidden', 'true');
+                    card.setAttribute('tabindex', '-1');
+                    card.classList.add('cert-card-clone');
+                }
+            };
+
+            Array.from(certTrack.children).forEach(card => prepareCertCard(card));
+
+            // Append a single set of clones so we always have a buffer of
+            // cards on the right — even after the first card has scrolled
+            // off the left, there are still N cards visible.
+            Array.from(certTrack.children).forEach(c => {
+                const cl = c.cloneNode(true);
+                prepareCertCard(cl, true);
+                certTrack.appendChild(cl);
+            });
+
+            // Kill the CSS keyframe fallback now that JS is in charge.
+            certTrack.style.animation = 'none';
+
+            const gap = parseFloat(getComputedStyle(certTrack).gap) || 18;
+            const cardStep = () => {
+                const f = certTrack.querySelector('.cert-card');
+                return (f?.offsetWidth || 282) + gap;
+            };
+
+            const SPEED        = 0.55;        // auto-scroll px/frame
+            const ANIM_MS      = 550;         // arrow click animation duration
+            const ANIM_EASE    = 'cubic-bezier(0.32, 0.72, 0, 1)';
+
+            let offset         = 0;           // current translateX (≤ 0)
+            let hoverPaused    = false;
+            let interactPaused = false;
+            let isAnimating    = false;
+            let animTimer      = null;
+            const isPaused     = () => hoverPaused || interactPaused;
+
+            const applyTransform = () => {
+                certTrack.style.transform = `translateX(${offset}px)`;
+            };
+            applyTransform();
+
+            /* Continuous auto-scroll — every time the first card has
+               fully slid off the left, recycle it to the back. This
+               keeps the visible window full forever. */
+            const tick = () => {
+                if (!isPaused() && !isAnimating) {
+                    offset -= SPEED;
+                    applyTransform();
+
+                    const step = cardStep();
+                    if (offset <= -step) {
+                        const first = certTrack.firstElementChild;
+                        certTrack.appendChild(first);
+                        offset += step;
+                        applyTransform();
+                    }
+                }
+                requestAnimationFrame(tick);
+            };
+
+            /* Arrow "next" — slide one card off the left, then move it
+               to the back. Synchronous DOM rotation + offset reset at
+               the end means no visible jump. */
+            const next = () => {
+                if (isAnimating) return;
+                interactPaused = true;
+                isAnimating    = true;
+
+                const step = cardStep();
+                offset -= step;
+                certTrack.style.transition = `transform ${ANIM_MS}ms ${ANIM_EASE}`;
+                applyTransform();
+
+                clearTimeout(animTimer);
+                animTimer = setTimeout(() => {
+                    certTrack.style.transition = 'none';
+                    const first = certTrack.firstElementChild;
+                    certTrack.appendChild(first);
+                    offset += step;
+                    applyTransform();
+                    void certTrack.offsetHeight;   // commit
+                    certTrack.style.transition = '';
+                    isAnimating    = false;
+                    interactPaused = false;
+                }, ANIM_MS + 20);
+            };
+
+            /* Arrow "prev" — pre-shift the LAST card to the front (with
+               the offset compensated so the visual stays put), then
+               animate the offset back to its previous value, revealing
+               the new first card sliding in from the left. */
+            const prev = () => {
+                if (isAnimating) return;
+                interactPaused = true;
+                isAnimating    = true;
+
+                const step = cardStep();
+
+                // 1) Rotate DOM: last -> first (must be synchronous with
+                //    the offset compensation, otherwise the visual jumps).
+                const last = certTrack.lastElementChild;
+                certTrack.insertBefore(last, certTrack.firstChild);
+                offset -= step;
+                certTrack.style.transition = 'none';
+                applyTransform();
+                void certTrack.offsetHeight;   // commit
+
+                // 2) Now animate the offset back, sliding it into view.
+                offset += step;
+                certTrack.style.transition = `transform ${ANIM_MS}ms ${ANIM_EASE}`;
+                applyTransform();
+
+                clearTimeout(animTimer);
+                animTimer = setTimeout(() => {
+                    certTrack.style.transition = '';
+                    isAnimating    = false;
+                    interactPaused = false;
+                }, ANIM_MS + 20);
+            };
+
+            certWrap.querySelector('.cert-nav-prev')?.addEventListener('click', prev);
+            certWrap.querySelector('.cert-nav-next')?.addEventListener('click', next);
+
+            certWrap.addEventListener('mouseenter', () => { hoverPaused = true; });
+            certWrap.addEventListener('mouseleave', () => { hoverPaused = false; });
+            certWrap.addEventListener('focusin',    () => { hoverPaused = true; });
+            certWrap.addEventListener('focusout',   () => { hoverPaused = false; });
+
+            requestAnimationFrame(tick);
+        }
+    }
+
     const certCards = document.querySelectorAll('.cert-card');
     if (certCards.length) {
         const hoverNone = window.matchMedia('(hover: none)').matches;

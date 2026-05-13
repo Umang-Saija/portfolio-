@@ -62,6 +62,21 @@
 </head>
 <body>
 
+    <!-- ─── Hidden SVG filters (used by CSS via filter: url(#id)) ─── -->
+    <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <defs>
+            <!-- Luminance-based chroma-key: knocks out near-white pixels.
+                 Used to hide the white card behind the ISTQB badge PNG. -->
+            <filter id="knockout-white" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="
+                    1  0  0  0  0
+                    0  1  0  0  0
+                    0  0  1  0  0
+                   -1 -1 -1  0  2.92"/>
+            </filter>
+        </defs>
+    </svg>
+
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
 
@@ -108,7 +123,7 @@
                     <span class="line"><span class="reveal-up">digital experience</span></span>
                     <span class="line"><span class="reveal-up">ships <em>flawlessly.</em></span></span>
                 </h1>
-                <p class="hero-sub reveal-fade">ISTQB · 9 Salesforce &amp; Platform Certifications · Salesforce Commerce Cloud · B2B Commerce · Data Cloud · Shopify · Robot Framework · Copado.</p>
+                <p class="hero-sub reveal-fade">ISTQB · 10 Salesforce &amp; Platform Certifications · Salesforce Commerce Cloud · B2B Commerce · Data Cloud · Agentforce · Shopify · Robot Framework · Copado.</p>
                 <div class="hero-ctas reveal-fade">
                     <a href="#work" class="cta-primary" data-cursor="hover">
                         <span>Explore My Work</span>
@@ -127,7 +142,7 @@
                     </div>
                 </div>
                 <div class="hero-float-card glass" aria-hidden="true">
-                    <div class="hero-float-card-num">9</div>
+                    <div class="hero-float-card-num">10</div>
                     <div class="hero-float-card-text">
                         <span>Salesforce &amp;</span>
                         <span>Platform Certs</span>
@@ -201,7 +216,7 @@
                         </svg>
                     </div>
                     <span class="platform-name">Salesforce</span>
-                    <span class="platform-meta">5 certifications</span>
+                    <span class="platform-meta">7 certifications</span>
                 </div>
 
                 <div class="platform-item reveal" data-cursor="hover" data-brand="istqb" title="ISTQB">
@@ -288,7 +303,7 @@
                 </div>
                 <div class="about-right reveal">
                     <p>I'm <strong>Umangkumar Saija</strong>, a Consultant QA Engineer at Astound Digital based in Ahmedabad, India. I design end-to-end test strategies, lead QA pods, and translate complex enterprise requirements into measurable quality outcomes.</p>
-                    <p>My toolkit spans <strong>Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Service Cloud, Shopify, Robot Framework, Copado, Postman, and SQL</strong> - backed by ISTQB and eight Salesforce / platform certifications.</p>
+                    <p>My toolkit spans <strong>Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Service Cloud, Agentforce, Shopify, Robot Framework, Copado, Postman, and SQL</strong> - backed by ISTQB and nine Salesforce / platform certifications.</p>
 
                     <div class="stats-row">
                         <div class="stat-box">
@@ -296,7 +311,7 @@
                             <span class="stat-lbl">Years Experience</span>
                         </div>
                         <div class="stat-box">
-                            <span class="stat-num">9</span>
+                            <span class="stat-num">10</span>
                             <span class="stat-lbl">Certifications</span>
                         </div>
                         <div class="stat-box">
@@ -679,7 +694,7 @@
                     <span class="impact-lbl">Years driving quality at Astound Digital</span>
                 </div>
                 <div class="impact-stat reveal">
-                    <span class="impact-num" data-count="9" data-suffix="">0</span>
+                    <span class="impact-num" data-count="10" data-suffix="">0</span>
                     <span class="impact-lbl">Salesforce, ISTQB &amp; platform certifications</span>
                 </div>
                 <div class="impact-stat reveal">
@@ -782,10 +797,18 @@
             <div class="section-top">
                 <p class="eyebrow reveal">Credentials</p>
                 <h2 class="big-heading reveal">Certified across the <em>full stack</em> of quality.</h2>
-                <p class="section-sub reveal">Nine credentials, each earned on a real engagement. Hover or tap a card to see the detail.</p>
+                <p class="section-sub reveal">Ten credentials, each earned on a real engagement. Hover or tap a card to see the detail.</p>
             </div>
 
-            <div class="cert-grid">
+            <div class="cert-carousel" data-cert-scroll>
+            <button type="button" class="cert-nav cert-nav-prev" aria-label="Previous certification" data-cursor="hover">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="cert-nav cert-nav-next" aria-label="Next certification" data-cursor="hover">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="cert-scroll">
+                <div class="cert-scroll-track">
                 <!-- 01 · B2B Commerce Admin (NEW) -->
                 <article class="cert-card cert-card-new reveal" tabindex="0" data-cursor="hover" aria-label="Salesforce B2B Commerce Admin — flip for details">
                     <span class="cert-flip-hint" aria-hidden="true">↻</span>
@@ -793,24 +816,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexB2b" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#1d4ed8"/>
-                                            <stop offset="100%" stop-color="#0c1e4f"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexB2b)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.10)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,68)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="-12" y="-8" width="24" height="14" rx="2" fill="rgba(255,255,255,0.12)"/>
-                                        <circle cx="-7" cy="9" r="2.2" fill="#fff"/>
-                                        <circle cx="7" cy="9" r="2.2" fill="#fff"/>
-                                        <path d="M-14,-8 L-9,-13 L9,-13 L14,-8"/>
-                                    </g>
-                                    <text x="50" y="98" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="600" letter-spacing="0.6">B2B Commerce</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/b2b-commerce-admin.png" alt="Salesforce B2B Commerce Admin certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Salesforce B2B Commerce Admin</h4>
@@ -831,21 +837,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="istqb" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#b91c1c"/>
-                                            <stop offset="100%" stop-color="#7f1d1d"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <circle cx="50" cy="58" r="46" fill="url(#istqb)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-                                    <circle cx="50" cy="58" r="38" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 3"/>
-                                    <text x="50" y="46" text-anchor="middle" fill="#fff" font-family="Inter" font-size="8" font-weight="800" letter-spacing="1.2">ISTQB</text>
-                                    <g transform="translate(50,66)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
-                                        <path d="M-10,0 L-3,7 L10,-7"/>
-                                    </g>
-                                    <text x="50" y="86" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="700" letter-spacing="1">CTFL</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/istqb-ctfl.png" alt="ISTQB CTFL Foundation Level certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">International Board</span>
                             <h4>ISTQB &middot; CTFL</h4>
@@ -866,24 +858,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexAssoc" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#38bdf8"/>
-                                            <stop offset="100%" stop-color="#0369a1"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexAssoc)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.12)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,68)" fill="#fff">
-                                        <circle cx="-7" cy="-2" r="4"/>
-                                        <circle cx="7" cy="-2" r="4"/>
-                                        <path d="M-13,11 C-13,5 -10,2 -7,2 C-4,2 -1,5 -1,9 L-1,11 Z" />
-                                        <path d="M13,11 C13,5 10,2 7,2 C4,2 1,5 1,9 L1,11 Z" />
-                                    </g>
-                                    <text x="50" y="98" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="600" letter-spacing="0.6">Associate</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/salesforce-associate.png" alt="Salesforce Associate certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Salesforce Associate</h4>
@@ -904,23 +879,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexAdmin" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#1d4ed8"/>
-                                            <stop offset="100%" stop-color="#0c1e4f"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexAdmin)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.12)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,68)" fill="#fff">
-                                        <path d="M0,-12 L2.5,-7.5 L7.5,-7.5 L4,-3 L5.5,2 L0,-0.5 L-5.5,2 L-4,-3 L-7.5,-7.5 L-2.5,-7.5 Z" opacity="0.95"/>
-                                        <circle cx="0" cy="-3" r="3" fill="#1d4ed8"/>
-                                        <path d="M-12,8 C-12,3 -7,0 0,0 C7,0 12,3 12,8 L12,12 L-12,12 Z"/>
-                                    </g>
-                                    <text x="50" y="98" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="600" letter-spacing="0.6">Administrator</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/salesforce-administrator.png" alt="Salesforce Administrator certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Salesforce Administrator</h4>
@@ -941,24 +900,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexBa" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#2563eb"/>
-                                            <stop offset="100%" stop-color="#1e1b4b"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexBa)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.12)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,68)" fill="#fff">
-                                        <rect x="-12" y="-9" width="24" height="2" rx="1"/>
-                                        <rect x="-10" y="-3" width="6" height="13" rx="1" opacity="0.95"/>
-                                        <rect x="-2" y="-7" width="6" height="17" rx="1" opacity="0.95"/>
-                                        <rect x="6" y="0" width="6" height="10" rx="1" opacity="0.95"/>
-                                    </g>
-                                    <text x="50" y="98" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="600" letter-spacing="0.6">Business Analyst</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/salesforce-business-analyst.png" alt="Salesforce Business Analyst certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Salesforce Business Analyst</h4>
@@ -979,26 +921,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="shieldCopado" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#7c3aed"/>
-                                            <stop offset="100%" stop-color="#3b0764"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M50,8 L88,20 C88,52 78,78 50,108 C22,78 12,52 12,20 Z" fill="url(#shieldCopado)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                                    <text x="50" y="36" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7" font-weight="800" letter-spacing="1.5">CERTIFIED</text>
-                                    <g transform="translate(50,62)" fill="#fff">
-                                        <rect x="-13" y="-6" width="26" height="18" rx="3" fill="rgba(255,255,255,0.95)"/>
-                                        <rect x="-9" y="-2" width="4" height="4" rx="0.6" fill="#7c3aed"/>
-                                        <rect x="5" y="-2" width="4" height="4" rx="0.6" fill="#7c3aed"/>
-                                        <rect x="-5" y="5" width="10" height="3" rx="0.8" fill="#7c3aed"/>
-                                        <line x1="-13" y1="-9" x2="-9" y2="-9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                                        <line x1="13" y1="-9" x2="9" y2="-9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                                        <line x1="0" y1="-10" x2="0" y2="-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                                    </g>
-                                    <text x="50" y="92" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="700" letter-spacing="0.8">Robotic Testing</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/copado-robotic-testing.png" alt="Copado Robotic Testing certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Copado &middot; Automation</span>
                             <h4>Copado Robotic Testing</h4>
@@ -1019,24 +942,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexAi" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#22d3ee"/>
-                                            <stop offset="100%" stop-color="#0e7490"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexAi)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.14)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,66)" fill="#fff">
-                                        <path d="M0,-10 L2,-2 L10,0 L2,2 L0,10 L-2,2 L-10,0 L-2,-2 Z"/>
-                                        <circle cx="-9" cy="-7" r="1.5" opacity="0.85"/>
-                                        <circle cx="9" cy="7" r="1.5" opacity="0.85"/>
-                                        <circle cx="9" cy="-7" r="1" opacity="0.7"/>
-                                    </g>
-                                    <text x="50" y="98" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="600" letter-spacing="0.6">AI Associate</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/salesforce-ai-associate.png" alt="Salesforce AI Associate certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Salesforce AI Associate</h4>
@@ -1057,24 +963,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="hexDc" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#3b82f6"/>
-                                            <stop offset="100%" stop-color="#1e3a8a"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="50,8 92,32 92,84 50,108 8,84 8,32" fill="url(#hexDc)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                    <rect x="8" y="32" width="84" height="14" fill="rgba(255,255,255,0.12)"/>
-                                    <text x="50" y="42" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" font-weight="800" letter-spacing="1.6">CERTIFIED</text>
-                                    <g transform="translate(50,68)" fill="#fff">
-                                        <ellipse cx="0" cy="-9" rx="11" ry="3"/>
-                                        <path d="M-11,-9 L-11,-2 C-11,0 -6,1.5 0,1.5 C6,1.5 11,0 11,-2 L11,-9" />
-                                        <path d="M-11,-3 L-11,4 C-11,6 -6,7.5 0,7.5 C6,7.5 11,6 11,4 L11,-3" />
-                                    </g>
-                                    <polygon points="8,84 50,108 92,84 92,90 50,114 8,90" fill="#facc15"/>
-                                    <text x="50" y="103" text-anchor="middle" fill="#1e3a8a" font-family="Inter" font-size="6.5" font-weight="800" letter-spacing="0.6">DATA CLOUD</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/data-cloud-consultant.png" alt="Salesforce Data Cloud Consultant certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Salesforce Certified</span>
                             <h4>Data Cloud Consultant</h4>
@@ -1095,21 +984,7 @@
                     <div class="cert-flip">
                         <div class="cert-face cert-front">
                             <div class="cert-badge-wrap">
-                                <svg class="cert-badge-svg" viewBox="0 0 100 116" aria-hidden="true">
-                                    <defs>
-                                        <linearGradient id="shopify" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#10b981"/>
-                                            <stop offset="100%" stop-color="#064e3b"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <rect x="10" y="14" width="80" height="92" rx="14" fill="url(#shopify)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                                    <text x="50" y="34" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7" font-weight="800" letter-spacing="1.5">CERTIFIED</text>
-                                    <g transform="translate(50,62)" fill="#fff">
-                                        <path d="M-13,-4 C-13,-10 -8,-13 -3,-13 C2,-13 6,-10 6,-4 L11,-4 L13,15 L-13,15 Z" opacity="0.95"/>
-                                        <path d="M-8,-4 C-8,-9 -4,-11 -1,-11 C2,-11 4,-9 4,-4" fill="none" stroke="#064e3b" stroke-width="1.6"/>
-                                    </g>
-                                    <text x="50" y="92" text-anchor="middle" fill="#fff" font-family="Inter" font-size="6.5" font-weight="700" letter-spacing="0.6">Solution Planning</text>
-                                </svg>
+                                <img class="cert-badge-img" src="assets/certifications/shopify-solution-planning.png" alt="Shopify Solution Planning certification badge" loading="lazy" onerror="this.remove()">
                             </div>
                             <span class="cert-card-tag">Shopify &middot; Fundamentals</span>
                             <h4>Shopify Solution Planning</h4>
@@ -1123,6 +998,29 @@
                         </div>
                     </div>
                 </article>
+
+                <!-- 10 · Salesforce Agentforce Specialist -->
+                <article class="cert-card reveal" tabindex="0" data-cursor="hover" aria-label="Salesforce Certified Agentforce Specialist — flip for details">
+                    <span class="cert-flip-hint" aria-hidden="true">↻</span>
+                    <div class="cert-flip">
+                        <div class="cert-face cert-front">
+                            <div class="cert-badge-wrap">
+                                <img class="cert-badge-img" src="assets/certifications/agentforce-specialist.png" alt="Salesforce Certified Agentforce Specialist certification badge" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <span class="cert-card-tag">Salesforce &middot; Agentforce / AI</span>
+                            <h4>Agentforce Specialist</h4>
+                            <span class="cert-card-year">2025</span>
+                        </div>
+                        <div class="cert-face cert-back">
+                            <span class="cert-back-year">Issued &middot; 2025</span>
+                            <h4>Agentforce Specialist</h4>
+                            <p>Validates the ability to design, build and deploy Agentforce agents &mdash; Atlas reasoning, topics &amp; actions, prompt-template engineering, Data Cloud grounding, and observability for the agentic Salesforce stack.</p>
+                            <span class="cert-back-foot">Salesforce &middot; Agentforce</span>
+                        </div>
+                    </div>
+                </article>
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -1132,7 +1030,7 @@
         <div class="container">
             <div class="section-top">
                 <p class="eyebrow reveal">Recognition</p>
-                <h2 class="big-heading reveal">Salesforce Agentblazer Legend - <em>2&times;</em></h2>
+                <h2 class="big-heading reveal"><span class="sf-brand">Salesforce</span> Agentblazer Legend - <em>2&times;</em></h2>
                 <p class="section-sub reveal">Recognised by Salesforce two years running for advanced mastery of Agentforce, AI, and the agentic enterprise.</p>
             </div>
 
@@ -1141,20 +1039,7 @@
                     <div class="agentblazer-orb">
                         <div class="agentblazer-ring"></div>
                         <div class="agentblazer-core">
-                            <span class="ab-label-top">AGENTBLAZER</span>
-                            <div class="ab-icon">
-                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                                    <path d="M20 4L24 14L34 16L26 23L28 33L20 28L12 33L14 23L6 16L16 14L20 4Z" fill="url(#ab-grad-1)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-                                    <defs>
-                                        <linearGradient id="ab-grad-1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#fcd34d"/>
-                                            <stop offset="50%" stop-color="#fb923c"/>
-                                            <stop offset="100%" stop-color="#f472b6"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                            <span class="ab-label-bottom">LEGEND</span>
+                            <img class="agentblazer-img" src="assets/certifications/Agentforce-Legend.png" alt="Salesforce Agentforce Legend badge" loading="lazy" onerror="this.remove()">
                         </div>
                     </div>
                     <div class="agentblazer-meta">
@@ -1167,20 +1052,7 @@
                     <div class="agentblazer-orb">
                         <div class="agentblazer-ring"></div>
                         <div class="agentblazer-core">
-                            <span class="ab-label-top">AGENTBLAZER</span>
-                            <div class="ab-icon">
-                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                                    <path d="M20 4L24 14L34 16L26 23L28 33L20 28L12 33L14 23L6 16L16 14L20 4Z" fill="url(#ab-grad-2)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-                                    <defs>
-                                        <linearGradient id="ab-grad-2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#5eead4"/>
-                                            <stop offset="50%" stop-color="#60a5fa"/>
-                                            <stop offset="100%" stop-color="#c084fc"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                            <span class="ab-label-bottom">LEGEND</span>
+                            <img class="agentblazer-img" src="assets/certifications/Agentforce-Legend.png" alt="Salesforce Agentforce Legend badge" loading="lazy" onerror="this.remove()">
                         </div>
                     </div>
                     <div class="agentblazer-meta">
@@ -1327,7 +1199,16 @@
     </section>
 
     <!-- ─── CTA SECTION (Ready to Build / live parallax) ─── -->
-    <section id="cta-section">
+    <section id="cta-section" class="cta-has-video">
+        <!-- Premium video background — locally hosted asset chosen by the
+             author. Fully owned, no external CDN dependency, fast to load. -->
+        <div class="video-bg-wrap" aria-hidden="true">
+            <video autoplay loop muted playsinline preload="auto">
+                <source src="assets/certifications/219968_medium.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay cta-video-overlay"></div>
+        </div>
+
         <div class="cta-glow"></div>
 
         <div class="container">
@@ -1351,13 +1232,6 @@
             </div>
         </div>
 
-        <div class="cta-marquee" aria-hidden="true">
-            <div class="cta-marquee-track">
-                <span>Let's Build -</span><span>Let's Build -</span><span>Let's Build -</span>
-                <span>Let's Build -</span><span>Let's Build -</span><span>Let's Build -</span>
-                <span>Let's Build -</span><span>Let's Build -</span>
-            </div>
-        </div>
     </section>
 
     <!-- ─── SCHEDULE - Calendly Integration ─── -->
