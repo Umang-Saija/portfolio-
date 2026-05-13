@@ -578,6 +578,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    /* ───── Certification flip cards: tap-to-flip + keyboard ───── */
+    const certCards = document.querySelectorAll('.cert-card');
+    if (certCards.length) {
+        const hoverNone = window.matchMedia('(hover: none)').matches;
+        certCards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (hoverNone) card.classList.toggle('is-flipped');
+            });
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.classList.toggle('is-flipped');
+                }
+                if (e.key === 'Escape') {
+                    card.classList.remove('is-flipped');
+                    card.blur();
+                }
+            });
+        });
+    }
+
     /* ───── Contact form → Netlify Forms (submissions: Netlify dashboard → Forms) ───── */
     const form = document.getElementById('contact-form');
     if (form) {
