@@ -198,16 +198,22 @@
   border-color: var(--accent);
 }
 
+#schedule .schedule-panel.rb-readability-glass--heavy,
 #schedule .schedule-info.rb-readability-glass--heavy,
 #schedule .schedule-widget.rb-readability-glass--heavy {
   border-radius: 24px;
 }
 
-#schedule .schedule-widget .calendly-inline-widget {
+#schedule .schedule-calendly-shell .calendly-inline-widget {
   border-radius: 16px;
   overflow: hidden;
-  min-height: 680px;
   background: rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 769px) {
+  #schedule .schedule-calendly-shell .calendly-inline-widget {
+    min-height: 680px;
+  }
 }
 
 #recommendations .rec-top.rb-readability-glass--light {

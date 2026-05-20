@@ -1042,6 +1042,52 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('navbar')?.classList.add('scrolled');
     }
 
+    /* ───── Calendly: pin iframe inside shell on mobile (Safari overlap fix) ───── */
+    const calendlyShell = document.getElementById('schedule-calendly-shell');
+    const mobileMq = window.matchMedia('(max-width: 768px)');
+
+    const pinCalendlyIframe = () => {
+        if (!calendlyShell || !mobileMq.matches) return;
+        const iframe = calendlyShell.querySelector('iframe');
+        const host = calendlyShell.querySelector('.calendly-inline-widget');
+        if (!iframe) return;
+        Object.assign(iframe.style, {
+            position: 'absolute',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '100%',
+            minHeight: '100%',
+            maxHeight: '100%',
+            margin: '0',
+            border: '0',
+            transform: 'none',
+        });
+        if (host) {
+            Object.assign(host.style, {
+                position: 'absolute',
+                inset: '0',
+                width: '100%',
+                height: '100%',
+                margin: '0',
+                transform: 'none',
+            });
+        }
+    };
+
+    if (calendlyShell) {
+        pinCalendlyIframe();
+        const poll = setInterval(() => {
+            pinCalendlyIframe();
+            if (calendlyShell.querySelector('iframe')) {
+                clearInterval(poll);
+            }
+        }, 400);
+        setTimeout(() => clearInterval(poll), 12000);
+        mobileMq.addEventListener('change', pinCalendlyIframe);
+        window.addEventListener('resize', pinCalendlyIframe);
+    }
+
     /* ───── Mobile sticky CTA (index + services) ───── */
     const mobileCta = document.getElementById('mobile-cta-bar');
     if (mobileCta) {

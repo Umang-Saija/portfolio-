@@ -2513,7 +2513,11 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
   gap: 80px;
   align-items: start;
 }
-.schedule-info { position: sticky; top: 120px; }
+.schedule-panel--info,
+.schedule-info {
+  position: sticky;
+  top: 120px;
+}
 .schedule-intro {
   color: var(--gray-300);
   font-size: 1.05rem;
@@ -2573,48 +2577,43 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
   margin-bottom: 14px;
 }
 
+.schedule-panel--calendar,
 .schedule-widget {
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
   position: relative;
-  min-height: 680px;
+  min-height: 0;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
-.schedule-widget::before {
-  content: 'Loading calendar…';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--gray-500);
-  font-size: 0.88rem;
-  letter-spacing: 1px;
-  z-index: 0;
-}
-.schedule-stack-divider {
-  display: none;
+
+.schedule-calendly-shell {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  height: 680px;
+  overflow: hidden;
 }
 
-.schedule-widget .calendly-inline-widget {
+.schedule-calendly-shell .calendly-inline-widget {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  height: 100%;
   min-height: 680px;
-  height: 680px;
   box-sizing: border-box;
 }
-.schedule-widget noscript {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px;
+
+.schedule-calendly-link,
+.schedule-calendar-label {
+  display: none;
+}
+
+.schedule-stack-divider {
+  display: none;
 }
 
 /* ─────────── CONTACT ─────────── */
@@ -3323,6 +3322,7 @@ body.modal-open { overflow: hidden; }
   .timeline-item { grid-template-columns: 160px 1fr; gap: 32px; }
   .agentblazer-row { grid-template-columns: 1fr; max-width: 520px; }
   .schedule-grid { grid-template-columns: 1fr; gap: 56px; }
+  .schedule-panel--info,
   .schedule-info { position: static; }
 }
 
@@ -3630,80 +3630,7 @@ body.modal-open { overflow: hidden; }
       0 18px 52px rgba(0, 0, 0, 0.42);
   }
 
-  /* Schedule — stack: email block, divider, Calendly (no overlap) */
-  #schedule {
-    padding: 88px 0 calc(88px + env(safe-area-inset-bottom, 0px));
-    margin-top: 0;
-    overflow: visible;
-  }
-  .schedule-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .schedule-info {
-    position: relative;
-    z-index: 2;
-    order: 1;
-    margin: 0 0 0;
-    flex: 0 0 auto;
-    overflow: visible;
-  }
-  .schedule-fallback {
-    margin-top: 24px;
-    padding-top: 24px;
-    padding-bottom: 8px;
-  }
-  .schedule-stack-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    order: 2;
-    flex: 0 0 auto;
-    width: 100%;
-    margin: 40px 0 32px;
-    padding: 0 4px;
-    gap: 14px;
-    color: var(--gray-500);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    pointer-events: none;
-  }
-  .schedule-stack-divider::before,
-  .schedule-stack-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-  }
-  .schedule-widget {
-    order: 3;
-    margin-top: 0;
-    position: relative;
-    z-index: 1;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    isolation: isolate;
-    overflow: hidden;
-    clear: both;
-  }
-  .schedule-widget .calendly-inline-widget {
-    height: 440px !important;
-    min-height: 440px !important;
-    max-height: 52vh !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    position: relative !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-  .schedule-widget iframe {
-    max-width: 100% !important;
-    margin-top: 0 !important;
-  }
+  /* Schedule mobile layout → schedule-mobile-fix.css */
   #certifications {
     padding-bottom: 88px;
     margin-bottom: 0;
@@ -5394,7 +5321,7 @@ footer {
   display: flex;
   align-items: stretch;
   gap: 10px;
-  padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  padding: 8px max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   background: rgba(6, 6, 8, 0.94);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
@@ -5427,7 +5354,7 @@ footer {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 13px 14px;
+  padding: 11px 12px;
   border-radius: 100px;
   font-size: 0.88rem;
   font-weight: 600;
