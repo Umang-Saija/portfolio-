@@ -128,7 +128,7 @@ function buildMenuFromItems(items, borderColor = 'rgba(255,255,255,0.12)') {
 }
 
 function itemsFromCardNavLinks() {
-  return [...document.querySelectorAll('.card-nav-link:not(.card-nav-cta)')].map((a) => ({
+  return [...document.querySelectorAll('.card-nav-link')].map((a) => ({
     link: a.getAttribute('href') || '#',
     text: a.textContent.trim(),
     speed: 14,
@@ -137,24 +137,40 @@ function itemsFromCardNavLinks() {
   }));
 }
 
+function mountFlowingMenuRoot(root) {
+  if (root.dataset.flowingReady) return false;
+  let items = [];
+  try {
+    items = JSON.parse(root.dataset.menuItems || '[]');
+  } catch {
+    items = [];
+  }
+  if (!items.length) items = itemsFromCardNavLinks();
+  if (!items.length) return false;
+
+  root.innerHTML = '';
+  root.appendChild(buildMenuFromItems(items));
+  root.dataset.flowingReady = '1';
+  return true;
+}
+
 export function initFlowingMenu() {
-  if (!window.gsap) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anyMounted = false;
 
   document.querySelectorAll('[data-rb-flowing-menu]').forEach((root) => {
-    if (root.dataset.flowingReady) return;
-    root.dataset.flowingReady = '1';
-    let items = [];
-    try {
-      items = JSON.parse(root.dataset.menuItems || '[]');
-    } catch {
-      items = [];
-    }
-    if (!items.length) items = itemsFromCardNavLinks();
-    if (!items.length) return;
-    root.innerHTML = '';
-    root.appendChild(buildMenuFromItems(items));
+    if (mountFlowingMenuRoot(root)) anyMounted = true;
   });
+
+  if (!anyMounted) {
+    document.body.classList.add('nav-menu-fallback');
+  } else {
+    document.body.classList.remove('nav-menu-fallback');
+  }
+
+  if (reduced) {
+    document.body.classList.add('nav-menu-fallback');
+  }
 
   const servicesList = document.querySelector('#services [data-rb-flowing-menu-auto]');
   if (servicesList && !servicesList.dataset.flowingReady) {

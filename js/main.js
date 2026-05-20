@@ -95,14 +95,28 @@ document.addEventListener('DOMContentLoaded', () => {
             toggle.classList.toggle('open', willOpen);
             links.classList.toggle('open', willOpen);
             document.body.classList.toggle('nav-menu-open', willOpen);
-            document.getElementById('rb-flowing-menu')?.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
 
-            if (window.gsap && willOpen) {
+            const useSimpleNav =
+                document.body.classList.contains('page-services') ||
+                document.body.classList.contains('nav-menu-fallback') ||
+                !links.querySelector('.rb-flowing-menu-host .menu__item');
+
+            if (useSimpleNav) {
+                document.body.classList.add('nav-menu-fallback');
+            }
+
+            links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
+                host.setAttribute('aria-hidden', willOpen && !useSimpleNav ? 'false' : 'true');
+            });
+
+            if (window.gsap && willOpen && !useSimpleNav) {
                 const items = links.querySelectorAll('.rb-flowing-menu-host .menu__item');
-                window.gsap.fromTo(items,
-                    { opacity: 0, y: 16 },
-                    { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,y' }
-                );
+                if (items.length) {
+                    window.gsap.fromTo(items,
+                        { opacity: 0, y: 16 },
+                        { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,y' }
+                    );
+                }
             }
         });
         links.querySelectorAll('a').forEach(a => {
@@ -110,7 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 toggle.classList.remove('open');
                 links.classList.remove('open');
                 document.body.classList.remove('nav-menu-open');
-                document.getElementById('rb-flowing-menu')?.setAttribute('aria-hidden', 'true');
+                links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
+                    host.setAttribute('aria-hidden', 'true');
+                });
             });
         });
     }

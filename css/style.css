@@ -3390,6 +3390,8 @@ body.modal-open { overflow: hidden; }
     opacity: 1;
     visibility: visible;
     pointer-events: all;
+    z-index: 10001;
+    isolation: isolate;
   }
   .nav-links a { font-size: 1.4rem; }
   .nav-toggle { display: block; z-index: 101; cursor: pointer; }

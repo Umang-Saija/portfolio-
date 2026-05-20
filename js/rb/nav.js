@@ -18,16 +18,24 @@ function closeMobileNav() {
 }
 
 function wireFlowingMenuClose() {
-  document.querySelectorAll('.rb-flowing-menu-host .menu__item-link').forEach((a) => {
+  const closeOnClick = (a) => {
+    if (a.dataset.rbNavCloseWired) return;
+    a.dataset.rbNavCloseWired = '1';
     a.addEventListener('click', () => {
       setTimeout(closeMobileNav, 120);
     });
-  });
+  };
+
+  document.querySelectorAll('.rb-flowing-menu-host .menu__item-link').forEach(closeOnClick);
+  document.querySelectorAll('.nav-links.open .card-nav-link, .card-nav .card-nav-link').forEach(closeOnClick);
 }
 
 export function initReactBitsNav() {
   initFlowingMenu();
-  setTimeout(wireFlowingMenuClose, 80);
+  setTimeout(() => {
+    initFlowingMenu();
+    wireFlowingMenuClose();
+  }, 80);
   initCardNav();
   window.__rbSyncGooeyNav = syncGooeyNavActive;
   window.__rbGooeyScrollLocked = isGooeyNavScrollLocked;
