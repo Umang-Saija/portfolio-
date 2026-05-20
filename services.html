@@ -11,6 +11,18 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta name="theme-color" content="#0a0908">
+    <script>
+    (function () {
+      var ua = navigator.userAgent;
+      var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var webkit = /WebKit/i.test(ua);
+      var excluded = /CriOS|FxiOS|EdgiOS|OPiOS|mercury|Chrome|Chromium/i.test(ua);
+      var desktopSafari = /Safari/i.test(ua) && !/Chrome|Chromium/i.test(ua);
+      if ((iOS && webkit && !excluded) || desktopSafari) {
+        document.documentElement.classList.add('rb-safari');
+      }
+    })();
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://umang-saija.netlify.app/services.html">
     <meta property="og:title" content="Services — Umang Saija · QA Engineer · Salesforce · Shopify · Data Cloud">

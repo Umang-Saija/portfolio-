@@ -1,4 +1,4 @@
-/** Mobile certification carousel — touch swipe + snap (when desktop orbit/linear JS is off) */
+/** Mobile certification carousel — legacy swipe path (skipped when infinite CSS scroll is active) */
 
 export function initCertMobileCarousel() {
   const certWrap = document.querySelector('[data-cert-scroll]');
@@ -9,6 +9,7 @@ export function initCertMobileCarousel() {
   const narrow = window.innerWidth <= 768;
   if (!touchOnly && !narrow) return;
   if (window.__certOrbitMode) return;
+  if (certTrack.dataset.certInfiniteReady || certTrack.dataset.certDuplicated) return;
 
   certWrap.dataset.rbCertMobile = '1';
   certWrap.classList.add('cert-mobile-active');

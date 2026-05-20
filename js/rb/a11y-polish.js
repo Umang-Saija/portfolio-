@@ -25,6 +25,14 @@ function injectSkipLink() {
   link.href = '#hero';
   link.className = 'skip-to-content';
   link.textContent = 'Skip to main content';
+  link.addEventListener('click', (e) => {
+    const target = document.getElementById('hero');
+    if (!target) return;
+    e.preventDefault();
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: false });
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   document.body.prepend(link);
 }
 

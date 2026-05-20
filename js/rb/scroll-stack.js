@@ -12,7 +12,11 @@ function prepareScrollStack(root) {
 
 export function initScrollStack() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia(DESKTOP_MQ).matches) return;
+
+  if (!window.matchMedia(DESKTOP_MQ).matches) {
+    initServicesMobileReveal();
+    return;
+  }
 
   const journeyTimeline = document.querySelector('#journey .timeline');
   if (journeyTimeline && !journeyTimeline.hasAttribute('data-rb-scroll-stack')) {
@@ -65,4 +69,37 @@ export function initScrollStack() {
 
     window.ScrollTrigger?.refresh();
   });
+}
+
+/** Mobile services list — scroll-driven expand (sticky stack is desktop-only) */
+export function initServicesMobileReveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia(DESKTOP_MQ).matches) return;
+
+  const rows = [...document.querySelectorAll('#services .svc-row.svc-stack')];
+  if (!rows.length) return;
+
+  rows.forEach((row) => {
+    row.classList.add('svc-mobile-reveal');
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    window.gsap.fromTo(
+      row,
+      { scale: 0.96, opacity: 0.72, y: 28 },
+      {
+        scale: 1,
+        opacity: 1,
+        y: 0,
+        ease: 'power2.out',
+        duration: 0.55,
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 92%',
+          toggleActions: 'play none none reverse',
+        },
+      },
+    );
+  });
+
+  window.ScrollTrigger?.refresh();
 }

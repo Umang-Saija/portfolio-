@@ -109,6 +109,36 @@ function buildFlipPanel(gallery, meta) {
   };
 }
 
+function setupCertInfiniteLinear(gallery) {
+  const linear = gallery.querySelector('.cert-scroll');
+  const track = linear?.querySelector('.cert-scroll-track');
+  if (!linear || !track || track.dataset.certInfiniteReady) return false;
+
+  const cards = [...track.querySelectorAll('.cert-card')];
+  if (cards.length < 2) return false;
+
+  if (!track.dataset.certDuplicated) {
+    const clones = cards.map((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.remove('reveal');
+      clone.classList.add('visible');
+      clone.setAttribute('aria-hidden', 'true');
+      return clone;
+    });
+    clones.forEach((clone) => track.appendChild(clone));
+    track.dataset.certDuplicated = '1';
+  }
+
+  track.dataset.certInfiniteReady = '1';
+  track.style.animation = '';
+  track.style.transform = '';
+  linear.classList.remove('is-rb-hidden');
+  gallery.dataset.certGalleryReady = '1';
+  gallery.classList.add('cert-infinite-active');
+  window.__certLinearMode = true;
+  return true;
+}
+
 export function initCertGallery() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -120,8 +150,7 @@ export function initCertGallery() {
   const nextBtn = gallery.querySelector('.cert-nav-next');
 
   if (window.innerWidth <= 768) {
-    window.__certLinearMode = true;
-    if (linear) linear.classList.remove('is-rb-hidden');
+    setupCertInfiniteLinear(gallery);
     return;
   }
 

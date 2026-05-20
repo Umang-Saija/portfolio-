@@ -336,6 +336,17 @@ html.rb-reduced-motion .services-process-marquee[data-logo-loop] .logoloop__trac
   background: var(--black);
 }
 
+#recommendations .rb-bg-layer--rec {
+  z-index: 0;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#recommendations .video-bg-wrap {
+  z-index: 1;
+}
+
 /* ── file:// fallback (no ES modules / WebGL) ── */
 html.rb-file-protocol .rb-bg-layer {
   display: none;
@@ -407,6 +418,154 @@ html.rb-file-protocol #services-process {
 html.rb-file-protocol .service-detail[data-color='cyan'] {
   background:
     radial-gradient(ellipse 75% 55% at 92% 18%, rgba(107, 159, 196, 0.12) 0%, transparent 58%),
+    var(--bg-2);
+}
+
+/* Safari — always paint section gradients (WebGL canvas may exist but not paint) */
+html.rb-safari #hero {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(107, 159, 196, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 60%, rgba(157, 142, 196, 0.1) 0%, transparent 50%),
+    var(--bg);
+}
+
+html.rb-safari #about {
+  background:
+    radial-gradient(ellipse 90% 70% at 30% 40%, rgba(90, 109, 133, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 75% 60%, rgba(107, 159, 196, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+html.rb-safari #skills {
+  background: linear-gradient(135deg, var(--bg-2) 0%, rgba(143, 132, 196, 0.1) 50%, var(--bg) 100%);
+}
+
+html.rb-safari #journey {
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(107, 159, 196, 0.08) 50%, var(--bg) 100%);
+}
+
+html.rb-safari #impact {
+  background: linear-gradient(180deg, var(--bg-2) 0%, rgba(122, 110, 184, 0.09) 50%, var(--bg) 100%);
+}
+
+html.rb-safari #services {
+  background: linear-gradient(180deg, var(--bg-2) 0%, rgba(201, 184, 150, 0.06) 50%, var(--bg-2) 100%);
+}
+
+html.rb-safari #certifications {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(196, 165, 116, 0.1) 0%, transparent 55%),
+    var(--bg-2);
+}
+
+html.rb-safari #achievements {
+  background: linear-gradient(135deg, var(--bg-2) 0%, rgba(107, 159, 196, 0.08) 50%, var(--bg) 100%);
+}
+
+html.rb-safari #industries {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(233, 211, 145, 0.1), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 88% 75%, rgba(107, 159, 196, 0.11), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+html.rb-safari #contact,
+html.rb-safari #schedule {
+  background: linear-gradient(180deg, var(--bg-2) 0%, rgba(184, 125, 150, 0.06) 50%, var(--bg) 100%);
+}
+
+html.rb-safari #services-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(233, 211, 145, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(168, 198, 185, 0.12) 0%, transparent 50%),
+    var(--bg);
+}
+
+html.rb-safari #services-process {
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(107, 159, 196, 0.07) 50%, var(--bg-2) 100%);
+}
+
+html.rb-safari .service-detail {
+  background:
+    radial-gradient(ellipse 70% 50% at 88% 22%, rgba(107, 159, 196, 0.12) 0%, transparent 58%),
+    var(--bg-2);
+}
+
+html.rb-safari #recommendations.video-section {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107, 159, 196, 0.12) 0%, transparent 55%),
+    var(--black);
+}
+
+html.rb-safari #about .rb-content-scrim,
+html.rb-safari #skills .rb-content-scrim,
+html.rb-safari #hero::after {
+  opacity: 0.72;
+}
+
+html.rb-safari .rb-bg-layer[data-rb-mount-failed],
+html.rb-safari .rb-bg-layer[data-rb-mount-failed] canvas {
+  display: none !important;
+}
+
+/* Mobile shell — CSS gradients when WebGL is slow or unavailable */
+html.rb-mobile-shell.rb-file-protocol .rb-bg-layer {
+  display: none;
+}
+
+html.rb-mobile-shell #about:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 90% 70% at 30% 40%, rgba(90, 109, 133, 0.2) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 75% 60%, rgba(107, 159, 196, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+html.rb-mobile-shell #hero:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(107, 159, 196, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 60%, rgba(157, 142, 196, 0.08) 0%, transparent 50%),
+    var(--bg);
+}
+
+html.rb-mobile-shell #skills:not(:has(canvas)) {
+  background: linear-gradient(135deg, var(--bg-2) 0%, rgba(143, 132, 196, 0.08) 50%, var(--bg) 100%);
+}
+
+html.rb-mobile-shell #journey:not(:has(canvas)) {
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(107, 159, 196, 0.06) 50%, var(--bg) 100%);
+}
+
+html.rb-mobile-shell #impact:not(:has(canvas)) {
+  background: linear-gradient(180deg, var(--bg-2) 0%, rgba(122, 110, 184, 0.07) 50%, var(--bg) 100%);
+}
+
+html.rb-mobile-shell #achievements:not(:has(canvas)) {
+  background: linear-gradient(135deg, var(--bg-2) 0%, rgba(107, 159, 196, 0.07) 50%, var(--bg) 100%);
+}
+
+html.rb-mobile-shell #industries:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(233, 211, 145, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 88% 75%, rgba(107, 159, 196, 0.09), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+html.rb-mobile-shell #certifications:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(196, 165, 116, 0.08) 0%, transparent 55%),
+    var(--bg-2);
+}
+
+html.rb-mobile-shell #services-hero:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(233, 211, 145, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(168, 198, 185, 0.1) 0%, transparent 50%),
+    var(--bg);
+}
+
+html.rb-mobile-shell .service-detail:not(:has(canvas)) {
+  background:
+    radial-gradient(ellipse 70% 50% at 88% 22%, rgba(107, 159, 196, 0.1) 0%, transparent 58%),
     var(--bg-2);
 }
 

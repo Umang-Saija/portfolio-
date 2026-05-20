@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════
    UMANG SAIJA — Premium Portfolio JS
    GSAP-powered, Astound Digital-inspired
    ═══════════════════════════════════════════ */
@@ -995,10 +995,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const sync = () => {
             if (mq.matches) {
                 mobileCta.removeAttribute('hidden');
-                mobileCta.classList.toggle('is-visible', window.scrollY > showAfter);
+                const show = window.scrollY > showAfter;
+                mobileCta.classList.toggle('is-visible', show);
+                document.body.classList.toggle('mobile-cta-active', show);
             } else {
                 mobileCta.setAttribute('hidden', '');
                 mobileCta.classList.remove('is-visible');
+                document.body.classList.remove('mobile-cta-active');
             }
         };
         sync();

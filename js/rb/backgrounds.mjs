@@ -1,10 +1,11 @@
-/**
+﻿/**
  * React-Bits backgrounds — vanilla JS ports (Prism, Gradient Blinds, Line Waves).
  * @see https://github.com/DavidHDev/react-bits
  */
 import { Renderer, Triangle, Program, Mesh } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm';
 import { mountLightRays } from './light-rays.mjs';
 import { mountShapeGrid } from './shape-grid.mjs';
+import { initSafariShell, isSafariBrowser, safeMount, safariDprCap } from './safari-support.js';
 
 const MAX_COLORS = 8;
 const BRAND = {
@@ -282,7 +283,7 @@ export function mountPrism(container, opts = {}) {
   const HOVSTR = Math.max(0, hoverStrength || 1);
   const INERT = Math.max(0, Math.min(1, inertia || 0.12));
 
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = safariDprCap();
   const renderer = new Renderer({ dpr, alpha: transparent, antialias: false });
   const gl = renderer.gl;
   gl.disable(gl.DEPTH_TEST);
@@ -884,7 +885,11 @@ export function mountLineWaves(container, opts = {}) {
     mouseInfluence = 2,
   } = opts;
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+  const renderer = new Renderer({
+    dpr: safariDprCap(),
+    alpha: true,
+    premultipliedAlpha: false,
+  });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   styleCanvas(gl.canvas);
@@ -1053,7 +1058,11 @@ export function mountSilk(container, opts = {}) {
 
   container.classList.add('rb-silk-layer');
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+  const renderer = new Renderer({
+    dpr: safariDprCap(),
+    alpha: true,
+    premultipliedAlpha: false,
+  });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   gl.enable(gl.BLEND);
@@ -1111,27 +1120,32 @@ export function initReactBitsBackgrounds() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const isSafari = initSafariShell() || isSafariBrowser();
+  if (isMobile) {
+    document.documentElement.classList.add('rb-mobile-shell');
+  }
   const cleanups = [];
+  const mountBg = (fn, el, opts) => cleanups.push(safeMount(fn, el, opts));
+
+  document.querySelectorAll('[data-rb-prism]').forEach((el) => {
+    const glow = el.dataset.glow != null ? parseFloat(el.dataset.glow) : undefined;
+    const scale = el.dataset.scale != null ? parseFloat(el.dataset.scale) : undefined;
+    const bloom = el.dataset.bloom != null ? parseFloat(el.dataset.bloom) : undefined;
+    const animationType = isMobile ? 'rotate' : el.dataset.animation || 'hover';
+    mountBg(mountPrism, el, {
+      animationType,
+      hoverStrength: isMobile || isSafari ? 0 : 2.2,
+      inertia: isMobile ? 0.12 : 0.08,
+      noise: isMobile || isSafari ? 0.2 : 0.35,
+      timeScale: isMobile ? 0.32 : isSafari ? 0.38 : 0.45,
+      suspendWhenOffscreen: true,
+      ...(Number.isFinite(glow) ? { glow: isMobile ? glow * 0.82 : isSafari ? glow * 0.75 : glow } : {}),
+      ...(Number.isFinite(scale) ? { scale: isMobile ? Math.min(scale, 2.35) : isSafari ? Math.min(scale, 2.2) : scale } : {}),
+      ...(Number.isFinite(bloom) ? { bloom: isMobile ? bloom * 0.72 : isSafari ? bloom * 0.65 : bloom } : {}),
+    });
+  });
 
   if (!isMobile) {
-    document.querySelectorAll('[data-rb-prism]').forEach((el) => {
-      const glow = el.dataset.glow != null ? parseFloat(el.dataset.glow) : undefined;
-      const scale = el.dataset.scale != null ? parseFloat(el.dataset.scale) : undefined;
-      const bloom = el.dataset.bloom != null ? parseFloat(el.dataset.bloom) : undefined;
-      const animationType = el.dataset.animation || 'hover';
-      cleanups.push(
-        mountPrism(el, {
-          animationType,
-          hoverStrength: 2.2,
-          inertia: 0.08,
-          suspendWhenOffscreen: true,
-          ...(Number.isFinite(glow) ? { glow } : {}),
-          ...(Number.isFinite(scale) ? { scale } : {}),
-          ...(Number.isFinite(bloom) ? { bloom } : {}),
-        }),
-      );
-    });
-
     document.querySelectorAll('[data-rb-gradient-blinds]').forEach((el) => {
       const preset = INTENSITY_PRESETS[el.dataset.intensity] ?? INTENSITY_PRESETS.normal;
       cleanups.push(
@@ -1169,66 +1183,65 @@ export function initReactBitsBackgrounds() {
     const opacity = el.dataset.opacity != null ? parseFloat(el.dataset.opacity) : 0.72;
     const brightness = el.dataset.brightness != null ? parseFloat(el.dataset.brightness) : 1.15;
     const color = el.dataset.color || '#6b7589';
-    cleanups.push(
-      mountSilk(el, {
-        color,
-        speed: Number.isFinite(speed) ? speed : 2.5,
-        scale: Number.isFinite(scale) ? scale : 1.15,
-        noiseIntensity: Number.isFinite(noiseIntensity) ? noiseIntensity : 0.75,
-        rotation: Number.isFinite(rotation) ? rotation : 0,
-        opacity: Number.isFinite(opacity) ? opacity : 0.72,
-        brightness: Number.isFinite(brightness) ? brightness : 1.15,
-      }),
-    );
+    mountBg(mountSilk, el, {
+      color,
+      speed: Number.isFinite(speed) ? speed : 2.5,
+      scale: Number.isFinite(scale) ? scale : 1.15,
+      noiseIntensity: Number.isFinite(noiseIntensity) ? noiseIntensity : 0.75,
+      rotation: Number.isFinite(rotation) ? rotation : 0,
+      opacity: Number.isFinite(opacity) ? (isSafari ? Math.min(opacity, 0.58) : opacity) : isSafari ? 0.58 : 0.72,
+      brightness: Number.isFinite(brightness) ? brightness : 1.15,
+    });
   });
 
-  if (!isMobile) {
-    document.querySelectorAll('[data-rb-light-rays]').forEach((el) => {
-      cleanups.push(
-        mountLightRays(el, {
-          raysOrigin: el.dataset.raysOrigin || 'top-center',
-          raysColor: el.dataset.raysColor || '#e9d391',
-          raysSpeed: el.dataset.raysSpeed != null ? parseFloat(el.dataset.raysSpeed) : 0.85,
-          lightSpread: el.dataset.lightSpread != null ? parseFloat(el.dataset.lightSpread) : 0.92,
-          rayLength: el.dataset.rayLength != null ? parseFloat(el.dataset.rayLength) : 1.8,
-          mouseInfluence: el.dataset.mouseInfluence != null ? parseFloat(el.dataset.mouseInfluence) : 0.08,
-          saturation: el.dataset.saturation != null ? parseFloat(el.dataset.saturation) : 0.72,
-        }),
-      );
+  document.querySelectorAll('[data-rb-light-rays]').forEach((el) => {
+    const raysSpeed = el.dataset.raysSpeed != null ? parseFloat(el.dataset.raysSpeed) : 0.85;
+    const saturation = el.dataset.saturation != null ? parseFloat(el.dataset.saturation) : 0.72;
+    const mouseInfluence =
+      el.dataset.mouseInfluence != null ? parseFloat(el.dataset.mouseInfluence) : 0.08;
+    mountBg(mountLightRays, el, {
+      raysOrigin: el.dataset.raysOrigin || 'top-center',
+      raysColor: el.dataset.raysColor || '#e9d391',
+      raysSpeed: isMobile || isSafari ? raysSpeed * 0.7 : raysSpeed,
+      lightSpread: el.dataset.lightSpread != null ? parseFloat(el.dataset.lightSpread) : 0.92,
+      rayLength: el.dataset.rayLength != null ? parseFloat(el.dataset.rayLength) : 1.8,
+      mouseInfluence: isMobile || isSafari ? 0 : mouseInfluence,
+      saturation: isMobile || isSafari ? Math.min(saturation + 0.1, 0.95) : saturation,
     });
+  });
 
-    document.querySelectorAll('[data-rb-shape-grid]').forEach((el) => {
-      cleanups.push(
-        mountShapeGrid(el, {
-          direction: el.dataset.direction || 'diagonal',
-          speed: el.dataset.speed != null ? parseFloat(el.dataset.speed) : 0.35,
-          squareSize: el.dataset.squareSize != null ? parseInt(el.dataset.squareSize, 10) : 44,
-          shape: el.dataset.shape || 'square',
-          borderColor: el.dataset.borderColor || 'rgba(255,255,255,0.06)',
-          hoverFillColor: el.dataset.hoverFillColor || 'rgba(233,211,145,0.1)',
-          hoverTrailAmount: el.dataset.hoverTrail != null ? parseInt(el.dataset.hoverTrail, 10) : 5,
-          vignetteStrength:
-            el.dataset.vignetteStrength != null ? parseFloat(el.dataset.vignetteStrength) : 1,
-        }),
-      );
+  document.querySelectorAll('[data-rb-shape-grid]').forEach((el) => {
+    const speed = el.dataset.speed != null ? parseFloat(el.dataset.speed) : 0.35;
+    const vignette =
+      el.dataset.vignetteStrength != null ? parseFloat(el.dataset.vignetteStrength) : 1;
+    const hoverTrail =
+      el.dataset.hoverTrail != null ? parseInt(el.dataset.hoverTrail, 10) : 5;
+    mountBg(mountShapeGrid, el, {
+      direction: el.dataset.direction || 'diagonal',
+      speed: isMobile || isSafari ? speed * 1.12 : speed,
+      squareSize: el.dataset.squareSize != null ? parseInt(el.dataset.squareSize, 10) : 44,
+      shape: el.dataset.shape || 'square',
+      borderColor: el.dataset.borderColor || 'rgba(255,255,255,0.06)',
+      hoverFillColor: el.dataset.hoverFillColor || 'rgba(233,211,145,0.1)',
+      hoverTrailAmount: isMobile || isSafari ? Math.min(hoverTrail, 2) : hoverTrail,
+      vignetteStrength: isMobile || isSafari ? Math.min(vignette, 0.42) : vignette,
     });
-  }
+  });
 
   document.querySelectorAll('[data-rb-line-waves]').forEach((el) => {
     const variant = el.dataset.variant === 'cool' ? 'cool' : 'default';
     const [c1, c2, c3] = LINE_WAVES_PALETTES[variant];
     const brightness = el.dataset.brightness != null ? parseFloat(el.dataset.brightness) : 0.22;
     const mouseInfluence = el.dataset.mouseInfluence != null ? parseFloat(el.dataset.mouseInfluence) : 2.5;
-    cleanups.push(
-      mountLineWaves(el, {
-        color1: c1,
-        color2: c2,
-        color3: c3,
-        brightness: Number.isFinite(brightness) ? brightness : 0.22,
-        mouseInfluence: Number.isFinite(mouseInfluence) ? mouseInfluence : 2.5,
-        enableMouseInteraction: true,
-      }),
-    );
+    const baseBrightness = Number.isFinite(brightness) ? brightness : 0.22;
+    mountBg(mountLineWaves, el, {
+      color1: c1,
+      color2: c2,
+      color3: c3,
+      brightness: isMobile || isSafari ? Math.max(baseBrightness, 0.28) : baseBrightness,
+      mouseInfluence: isMobile || isSafari ? 0 : Number.isFinite(mouseInfluence) ? mouseInfluence : 2.5,
+      enableMouseInteraction: !isMobile && !isSafari,
+    });
   });
 
   window.__rbBackgroundCleanups = cleanups;

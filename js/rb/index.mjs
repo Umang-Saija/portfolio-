@@ -66,9 +66,9 @@ export function initReactBits() {
 
     ['imageTrail', initImageTrail],
 
-    ['certMobile', initCertMobileCarousel],
-
     ['certGallery', initCertGallery],
+
+    ['certMobile', initCertMobileCarousel],
 
   ];
 
