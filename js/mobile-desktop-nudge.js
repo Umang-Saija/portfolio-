@@ -3,7 +3,7 @@
  * Shows only on first visit (localStorage) and viewports ≤768px.
  */
 (function initMobileDesktopNudge() {
-  const STORAGE_KEY = 'umang-portfolio-mobile-nudge-v1';
+  const STORAGE_KEY = 'umang-portfolio-mobile-nudge-v2';
   const MOBILE_MQ = '(max-width: 768px)';
 
   if (localStorage.getItem(STORAGE_KEY)) return;
@@ -33,13 +33,13 @@
         </div>
         <div class="mobile-nudge__stand"></div>
       </div>
-      <p class="mobile-nudge__badge">First visit · Mobile detective mode</p>
-      <h2 id="mobile-nudge-title" class="mobile-nudge__title">Your phone called.<br>It said try <em>desktop</em>.</h2>
+      <p class="mobile-nudge__badge">Plot twist · pocket mode</p>
+      <h2 id="mobile-nudge-title" class="mobile-nudge__title">Works on mobile.<br><em>Slaps</em> on desktop.</h2>
       <p class="mobile-nudge__body">
-        You're on a small screen — everything still works. But the <strong>3D cert orbit</strong>,
-        sticky service stacks, and background magic really shine on a laptop or monitor.
+        Like watching a blockbuster on a flip phone — totally doable, but the director's cut
+        is on a bigger screen. Copy the link, open it on your laptop, and act like you found a secret level.
       </p>
-      <p class="mobile-nudge__hint">This tip shows once. Pinky promise.</p>
+      <p class="mobile-nudge__hint">One-time message. Zero spam. Scout's honour.</p>
       <div class="mobile-nudge__actions">
         <button type="button" class="mobile-nudge__btn mobile-nudge__btn--primary" data-nudge-close>
           I'm good on mobile
