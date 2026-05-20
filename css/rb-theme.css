@@ -84,13 +84,7 @@
 
 
 
-#hero-rotating-text.text-rotate,
-#hero-rotating-text .text-rotate-element {
-  color: #e9d391;
-  -webkit-text-fill-color: #e9d391;
-  background: none;
-  filter: drop-shadow(0 1px 10px rgba(168, 198, 185, 0.35));
-}
+/* Hero skill shiny text — owned by react-bits.css (.hero-skill-glass) */
 
 
 

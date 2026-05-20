@@ -13,18 +13,74 @@ function renderWords(el, words) {
     .join('<span class="rb-blur-space"> </span>');
 }
 
+function prepareBlurElement(el) {
+  if (el.dataset.rbBlurText) return;
+  el.dataset.rbBlurText = '1';
+
+  const raw = el.textContent.trim();
+  const words = splitWords(raw);
+  if (!words.length) return;
+
+  renderWords(el, words);
+}
+
+export function revealBlurHandoff(root = document) {
+  const scope = root === document ? document : root;
+  const targets = scope.querySelectorAll('[data-rb-blur-handoff]');
+  targets.forEach((el) => {
+    if (!el.dataset.rbBlurText) prepareBlurElement(el);
+    el.classList.add('rb-blur-text-visible');
+  });
+}
+
+function runHandoffForPage(page) {
+  const heroRoot =
+    page === 'services'
+      ? document.getElementById('services-hero')
+      : document.getElementById('hero');
+  if (!heroRoot?.querySelector('[data-rb-blur-handoff]')) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => revealBlurHandoff(heroRoot)));
+}
+
+function wireLoaderHandoff() {
+  window.addEventListener('page-loader:done', (ev) => {
+    runHandoffForPage(ev.detail?.page || 'home');
+  });
+
+  if (window.__pageLoaderDone?.page) {
+    runHandoffForPage(window.__pageLoaderDone.page);
+  } else if (
+    document.documentElement.classList.contains('loader-seen') ||
+    document.documentElement.classList.contains('loader-services-seen')
+  ) {
+    const page = document.body.classList.contains('page-services')
+      ? 'services'
+      : 'home';
+    runHandoffForPage(page);
+  }
+}
+
 export function initBlurText() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  wireLoaderHandoff();
+
+  if (reduced) {
+    document.querySelectorAll('[data-rb-blur-text]').forEach((el) => {
+      prepareBlurElement(el);
+      el.classList.add('rb-blur-text-visible');
+    });
+    return;
+  }
 
   document.querySelectorAll('[data-rb-blur-text]').forEach((el) => {
     if (el.dataset.rbBlurText) return;
-    el.dataset.rbBlurText = '1';
+    if (el.hasAttribute('data-rb-blur-handoff')) {
+      prepareBlurElement(el);
+      return;
+    }
 
-    const raw = el.textContent.trim();
-    const words = splitWords(raw);
-    if (!words.length) return;
-
-    renderWords(el, words);
+    prepareBlurElement(el);
 
     const obs = new IntersectionObserver(
       (entries) => {

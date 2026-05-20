@@ -9,13 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.registerPlugin(ScrollTrigger);
     }
 
-    /* ───── Page Loader ───── */
-    const loader = document.getElementById('page-loader');
-    window.addEventListener('load', () => {
-        setTimeout(() => loader && loader.classList.add('hidden'), 900);
-    });
-    setTimeout(() => loader && loader.classList.add('hidden'), 2200);
-
     /* ───── Custom Cursor (desktop only) ───── */
     const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches
         && window.innerWidth > 1024;

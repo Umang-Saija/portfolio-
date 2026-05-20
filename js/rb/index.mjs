@@ -33,6 +33,7 @@ import { initCertMobileCarousel } from './cert-mobile.js';
 import { initA11yPolish } from './a11y-polish.js';
 import { initServicesBackgrounds } from './services-bg.js';
 import { initBlurText } from './blur-text.js';
+import { initPlatformSpotlight } from './platform-spotlight.js';
 
 
 
@@ -59,6 +60,8 @@ export function initReactBits() {
     ['variableProximity', initVariableProximity],
 
     ['logoLoop', initLogoLoop],
+
+    ['platformSpotlight', initPlatformSpotlight],
 
     ['gradualBlur', initGradualBlur],
 

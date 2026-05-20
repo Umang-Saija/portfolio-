@@ -18,8 +18,36 @@ function collectCertMeta(gallery) {
   })).filter((m) => m.image);
 }
 
-function getActiveIndex(app, metaLen) {
+/** Index of the cert under the pointer (or nearest to viewport centre). */
+function getActiveIndex(app, metaLen, clientX = null) {
   if (!app?.medias?.length) return 0;
+
+  const container = app.container;
+  const rect = container?.getBoundingClientRect?.();
+  const halfView = (app.viewport?.width || 0) / 2;
+
+  if (clientX != null && rect && halfView > 0) {
+    const centerPx = rect.left + rect.width / 2;
+    let best = 0;
+    let minDist = Infinity;
+    for (const media of app.medias) {
+      const worldX = media.plane?.position?.x ?? 0;
+      const screenX = centerPx + (worldX / halfView) * (rect.width / 2);
+      const d = Math.abs(clientX - screenX);
+      if (d < minDist) {
+        minDist = d;
+        best = media.index % metaLen;
+      }
+    }
+    return best;
+  }
+
+  const width = app.medias[0].width;
+  if (width > 0) {
+    const scrollPos = app.scroll?.target ?? app.scroll?.current ?? 0;
+    return Math.round(Math.abs(scrollPos) / width) % metaLen;
+  }
+
   let best = 0;
   let minDist = Infinity;
   for (const media of app.medias) {
@@ -241,9 +269,9 @@ export function initCertGallery() {
   container.addEventListener('mousemove', () => {
     if (app.isDown) dragMoved = true;
   });
-  container.addEventListener('click', () => {
+  container.addEventListener('click', (e) => {
     if (dragMoved) return;
-    const idx = getActiveIndex(app, meta.length) % meta.length;
+    const idx = getActiveIndex(app, meta.length, e.clientX);
     flipUI.open(idx);
   });
 

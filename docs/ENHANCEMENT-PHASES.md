@@ -36,6 +36,7 @@ Aligned with [React Bits](https://reactbits.dev) patterns already ported to vani
 | # | Task | Files |
 |---|------|--------|
 | 2.1 | BlurText reveal on hero + services H1 | `blur-text.js`, `index.html`, `services.html` |
+| 2.1b | Premium page loader (monogram, blur name, session first-visit, hero handoff) | `page-loader.css`, `page-loader.js`, `index.html`, `services.html` |
 | 2.2 | Journey: Shape Grid (hex, slow) replaces Line Waves | `index.html` |
 | 2.3 | Cert 3D gallery: keyboard ←/→ + focus hint | `cert-gallery.js`, `cert-gallery.css` |
 | 2.4 | Impact counters: eased CountUp polish | `main.js` |

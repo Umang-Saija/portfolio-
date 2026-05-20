@@ -50,38 +50,79 @@
    Phase 2 — Hero stack (rotating text, profile card, border glow, glass)
    ════════════════════════════════════════════ */
 
-/* ── Rotating text ── */
+/* ── Rotating text + react-bits Shiny Text (skill phrase only) ── */
 .hero-rotating-wrap {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
-  gap: 0.35em 0.75em;
-  margin-bottom: 28px;
-  min-height: 1.6em;
+  gap: 0.28em 0.55em;
+  margin-bottom: 18px;
+  min-height: 1.2em;
+  max-width: 100%;
 }
 
 .hero-rotating-label {
-  font-size: 0.82rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.4px;
   color: var(--gray-200);
   font-weight: 600;
   flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Compact frosted pill — Indian tricolour neon (set in rotating-text.js) */
+.hero-skill-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.16em 0.48em 0.2em;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.42);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 159, 26, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 14px var(--hero-glass-glow, rgba(255, 159, 26, 0.2)),
+    0 4px 18px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+.hero-skill-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    transparent 38%
+  );
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-skill-glass {
+    background: rgba(14, 16, 20, 0.82);
+  }
 }
 
 #hero-rotating-text.text-rotate {
-  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  position: relative;
+  z-index: 1;
+  --hero-neon: #ff9f1a;
+  --hero-neon-glow: rgba(255, 159, 26, 0.58);
+  font-size: clamp(0.82rem, 1.85vw, 1.05rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #e9d391;
-  -webkit-text-fill-color: #e9d391;
-  background: none;
-  filter: drop-shadow(0 1px 12px rgba(168, 198, 185, 0.35));
-}
-
-.text-rotate-element {
-  color: #e9d391;
-  -webkit-text-fill-color: #e9d391;
+  letter-spacing: -0.01em;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .text-rotate {
@@ -99,6 +140,8 @@
   display: inline-block;
   opacity: 0;
   transform: translateY(0.45em);
+  color: #e9d391;
+  -webkit-text-fill-color: #e9d391;
   animation: rb-text-rotate-in 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
   animation-delay: var(--d, 0s);
 }
@@ -109,6 +152,49 @@
 
 .text-rotate-enter .text-rotate-element {
   animation: rb-text-rotate-in 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+/* Per-phrase neon (--hero-neon set in rotating-text.js) + subtle shine */
+@keyframes rb-hero-skill-shine {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -20% 50%;
+  }
+}
+
+.hero-skill-glass .text-rotate-element {
+  background-image: linear-gradient(
+    105deg,
+    var(--hero-neon) 0%,
+    var(--hero-neon) 38%,
+    #ffffff 50%,
+    var(--hero-neon) 62%,
+    var(--hero-neon) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px var(--hero-neon-glow))
+    drop-shadow(0 0 20px var(--hero-neon-glow));
+  transition: filter 0.45s ease;
+  animation:
+    rb-text-rotate-in 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards,
+    rb-hero-skill-shine 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s), 0.15s;
+}
+
+.hero-skill-glass .text-rotate-exit .text-rotate-element {
+  animation: rb-text-rotate-out 0.32s ease forwards;
+}
+
+.hero-skill-glass .text-rotate-enter .text-rotate-element {
+  animation:
+    rb-text-rotate-in 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards,
+    rb-hero-skill-shine 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s), 0.15s;
 }
 
 @keyframes rb-text-rotate-in {
@@ -466,6 +552,15 @@ body.page-services #navbar {
     transform: none;
     animation: none;
   }
+
+  .hero-skill-glass .text-rotate-element {
+    color: var(--hero-neon, #ff9f1a);
+    -webkit-text-fill-color: var(--hero-neon, #ff9f1a);
+    background: var(--hero-neon, #ff9f1a);
+    filter: none;
+    animation: rb-text-rotate-in 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+  }
+
 
   .hero-profile-card.pc-card:hover,
   .hero-profile-card.pc-card.active {

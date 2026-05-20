@@ -40,6 +40,13 @@
       }
     })();
     </script>
+    <script>
+    try {
+      if (sessionStorage.getItem('umang-portfolio-loader-v1')) {
+        document.documentElement.classList.add('loader-seen');
+      }
+    } catch (e) {}
+    </script>
 
     <script type="application/ld+json">
     {
@@ -92,6 +99,7 @@
     <link rel="stylesheet" href="css/premium-skills-work.css">
     <link rel="stylesheet" href="css/mobile-desktop-nudge.css">
     <link rel="stylesheet" href="css/schedule-mobile-fix.css">
+    <link rel="stylesheet" href="css/page-loader.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -116,10 +124,58 @@
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
 
-    <div class="page-loader" id="page-loader">
-        <div class="loader-text">
-            <span>U</span><span>M</span><span>A</span><span>N</span><span>G</span> <span>  </span> <span>  </span>  <span>S</span><span>A</span><span>I</span><span>J</span><span>A</span>
-        </div>
+    <div class="page-loader" id="page-loader" data-loader-page="home" role="status" aria-live="polite" aria-busy="true" aria-label="Loading portfolio">
+        <div class="page-loader__grid" aria-hidden="true"></div>
+        <div class="page-loader__glow" aria-hidden="true"></div>
+        <article class="page-loader__card" data-loader-card>
+            <span class="page-loader__card-accent" aria-hidden="true"></span>
+            <span class="page-loader__card-glow" aria-hidden="true"></span>
+            <div class="page-loader__card-body">
+                <header class="page-loader__card-head" data-loader-line>
+                    <span class="page-loader__line-inner page-loader__card-head-inner">
+                        <span class="page-loader__card-mono" aria-hidden="true">US</span>
+                    </span>
+                </header>
+                <p class="page-loader__line page-loader__line--name" data-loader-line><span class="page-loader__line-inner page-loader__text-shine">Umang <em class="page-loader__text-shine-italic">Saija</em></span></p>
+                <p class="page-loader__line page-loader__line--role" data-loader-line><span class="page-loader__line-inner">QA Engineer · Astound Digital</span></p>
+                <p class="page-loader__line page-loader__line--loc" data-loader-line><span class="page-loader__line-inner">Enterprise commerce QA · Ahmedabad, India</span></p>
+                <div class="page-loader__stats page-loader__line" data-loader-line aria-label="At a glance">
+                    <div class="page-loader__line-inner">
+                        <div class="page-loader__stat">
+                            <span class="page-loader__stat-num">3+</span>
+                            <span class="page-loader__stat-label">Years shipping releases</span>
+                        </div>
+                        <div class="page-loader__stat">
+                            <span class="page-loader__stat-num">10</span>
+                            <span class="page-loader__stat-label">Platform certifications</span>
+                        </div>
+                        <div class="page-loader__stat">
+                            <span class="page-loader__stat-num">7</span>
+                            <span class="page-loader__stat-label">QA disciplines covered</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="page-loader__line page-loader__line--teaser" data-loader-line><span class="page-loader__line-inner">Opening: skills atlas · career journey · live B2B work · peer recommendations</span></p>
+                <p class="page-loader__line page-loader__line--quote" data-loader-line><span class="page-loader__line-inner">Quality isn’t a final checkbox — it’s how customers trust what you launch.</span></p>
+                <div class="page-loader__tags page-loader__line" data-loader-line aria-label="Focus areas">
+                    <div class="page-loader__line-inner">
+                        <span class="page-loader__tag">Wine B2B · live in prod</span>
+                        <span class="page-loader__tag">Data Cloud &amp; Agentforce</span>
+                        <span class="page-loader__tag">SFCC · multi-locale</span>
+                    </div>
+                </div>
+                <p class="page-loader__line page-loader__line--url" data-loader-line><span class="page-loader__line-inner">umang-saija.netlify.app</span></p>
+                <div class="page-loader__footer">
+                    <p class="page-loader__status" data-loader-status aria-live="polite">Building profile card</p>
+                    <div class="page-loader__progress-row">
+                        <div class="page-loader__progress-track" aria-hidden="true">
+                            <span class="page-loader__progress-fill" data-loader-progress></span>
+                        </div>
+                        <span class="page-loader__pct" data-loader-pct aria-hidden="true">0%</span>
+                    </div>
+                </div>
+            </div>
+        </article>
     </div>
 
     <nav id="navbar">
@@ -157,12 +213,14 @@
                 <h1 class="hero-headline">
                     <span class="line hero-headline-name"><span class="reveal-up">Umangkumar Saija</span></span>
                     <span class="line"><span class="reveal-up">I ensure every</span></span>
-                    <span class="line"><span class="reveal-up" data-rb-blur-text>digital experience</span></span>
+                    <span class="line"><span class="reveal-up" data-rb-blur-text data-rb-blur-handoff>digital experience</span></span>
                     <span class="line"><span class="reveal-up">ships <em>flawlessly.</em></span></span>
                 </h1>
                 <div class="hero-rotating-wrap reveal-fade" aria-live="polite">
                     <span class="hero-rotating-label">Specialised in</span>
-                    <span id="hero-rotating-text" class="text-rotate" data-phrases="Salesforce Commerce Cloud|B2B Commerce · Data Cloud|Shopify Quality Engineering|Test Automation · Robot Framework|API &amp; Database Validation|Agentforce · AI Testing">Salesforce Commerce Cloud</span>
+                    <span class="hero-skill-glass">
+                        <span id="hero-rotating-text" class="text-rotate rb-shiny-text" data-phrases="Salesforce Commerce Cloud|B2B Commerce · Data Cloud|Shopify Quality Engineering|Test Automation · Robot Framework|API &amp; Database Validation|Agentforce · AI Testing">Salesforce Commerce Cloud</span>
+                    </span>
                 </div>
                 <p class="hero-sub reveal-fade">ISTQB · 10 Salesforce &amp; Platform Certifications · Salesforce Commerce Cloud · B2B Commerce · Data Cloud · Agentforce · Shopify · Robot Framework · Copado.</p>
                 <div class="hero-ctas reveal-fade">
@@ -265,54 +323,31 @@
 
     <!-- ─── PROOF STRIP (credentials at a glance) ─── -->
     <section class="proof-strip" aria-label="Professional credentials">
-        <div class="container">
+        <div class="container proof-strip-inner">
             <ul class="proof-strip-list">
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="Astound Digital — Enterprise QA · 3+ years">
                     <span class="proof-strip-mark" aria-hidden="true">AD</span>
-                    <span class="proof-strip-copy">
-                        <strong>Astound Digital</strong>
-                        <span>Enterprise QA · 3+ years</span>
-                    </span>
+                    <span class="proof-strip-label">Astound · 3+ yrs</span>
                 </li>
-                <li class="proof-strip-sep" aria-hidden="true"></li>
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="ISTQB CTFL Foundation Level">
                     <span class="proof-strip-mark proof-strip-mark--istqb" aria-hidden="true">ISTQB</span>
-                    <span class="proof-strip-copy">
-                        <strong>ISTQB CTFL</strong>
-                        <span>Foundation Level</span>
-                    </span>
+                    <span class="proof-strip-label">ISTQB CTFL</span>
                 </li>
-                <li class="proof-strip-sep" aria-hidden="true"></li>
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="10 Salesforce and platform certifications">
                     <span class="proof-strip-mark" aria-hidden="true">10</span>
-                    <span class="proof-strip-copy">
-                        <strong>Certifications</strong>
-                        <span>Salesforce &amp; platform</span>
-                    </span>
+                    <span class="proof-strip-label">10 certs</span>
                 </li>
-                <li class="proof-strip-sep" aria-hidden="true"></li>
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="Salesforce Commerce · B2B · Data Cloud">
                     <span class="proof-strip-mark" aria-hidden="true">SF</span>
-                    <span class="proof-strip-copy">
-                        <strong>Salesforce</strong>
-                        <span>Commerce · B2B · Data Cloud</span>
-                    </span>
+                    <span class="proof-strip-label">SFCC · B2B</span>
                 </li>
-                <li class="proof-strip-sep" aria-hidden="true"></li>
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="Shopify solution planning and QA">
                     <span class="proof-strip-mark" aria-hidden="true">S</span>
-                    <span class="proof-strip-copy">
-                        <strong>Shopify</strong>
-                        <span>Solution planning &amp; QA</span>
-                    </span>
+                    <span class="proof-strip-label">Shopify</span>
                 </li>
-                <li class="proof-strip-sep" aria-hidden="true"></li>
-                <li class="proof-strip-item">
+                <li class="proof-strip-item" aria-label="Agentforce AI and automation testing">
                     <span class="proof-strip-mark" aria-hidden="true">AI</span>
-                    <span class="proof-strip-copy">
-                        <strong>Agentforce</strong>
-                        <span>AI &amp; automation testing</span>
-                    </span>
+                    <span class="proof-strip-label">Agentforce</span>
                 </li>
             </ul>
         </div>
@@ -323,8 +358,8 @@
         <div class="container">
             <p class="platforms-label reveal">Certified &amp; experienced across the enterprise stack</p>
 
-            <div class="platforms-grid">
-                <div class="platform-item reveal" data-cursor="hover" data-brand="salesforce" title="Salesforce">
+            <div class="platforms-grid" role="list">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="salesforce" title="Salesforce">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/>
@@ -334,7 +369,7 @@
                     <span class="platform-meta">7 certifications</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="istqb" title="ISTQB">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="istqb" title="ISTQB">
                     <div class="platform-logo platform-istqb-logo">
                         <span class="istqb-wordmark" aria-label="ISTQB">ISTQB<sup>&reg;</sup></span>
                     </div>
@@ -342,7 +377,7 @@
                     <span class="platform-meta">CTFL Certified</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="shopify" title="Shopify">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="shopify" title="Shopify">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/>
@@ -352,7 +387,7 @@
                     <span class="platform-meta">Solution Planning</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="snowflake" title="Snowflake">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="snowflake" title="Snowflake">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/>
@@ -362,7 +397,7 @@
                     <span class="platform-meta">BYOL · Data Cloud</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="postman" title="Postman">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="postman" title="Postman">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"/>
@@ -372,7 +407,7 @@
                     <span class="platform-meta">API testing</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="jira" title="JIRA">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="jira" title="JIRA">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/>
@@ -382,7 +417,7 @@
                     <span class="platform-meta">Test management</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="robot" title="Robot Framework">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="robot" title="Robot Framework">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M4.9565 10.2246c0-1.8766 1.5257-3.4023 3.4-3.4023 1.8766 0 3.4024 1.5257 3.4024 3.4023 0 .6838-.5526 1.2364-1.2341 1.2364-.6818 0-1.2344-.5526-1.2344-1.2364 0-.513-.4185-.9296-.9338-.9296-.5129 0-.9317.4165-.9317.9296 0 .6838-.5523 1.2364-1.234 1.2364-.6818 0-1.2344-.5526-1.2344-1.2364m14.0868 5.717c0 .6842-.5524 1.2363-1.2341 1.2363H6.3575c-.6818 0-1.2344-.552-1.2344-1.2363 0-.6837.5526-1.2363 1.2344-1.2363h11.4517c.6817 0 1.234.5526 1.234 1.2363m-5.351-5.0244c-.3814-.5657-.2323-1.3328.3334-1.7143l2.8628-1.9334c.5613-.3902 1.3329-.2324 1.7144.3289.3815.5654.2323 1.3329-.3334 1.7144l-2.8628 1.9333c-.5442.3831-1.3348.2379-1.7144-.3289zm7.8393 7.6018a.8815.8815 0 0 1-.258.6227l-2.1277 2.1277a.8822.8822 0 0 1-.623.258H5.4772a.8822.8822 0 0 1-.623-.258l-2.1277-2.1277a.8815.8815 0 0 1-.258-.6227V5.4818a.8797.8797 0 0 1 .258-.6228l2.1277-2.1282a.8816.8816 0 0 1 .623-.2578h13.0456a.8816.8816 0 0 1 .623.2578l2.1277 2.1282a.8797.8797 0 0 1 .258.6228V18.519zm1.811-15.0835L20.5644.6577A2.2454 2.2454 0 0 0 18.9775 0H5.0207A2.2445 2.2445 0 0 0 3.433.658L.657 3.4359A2.2449 2.2449 0 0 0 0 5.0228v13.9547c0 .5953.2366 1.1667.6575 1.5872l2.778 2.7779c.421.421.9918.6573 1.5871.6573h13.9548a2.2448 2.2448 0 0 0 1.5872-.6573l2.7779-2.7779A2.2436 2.2436 0 0 0 24 18.9775V5.023a2.2451 2.2451 0 0 0-.6575-1.5875z"/>
@@ -392,7 +427,7 @@
                     <span class="platform-meta">Automation</span>
                 </div>
 
-                <div class="platform-item reveal" data-cursor="hover" data-brand="openai" title="OpenAI / ChatGPT">
+                <div class="platform-item reveal" role="listitem" tabindex="0" data-cursor="hover" data-brand="openai" title="OpenAI / ChatGPT">
                     <div class="platform-logo">
                         <svg role="img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
@@ -1555,6 +1590,7 @@
         <a href="resume.pdf" class="mobile-cta-bar__btn mobile-cta-bar__btn--ghost" download="Umang-Saija-Resume.pdf" data-cursor="hover">Résumé</a>
     </aside>
 
+    <script src="js/page-loader.js"></script>
     <script src="js/nav-mobile-sync.js"></script>
     <script src="js/rb-boot.js"></script>
     <script src="js/main.js"></script>
