@@ -91,13 +91,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const links = document.getElementById('nav-links');
     if (toggle && links) {
         toggle.addEventListener('click', () => {
-            toggle.classList.toggle('open');
-            links.classList.toggle('open');
+            const willOpen = !links.classList.contains('open');
+            toggle.classList.toggle('open', willOpen);
+            links.classList.toggle('open', willOpen);
+            document.body.classList.toggle('nav-menu-open', willOpen);
+            document.getElementById('rb-flowing-menu')?.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+
+            if (window.gsap && willOpen) {
+                const items = links.querySelectorAll('.rb-flowing-menu-host .menu__item');
+                window.gsap.fromTo(items,
+                    { opacity: 0, y: 16 },
+                    { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,y' }
+                );
+            }
         });
         links.querySelectorAll('a').forEach(a => {
             a.addEventListener('click', () => {
                 toggle.classList.remove('open');
                 links.classList.remove('open');
+                document.body.classList.remove('nav-menu-open');
+                document.getElementById('rb-flowing-menu')?.setAttribute('aria-hidden', 'true');
             });
         });
     }
@@ -123,32 +136,101 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     reveals.forEach(el => revealObserver.observe(el));
 
-    /* ───── Active Nav on Scroll ───── */
-    const sections = document.querySelectorAll('section[id]');
-    const navAnchors = document.querySelectorAll('.nav-links a:not(.nav-cta)');
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navAnchors.forEach(a => a.classList.remove('active'));
-                const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-                if (active) active.classList.add('active');
+    /* ───── Active Nav on Scroll (most-visible section wins) ───── */
+    const navAnchors = document.querySelectorAll('.nav-links .card-nav-link:not(.card-nav-cta), .nav-links a:not(.nav-cta)');
+    const isServicesPage = !!document.getElementById('services-hero');
+    const pageFile = window.location.pathname.split('/').pop() || 'index.html';
+
+    const navTargetId = (href) => {
+        if (!href) return '';
+        if (href.startsWith('#')) return href.slice(1);
+        try {
+            const u = new URL(href, window.location.href);
+            const samePage = u.pathname.endsWith(pageFile) || u.pathname === window.location.pathname;
+            return samePage && u.hash ? u.hash.slice(1) : '';
+        } catch {
+            return '';
+        }
+    };
+
+    const onPageNavIds = new Set();
+    navAnchors.forEach((a) => {
+        const id = navTargetId(a.getAttribute('href') || '');
+        if (id) onPageNavIds.add(id);
+    });
+
+    let sections = document.querySelectorAll('section[id]');
+    if (isServicesPage && onPageNavIds.size) {
+        const serviceDetailIds = [...document.querySelectorAll('.service-detail[id]')].map((s) => s.id);
+        const spyIds = new Set([...onPageNavIds, ...serviceDetailIds]);
+        sections = document.querySelectorAll(
+            [...spyIds].map((id) => `section#${CSS.escape(id)}`).join(', '),
+        );
+    }
+
+    const sectionRatios = new Map();
+    let navScrollRaf = 0;
+    let lastNavId = '';
+
+    const navHighlightId = (visibleId) => {
+        if (!visibleId) return '';
+        if (onPageNavIds.has(visibleId)) return visibleId;
+        if (isServicesPage && visibleId !== 'services-hero' && visibleId !== 'services-process') {
+            if (document.querySelector(`.service-detail#${CSS.escape(visibleId)}`)) {
+                return onPageNavIds.has('services-hero') ? 'services-hero' : visibleId;
+            }
+        }
+        return '';
+    };
+
+    const applyActiveSection = (id) => {
+        const highlightId = navHighlightId(id);
+        if (!highlightId || highlightId === lastNavId) return;
+        if (typeof window.__rbGooeyScrollLocked === 'function' && window.__rbGooeyScrollLocked()) {
+            return;
+        }
+        lastNavId = highlightId;
+        navAnchors.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${highlightId}"], .nav-links a[href$="#${highlightId}"]`);
+        if (active) active.classList.add('active');
+        if (typeof window.__rbSyncGooeyNav === 'function') window.__rbSyncGooeyNav(highlightId);
+    };
+
+    const pickActiveSection = () => {
+        let bestId = '';
+        let bestRatio = 0;
+        sectionRatios.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestId = id;
             }
         });
-    }, { threshold: 0.35 });
+        if (bestId && bestRatio >= 0.12) applyActiveSection(bestId);
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            sectionRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        cancelAnimationFrame(navScrollRaf);
+        navScrollRaf = requestAnimationFrame(pickActiveSection);
+    }, { threshold: [0, 0.12, 0.25, 0.4, 0.55, 0.7] });
     sections.forEach(s => navObserver.observe(s));
 
     /* ───── Counter Roll Animation ───── */
     const counterEls = document.querySelectorAll('[data-count]');
     const animateCount = (el) => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
         const target = parseFloat(el.dataset.count);
         const suffix = el.dataset.suffix || '';
-        const duration = 1800;
+        const duration = 2000;
         const start = performance.now();
-        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
         const step = (now) => {
             const p = Math.min((now - start) / duration, 1);
-            const value = target * easeOut(p);
+            const value = target * easeOutExpo(p);
             el.textContent = (target % 1 === 0
                 ? Math.round(value)
                 : value.toFixed(1)) + suffix;
@@ -169,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ───── Skill Bars + Percentage Counter Animation ───── */
     const skillBars = document.querySelectorAll('.skill-bar');
+    const skillAtlasMeters = document.querySelectorAll('.skills-atlas-meter[data-fill]');
 
     const animateSkillPct = (el, target) => {
         const duration = 1600;
@@ -202,8 +285,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.3, rootMargin: '0px 0px -40px 0px' });
     skillBars.forEach(el => skillObserver.observe(el));
 
+    const skillAtlasObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const fill = entry.target.dataset.fill || '0';
+            entry.target.style.setProperty('--fill', `${fill}%`);
+            entry.target.classList.add('is-filled');
+            skillAtlasObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.3, rootMargin: '0px 0px -40px 0px' });
+    skillAtlasMeters.forEach(el => skillAtlasObserver.observe(el));
+
     /* ───── Mouse-follow glow on skill cards ───── */
-    document.querySelectorAll('.skills-col').forEach(card => {
+    document.querySelectorAll('.skills-col, .skills-atlas-card').forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             card.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
@@ -216,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pinTrack = document.getElementById('pin-track');
     const progressFill = document.getElementById('pin-progress-fill');
 
-    if (pinWrap && pinTrack && window.gsap && window.ScrollTrigger && window.innerWidth > 768) {
+    if (pinWrap && pinTrack && !document.querySelector('.work-editorial') && !document.querySelector('.work-v2-list') && window.gsap && window.ScrollTrigger && window.innerWidth > 768) {
         const buildPin = () => {
             const trackWidth = pinTrack.scrollWidth;
             const viewportWidth = window.innerWidth;
@@ -294,18 +388,13 @@ document.addEventListener('DOMContentLoaded', () => {
        ───────────────────────────────────────────────────────────────── */
     const ctaBlock = document.getElementById('cta-block');
     const ctaTrail = document.getElementById('cta-trail');
-    if (ctaBlock && ctaTrail && isDesktop) {
-        // Mix of project-related imagery (re-uses portfolio Unsplash sources
-        // already wired into the project modal so the visual language stays consistent)
+    if (ctaBlock && ctaTrail && isDesktop && !ctaBlock.dataset.rbImageTrail) {
         const trailImages = [
-            'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=420&auto=format&fit=crop&q=80', // analytics dashboard
-            'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=420&auto=format&fit=crop&q=80', // data viz / AI
-            'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=420&auto=format&fit=crop&q=80', // shopify storefront
-            'https://images.unsplash.com/photo-1474722883778-792e7990302f?w=420&auto=format&fit=crop&q=80', // wine b2b
-            'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=420&auto=format&fit=crop&q=80', // personal-care SFCC
-            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=420&auto=format&fit=crop&q=80', // travel SFCC
-            'https://images.unsplash.com/photo-1518770660439-4636190af475?w=420&auto=format&fit=crop&q=80', // tech / circuit
-            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=420&auto=format&fit=crop&q=80'  // code on screen
+            'assets/projects/wine-b2b.jpg',
+            'assets/projects/data-cloud-ai.jpg',
+            'assets/projects/shopify-overhaul.jpg',
+            'assets/projects/sfcc-personal-care.jpg',
+            'assets/projects/travel-sfcc.jpg',
         ];
         // pre-cache so first spawn is instant
         trailImages.forEach(src => { const i = new Image(); i.src = src; });
@@ -387,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ───── Subtle 3D tilt on work cards ───── */
-    document.querySelectorAll('.work-card:not(.work-card-cta)').forEach(card => {
+    document.querySelectorAll('.work-card:not(.work-card-cta), .work-editorial-case').forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
@@ -428,12 +517,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectData = {
         'wine-b2b': {
             tag: 'Wine & Spirits · QA Lead · Live',
-            title: 'B2B Commerce Platform for a Global Wine Manufacturer',
+            title: 'B2B Commerce Platform — Wine & Spirits',
             role: 'QA Lead',
             industry: 'Wine & Spirits / B2B',
             duration: '2026 — Present',
-            image: 'https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1600&auto=format&fit=crop&q=85',
-            overview: "Currently leading QA for a global wine manufacturer's Salesforce B2B Commerce rollout — an enterprise platform serving distributors and trade partners worldwide. The work spans complex account hierarchies, contract pricing, bulk reorder flows, and tight ERP integration.",
+            image: 'assets/projects/wine-b2b.jpg',
+            problem: 'Enterprise B2B rollout with tiered contract pricing, distributor hierarchies, and ERP-linked orders — any pricing or sync defect blocks trade-partner revenue.',
+            approach: 'Risk-based QA strategy first, then layered functional, API, and UAT coverage across catalogs, bulk reorder, and integration touchpoints before each release train.',
+            metrics: [
+                'Zero P1 escapes target on governed release gates',
+                'Full distributor journey covered — desktop, mobile, and API contracts',
+                'UAT sign-off with distributors and internal stakeholders each sprint'
+            ],
+            overview: "Currently leading QA for a Salesforce B2B Commerce rollout in the wine & spirits sector — an enterprise platform serving distributors and trade partners. The work spans complex account hierarchies, contract pricing, bulk reorder flows, and tight ERP integration.",
             responsibilities: [
                 'Authoring the master QA strategy and test plan covering account hierarchies, entitlements, catalogs, and B2B-specific commerce flows',
                 'Validating tier-based contract pricing, volume discounts, and customer-specific price books across distributor segments',
@@ -453,8 +549,15 @@ document.addEventListener('DOMContentLoaded', () => {
             role: 'QA Lead',
             industry: 'Retail',
             duration: 'Oct 2024 — Dec 2024',
-            image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&auto=format&fit=crop&q=85',
-            overview: "Led QA on a complex Salesforce Data Cloud build for a retail enterprise — combining BYOL data federation via Snowflake, AI-driven RFM and propensity-score predictions, and end-to-end Marketing Cloud activation. The work demanded validating both the data layer and the downstream marketing impact.",
+            image: 'assets/projects/data-cloud-ai.jpg',
+            problem: 'Retail client needed trusted unified customer data and AI-driven segments feeding Marketing Cloud — bad federation or scoring would mis-target campaigns at scale.',
+            approach: 'Validated Snowflake BYOL mappings and DMOs with SQL checks, then regression-tested Calculated Insights, batch predictions, and end-to-end activation workflows against UAT criteria.',
+            metrics: [
+                'Multi-source federation verified across Snowflake views and DMOs',
+                'RFM and propensity pipelines validated before MC activation',
+                'Shipped without P1 escapes on segmentation releases'
+            ],
+            overview: "Led QA on a complex Salesforce Data Cloud build for a retail programme — combining BYOL data federation via Snowflake, AI-driven RFM and propensity-score predictions, and end-to-end Marketing Cloud activation. The work demanded validating both the data layer and the downstream marketing impact.",
             responsibilities: [
                 'Collaborated with development and technical-architect teams to understand the Data Model design in Data Cloud, ensuring test strategy aligned with project architecture',
                 'Designed and executed test cases for validating BYOL data federation setups — seamless integration of Snowflake views, accurate mapping of standard and custom DMOs',
@@ -476,7 +579,14 @@ document.addEventListener('DOMContentLoaded', () => {
             role: 'QA Lead',
             industry: 'Retail',
             duration: 'May 2024 — Aug 2024',
-            image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&auto=format&fit=crop&q=85',
+            image: 'assets/projects/shopify-overhaul.jpg',
+            problem: 'Full Shopify replatform with aggressive timeline — checkout, catalog, and mobile parity had to hold while requirements evolved mid-sprint.',
+            approach: 'Requirement-to-test-case traceability, smoke plus full regression each sprint, and tight dev/client loops on defects and scope risks.',
+            metrics: [
+                'Smoke, regression, integration, and mobile suites each release',
+                'Cross-browser checkout and catalog flows signed off',
+                'On-schedule delivery with strong client satisfaction scores'
+            ],
             overview: "Led QA on a major Shopify platform transformation — from comprehensive requirement analysis through delivery, ensuring quality across every layer of the storefront and continuous communication with the client throughout.",
             responsibilities: [
                 'Conducted comprehensive requirement analysis and task estimations on the Shopify platform',
@@ -493,14 +603,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         'sfcc-personal-care': {
             tag: 'Consumer Goods · QA Engineer',
-            title: 'SFCC Multi-Site Launch for Personal Care Brand',
+            title: 'SFCC Multi-Site Launch — Personal Care',
             role: 'QA Engineer',
             industry: 'Consumer Goods · Personal Care',
             duration: 'Mar 2024 — May 2024',
-            image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1600&auto=format&fit=crop&q=85',
-            overview: "Managed comprehensive QA activities on the Salesforce Commerce Cloud platform — delivering high-quality e-commerce solutions across multiple international sites for a personal-care brand.",
+            image: 'assets/projects/sfcc-personal-care.jpg',
+            problem: 'Parallel international SFCC sites with locale-specific pricing, tax, and content — inconsistency across markets would damage brand trust at launch.',
+            approach: 'Per-market test matrices, coordinated cross-team test windows, and device/browser parity checks on shared components and locale variants.',
+            metrics: [
+                'Multiple regional sites launched in one program window',
+                'Locale, currency, and tax rules validated per market',
+                'Zero P1 production escapes post go-live'
+            ],
+            overview: "Managed comprehensive QA on Salesforce Commerce Cloud — delivering high-quality e-commerce across multiple international sites for a consumer personal-care programme.",
             responsibilities: [
-                'Managed end-to-end QA activities across multiple SFCC sites for a global personal-care brand',
+                'Managed end-to-end QA activities across multiple SFCC sites for a multi-market personal-care programme',
                 'Oversaw multiple site implementations, adapting testing strategy to meet diverse client and market requirements',
                 'Collaborated with cross-functional teams — development, design, and business — to align QA with project objectives',
                 'Coordinated testing efforts across teams to streamline processes and accelerate sprint outcomes',
@@ -518,8 +635,15 @@ document.addEventListener('DOMContentLoaded', () => {
             role: 'QA Engineer',
             industry: 'Hospitality · Travel Services',
             duration: 'Apr 2023 — Oct 2023',
-            image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&auto=format&fit=crop&q=85',
-            overview: "Contributed to two consecutive QA programs for a hospitality client's SFCC platform — covering the platform redesign and the Priohub third-party integration. Delivered measurable lifts in customer engagement and site traffic.",
+            image: 'assets/projects/travel-sfcc.jpg',
+            problem: 'SFCC redesign plus Priohub integration had to improve booking UX without breaking payments or partner services under peak traffic.',
+            approach: 'Phased QA across redesign features and integration APIs, with regression on booking, payment, and third-party service paths each milestone.',
+            metrics: [
+                'Redesign and Priohub integration validated in sequence',
+                'Booking and payment flows regression-tested each sprint',
+                'Client-reported uplift in engagement and site traffic post-launch'
+            ],
+            overview: "Contributed to two consecutive QA programmes on an SFCC travel & hospitality platform — covering the redesign and Priohub third-party integration. Delivered measurable lifts in customer engagement and site traffic.",
             responsibilities: [
                 'Contributed to QA activities for the SFCC platform redesign, ensuring high-quality deliverables met spec within tight deadlines',
                 'Performed thorough testing of the Priohub integration — validating functionality and performance of third-party services',
@@ -540,10 +664,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalIndustry = document.getElementById('modal-industry');
     const modalTitle = document.getElementById('modal-title');
     const modalOverview = document.getElementById('modal-overview');
+    const modalProblem = document.getElementById('modal-problem');
+    const modalApproach = document.getElementById('modal-approach');
+    const modalMetrics = document.getElementById('modal-metrics');
+    const modalProblemWrap = document.getElementById('modal-problem-wrap');
+    const modalApproachWrap = document.getElementById('modal-approach-wrap');
+    const modalMetricsWrap = document.getElementById('modal-metrics-wrap');
     const modalResponsibilities = document.getElementById('modal-responsibilities');
     const modalTech = document.getElementById('modal-tech');
     const modalOutcome = document.getElementById('modal-outcome');
     const modalOutcomeWrap = document.getElementById('modal-outcome-wrap');
+
+    const fillModalSection = (wrap, el, value, asList = false) => {
+        if (!wrap || !el) return;
+        if (!value || (Array.isArray(value) && !value.length)) {
+            wrap.style.display = 'none';
+            return;
+        }
+        wrap.style.display = 'block';
+        if (asList) {
+            el.innerHTML = '';
+            value.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                el.appendChild(li);
+            });
+        } else {
+            el.textContent = value;
+        }
+    };
 
     const openProjectModal = (id) => {
         const data = projectData[id];
@@ -556,6 +705,10 @@ document.addEventListener('DOMContentLoaded', () => {
         modalIndustry.textContent = data.industry;
         modalTitle.textContent = data.title;
         modalOverview.textContent = data.overview;
+
+        fillModalSection(modalProblemWrap, modalProblem, data.problem);
+        fillModalSection(modalApproachWrap, modalApproach, data.approach);
+        fillModalSection(modalMetricsWrap, modalMetrics, data.metrics, true);
 
         modalResponsibilities.innerHTML = '';
         data.responsibilities.forEach(item => {
@@ -590,7 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('modal-open');
     };
 
-    document.querySelectorAll('.work-card[data-project]').forEach(card => {
+    document.querySelectorAll('.work-card[data-project], .work-editorial-case[data-project]').forEach(card => {
         card.addEventListener('click', () => openProjectModal(card.dataset.project));
         card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -629,11 +782,11 @@ document.addEventListener('DOMContentLoaded', () => {
        so even the widest viewport sees a continuous strip. */
     const certWrap  = document.querySelector('[data-cert-scroll]');
     const certTrack = certWrap?.querySelector('.cert-scroll-track');
-    if (certWrap && certTrack) {
+    if (certWrap && certTrack && !certWrap.hasAttribute('data-cert-gallery')) {
         const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-        if (!reduced && !touchOnly) {
+        if (!reduced && !touchOnly && !certWrap.dataset.rbCertMobile) {
             const prepareCertCard = (card, isClone = false) => {
                 // Carousel cards are dynamically moved/cloned, so they must not
                 // depend on the one-time reveal observer to become visible.
@@ -832,5 +985,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 400);
             }
         });
+    }
+
+    /* ───── Mobile sticky CTA (index + services) ───── */
+    const mobileCta = document.getElementById('mobile-cta-bar');
+    if (mobileCta) {
+        const mq = window.matchMedia('(max-width: 768px)');
+        const showAfter = 480;
+        const sync = () => {
+            if (mq.matches) {
+                mobileCta.removeAttribute('hidden');
+                mobileCta.classList.toggle('is-visible', window.scrollY > showAfter);
+            } else {
+                mobileCta.setAttribute('hidden', '');
+                mobileCta.classList.remove('is-visible');
+            }
+        };
+        sync();
+        window.addEventListener('scroll', sync, { passive: true });
+        mq.addEventListener('change', sync);
     }
 });

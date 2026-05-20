@@ -10,17 +10,27 @@
     <link rel="canonical" href="https://umang-saija.netlify.app/services.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#0a0908">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://umang-saija.netlify.app/services.html">
     <meta property="og:title" content="Services — Umang Saija · QA Engineer · Salesforce · Shopify · Data Cloud">
     <meta property="og:description" content="How Umangkumar Saija can help — Salesforce B2B Commerce QA, SFCC, Data Cloud & AI validation, Shopify quality engineering, automation, QA strategy and more.">
+    <meta property="og:image" content="https://umang-saija.netlify.app/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Umang Saija — QA Engineer at Astound Digital · Salesforce · Shopify · Data Cloud">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://umang-saija.netlify.app/assets/og-card.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/react-bits.css">
+    <link rel="stylesheet" href="css/rb-overrides.css">
+    <link rel="stylesheet" href="css/rb-theme.css">
+    <link rel="stylesheet" href="css/glass-system.css">
+    <link rel="stylesheet" href="css/blur-text.css">
 </head>
 <body>
 
@@ -37,33 +47,27 @@
                 <span></span><span></span>
             </button>
             <div class="nav-links" id="nav-links">
-                <a href="index.html#about" data-cursor="hover">About</a>
-                <a href="index.html#skills" data-cursor="hover">Skills</a>
-                <a href="index.html#journey" data-cursor="hover">Journey</a>
-                <a href="index.html#work" data-cursor="hover">Work</a>
-                <a href="index.html#recommendations" data-cursor="hover">Recommendations</a>
-                <a href="index.html#schedule" class="nav-cta" data-cursor="hover">Book a Call</a>
+                <div id="rb-flowing-menu" class="rb-flowing-menu-host" data-rb-flowing-menu aria-hidden="true"></div>
+                <nav class="card-nav" aria-label="Primary">
+                    <span class="card-nav-flow" aria-hidden="true"></span>
+                    <a href="index.html" class="card-nav-link" data-cursor="hover">Home</a>
+                    <a href="#services-hero" class="card-nav-link" data-cursor="hover">Overview</a>
+                    <a href="#services-process" class="card-nav-link" data-cursor="hover">Process</a>
+                    <a href="index.html#work" class="card-nav-link" data-cursor="hover">Work</a>
+                    <a href="index.html#schedule" class="card-nav-link card-nav-cta nav-cta fluid-glass" data-cursor="hover">Book a Call</a>
+                </nav>
             </div>
         </div>
     </nav>
 
-    <!-- ─── HERO (video background) ─── -->
+    <!-- ─── HERO (Prism + glass — interactive, matches home hero energy) ─── -->
     <section id="services-hero">
-        <div class="video-bg-wrap">
-            <video autoplay loop muted playsinline>
-                <source src="https://cdn.prod.website-files.com/696560bebdce86e38f979619/698212566957c270c227da2b_AdobeStock_1703567105_webm.webm" type="video/webm">
-            </video>
-            <div class="video-overlay services-hero-overlay"></div>
-        </div>
-
-        <div class="services-hero-orbs" aria-hidden="true">
-            <span class="services-orb services-orb-1"></span>
-            <span class="services-orb services-orb-2"></span>
-            <span class="services-orb services-orb-3"></span>
-        </div>
+        <div class="rb-bg-layer" data-rb-prism data-animation="hover" data-glow="0.92" data-scale="3.1" data-bloom="0.88" aria-hidden="true"></div>
+        <div class="services-hero-mesh" aria-hidden="true"></div>
+        <div class="rb-content-scrim rb-content-scrim--services-hero" aria-hidden="true"></div>
 
         <div class="container relative-z">
-            <div class="services-hero-inner">
+            <div class="services-hero-inner rb-readability-glass rb-readability-glass--heavy">
                 <p class="eyebrow reveal"><a href="index.html" class="back-link" data-cursor="hover">← Back to home</a></p>
 
                 <div class="services-hero-meta reveal">
@@ -71,11 +75,11 @@
                         <span class="hero-pill-dot"></span>
                         7 specialised QA services
                     </span>
-                    <span class="services-hero-pill glass">9 certifications</span>
+                    <span class="services-hero-pill glass">10 certifications</span>
                     <span class="services-hero-pill glass">3+ years · Astound Digital</span>
                 </div>
 
-                <h1 class="big-heading reveal services-h1 light">How I can <em>help.</em></h1>
+                <h1 class="big-heading reveal services-h1 light"><span data-rb-blur-text>How I can</span> <em>help.</em></h1>
                 <p class="services-intro reveal">A complete suite of QA services across Salesforce, Shopify, and modern e-commerce platforms — from strategy through delivery. Every engagement is anchored in measurable outcomes and a quality-first engineering culture.</p>
 
                 <div class="services-quick-links reveal">
@@ -210,7 +214,7 @@
 
             <div class="service-related reveal">
                 <h4>Related work</h4>
-                <a href="index.html#work" class="cta-secondary" data-cursor="hover">B2B Commerce for a Wine Manufacturer (Live)</a>
+                <a href="index.html#work" class="cta-secondary" data-cursor="hover">B2B Commerce — Wine &amp; Spirits (Live)</a>
             </div>
         </div>
     </section>
@@ -803,12 +807,10 @@
 
     <!-- ─── PROCESS — How we'll work together ─── -->
     <section id="services-process">
-        <div class="services-process-orbs" aria-hidden="true">
-            <span class="services-process-orb services-process-orb-1"></span>
-            <span class="services-process-orb services-process-orb-2"></span>
-        </div>
+        <div class="rb-bg-layer" data-rb-line-waves data-variant="cool" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container relative-z">
-            <div class="section-top services-process-top">
+            <div class="section-top services-process-top reveal">
                 <p class="eyebrow reveal">Process</p>
                 <h2 class="big-heading reveal">How we'll work <em>together.</em></h2>
                 <p class="section-sub reveal">Every engagement follows the same proven shape — discover, design, execute, deliver — calibrated to your release cadence and risk profile.</p>
@@ -955,6 +957,12 @@
         </div>
     </footer>
 
+    <aside class="mobile-cta-bar" id="mobile-cta-bar" aria-label="Quick actions" hidden>
+        <a href="index.html#schedule" class="mobile-cta-bar__btn mobile-cta-bar__btn--primary" data-cursor="hover">Book a Call</a>
+        <a href="index.html#contact" class="mobile-cta-bar__btn mobile-cta-bar__btn--ghost" data-cursor="hover">Contact</a>
+    </aside>
+
+    <script src="js/rb-boot.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,125 @@
+/**
+
+ * React-Bits redesign — single orchestrator (vanilla ports).
+
+ */
+
+import { initReactBitsBackgrounds } from './backgrounds.mjs';
+
+import { initRotatingText } from './rotating-text.js';
+
+import { initProfileCard } from './profile-card.js';
+
+import { initBorderGlow } from './border-glow.js';
+
+import { initGlassSurface } from './glass-surface.js';
+
+import { initReactBitsNav } from './nav.js';
+
+import { initVariableProximity } from './variable-proximity.js';
+
+import { initLogoLoop } from './logo-loop.js';
+
+import { initGradualBlur } from './gradual-blur.js';
+
+import { initImageTrail } from './image-trail.js';
+
+import { initScrollStack } from './scroll-stack.js';
+
+import { initCertGallery } from './cert-gallery.js';
+
+import { initCertMobileCarousel } from './cert-mobile.js';
+
+import { initA11yPolish } from './a11y-polish.js';
+import { initServicesBackgrounds } from './services-bg.js';
+import { initBlurText } from './blur-text.js';
+
+
+
+export function initReactBits() {
+
+  const steps = [
+
+    ['a11yPolish', initA11yPolish],
+
+    ['servicesBg', initServicesBackgrounds],
+    ['backgrounds', initReactBitsBackgrounds],
+
+    ['glass', initGlassSurface],
+
+    ['rotatingText', initRotatingText],
+    ['blurText', initBlurText],
+
+    ['profileCard', initProfileCard],
+
+    ['borderGlow', initBorderGlow],
+
+    ['nav', initReactBitsNav],
+
+    ['variableProximity', initVariableProximity],
+
+    ['logoLoop', initLogoLoop],
+
+    ['gradualBlur', initGradualBlur],
+
+    ['scrollStack', initScrollStack],
+
+    ['imageTrail', initImageTrail],
+
+    ['certMobile', initCertMobileCarousel],
+
+    ['certGallery', initCertGallery],
+
+  ];
+
+
+
+  for (const [name, fn] of steps) {
+
+    try {
+
+      fn();
+
+    } catch (err) {
+
+      console.error(`[Umang Web] React-Bits init failed (${name}):`, err);
+
+    }
+
+  }
+
+
+
+  if (window.ScrollTrigger) {
+
+    window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
+
+  }
+
+}
+
+
+
+function boot() {
+
+  if (window.__rbMounted) return;
+
+  window.__rbMounted = true;
+
+  initReactBits();
+
+}
+
+
+
+if (document.readyState === 'loading') {
+
+  document.addEventListener('DOMContentLoaded', boot);
+
+} else {
+
+  boot();
+
+}
+
+

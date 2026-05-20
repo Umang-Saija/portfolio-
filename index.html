@@ -11,10 +11,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://umang-saija.netlify.app/">
-    <meta property="og:image" content="https://umang-saija.netlify.app/umang_photo.jpg">
+    <meta property="og:image" content="https://umang-saija.netlify.app/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Umang Saija — QA Engineer at Astound Digital · Salesforce · Shopify · Data Cloud">
     <meta property="og:title" content="Umang Saija - QA Engineer · Salesforce · Shopify · Data Cloud">
     <meta property="og:description" content="Umangkumar Saija - ISTQB-certified QA Engineer at Astound Digital, specialising in Salesforce Commerce Cloud, Data Cloud, and Shopify quality assurance.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://umang-saija.netlify.app/assets/og-card.png">
     <meta name="twitter:title" content="Umang Saija - QA Engineer">
     <meta name="twitter:description" content="ISTQB-certified QA Engineer - Salesforce Commerce Cloud, Data Cloud, Shopify.">
 
@@ -22,7 +26,7 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#0a0908">
 
     <script type="application/ld+json">
     {
@@ -31,7 +35,7 @@
       "name": "Umangkumar Saija",
       "alternateName": ["Umang Saija"],
       "url": "https://umang-saija.netlify.app/",
-      "image": "https://umang-saija.netlify.app/umang_photo.jpg",
+      "image": "https://umang-saija.netlify.app/assets/og-card.png",
       "jobTitle": "Quality Assurance Engineer",
       "worksFor": {
         "@type": "Organization",
@@ -50,12 +54,29 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Umang Saija — QA Engineer Portfolio",
+      "url": "https://umang-saija.netlify.app/",
+      "description": "Portfolio of Umangkumar Saija, ISTQB-certified QA Engineer specialising in Salesforce Commerce Cloud, Data Cloud, and Shopify.",
+      "author": { "@type": "Person", "name": "Umangkumar Saija" }
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/react-bits.css">
+    <link rel="stylesheet" href="css/rb-overrides.css">
+    <link rel="stylesheet" href="css/rb-theme.css">
+    <link rel="stylesheet" href="css/glass-system.css">
+    <link rel="stylesheet" href="css/blur-text.css">
+    <link rel="stylesheet" href="css/cert-gallery.css">
+    <link rel="stylesheet" href="css/premium-skills-work.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -96,23 +117,24 @@
                 <span></span><span></span>
             </button>
             <div class="nav-links" id="nav-links">
-                <a href="#about" data-cursor="hover">About</a>
-                <a href="#skills" data-cursor="hover">Skills</a>
-                <a href="#journey" data-cursor="hover">Journey</a>
-                <a href="#work" data-cursor="hover">Work</a>
-                <a href="#recommendations" data-cursor="hover">Recommendations</a>
-                <a href="#schedule" class="nav-cta" data-cursor="hover">Book a Call</a>
+                <div id="rb-flowing-menu" class="rb-flowing-menu-host" data-rb-flowing-menu aria-hidden="true"></div>
+                <nav class="card-nav" aria-label="Primary">
+                    <span class="card-nav-flow" aria-hidden="true"></span>
+                    <a href="#about" class="card-nav-link" data-cursor="hover">About</a>
+                    <a href="#skills" class="card-nav-link" data-cursor="hover">Skills</a>
+                    <a href="#journey" class="card-nav-link" data-cursor="hover">Journey</a>
+                    <a href="#work" class="card-nav-link" data-cursor="hover">Work</a>
+                    <a href="#recommendations" class="card-nav-link" data-cursor="hover">Recommendations</a>
+                    <a href="#schedule" class="card-nav-link card-nav-cta nav-cta fluid-glass" data-cursor="hover">Book a Call</a>
+                </nav>
             </div>
         </div>
     </nav>
 
     <!-- ─── HERO ─── -->
     <section id="hero">
+        <div class="rb-bg-layer" data-rb-prism data-animation="hover" data-glow="0.72" data-scale="2.85" data-bloom="0.78" aria-hidden="true"></div>
         <div class="hero-bg-grid"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
 
         <div class="hero-inner">
             <div class="hero-text">
@@ -120,55 +142,78 @@
                 <h1 class="hero-headline">
                     <span class="line hero-headline-name"><span class="reveal-up">Umangkumar Saija</span></span>
                     <span class="line"><span class="reveal-up">I ensure every</span></span>
-                    <span class="line"><span class="reveal-up">digital experience</span></span>
+                    <span class="line"><span class="reveal-up" data-rb-blur-text>digital experience</span></span>
                     <span class="line"><span class="reveal-up">ships <em>flawlessly.</em></span></span>
                 </h1>
+                <div class="hero-rotating-wrap reveal-fade" aria-live="polite">
+                    <span class="hero-rotating-label">Specialised in</span>
+                    <span id="hero-rotating-text" class="text-rotate" data-phrases="Salesforce Commerce Cloud|B2B Commerce · Data Cloud|Shopify Quality Engineering|Test Automation · Robot Framework|API &amp; Database Validation|Agentforce · AI Testing">Salesforce Commerce Cloud</span>
+                </div>
                 <p class="hero-sub reveal-fade">ISTQB · 10 Salesforce &amp; Platform Certifications · Salesforce Commerce Cloud · B2B Commerce · Data Cloud · Agentforce · Shopify · Robot Framework · Copado.</p>
                 <div class="hero-ctas reveal-fade">
-                    <a href="#work" class="cta-primary" data-cursor="hover">
+                    <a href="#work" class="cta-primary fluid-glass" data-cursor="hover">
                         <span>Explore My Work</span>
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
-                    <a href="#contact" class="cta-secondary" data-cursor="hover">Get In Touch</a>
+                    <a href="#contact" class="cta-secondary fluid-glass" data-cursor="hover">Get In Touch</a>
                 </div>
             </div>
 
             <div class="hero-image reveal-scale">
-                <div class="hero-img-wrap" data-cursor="hover">
-                    <img src="umang_photo.jpg" alt="Umang Saija" loading="eager">
-                    <div class="hero-img-tag">
-                        <span class="pulse"></span>
-                        Available for new projects
+                <div class="pc-card-wrapper" data-rb-profile-card
+                    data-inner-gradient="linear-gradient(145deg, rgba(233,211,145,0.14) 0%, rgba(168,198,185,0.2) 50%, rgba(142,196,184,0.12) 100%)"
+                    data-behind-glow="rgba(168, 198, 185, 0.4)">
+                    <div class="pc-behind" aria-hidden="true"></div>
+                    <div class="pc-card-shell">
+                        <article class="pc-card hero-profile-card border-glow-card" data-rb-border-glow
+                            data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="#0a0a0a" data-cursor="hover">
+                            <div class="pc-inside">
+                                <div class="pc-shine" aria-hidden="true"></div>
+                                <div class="pc-glare" aria-hidden="true"></div>
+                                <div class="pc-content profile-card-content">
+                                    <header class="profile-card-header">
+                                        <span class="profile-status">
+                                            <span class="pulse" aria-hidden="true"></span>
+                                            Available for new projects
+                                        </span>
+                                    </header>
+                                    <div class="profile-card-photo">
+                                        <img src="umang_photo.jpg" alt="Umang Saija" loading="eager">
+                                    </div>
+                                    <footer class="profile-card-stats">
+                                        <div class="profile-stat-chip">
+                                            <span class="profile-stat-num">10</span>
+                                            <span class="profile-stat-label">Salesforce &amp; Platform Certs</span>
+                                        </div>
+                                        <div class="profile-stat-chip profile-stat-chip--accent">
+                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                                <path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span>ISTQB Certified</span>
+                                        </div>
+                                    </footer>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
-                <div class="hero-float-card glass" aria-hidden="true">
-                    <div class="hero-float-card-num">10</div>
-                    <div class="hero-float-card-text">
-                        <span>Salesforce &amp;</span>
-                        <span>Platform Certs</span>
+
+                <div class="scroll-badge" aria-hidden="true">
+                    <svg viewBox="0 0 200 200" class="scroll-badge-svg">
+                        <defs>
+                            <path id="circle-path" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
+                        </defs>
+                        <text fill="currentColor" font-size="14" letter-spacing="6">
+                            <textPath href="#circle-path">SCROLL · SCROLL · SCROLL · SCROLL · </textPath>
+                        </text>
+                    </svg>
+                    <div class="scroll-badge-arrow">
+                        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1V13M7 13L1 7M7 13L13 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </div>
-                </div>
-                <div class="hero-float-pill glass" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    ISTQB Certified
                 </div>
             </div>
         </div>
 
-        <!-- Rotating scroll badge (like Astound) -->
-        <div class="scroll-badge">
-            <svg viewBox="0 0 200 200" class="scroll-badge-svg">
-                <defs>
-                    <path id="circle-path" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
-                </defs>
-                <text fill="currentColor" font-size="14" letter-spacing="6">
-                    <textPath href="#circle-path">SCROLL · SCROLL · SCROLL · SCROLL · </textPath>
-                </text>
-            </svg>
-            <div class="scroll-badge-arrow">
-                <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1V13M7 13L1 7M7 13L13 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-        </div>
     </section>
 
     <!-- ─── MARQUEE STRIP ─── -->
@@ -200,6 +245,61 @@
                 <span>ISTQB</span><span class="dot-sep">●</span>
                 <span>Agile · Scrum · Kanban</span><span class="dot-sep">●</span>
             </div>
+        </div>
+    </section>
+
+    <!-- ─── PROOF STRIP (credentials at a glance) ─── -->
+    <section class="proof-strip" aria-label="Professional credentials">
+        <div class="container">
+            <ul class="proof-strip-list">
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark" aria-hidden="true">AD</span>
+                    <span class="proof-strip-copy">
+                        <strong>Astound Digital</strong>
+                        <span>Enterprise QA · 3+ years</span>
+                    </span>
+                </li>
+                <li class="proof-strip-sep" aria-hidden="true"></li>
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark proof-strip-mark--istqb" aria-hidden="true">ISTQB</span>
+                    <span class="proof-strip-copy">
+                        <strong>ISTQB CTFL</strong>
+                        <span>Foundation Level</span>
+                    </span>
+                </li>
+                <li class="proof-strip-sep" aria-hidden="true"></li>
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark" aria-hidden="true">10</span>
+                    <span class="proof-strip-copy">
+                        <strong>Certifications</strong>
+                        <span>Salesforce &amp; platform</span>
+                    </span>
+                </li>
+                <li class="proof-strip-sep" aria-hidden="true"></li>
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark" aria-hidden="true">SF</span>
+                    <span class="proof-strip-copy">
+                        <strong>Salesforce</strong>
+                        <span>Commerce · B2B · Data Cloud</span>
+                    </span>
+                </li>
+                <li class="proof-strip-sep" aria-hidden="true"></li>
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark" aria-hidden="true">S</span>
+                    <span class="proof-strip-copy">
+                        <strong>Shopify</strong>
+                        <span>Solution planning &amp; QA</span>
+                    </span>
+                </li>
+                <li class="proof-strip-sep" aria-hidden="true"></li>
+                <li class="proof-strip-item">
+                    <span class="proof-strip-mark" aria-hidden="true">AI</span>
+                    <span class="proof-strip-copy">
+                        <strong>Agentforce</strong>
+                        <span>AI &amp; automation testing</span>
+                    </span>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -292,8 +392,12 @@
 
     <!-- ─── ABOUT / WHO I AM ─── -->
     <section id="about">
+        <div class="rb-bg-layer" data-rb-silk
+            data-color="#5a6d85" data-speed="2.5" data-scale="1.15" data-opacity="0.68"
+            data-brightness="1.2" data-noise-intensity="0.7" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="about-grid">
+            <div class="about-grid rb-zone-scrim">
                 <div class="about-left">
                     <p class="eyebrow reveal">Who I Am</p>
                     <h2 class="big-heading reveal">
@@ -326,198 +430,148 @@
 
     <!-- ─── SKILLS ─── -->
     <section id="skills">
+        <div class="rb-bg-layer" data-rb-light-rays data-rays-origin="top-center" data-rays-color="#e9d391" data-rays-speed="0.9" data-saturation="0.88" data-mouse-influence="0.12" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Skills</p>
-                <h2 class="big-heading reveal">A complete <em>quality</em> toolkit.</h2>
+                <h2 class="big-heading reveal"><span data-rb-blur-text>A complete</span> <em>quality</em> toolkit.</h2>
                 <p class="section-sub reveal">Technical &amp; functional capabilities, sharpened across 3+ years of enterprise delivery at Astound Digital.</p>
             </div>
 
-            <div class="skills-wrap">
-                <div class="skills-col reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">01</span>
+            <div class="skills-atlas">
+                <article class="skills-atlas-card rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">Automation &amp; Tools</h3>
-                            <p class="skills-cat-meta">4 capabilities</p>
+                            <span class="skills-atlas-num">01</span>
+                            <h3 class="skills-atlas-title">Automation &amp; Tools</h3>
+                            <p class="skills-atlas-meta">4 capabilities</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4L4 10L8 16M12 4L16 10L12 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </header>
-                    <div class="skill-bars">
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Robot Framework</span><span class="skill-pct" data-target="92">0%</span></div>
-                            <span class="skill-meter" data-fill="92"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Copado Robotic Testing</span><span class="skill-pct" data-target="88">0%</span></div>
-                            <span class="skill-meter" data-fill="88"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Postman / API Testing</span><span class="skill-pct" data-target="94">0%</span></div>
-                            <span class="skill-meter" data-fill="94"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">ChatGPT &amp; AI tooling</span><span class="skill-pct" data-target="85">0%</span></div>
-                            <span class="skill-meter" data-fill="85"></span>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="skills-atlas-meters">
+                        <li class="skills-atlas-meter" data-fill="92"><span>Robot Framework</span><em>92%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="88"><span>Copado Robotic Testing</span><em>88%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="94"><span>Postman / API Testing</span><em>94%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="85"><span>ChatGPT &amp; AI tooling</span><em>85%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                    </ul>
+                </article>
 
-                <div class="skills-col reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">02</span>
+                <article class="skills-atlas-card rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">Test Management</h3>
-                            <p class="skills-cat-meta">4 platforms</p>
+                            <span class="skills-atlas-num">02</span>
+                            <h3 class="skills-atlas-title">Test Management</h3>
+                            <p class="skills-atlas-meta">4 platforms</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 4H17M3 10H17M3 16H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                         </span>
                     </header>
-                    <div class="skill-bars">
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">JIRA</span><span class="skill-pct" data-target="96">0%</span></div>
-                            <span class="skill-meter" data-fill="96"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Zephyr</span><span class="skill-pct" data-target="90">0%</span></div>
-                            <span class="skill-meter" data-fill="90"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Confluence</span><span class="skill-pct" data-target="92">0%</span></div>
-                            <span class="skill-meter" data-fill="92"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Bitbucket</span><span class="skill-pct" data-target="80">0%</span></div>
-                            <span class="skill-meter" data-fill="80"></span>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="skills-atlas-meters">
+                        <li class="skills-atlas-meter" data-fill="96"><span>JIRA</span><em>96%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="90"><span>Zephyr</span><em>90%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="92"><span>Confluence</span><em>92%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="80"><span>Bitbucket</span><em>80%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                    </ul>
+                </article>
 
-                <div class="skills-col reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">03</span>
+                <article class="skills-atlas-card rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">Database</h3>
-                            <p class="skills-cat-meta">3 systems</p>
+                            <span class="skills-atlas-num">03</span>
+                            <h3 class="skills-atlas-title">Database</h3>
+                            <p class="skills-atlas-meta">3 systems</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 5V15C4 16.1 6.7 17 10 17C13.3 17 16 16.1 16 15V5M4 10C4 11.1 6.7 12 10 12C13.3 12 16 11.1 16 10" stroke="currentColor" stroke-width="1.5"/></svg>
                         </span>
                     </header>
-                    <div class="skill-bars">
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">SQL</span><span class="skill-pct" data-target="90">0%</span></div>
-                            <span class="skill-meter" data-fill="90"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">MySQL</span><span class="skill-pct" data-target="86">0%</span></div>
-                            <span class="skill-meter" data-fill="86"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Snowflake (BYOL)</span><span class="skill-pct" data-target="82">0%</span></div>
-                            <span class="skill-meter" data-fill="82"></span>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="skills-atlas-meters">
+                        <li class="skills-atlas-meter" data-fill="90"><span>SQL</span><em>90%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="86"><span>MySQL</span><em>86%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="82"><span>Snowflake (BYOL)</span><em>82%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                    </ul>
+                </article>
 
-                <div class="skills-col reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">04</span>
+                <article class="skills-atlas-card skills-atlas-card--ecom rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">E-commerce</h3>
-                            <p class="skills-cat-meta">4 platforms</p>
+                            <span class="skills-atlas-num">04</span>
+                            <h3 class="skills-atlas-title">E-commerce</h3>
+                            <p class="skills-atlas-meta">4 platforms · flagship stack</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 3H4L5 13H17L18 6H6M5 13L4 17H17M9 17C9 18.1 8.1 19 7 19C5.9 19 5 18.1 5 17M16 17C16 18.1 15.1 19 14 19C12.9 19 12 18.1 12 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </header>
-                    <div class="skill-bars">
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Salesforce Commerce Cloud</span><span class="skill-pct" data-target="95">0%</span></div>
-                            <span class="skill-meter" data-fill="95"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Salesforce B2B Commerce <span class="skill-new">New</span></span><span class="skill-pct" data-target="88">0%</span></div>
-                            <span class="skill-meter" data-fill="88"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Shopify</span><span class="skill-pct" data-target="90">0%</span></div>
-                            <span class="skill-meter" data-fill="90"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Multi-site / Multi-locale</span><span class="skill-pct" data-target="88">0%</span></div>
-                            <span class="skill-meter" data-fill="88"></span>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="skills-atlas-meters">
+                        <li class="skills-atlas-meter" data-fill="95"><span>Salesforce Commerce Cloud</span><em>95%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="88"><span>Salesforce B2B Commerce <span class="skill-new">New</span></span><em>88%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="90"><span>Shopify</span><em>90%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="88"><span>Multi-site / Multi-locale</span><em>88%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                    </ul>
+                </article>
 
-                <div class="skills-col reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">05</span>
+                <article class="skills-atlas-card rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">Salesforce Cloud</h3>
-                            <p class="skills-cat-meta">3 clouds</p>
+                            <span class="skills-atlas-num">05</span>
+                            <h3 class="skills-atlas-title">Salesforce Cloud</h3>
+                            <p class="skills-atlas-meta">3 clouds</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 13C3.34 13 2 11.66 2 10C2 8.5 3.1 7.27 4.55 7.06C4.74 5.34 6.21 4 8 4C9.27 4 10.39 4.71 10.97 5.78C11.4 5.45 11.94 5.25 12.5 5.25C13.88 5.25 15 6.37 15 7.75C15 7.91 14.99 8.07 14.96 8.22C16.13 8.49 17 9.55 17 10.81C17 12.13 15.93 13.21 14.61 13.25C14.4 13.25 5 13 5 13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                         </span>
                     </header>
-                    <div class="skill-bars">
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Data Cloud</span><span class="skill-pct" data-target="92">0%</span></div>
-                            <span class="skill-meter" data-fill="92"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Service Cloud</span><span class="skill-pct" data-target="86">0%</span></div>
-                            <span class="skill-meter" data-fill="86"></span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-head"><span class="skill-name">Marketing Cloud</span><span class="skill-pct" data-target="84">0%</span></div>
-                            <span class="skill-meter" data-fill="84"></span>
-                        </div>
-                    </div>
-                </div>
+                    <ul class="skills-atlas-meters">
+                        <li class="skills-atlas-meter" data-fill="92"><span>Data Cloud</span><em>92%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="86"><span>Service Cloud</span><em>86%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                        <li class="skills-atlas-meter" data-fill="84"><span>Marketing Cloud</span><em>84%</em><div class="skills-atlas-track"><span class="skills-atlas-fill"></span></div></li>
+                    </ul>
+                </article>
 
-                <div class="skills-col skills-col-wide reveal">
-                    <header class="skills-cat-head">
-                        <span class="skills-cat-num">06</span>
+                <article class="skills-atlas-card skills-atlas-card--wide rb-surface-solid reveal" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(10,10,12,0.88)">
+                    <header class="skills-atlas-head">
                         <div>
-                            <h3 class="skills-cat-title">Functional Expertise</h3>
-                            <p class="skills-cat-meta">15 specialisations</p>
+                            <span class="skills-atlas-num">06</span>
+                            <h3 class="skills-atlas-title">Functional Expertise</h3>
+                            <p class="skills-atlas-meta">15 specialisations</p>
                         </div>
-                        <span class="skills-cat-icon" aria-hidden="true">
+                        <span class="skills-atlas-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1L12.7 7L19 7.5L14.5 11.5L16 18L10 14.8L4 18L5.5 11.5L1 7.5L7.3 7L10 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                         </span>
                     </header>
-                    <div class="skill-tags">
-                        <span class="tag-primary">Risk-Based Testing</span>
+                    <div class="skills-atlas-tags">
+                        <span class="is-primary">Risk-Based Testing</span>
                         <span>Equivalence Partitioning</span>
                         <span>Boundary Value Analysis</span>
                         <span>Use Case Testing</span>
-                        <span class="tag-primary">Black / Gray Box</span>
+                        <span class="is-primary">Black / Gray Box</span>
                         <span>Integration &amp; System</span>
-                        <span class="tag-primary">UAT</span>
-                        <span class="tag-primary">Regression</span>
+                        <span class="is-primary">UAT</span>
+                        <span class="is-primary">Regression</span>
                         <span>Exploratory</span>
                         <span>Cross-Browser / Device</span>
-                        <span class="tag-primary">Agile · Scrum · Kanban</span>
+                        <span class="is-primary">Agile · Scrum · Kanban</span>
                         <span>Iterative &amp; Lean</span>
                         <span>Test Plans &amp; Reports</span>
                         <span>Defect Logging</span>
                         <span>Cross-Functional Collaboration</span>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- ─── JOURNEY / TIMELINE ─── -->
     <section id="journey">
+        <div class="rb-bg-layer" data-rb-shape-grid data-shape="hexagon" data-direction="diagonal" data-speed="0.16" data-square-size="56" data-border-color="rgba(255,255,255,0.05)" data-hover-fill-color="rgba(168,198,185,0.08)" data-hover-trail="4" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Journey</p>
                 <h2 class="big-heading reveal">From intern to <em>consultant.</em></h2>
                 <p class="section-sub reveal">Three years of intentional growth - earning trust, taking ownership, and shipping enterprise software at scale.</p>
@@ -529,7 +583,7 @@
                 <div class="timeline-item reveal">
                     <div class="timeline-dot"></div>
                     <div class="timeline-date">2018 - 2022</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content rb-surface-solid">
                         <span class="timeline-tag">Education</span>
                         <h3>Bachelor of Technology</h3>
                         <p class="timeline-org">Computer Engineering · Marwadi University, Rajkot</p>
@@ -540,7 +594,7 @@
                 <div class="timeline-item reveal">
                     <div class="timeline-dot"></div>
                     <div class="timeline-date">Sep 2022</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content rb-surface-solid">
                         <span class="timeline-tag">Joined Astound Digital</span>
                         <h3>Associate QA Engineer</h3>
                         <p class="timeline-org">Astound Digital · Ahmedabad</p>
@@ -551,7 +605,7 @@
                 <div class="timeline-item reveal">
                     <div class="timeline-dot live"></div>
                     <div class="timeline-date">Jul 2025</div>
-                    <div class="timeline-content">
+                    <div class="timeline-content rb-surface-solid">
                         <span class="timeline-tag accent">Promoted to Consultant QA</span>
                         <h3>Consultant QA Engineer</h3>
                         <p class="timeline-org">Astound Digital</p>
@@ -562,125 +616,125 @@
         </div>
     </section>
 
-    <!-- ─── SELECTED WORK (PINNED HORIZONTAL SCROLL) ─── -->
+    <!-- ─── SELECTED WORK ─── -->
     <section id="work">
+        <div class="rb-bg-layer" data-rb-line-waves aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Selected Work</p>
                 <h2 class="big-heading reveal">Projects that shipped <em>real</em> impact.</h2>
-                <p class="section-sub reveal">Pinned horizontal experiences - drag, scroll, or use your trackpad.</p>
+                <p class="section-sub reveal">Five enterprise engagements — click any project for the full story.</p>
             </div>
         </div>
 
-        <div class="pin-wrap" id="pin-wrap">
-            <div class="pin-track" id="pin-track">
+        <div class="work-editorial">
+            <article class="work-editorial-case work-editorial-case--featured reveal" data-cursor="hover" data-project="wine-b2b" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(4,4,6,0.78)" tabindex="0" role="button" aria-label="Open project details">
+                <div class="work-editorial-visual">
+                    <span class="work-editorial-watermark" aria-hidden="true">01</span>
+                    <img src="assets/projects/wine-b2b.jpg" alt="Wine and spirits B2B commerce — cellar and distribution" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="work-editorial-badge">01 / 05</span>
+                    <span class="work-editorial-tag"><span class="live-dot"></span>Wine &amp; Spirits · QA Lead</span>
+                </div>
+                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
+                    <p class="work-editorial-meta"><span class="meta-live">Live</span> · Currently Leading</p>
+                    <h3>B2B Commerce — Wine &amp; Spirits</h3>
+                    <p>Currently leading QA for a Salesforce B2B Commerce rollout in wine &amp; spirits — account hierarchies, contract pricing, bulk reorder flows, and storefront-to-ERP integration validation.</p>
+                    <div class="work-editorial-tech">
+                        <span>B2B Commerce</span><span>Salesforce</span><span>Contract Pricing</span><span>ERP Integration</span>
+                    </div>
+                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+            </article>
 
-                <article class="work-card work-card-current" data-cursor="hover" data-project="wine-b2b" tabindex="0" role="button" aria-label="Open project details">
-                    <div class="work-card-num">01 / 05</div>
-                    <div class="work-card-cta-hint"><span>Click to read more</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1200&auto=format&fit=crop&q=85" alt="Premium vineyard at golden hour for wine manufacturer B2B commerce" loading="lazy">
-                        <span class="work-tag-pill"><span class="live-dot"></span>Wine &amp; Spirits · QA Lead</span>
+            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="data-cloud-ai" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
+                <div class="work-editorial-visual">
+                    <span class="work-editorial-watermark" aria-hidden="true">02</span>
+                    <img src="assets/projects/data-cloud-ai.jpg" alt="Data Cloud and AI — enterprise analytics visual" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="work-editorial-badge">02 / 05</span>
+                    <span class="work-editorial-tag">Retail · QA Lead</span>
+                </div>
+                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
+                    <p class="work-editorial-meta">Data &amp; AI</p>
+                    <h3>Data Cloud &amp; AI Prediction Engine</h3>
+                    <p>Designed test strategies for Salesforce Data Cloud with BYOL data federation via Snowflake. Validated RFM analysis, propensity scoring, and Marketing Cloud activation across multi-source DMOs.</p>
+                    <div class="work-editorial-tech">
+                        <span>Data Cloud</span><span>Snowflake</span><span>Marketing Cloud</span><span>SQL</span>
                     </div>
-                    <div class="work-card-body">
-                        <p class="work-meta"><span class="meta-live">Live</span>Currently Leading</p>
-                        <h3>B2B Commerce Platform for Wine Manufacturer</h3>
-                        <p>Currently leading QA for a global wine manufacturer's Salesforce B2B Commerce rollout - covering account hierarchies, contract pricing, bulk reorder flows, and storefront-to-ERP integration validation.</p>
-                        <div class="work-tech">
-                            <span>B2B Commerce</span><span>Salesforce</span><span>Contract Pricing</span><span>ERP Integration</span>
-                        </div>
-                    </div>
-                </article>
+                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+            </article>
 
-                <article class="work-card" data-cursor="hover" data-project="data-cloud-ai" tabindex="0" role="button" aria-label="Open project details">
-                    <div class="work-card-num">02 / 05</div>
-                    <div class="work-card-cta-hint"><span>Click to read more</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=85" alt="Modern AI and data cloud abstract visualisation" loading="lazy">
-                        <span class="work-tag-pill">Retail · QA Lead</span>
+            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="shopify-overhaul" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
+                <div class="work-editorial-visual">
+                    <span class="work-editorial-watermark" aria-hidden="true">03</span>
+                    <img src="assets/projects/shopify-overhaul.jpg" alt="Shopify e-commerce — modern retail storefront" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="work-editorial-badge">03 / 05</span>
+                    <span class="work-editorial-tag">Retail · QA Lead</span>
+                </div>
+                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
+                    <p class="work-editorial-meta">E-commerce</p>
+                    <h3>Shopify E-Commerce Platform Overhaul</h3>
+                    <p>Led requirement analysis, task estimation, and full-spectrum QA on Shopify - smoke, regression, integration, component, and mobile testing - with continuous client communication.</p>
+                    <div class="work-editorial-tech">
+                        <span>Shopify</span><span>Mobile QA</span><span>Regression</span><span>Integration</span>
                     </div>
-                    <div class="work-card-body">
-                        <h3>Data Cloud &amp; AI Prediction Engine</h3>
-                        <p>Designed test strategies for Salesforce Data Cloud with BYOL data federation via Snowflake. Validated RFM analysis, propensity scoring, and Marketing Cloud activation across multi-source DMOs.</p>
-                        <div class="work-tech">
-                            <span>Data Cloud</span><span>Snowflake</span><span>Marketing Cloud</span><span>SQL</span>
-                        </div>
-                    </div>
-                </article>
+                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+            </article>
 
-                <article class="work-card" data-cursor="hover" data-project="shopify-overhaul" tabindex="0" role="button" aria-label="Open project details">
-                    <div class="work-card-num">03 / 05</div>
-                    <div class="work-card-cta-hint"><span>Click to read more</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&auto=format&fit=crop&q=85" alt="Modern mobile shopping checkout for Shopify e-commerce platform" loading="lazy">
-                        <span class="work-tag-pill">Retail · QA Lead</span>
+            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="sfcc-personal-care" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
+                <div class="work-editorial-visual">
+                    <span class="work-editorial-watermark" aria-hidden="true">04</span>
+                    <img src="assets/projects/sfcc-personal-care.jpg" alt="Personal care — premium beauty product flat lay" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="work-editorial-badge">04 / 05</span>
+                    <span class="work-editorial-tag">Consumer Goods · QA Engineer</span>
+                </div>
+                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
+                    <p class="work-editorial-meta">SFCC</p>
+                    <h3>SFCC Multi-Site Personal Care Launch</h3>
+                    <p>Managed comprehensive QA on the SFCC platform across multiple international sites for a personal-care brand - adapting test strategies to diverse market requirements.</p>
+                    <div class="work-editorial-tech">
+                        <span>SFCC</span><span>Multi-Site</span><span>UAT</span><span>Cross-Browser</span>
                     </div>
-                    <div class="work-card-body">
-                        <h3>Shopify E-Commerce Platform Overhaul</h3>
-                        <p>Led requirement analysis, task estimation, and full-spectrum QA on Shopify - smoke, regression, integration, component, and mobile testing - with continuous client communication.</p>
-                        <div class="work-tech">
-                            <span>Shopify</span><span>Mobile QA</span><span>Regression</span><span>Integration</span>
-                        </div>
-                    </div>
-                </article>
+                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+            </article>
 
-                <article class="work-card" data-cursor="hover" data-project="sfcc-personal-care" tabindex="0" role="button" aria-label="Open project details">
-                    <div class="work-card-num">04 / 05</div>
-                    <div class="work-card-cta-hint"><span>Click to read more</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1200&auto=format&fit=crop&q=85" alt="Premium personal care and beauty product flatlay" loading="lazy">
-                        <span class="work-tag-pill">Consumer Goods · QA Engineer</span>
+            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="travel-sfcc" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
+                <div class="work-editorial-visual">
+                    <span class="work-editorial-watermark" aria-hidden="true">05</span>
+                    <img src="assets/projects/travel-sfcc.jpg" alt="Travel and hospitality — luxury lobby and booking experience" width="1200" height="675" loading="lazy" decoding="async">
+                    <span class="work-editorial-badge">05 / 05</span>
+                    <span class="work-editorial-tag">Travel · QA Engineer</span>
+                </div>
+                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
+                    <p class="work-editorial-meta">Hospitality</p>
+                    <h3>Travel Platform SFCC Redesign</h3>
+                    <p>Validated the Priohub integration and redesign of an enterprise hospitality platform, contributing to measurable lifts in customer engagement and site traffic.</p>
+                    <div class="work-editorial-tech">
+                        <span>SFCC</span><span>API Testing</span><span>Priohub</span>
                     </div>
-                    <div class="work-card-body">
-                        <h3>SFCC Multi-Site Personal Care Launch</h3>
-                        <p>Managed comprehensive QA on the SFCC platform across multiple international sites for a personal-care brand - adapting test strategies to diverse market requirements.</p>
-                        <div class="work-tech">
-                            <span>SFCC</span><span>Multi-Site</span><span>UAT</span><span>Cross-Browser</span>
-                        </div>
-                    </div>
-                </article>
+                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+            </article>
 
-                <article class="work-card" data-cursor="hover" data-project="travel-sfcc" tabindex="0" role="button" aria-label="Open project details">
-                    <div class="work-card-num">05 / 05</div>
-                    <div class="work-card-cta-hint"><span>Click to read more</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&auto=format&fit=crop&q=85" alt="Luxury infinity pool and resort for travel and hospitality SFCC" loading="lazy">
-                        <span class="work-tag-pill">Travel · QA Engineer</span>
-                    </div>
-                    <div class="work-card-body">
-                        <h3>Travel Platform SFCC Redesign</h3>
-                        <p>Validated the Priohub integration and redesign of an enterprise hospitality platform, contributing to measurable lifts in customer engagement and site traffic.</p>
-                        <div class="work-tech">
-                            <span>SFCC</span><span>API Testing</span><span>Priohub</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="work-card work-card-cta" data-cursor="hover">
-                    <div class="work-card-cta-inner">
-                        <h3>Have a project?<br>Let's <em>talk quality.</em></h3>
-                        <a href="#contact" class="cta-primary">
-                            <span>Start a Conversation</span>
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </a>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="pin-progress">
-                <div class="pin-progress-bar"><div class="pin-progress-fill" id="pin-progress-fill"></div></div>
-                <span class="pin-progress-hint">Drag · Scroll · Swipe</span>
-            </div>
+            <article class="work-editorial-cta rb-surface-solid reveal" data-cursor="hover">
+                <h3>Have a project?<br>Let's <em>talk quality.</em></h3>
+                <a href="#contact" class="cta-primary">
+                    <span>Start a Conversation</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </article>
         </div>
     </section>
 
     <!-- ─── IMPACT / STATS (rolling counters) ─── -->
     <section id="impact">
+        <div class="rb-bg-layer" data-rb-shape-grid data-direction="diagonal" data-speed="0.3" data-square-size="48" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="impact-top">
+            <div class="impact-top reveal">
                 <p class="eyebrow reveal">Impact</p>
                 <h2 class="big-heading reveal">
                     Boutique focus.<br>
@@ -711,8 +765,10 @@
 
     <!-- ─── SERVICES (numbered, expanding) ─── -->
     <section id="services">
+        <div class="rb-bg-layer" data-rb-line-waves aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Solutions</p>
                 <h2 class="big-heading reveal">How I can help.</h2>
             </div>
@@ -793,14 +849,19 @@
 
     <!-- ─── CERTIFICATIONS GRID ─── -->
     <section id="certifications">
+        <div class="rb-bg-layer" data-rb-color-bends
+            data-colors="#e9d391,#a8c6b9,#6b9fc4,#8f84c4,#b87d96"
+            data-intensity="0.85" data-speed="0.18" data-auto-rotate="0.03"
+            data-mouse-influence="0.35" aria-hidden="true"></div>
+        <div class="rb-content-scrim rb-content-scrim--certs" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Credentials</p>
                 <h2 class="big-heading reveal">Certified across the <em>full stack</em> of quality.</h2>
-                <p class="section-sub reveal">Ten credentials, each earned on a real engagement. Hover or tap a card to see the detail.</p>
+                <p class="section-sub reveal">Ten credentials in a 3D orbit — use arrows or click the centre badge to flip and read details. Auto-rotates continuously.</p>
             </div>
 
-            <div class="cert-carousel" data-cert-scroll>
+            <div class="cert-carousel" data-cert-scroll data-cert-gallery>
             <button type="button" class="cert-nav cert-nav-prev" aria-label="Previous certification" data-cursor="hover">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
@@ -1027,8 +1088,10 @@
 
     <!-- ─── AGENTBLAZER STATUS - 2x Legend ─── -->
     <section id="achievements">
+        <div class="rb-bg-layer" data-rb-shape-grid data-direction="right" data-speed="0.25" data-square-size="40" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Recognition</p>
                 <h2 class="big-heading reveal"><span class="sf-brand">Salesforce</span> Agentblazer Legend - <em>2&times;</em></h2>
                 <p class="section-sub reveal">Recognised by Salesforce two years running for advanced mastery of Agentforce, AI, and the agentic enterprise.</p>
@@ -1042,7 +1105,7 @@
                             <img class="agentblazer-img" src="assets/certifications/Agentforce-Legend.png" alt="Salesforce Agentforce Legend badge" loading="lazy" onerror="this.remove()">
                         </div>
                     </div>
-                    <div class="agentblazer-meta">
+                    <div class="agentblazer-meta rb-surface-solid">
                         <span class="agentblazer-year">Legend &middot; 2026</span>
                         <p>Awarded for advanced expertise in Agentforce, Salesforce AI, and Data Cloud-driven agentic experiences.</p>
                     </div>
@@ -1055,7 +1118,7 @@
                             <img class="agentblazer-img" src="assets/certifications/Agentforce-Legend.png" alt="Salesforce Agentforce Legend badge" loading="lazy" onerror="this.remove()">
                         </div>
                     </div>
-                    <div class="agentblazer-meta">
+                    <div class="agentblazer-meta rb-surface-solid">
                         <span class="agentblazer-year">Legend &middot; 2025</span>
                         <p>First-year Legend status - recognising deep technical fluency across the Salesforce AI ecosystem.</p>
                     </div>
@@ -1076,7 +1139,7 @@
         <div class="container relative-z">
 
             <!-- ─── Personal Manifesto Quote ─── -->
-            <div class="quote-block reveal">
+            <div class="quote-block rb-readability-glass rb-readability-glass--heavy reveal">
                 <span class="quote-mark">&ldquo;</span>
                 <blockquote>
                     Quality isn't about catching bugs - it's about building systems where they can't survive. Every release is a promise to the customer, and my job is to make sure that promise holds.
@@ -1093,7 +1156,7 @@
                 <span></span>
             </div>
 
-            <div class="rec-top">
+            <div class="rec-top reveal rb-readability-glass rb-readability-glass--light">
                 <p class="eyebrow reveal">Recommendations</p>
                 <h2 class="big-heading reveal light">What colleagues I've worked with say.</h2>
                 <p class="section-sub reveal light">Verbatim recommendations from my LinkedIn profile.</p>
@@ -1164,31 +1227,37 @@
 
     <!-- ─── INDUSTRIES ─── -->
     <section id="industries">
+        <div class="rb-bg-layer" data-rb-shape-grid
+            data-direction="left" data-speed="0.22" data-square-size="52"
+            data-border-color="rgba(255,255,255,0.07)"
+            data-hover-fill-color="rgba(233,211,145,0.09)"
+            data-hover-trail="4" aria-hidden="true"></div>
+        <div class="rb-content-scrim rb-content-scrim--industries" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-top">
+            <div class="section-top reveal">
                 <p class="eyebrow reveal">Industries</p>
                 <h2 class="big-heading reveal">Where my work lives.</h2>
             </div>
             <div class="ind-grid">
-                <a class="ind-card reveal" data-cursor="hover" href="#work">
+                <a class="ind-card rb-surface-solid reveal" data-cursor="hover" href="#work">
                     <span class="ind-num">01</span>
                     <h3>B2B Commerce &amp; Wine</h3>
-                    <p>Salesforce B2B Commerce for a global wine manufacturer - distributor portals, contract pricing, and ERP-integrated reorder flows.</p>
+                    <p>Salesforce B2B Commerce for wine &amp; spirits — distributor portals, contract pricing, and ERP-integrated reorder flows.</p>
                     <span class="ind-arrow">→</span>
                 </a>
-                <a class="ind-card reveal" data-cursor="hover" href="#work">
+                <a class="ind-card rb-surface-solid reveal" data-cursor="hover" href="#work">
                     <span class="ind-num">02</span>
                     <h3>Retail &amp; Commerce</h3>
                     <p>Salesforce Commerce Cloud + Data Cloud - fashion, beauty, and consumer-goods rollouts.</p>
                     <span class="ind-arrow">→</span>
                 </a>
-                <a class="ind-card reveal" data-cursor="hover" href="#work">
+                <a class="ind-card rb-surface-solid reveal" data-cursor="hover" href="#work">
                     <span class="ind-num">03</span>
                     <h3>Travel &amp; Hospitality</h3>
                     <p>SFCC redesigns and Priohub integrations driving engagement and traffic lifts.</p>
                     <span class="ind-arrow">→</span>
                 </a>
-                <a class="ind-card reveal" data-cursor="hover" href="#work">
+                <a class="ind-card rb-surface-solid reveal" data-cursor="hover" href="#work">
                     <span class="ind-num">04</span>
                     <h3>Consumer Goods</h3>
                     <p>Personal-care multi-site QA programs spanning multiple international markets.</p>
@@ -1203,7 +1272,7 @@
         <!-- Premium video background — locally hosted asset chosen by the
              author. Fully owned, no external CDN dependency, fast to load. -->
         <div class="video-bg-wrap" aria-hidden="true">
-            <video autoplay loop muted playsinline preload="auto">
+            <video autoplay loop muted playsinline preload="metadata">
                 <source src="assets/certifications/219968_medium.mp4" type="video/mp4">
             </video>
             <div class="video-overlay cta-video-overlay"></div>
@@ -1212,7 +1281,7 @@
         <div class="cta-glow"></div>
 
         <div class="container">
-            <div class="cta-block" id="cta-block">
+            <div class="cta-block rb-zone-scrim" id="cta-block">
                 <!-- Cursor image trail: only spawns inside this content block, never over the marquee -->
                 <div class="cta-trail" id="cta-trail" aria-hidden="true"></div>
 
@@ -1236,9 +1305,11 @@
 
     <!-- ─── SCHEDULE - Calendly Integration ─── -->
     <section id="schedule">
+        <div class="rb-bg-layer" data-rb-line-waves data-variant="cool" aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
             <div class="schedule-grid">
-                <div class="schedule-info">
+                <div class="schedule-info rb-readability-glass rb-readability-glass--heavy">
                     <p class="eyebrow reveal">Schedule</p>
                     <h2 class="big-heading reveal">Pick a time. <em>Let's chat.</em></h2>
                     <p class="reveal schedule-intro">Skip the back-and-forth. Book a 30-minute intro directly on my calendar - we'll talk about your platform, your release cadence, and where I can help.</p>
@@ -1279,10 +1350,10 @@
                     </div>
                 </div>
 
-                <div class="schedule-widget reveal">
+                <div class="schedule-widget reveal rb-readability-glass rb-readability-glass--heavy">
                     <!-- Calendly inline widget - replace the data-url with your own Calendly link once your account is set up -->
                     <div class="calendly-inline-widget"
-                         data-url="https://calendly.com/saijaumang/30min?primary_color=c8ff00&background_color=0a0a0a&text_color=ffffff&hide_event_type_details=1&hide_gdpr_banner=1"
+                         data-url="https://calendly.com/saijaumang/30min?primary_color=e9d391&background_color=0a0a0a&text_color=ffffff&hide_event_type_details=1&hide_gdpr_banner=1"
                          style="width:100%;max-width:100%;height:680px;"></div>
                     <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
@@ -1296,9 +1367,11 @@
 
     <!-- ─── CONTACT ─── -->
     <section id="contact">
+        <div class="rb-bg-layer" data-rb-line-waves aria-hidden="true"></div>
+        <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
             <div class="contact-grid">
-                <div class="contact-left">
+                <div class="contact-left rb-readability-glass rb-readability-glass--heavy reveal">
                     <p class="eyebrow reveal">Contact</p>
                     <h2 class="big-heading reveal">Let's talk <em>quality.</em></h2>
                     <p class="contact-intro reveal">Tell me about your platform, your release cadence, and the problem you want solved. I'll tell you exactly how I can help.</p>
@@ -1325,7 +1398,7 @@
 
                 <form id="contact-form"
                       name="contact"
-                      class="reveal"
+                      class="reveal rb-readability-glass rb-readability-glass--heavy"
                       method="POST"
                       action="/"
                       data-netlify="true"
@@ -1414,7 +1487,21 @@
                 </div>
 
                 <h2 class="project-modal-title" id="modal-title"></h2>
-                <p class="project-modal-overview" id="modal-overview"></p>
+
+                <div class="project-modal-section project-modal-overview-wrap">
+                    <h3>Overview</h3>
+                    <p class="project-modal-overview" id="modal-overview"></p>
+                </div>
+
+                <div class="project-modal-section" id="modal-problem-wrap">
+                    <h3>Challenge</h3>
+                    <p class="project-modal-text" id="modal-problem"></p>
+                </div>
+
+                <div class="project-modal-section" id="modal-approach-wrap">
+                    <h3>Approach</h3>
+                    <p class="project-modal-text" id="modal-approach"></p>
+                </div>
 
                 <div class="project-modal-section">
                     <h3>What I owned</h3>
@@ -1426,9 +1513,14 @@
                     <div class="project-modal-tech" id="modal-tech"></div>
                 </div>
 
+                <div class="project-modal-section" id="modal-metrics-wrap">
+                    <h3>Key results</h3>
+                    <ul class="project-modal-metrics" id="modal-metrics"></ul>
+                </div>
+
                 <div class="project-modal-section project-modal-outcome" id="modal-outcome-wrap">
-                    <h3>Outcomes</h3>
-                    <p id="modal-outcome"></p>
+                    <h3>Outcome</h3>
+                    <p class="project-modal-text" id="modal-outcome"></p>
                 </div>
 
                 <div class="project-modal-cta">
@@ -1441,6 +1533,12 @@
         </div>
     </div>
 
+    <aside class="mobile-cta-bar" id="mobile-cta-bar" aria-label="Quick actions" hidden>
+        <a href="#schedule" class="mobile-cta-bar__btn mobile-cta-bar__btn--primary" data-cursor="hover">Book a Call</a>
+        <a href="resume.pdf" class="mobile-cta-bar__btn mobile-cta-bar__btn--ghost" download="Umang-Saija-Resume.pdf" data-cursor="hover">Résumé</a>
+    </aside>
+
+    <script src="js/rb-boot.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
