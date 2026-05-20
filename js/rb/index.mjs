@@ -34,6 +34,7 @@ import { initA11yPolish } from './a11y-polish.js';
 import { initServicesBackgrounds } from './services-bg.js';
 import { initBlurText } from './blur-text.js';
 import { initPlatformSpotlight } from './platform-spotlight.js';
+import { initProofRibbon } from './proof-ribbon.js';
 
 
 
@@ -62,6 +63,8 @@ export function initReactBits() {
     ['logoLoop', initLogoLoop],
 
     ['platformSpotlight', initPlatformSpotlight],
+
+    ['proofRibbon', initProofRibbon],
 
     ['gradualBlur', initGradualBlur],
 

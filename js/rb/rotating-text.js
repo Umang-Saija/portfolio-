@@ -1,56 +1,29 @@
-/** RotatingText — react-bits (vanilla, character stagger) + per-phrase neon */
+/** Hero specialty line — smooth phrase crossfade (no per-character stagger) */
 
-/** Indian tricolour — saffron · white · green (cycles per skill phrase) */
-const HERO_SKILL_NEONS = [
-  { color: '#ff9f1a', rgb: '255, 159, 26' },
-  { color: '#ffffff', rgb: '255, 255, 255' },
-  { color: '#00ff7a', rgb: '0, 255, 122' },
+const HERO_SKILL_ACCENTS = [
+  '#bdd4c8',
+  '#e9d391',
+  '#a8c6b9',
+  '#c9d9a8',
+  '#dceee6',
+  '#e9d391',
 ];
 
-function splitChars(text) {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(text), (s) => s.segment);
-  }
-  return Array.from(text);
+const EXIT_MS = 380;
+const ENTER_MS = 520;
+
+function applyAccent(el, phraseIndex) {
+  const color = HERO_SKILL_ACCENTS[phraseIndex % HERO_SKILL_ACCENTS.length];
+  el.style.setProperty('--hero-skill-color', color);
 }
 
-function applyNeonTheme(el, phraseIndex) {
-  const neon = HERO_SKILL_NEONS[phraseIndex % HERO_SKILL_NEONS.length];
-  const glow = neon.color === '#ffffff' ? 0.7 : 0.58;
-  el.style.setProperty('--hero-neon', neon.color);
-  el.style.setProperty('--hero-neon-glow', `rgba(${neon.rgb}, ${glow})`);
-
-  const glass = el.closest('.hero-skill-glass');
-  if (glass) {
-    glass.style.borderColor = `rgba(${neon.rgb}, 0.48)`;
-    glass.style.setProperty('--hero-glass-glow', `rgba(${neon.rgb}, 0.26)`);
-  }
-}
-
-function renderPhrase(el, phrase, phraseIndex) {
-  const words = phrase.split(' ');
-  el.className = 'text-rotate rb-shiny-text';
-  el.setAttribute('aria-live', 'polite');
-  applyNeonTheme(el, phraseIndex);
-  el.innerHTML = words
-    .map((word, wi) => {
-      const chars = splitChars(word)
-        .map((ch, ci) => `<span class="text-rotate-element" style="--d:${ci * 0.03}s">${ch}</span>`)
-        .join('');
-      const space = wi < words.length - 1 ? ' ' : '';
-      return `<span class="text-rotate-word">${chars}${space}</span>`;
-    })
-    .join('');
+function setPhrase(el, phrase, phraseIndex) {
+  el.textContent = phrase;
+  el.className = 'hero-specialty-text';
+  applyAccent(el, phraseIndex);
 }
 
 export function initRotatingText() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const mount = document.getElementById('hero-rotating-text');
-    if (mount) applyNeonTheme(mount, 0);
-    return;
-  }
-
   const mount = document.getElementById('hero-rotating-text');
   if (!mount || mount.dataset.rbRotating) return;
   mount.dataset.rbRotating = '1';
@@ -72,22 +45,27 @@ export function initRotatingText() {
           'Agentforce · AI Testing',
         ];
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
-  renderPhrase(mount, texts[0], 0);
 
-  const interval = +(mount.dataset.interval || 2800);
+  setPhrase(mount, texts[0], 0);
+
+  if (reduced) return;
+
+  const interval = +(mount.dataset.interval || 3400);
 
   const rotate = () => {
     index = (index + 1) % texts.length;
-    mount.classList.add('text-rotate-exit');
-    setTimeout(() => {
-      renderPhrase(mount, texts[index], index);
-      mount.classList.remove('text-rotate-exit');
-      mount.classList.add('text-rotate-enter');
-      setTimeout(() => mount.classList.remove('text-rotate-enter'), 520);
-    }, 380);
+    mount.classList.remove('is-entering');
+    mount.classList.add('is-leaving');
+
+    window.setTimeout(() => {
+      setPhrase(mount, texts[index], index);
+      mount.classList.remove('is-leaving');
+      mount.classList.add('is-entering');
+      window.setTimeout(() => mount.classList.remove('is-entering'), ENTER_MS);
+    }, EXIT_MS);
   };
 
-  const timer = setInterval(rotate, interval);
-  mount._rbRotateTimer = timer;
+  mount._rbRotateTimer = window.setInterval(rotate, interval);
 }
