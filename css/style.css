@@ -300,16 +300,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   right: 0;
   width: 100%;
   z-index: 100;
-  padding: max(24px, calc(env(safe-area-inset-top, 0px) + 12px)) 0 24px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 0 16px;
   transition: padding 0.4s var(--ease-out), background 0.4s var(--ease-out),
               border-color 0.4s var(--ease-out), backdrop-filter 0.4s;
   border-bottom: 1px solid transparent;
   box-sizing: border-box;
 }
-#navbar.scrolled {
-  padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px));
+#navbar.scrolled,
+body.page-services #navbar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
   padding-bottom: 14px;
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom-color: var(--border);
@@ -3333,8 +3334,12 @@ body.modal-open { overflow: hidden; }
   }
 
   #navbar {
-    padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 10px));
-    padding-bottom: 14px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+    padding-bottom: 10px;
+  }
+  #navbar.scrolled {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+    padding-bottom: 10px;
   }
   .nav-inner {
     padding-left: max(20px, env(safe-area-inset-left, 0px));
@@ -3384,16 +3389,58 @@ body.modal-open { overflow: hidden; }
   .nav-toggle { display: block; z-index: 101; cursor: pointer; }
 
   #hero {
-    padding: calc(140px + env(safe-area-inset-top, 0px)) 20px calc(80px + env(safe-area-inset-bottom, 0px));
+    padding: calc(108px + env(safe-area-inset-top, 0px)) 20px 72px;
     min-height: auto;
     justify-content: flex-start;
+  }
+  #hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.52) 0%,
+      rgba(5, 5, 5, 0.28) 45%,
+      rgba(5, 5, 5, 0.55) 100%
+    );
+  }
+  #hero .rb-bg-layer[data-rb-prism] {
+    opacity: 0.62;
   }
   .hero-inner {
     min-width: 0;
     width: 100%;
   }
-  .hero-headline { font-size: 2.4rem; }
-  .hero-sub { font-size: 0.95rem; }
+  .hero-text {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-headline {
+    font-size: 2.4rem;
+    color: #fff;
+    text-shadow:
+      0 2px 28px rgba(0, 0, 0, 0.9),
+      0 0 48px rgba(0, 0, 0, 0.45);
+  }
+  .hero-headline em {
+    text-shadow:
+      0 2px 24px rgba(0, 0, 0, 0.85),
+      0 0 32px rgba(233, 211, 145, 0.15);
+  }
+  .hero-eyebrow {
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(0, 0, 0, 0.42);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+  }
+  .hero-rotating-label {
+    color: rgba(255, 255, 255, 0.82);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+  }
+  #hero .text-rotate {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+  }
   .hero-img-wrap { aspect-ratio: 1 / 1.1; }
   #hero .hero-image .scroll-badge { display: none; }
 
@@ -3560,27 +3607,52 @@ body.modal-open { overflow: hidden; }
   .agentblazer-orb { width: 160px; height: 160px; }
   .ab-icon svg { width: 32px; height: 32px; }
 
-  /* Schedule — separated from contact / credentials blocks */
+  /* Schedule — stack: copy + email first, Calendly below (no overlap) */
   #schedule {
-    padding: 112px 0 120px;
+    padding: 88px 0 calc(100px + env(safe-area-inset-bottom, 0px));
     margin-top: 0;
+    overflow: visible;
   }
   .schedule-grid {
-    gap: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
   .schedule-info {
-    position: static;
+    position: relative;
+    z-index: 3;
+    order: 1;
     margin-bottom: 0;
+    flex: 0 0 auto;
+  }
+  .schedule-fallback {
+    margin-top: 24px;
+    padding-top: 24px;
   }
   .schedule-widget {
+    order: 2;
+    position: relative;
+    z-index: 2;
     min-height: 0;
-    margin-top: 8px;
+    margin-top: 0;
+    isolation: isolate;
+    contain: layout;
+    overflow: hidden;
   }
   .schedule-widget .calendly-inline-widget {
-    height: min(620px, 72vh) !important;
+    height: 480px !important;
+    max-height: 58vh !important;
     min-width: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
+    position: relative !important;
+  }
+  #certifications {
+    padding-bottom: 88px;
+    margin-bottom: 0;
+  }
+  #achievements {
+    padding-bottom: 80px;
   }
 
   /* Platforms */
@@ -4990,24 +5062,9 @@ footer {
   outline-offset: 3px;
 }
 
-/* Touch devices: keep infinite marquee when JS clones the track */
+/* Touch devices: hide arrows; JS carousel handles swipe */
 @media (hover: none) and (pointer: coarse) {
   .cert-nav { display: none; }
-  .cert-carousel.cert-infinite-active .cert-scroll,
-  .cert-infinite-active .cert-scroll {
-    overflow-x: hidden;
-    overflow-y: hidden;
-    scroll-snap-type: none;
-    -webkit-overflow-scrolling: auto;
-    scrollbar-width: none;
-  }
-  .cert-carousel.cert-infinite-active .cert-scroll::-webkit-scrollbar,
-  .cert-infinite-active .cert-scroll::-webkit-scrollbar { display: none; }
-  .cert-carousel.cert-infinite-active .cert-scroll-track,
-  .cert-infinite-active .cert-scroll-track {
-    animation: cert-scroll 52s linear infinite;
-    padding: 0;
-  }
 }
 
 @media (max-width: 640px) {
@@ -5280,7 +5337,7 @@ footer {
   display: flex;
   align-items: stretch;
   gap: 10px;
-  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
   background: rgba(6, 6, 8, 0.94);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
@@ -5336,13 +5393,17 @@ footer {
 
 @media (max-width: 768px) {
   body.mobile-cta-active {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.mobile-cta-active #schedule {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   body.mobile-cta-active #about .stats-row,
   body.mobile-cta-active #contact,
   body.mobile-cta-active #schedule {
-    scroll-margin-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    scroll-margin-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 }
 

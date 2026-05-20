@@ -782,11 +782,12 @@ document.addEventListener('DOMContentLoaded', () => {
        so even the widest viewport sees a continuous strip. */
     const certWrap  = document.querySelector('[data-cert-scroll]');
     const certTrack = certWrap?.querySelector('.cert-scroll-track');
-    if (certWrap && certTrack && !certWrap.hasAttribute('data-cert-gallery')) {
-        const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (certWrap && certTrack && !window.__certOrbitMode && !certWrap.classList.contains('cert-infinite-active')) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (!reduced && !touchOnly && !certWrap.dataset.rbCertMobile) {
+        if (!reduced) {
+            certWrap.classList.remove('cert-infinite-active');
+            certWrap.dataset.certCarouselJs = '1';
             const prepareCertCard = (card, isClone = false) => {
                 // Carousel cards are dynamically moved/cloned, so they must not
                 // depend on the one-time reveal observer to become visible.
@@ -922,6 +923,56 @@ document.addEventListener('DOMContentLoaded', () => {
             certWrap.addEventListener('focusin',    () => { hoverPaused = true; });
             certWrap.addEventListener('focusout',   () => { hoverPaused = false; });
 
+            /* Touch swipe — mobile / tablet */
+            let touchStartX = 0;
+            let touchStartOffset = 0;
+            let touchDragging = false;
+
+            certWrap.addEventListener(
+                'touchstart',
+                (e) => {
+                    touchDragging = true;
+                    interactPaused = true;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartOffset = offset;
+                    certTrack.style.transition = '';
+                },
+                { passive: true },
+            );
+
+            certWrap.addEventListener(
+                'touchmove',
+                (e) => {
+                    if (!touchDragging) return;
+                    const dx = e.touches[0].clientX - touchStartX;
+                    offset = touchStartOffset + dx;
+                    applyTransform();
+                },
+                { passive: true },
+            );
+
+            const endTouch = () => {
+                if (!touchDragging) return;
+                touchDragging = false;
+                const step = cardStep();
+                const moved = Math.abs(offset - touchStartOffset);
+                if (moved > step * 0.18) {
+                    if (offset < touchStartOffset) next();
+                    else prev();
+                } else {
+                    offset = touchStartOffset;
+                    certTrack.style.transition = `transform ${ANIM_MS}ms ${ANIM_EASE}`;
+                    applyTransform();
+                    setTimeout(() => {
+                        certTrack.style.transition = '';
+                        interactPaused = false;
+                    }, ANIM_MS + 20);
+                }
+            };
+
+            certWrap.addEventListener('touchend', endTouch, { passive: true });
+            certWrap.addEventListener('touchcancel', endTouch, { passive: true });
+
             requestAnimationFrame(tick);
         }
     }
@@ -985,6 +1036,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 400);
             }
         });
+    }
+
+    if (document.body.classList.contains('page-services')) {
+        document.getElementById('navbar')?.classList.add('scrolled');
     }
 
     /* ───── Mobile sticky CTA (index + services) ───── */

@@ -9,7 +9,13 @@ export function initCertMobileCarousel() {
   const narrow = window.innerWidth <= 768;
   if (!touchOnly && !narrow) return;
   if (window.__certOrbitMode) return;
-  if (certTrack.dataset.certInfiniteReady || certTrack.dataset.certDuplicated) return;
+  if (
+    certTrack.dataset.certInfiniteReady ||
+    certTrack.dataset.certDuplicated ||
+    certWrap.dataset.certCarouselJs
+  ) {
+    return;
+  }
 
   certWrap.dataset.rbCertMobile = '1';
   certWrap.classList.add('cert-mobile-active');

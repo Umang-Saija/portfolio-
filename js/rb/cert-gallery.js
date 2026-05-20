@@ -150,7 +150,9 @@ export function initCertGallery() {
   const nextBtn = gallery.querySelector('.cert-nav-next');
 
   if (window.innerWidth <= 768) {
-    setupCertInfiniteLinear(gallery);
+    window.__certLinearMode = true;
+    if (linear) linear.classList.remove('is-rb-hidden');
+    /* main.js owns touch + auto-scroll on the linear track */
     return;
   }
 

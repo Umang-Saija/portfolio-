@@ -126,6 +126,12 @@
 }
 
 /* ── Glass / fluid glass ── */
+body.page-services #navbar.glass-surface-nav,
+body.page-services #navbar {
+  background: rgba(0, 0, 0, 0.82) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
 #navbar.glass-surface-nav {
   background: rgba(5, 5, 5, 0.55) !important;
   backdrop-filter: blur(18px) saturate(1.45) !important;
@@ -973,16 +979,19 @@
   animation: none !important;
 }
 
-.cert-infinite-active .cert-scroll {
+.cert-carousel[data-cert-carousel-js] .cert-scroll {
   overflow: hidden;
-  -webkit-overflow-scrolling: auto;
-  scroll-snap-type: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
 }
 
-.cert-infinite-active .cert-scroll-track {
-  animation: cert-scroll 52s linear infinite !important;
-  transform: none !important;
-  padding: 0;
+.cert-carousel[data-cert-carousel-js] .cert-scroll:active {
+  cursor: grabbing;
+}
+
+.cert-carousel[data-cert-carousel-js] .cert-scroll-track {
+  animation: none !important;
+  padding: 0 12px;
 }
 
 .circular-gallery {
