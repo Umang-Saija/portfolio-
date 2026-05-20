@@ -40,3 +40,7 @@ LinkedIn places your **profile photo over the bottom-left** of the banner. Do **
 - Link preview: edit `og-card.svg` ? `og-card.png`
 
 Recommended export: PNG, sRGB, no compression artifacts.
+
+### Link preview looks blurry in Post Inspector?
+
+Regenerate `og-card.png` from `og-card.svg` at **1200x630** (vector export, not AI upscale). After deploy, use Post Inspector **Inspect** again — LinkedIn caches old images. Meta tags use `?v=2` to bust cache when the file changes.
