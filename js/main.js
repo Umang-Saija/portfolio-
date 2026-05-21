@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════
    UMANG SAIJA — Premium Portfolio JS
    GSAP-powered, Astound Digital-inspired
    ═══════════════════════════════════════════ */
@@ -100,9 +100,18 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.classList.toggle('open', open);
         links.classList.toggle('open', open);
         document.body.classList.toggle('nav-menu-open', open);
+        document.documentElement.classList.toggle('nav-menu-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
         closeBtn?.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+        // Stop / start smooth scroll while the menu covers the page so
+        // the page underneath can't be wheel-scrolled.
+        if (open) {
+            window.__lenis?.stop();
+        } else {
+            window.__lenis?.start();
+        }
 
         links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
             host.setAttribute('aria-hidden', open && !useSimpleNav ? 'false' : 'true');

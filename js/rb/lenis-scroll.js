@@ -8,6 +8,16 @@
 export function initLenis() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.__lenis) return; // already initialized
+
+  // Skip on touch / coarse-pointer devices. Mobile already has native
+  // smooth scroll, and Lenis applies a transform to the scroll container
+  // that breaks `position: fixed` (sticky CTA bar, etc.).
+  const isTouch =
+    window.matchMedia('(hover: none)').matches ||
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(max-width: 900px)').matches;
+  if (isTouch) return;
+
   if (typeof window.Lenis !== 'function') {
     console.warn('[Umang Web] Lenis library not loaded; smooth scroll disabled.');
     return;

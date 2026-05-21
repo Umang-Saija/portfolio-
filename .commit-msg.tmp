@@ -1,0 +1,46 @@
+fix(mobile,desktop): cinema scroll-out, mobile fits, proof ribbon loop
+
+Selected Work / cinema spread
+- Desktop: scrolling past the last (or before the first) project now
+  releases the pin correctly. Removed lenis.stop()/start() from the
+  wheel hijack and use e.stopImmediatePropagation() to consume events
+  inside the sequence. Boundary wheels are allowed to bubble through
+  to Lenis so the page can scroll past the pin end.
+- Mobile (<=900px): full takeover of the cinema layout. The pinned
+  stage's heavy backdrops (frosted glass surface, topographic rings,
+  floating specks) are hidden, each .cinema-spread becomes a
+  standalone stacked card with a 4:3 image, copy below, tight
+  typography, and a contained corner numeral. Flip still works on
+  tap. Pager hidden.
+
+Sticky CTA bar
+- Disable Lenis entirely on touch / coarse-pointer / <=900px viewports.
+  Lenis applies a transform to its scroll container which breaks
+  position: fixed (the Book a Call / Resume bar was floating in the
+  middle on phones). Native mobile scroll is already smooth, so this
+  is a clean fix.
+
+Mobile nav
+- Hide the hamburger toggle while the menu is open (opacity 0 +
+  visibility hidden + pointer-events none) so it doesn't overlap with
+  the close (X) button.
+- Lock both <html> and <body> scroll when nav-menu-open is set, plus
+  overscroll-behavior: contain.
+- setMobileNavOpen() also calls window.__lenis.stop()/start() so the
+  desktop smooth scroll halts while the menu covers the page.
+
+Solutions list — number crop
+- Mobile row padding bumped from `28px 0` to `28px 14px` so "01"-"07"
+  sit inside the visible area.
+- Sticky-stack grid widened first column 40 -> 44px, added 4px
+  padding-left on .svc-num.
+- .svc-row .svc-accent-bar shifted from left:0 to left:4px on mobile
+  so it no longer sits on top of the number.
+
+Proof of Craft — continuous shiny sweep
+- proof-ribbon.js now runs the border-glow sweep in a continuous
+  wave, not just once on entry. Each shard sweeps every 6s with a
+  400ms stagger across the six cards. A second IntersectionObserver
+  pauses the loop when the ribbon is off-screen to save the GPU.
+- Reduced-motion still bypasses the loop entirely.
+EOF

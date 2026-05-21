@@ -470,72 +470,143 @@
 .cinema-spread[data-project="travel-sfcc"]       .cinema-spread__icon { color: #a8c6b9; }
 
 /* ════════════════════════════════════════════════════════════════
-   Mobile (<=900px) — no pin, vertical stack, flip still works
+   Mobile (<=900px) — natural scroll, vertical stacked cards
    ════════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
+  /* Kill the pinned-stage backdrops on mobile — they were sized for a
+     100vh stage and look broken when the wrap grows to fit all cards. */
   .cinema-wrap {
-    height: auto;
+    height: auto !important;
     min-height: 0;
-    overflow: visible;
-    padding: 0 0 32px;
+    overflow: visible !important;
+    padding: 8px 0 16px;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 0%, rgba(233, 211, 145, 0.06), transparent 70%),
+      transparent;
+    isolation: auto;
+  }
+  .cinema-wrap::before,
+  .cinema-wrap::after,
+  .cinema-topo {
+    display: none !important;
   }
 
   .cinema-stage {
     height: auto;
     display: flex;
     flex-direction: column;
-    gap: clamp(48px, 10vw, 72px);
-    padding: 24px clamp(20px, 5vw, 32px) 32px;
+    gap: clamp(32px, 7vw, 48px);
+    padding: 16px clamp(16px, 5vw, 24px) 24px;
+    z-index: 1;
   }
 
+  /* Each spread is now a standalone card stacked vertically. */
   .cinema-spread {
-    position: relative;
-    inset: auto;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(20px, 5vw, 36px);
-    padding: 0;
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+    width: 100%;
+    background:
+      linear-gradient(155deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01) 60%),
+      rgba(14, 16, 22, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   }
 
   .cinema-spread__art {
     perspective: 1100px;
+    height: auto;
+    width: 100%;
   }
 
   .cinema-card {
-    max-width: 360px;
-    aspect-ratio: 4 / 5;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0;
   }
 
+  .cinema-card__face {
+    border-radius: 18px;
+  }
+
+  /* Number sits inside the card area; small and on the corner */
   .cinema-card__num {
-    font-size: clamp(2.6rem, 12vw, 3.6rem);
-    top: -10px;
-    right: -4px;
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    top: -16px;
+    right: 4px;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
   }
 
   .cinema-spread__copy {
     max-width: 100%;
+    gap: 12px;
   }
 
   .cinema-spread__title {
-    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+    font-size: clamp(1.4rem, 6.5vw, 2rem);
+    line-height: 1.08;
   }
 
   .cinema-spread__icon {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .cinema-spread__icon svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .cinema-spread__meta {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+
+  .cinema-spread__lede {
+    font-size: 0.9rem;
+    max-width: 100%;
+  }
+
+  .cinema-spread__cta {
+    padding: 10px 18px;
+    font-size: 0.78rem;
+  }
+
+  .cinema-card__face--back {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .cinema-card__back-title {
+    font-size: 1rem;
+  }
+
+  .cinema-card__face--back p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .cinema-card__tech li {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+  }
+
+  .cinema-card__link {
+    padding: 8px 14px;
+    font-size: 0.72rem;
   }
 
   .cinema-pager {
-    display: none;
+    display: none !important;
   }
 }
 

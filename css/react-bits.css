@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════
    React-Bits component styles (redesign branch)
    Grows per phase — Phase 0: background layer shell only
    ════════════════════════════════════════════ */
@@ -784,8 +784,10 @@ body.page-services #navbar {
     display: none !important;
   }
 
-  body.nav-menu-open {
+  body.nav-menu-open,
+  html.nav-menu-open {
     overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   body.nav-menu-open #navbar {
@@ -796,9 +798,13 @@ body.page-services #navbar {
     z-index: 1;
   }
 
+  /* Hide the hamburger when the menu is open — the dedicated close
+     button (X) inside the menu becomes the only visible affordance,
+     so the two never overlap. */
   body.nav-menu-open .nav-toggle {
-    position: relative;
-    z-index: 3;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 

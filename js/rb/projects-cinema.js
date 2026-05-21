@@ -153,29 +153,31 @@ function buildDesktopTimeline(root, stage, spreads) {
     return true;
   };
 
+  const consume = (e) => {
+    // Stop the event before Lenis (which listens on window) can see it.
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+
   const onWheel = (e) => {
     if (!pinActive) return;
     if (Math.abs(e.deltaY) < 4) return;
 
-    const now = performance.now();
-    // Cooldown between gestures (handles trackpad inertia spam)
-    if (now - lastWheelAt < 90 && !isAnimating) {
-      e.preventDefault();
-      return;
-    }
-
-    if (isAnimating) {
-      e.preventDefault();
-      return;
-    }
-
     const dir = e.deltaY > 0 ? 1 : -1;
     const target = currentIndex + dir;
 
-    // At a boundary — let the wheel pass so the pin can release naturally.
-    if (target < 0 || target >= projectCount) return;
+    // At a boundary — let the wheel pass through to Lenis so the page
+    // scrolls past the pin end and ScrollTrigger releases the pin.
+    if (target < 0 || target >= projectCount) {
+      return;
+    }
 
-    e.preventDefault();
+    // Otherwise we consume the event entirely (no scroll, no Lenis).
+    consume(e);
+
+    // Throttle so trackpad inertia spam doesn't skip multiple cards.
+    const now = performance.now();
+    if (isAnimating || now - lastWheelAt < 90) return;
     lastWheelAt = now;
     advanceTo(target);
   };
@@ -210,7 +212,10 @@ function buildDesktopTimeline(root, stage, spreads) {
   const attachInput = () => {
     if (pinActive) return;
     pinActive = true;
-    window.__lenis?.stop();
+    // NOTE: do NOT lenis.stop() here. We need Lenis to handle the
+    // boundary wheel event that releases the pin. Inside the
+    // cinema sequence we use stopImmediatePropagation in onWheel
+    // so Lenis simply never sees those events.
     window.addEventListener('wheel', onWheel, { passive: false, capture: true });
     window.addEventListener('keydown', onKey);
     window.addEventListener('touchstart', onTouchStart, { passive: true });
@@ -220,7 +225,6 @@ function buildDesktopTimeline(root, stage, spreads) {
   const detachInput = () => {
     if (!pinActive) return;
     pinActive = false;
-    window.__lenis?.start();
     window.removeEventListener('wheel', onWheel, { capture: true });
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('touchstart', onTouchStart);

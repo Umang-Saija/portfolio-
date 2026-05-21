@@ -3784,9 +3784,14 @@ body.modal-open { overflow: hidden; }
   .cert-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .cert-item { padding: 24px 20px; }
 
-  .svc-row { gap: 20px; padding: 28px 0; }
-  .svc-row:hover { padding-left: 12px; padding-right: 12px; }
+  .svc-row { gap: 20px; padding: 28px 14px; }
+  .svc-row:hover { padding-left: 18px; padding-right: 18px; }
   .svc-num { width: 32px; font-size: 0.9rem; }
+
+  /* Push the colored accent bar inward so it doesn't sit on top of "01"-"07" */
+  .svc-row .svc-accent-bar {
+    left: 4px;
+  }
 
   /* Sticky stack + root overflow-x interact badly; use normal list on narrow viewports */
   #services .services-list > .svc-row.svc-stack {
@@ -3794,11 +3799,11 @@ body.modal-open { overflow: hidden; }
     top: auto;
     min-height: 0;
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-columns: 44px minmax(0, 1fr) 40px;
     grid-template-rows: auto auto;
     align-items: start;
-    gap: 8px 14px;
-    padding: 26px 0;
+    gap: 8px 12px;
+    padding: 26px 14px;
     border-top: none;
     border-bottom: 1px solid var(--border) !important;
     background: var(--bg-2);
@@ -3811,6 +3816,7 @@ body.modal-open { overflow: hidden; }
     grid-row: 1;
     width: auto;
     padding-top: 4px;
+    padding-left: 4px;
   }
   #services .services-list > .svc-row.svc-stack .svc-info {
     grid-column: 2;
