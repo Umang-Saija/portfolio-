@@ -130,6 +130,7 @@
   backdrop-filter: blur(20px) saturate(150%);
 }
 
+.work-project-card__body.rb-readability-glass--heavy,
 .work-editorial-dock.rb-readability-glass--heavy {
   border-radius: 20px;
 }

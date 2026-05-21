@@ -1,4 +1,4 @@
-﻿/* ════════════════════════════════════════════
+/* ════════════════════════════════════════════
    React-Bits component styles (redesign branch)
    Grows per phase — Phase 0: background layer shell only
    ════════════════════════════════════════════ */
@@ -410,39 +410,11 @@ body.page-services #navbar {
   );
 }
 
-/* ── Border glow (animated conic — matches border-glow.js) ── */
+/* Hero profile card border glow — see css/border-glow.css (react-bits port) */
 .hero-profile-card.border-glow-card {
-  position: relative;
-  isolation: isolate;
-  background: var(--border-glow-bg, #0a0a0a);
-}
-
-.hero-profile-card.border-glow-card::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: calc(var(--card-radius, 24px) + 3px);
-  padding: 3px;
-  background: var(--border-glow-gradient);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.95;
-  filter: blur(0.3px);
-}
-
-.hero-profile-card.border-glow-card::after {
-  content: '';
-  position: absolute;
-  inset: -12px;
-  border-radius: calc(var(--card-radius, 24px) + 12px);
-  background: var(--border-glow-gradient);
-  opacity: 0.35;
-  filter: blur(18px);
-  z-index: -2;
-  pointer-events: none;
+  --border-radius: var(--card-radius, 24px);
+  --glow-padding: 32px;
+  --card-bg: #0a0a0a;
 }
 
 @media (max-width: 1024px) {
@@ -484,10 +456,6 @@ body.page-services #navbar {
   .hero-profile-card.pc-card:hover,
   .hero-profile-card.pc-card.active {
     transform: none;
-  }
-
-  .hero-profile-card.border-glow-card::before {
-    animation: none;
   }
 
   .rb-flowing-menu-host .marquee {
@@ -748,9 +716,13 @@ body.page-services #navbar {
   }
 }
 
-/* ── Mobile: clean single-label menu (marquee on press/hover only) ── */
+/* ── Mobile: stacked card-nav links (no flowing menu) ── */
 @media (max-width: 768px) {
   .gooey-nav-container {
+    display: none !important;
+  }
+
+  .rb-flowing-menu-host {
     display: none !important;
   }
 
@@ -766,108 +738,20 @@ body.page-services #navbar {
     display: none !important;
   }
 
-  /* Fallback when GSAP menu did not mount (e.g. services page without scripts) */
-  body.nav-menu-fallback .nav-links.open .card-nav,
-  .nav-links.open .rb-flowing-menu-host:empty ~ .card-nav {
+  .nav-links.open .card-nav {
     display: flex !important;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    width: 100%;
-    padding: calc(100px + env(safe-area-inset-top, 0px)) 28px 48px;
-    box-sizing: border-box;
-  }
-
-  body.nav-menu-fallback .nav-links.open .card-nav .card-nav-link,
-  .nav-links.open .rb-flowing-menu-host:empty ~ .card-nav .card-nav-link {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 8px 0 !important;
-    overflow: visible !important;
-    clip: auto !important;
-    font-size: clamp(1.35rem, 5vw, 1.75rem) !important;
-    font-weight: 500;
-    color: var(--white) !important;
-    text-align: center;
-  }
-
-  body.nav-menu-fallback .nav-links.open .card-nav .card-nav-cta,
-  .nav-links.open .rb-flowing-menu-host:empty ~ .card-nav .card-nav-cta {
-    margin-top: 8px;
-    padding: 14px 28px !important;
-    border-radius: 100px;
-    background: var(--accent);
-    color: var(--black) !important;
-  }
-
-  .nav-links.open .rb-flowing-menu-host {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    padding: 100px 0 48px;
-    box-sizing: border-box;
-  }
-
-  .nav-links.open .rb-flowing-menu-host .menu__item {
-    animation: rb-nav-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .nav-links.open .rb-flowing-menu-host .menu__item:nth-child(1) { animation-delay: 0.05s; }
-  .nav-links.open .rb-flowing-menu-host .menu__item:nth-child(2) { animation-delay: 0.1s; }
-  .nav-links.open .rb-flowing-menu-host .menu__item:nth-child(3) { animation-delay: 0.15s; }
-  .nav-links.open .rb-flowing-menu-host .menu__item:nth-child(4) { animation-delay: 0.2s; }
-  .nav-links.open .rb-flowing-menu-host .menu__item:nth-child(5) { animation-delay: 0.25s; }
-
-  @keyframes rb-nav-item-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Idle: only white link labels — no duplicate green marquee row */
-  .rb-flowing-menu-host .marquee {
-    display: none;
-  }
-
-  .rb-flowing-menu-host .menu__item-link {
-    opacity: 1 !important;
-  }
-
-  body.nav-menu-open {
-    overflow: hidden;
-  }
-
-  .nav-links.open {
-    z-index: 10001;
-  }
-
-  /* Services page: reliable stacked links (no flowing-menu dependency) */
-  body.page-services .nav-links.open .rb-flowing-menu-host {
-    display: none !important;
-  }
-
-  body.page-services .nav-links.open .card-nav {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
+    gap: 24px;
     width: 100%;
     flex: 1;
-    padding: calc(100px + env(safe-area-inset-top, 0px)) 28px 48px;
+    min-height: 0;
+    padding: calc(88px + env(safe-area-inset-top, 0px)) 28px 48px;
     box-sizing: border-box;
   }
 
-  body.page-services .nav-links.open .card-nav .card-nav-link {
+  .nav-links.open .card-nav .card-nav-link {
     display: block !important;
     position: static !important;
     width: auto !important;
@@ -876,18 +760,45 @@ body.page-services #navbar {
     padding: 10px 0 !important;
     overflow: visible !important;
     clip: auto !important;
+    white-space: normal !important;
     font-size: clamp(1.35rem, 5vw, 1.75rem) !important;
     font-weight: 500;
     color: var(--white) !important;
     text-align: center;
+    line-height: 1.2;
   }
 
-  body.page-services .nav-links.open .card-nav .card-nav-cta {
+  .nav-links.open .card-nav .card-nav-link::after {
+    display: none !important;
+  }
+
+  .nav-links.open .card-nav .card-nav-cta {
     margin-top: 8px;
     padding: 14px 28px !important;
     border-radius: 100px;
     background: var(--accent);
     color: var(--black) !important;
+  }
+
+  .nav-links.open .card-nav .card-nav-flow {
+    display: none !important;
+  }
+
+  body.nav-menu-open {
+    overflow: hidden;
+  }
+
+  body.nav-menu-open #navbar {
+    z-index: 10002;
+  }
+
+  .nav-links.open {
+    z-index: 1;
+  }
+
+  body.nav-menu-open .nav-toggle {
+    position: relative;
+    z-index: 3;
   }
 }
 

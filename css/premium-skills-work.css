@@ -203,12 +203,13 @@
   vertical-align: middle;
 }
 
-/* ── Work Editorial ── */
+/* ── Work / Projects ── */
 #work {
   padding: 140px 0 100px;
 }
 
-.work-editorial {
+.work-editorial,
+.work-projects {
   display: flex;
   flex-direction: column;
   gap: clamp(48px, 8vw, 72px);
@@ -217,19 +218,54 @@
   padding: 0 clamp(20px, 4vw, 40px);
 }
 
+.work-projects-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.work-project-card,
 .work-editorial-case {
   position: relative;
   cursor: pointer;
-  border-radius: 0;
+  display: block;
+  width: 100%;
+  border-radius: 24px;
   overflow: visible;
   background: transparent;
   border: none;
+  text-align: left;
+  color: inherit;
+}
+
+.work-project-card__inner {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: box-shadow 0.45s var(--ease-out);
+}
+
+.work-project-card:hover .work-project-card__inner {
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(233, 211, 145, 0.12);
+}
+
+.work-project-card__visual {
+  position: relative;
 }
 
 .work-editorial-case--featured {
   margin-bottom: 12px;
 }
 
+
+.work-editorial-case--featured .work-project-card__body,
 .work-editorial-case--featured .work-editorial-dock {
   width: min(94%, 820px);
 }
@@ -363,6 +399,7 @@
   vertical-align: middle;
 }
 
+.work-project-card__body,
 .work-editorial-dock {
   position: relative;
   z-index: 4;
@@ -373,15 +410,22 @@
   gap: 14px;
 }
 
+.work-editorial-case--stack .work-project-card__body,
 .work-editorial-case--stack .work-editorial-dock {
   margin-top: -48px;
 }
 
+.work-stack-sticky .work-editorial-case--stack:nth-child(odd) .work-project-card__body,
+.work-stack-sticky .work-editorial-case--stack:nth-child(odd) .work-editorial-dock,
+.work-editorial-case--stack:nth-child(odd) .work-project-card__body,
 .work-editorial-case--stack:nth-child(odd) .work-editorial-dock {
   margin-left: clamp(20px, 6vw, 64px);
   margin-right: auto;
 }
 
+.work-stack-sticky .work-editorial-case--stack:nth-child(even) .work-project-card__body,
+.work-stack-sticky .work-editorial-case--stack:nth-child(even) .work-editorial-dock,
+.work-editorial-case--stack:nth-child(even) .work-project-card__body,
 .work-editorial-case--stack:nth-child(even) .work-editorial-dock {
   margin-left: auto;
   margin-right: clamp(20px, 6vw, 64px);

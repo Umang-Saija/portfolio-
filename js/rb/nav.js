@@ -12,9 +12,18 @@ import { initFlowingMenu } from './flowing-menu.js';
 const DESKTOP_MQ = '(min-width: 769px)';
 
 function closeMobileNav() {
-  document.getElementById('nav-toggle')?.classList.remove('open');
-  document.getElementById('nav-links')?.classList.remove('open');
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  const closeBtn = document.getElementById('nav-close');
+  toggle?.classList.remove('open');
+  links?.classList.remove('open');
   document.body.classList.remove('nav-menu-open');
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.setAttribute('aria-label', 'Menu');
+  closeBtn?.setAttribute('aria-hidden', 'true');
+  links?.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
+    host.setAttribute('aria-hidden', 'true');
+  });
 }
 
 function wireFlowingMenuClose() {
@@ -58,6 +67,7 @@ export function initReactBitsNav() {
         document.body.classList.remove('has-gooey-nav');
       }
       initCardNav();
+      initFlowingMenu();
     }, 200);
   });
 }

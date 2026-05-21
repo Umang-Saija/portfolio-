@@ -90,7 +90,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/border-glow.css">
     <link rel="stylesheet" href="css/react-bits.css">
+    <link rel="stylesheet" href="css/border-glow.css">
     <link rel="stylesheet" href="css/rb-overrides.css">
     <link rel="stylesheet" href="css/rb-theme.css">
     <link rel="stylesheet" href="css/glass-system.css">
@@ -100,9 +102,12 @@
     <link rel="stylesheet" href="css/mobile-desktop-nudge.css">
     <link rel="stylesheet" href="css/schedule-mobile-fix.css">
     <link rel="stylesheet" href="css/page-loader.css">
+    <link rel="stylesheet" href="css/services-hover.css">
+    <link rel="stylesheet" href="css/projects-cinema.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 </head>
 <body>
 
@@ -184,10 +189,14 @@
                 <span class="logo-mark">US</span>
                 <span class="logo-text">Umang Saija<em>.</em></span>
             </a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
                 <span></span><span></span>
             </button>
             <div class="nav-links" id="nav-links">
+                <button type="button" class="nav-close" id="nav-close" aria-label="Close menu" aria-hidden="true">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
                 <div id="rb-flowing-menu" class="rb-flowing-menu-host" data-rb-flowing-menu aria-hidden="true"></div>
                 <nav class="card-nav" aria-label="Primary">
                     <span class="card-nav-flow" aria-hidden="true"></span>
@@ -700,108 +709,232 @@
     </section>
 
     <!-- ─── SELECTED WORK ─── -->
-    <section id="work">
+    <section id="work" class="projects-cinema-section">
         <div class="rb-bg-layer" data-rb-line-waves aria-hidden="true"></div>
         <div class="rb-content-scrim" aria-hidden="true"></div>
         <div class="container">
             <div class="section-top reveal">
                 <p class="eyebrow reveal">Selected Work</p>
                 <h2 class="big-heading reveal">Projects that shipped <em>real</em> impact.</h2>
-                <p class="section-sub reveal">Five enterprise engagements — click any project for the full story.</p>
+                <p class="section-sub reveal">Five enterprise engagements — scroll through, flip any card for the full story.</p>
             </div>
         </div>
 
-        <div class="work-editorial">
-            <article class="work-editorial-case work-editorial-case--featured reveal" data-cursor="hover" data-project="wine-b2b" data-rb-border-glow data-glow-colors="#e9d391,#a8c6b9,#bdd4c8" data-card-bg="rgba(4,4,6,0.78)" tabindex="0" role="button" aria-label="Open project details">
-                <div class="work-editorial-visual">
-                    <span class="work-editorial-watermark" aria-hidden="true">01</span>
-                    <img src="assets/projects/wine-b2b.jpg" alt="Wine and spirits B2B commerce — cellar and distribution" width="1200" height="675" loading="lazy" decoding="async">
-                    <span class="work-editorial-badge">01 / 05</span>
-                    <span class="work-editorial-tag"><span class="live-dot"></span>Wine &amp; Spirits · QA Lead</span>
-                </div>
-                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
-                    <p class="work-editorial-meta"><span class="meta-live">Live</span> · Currently Leading</p>
-                    <h3>B2B Commerce — Wine &amp; Spirits</h3>
-                    <p>Currently leading QA for a Salesforce B2B Commerce rollout in wine &amp; spirits — account hierarchies, contract pricing, bulk reorder flows, and storefront-to-ERP integration validation.</p>
-                    <div class="work-editorial-tech">
-                        <span>B2B Commerce</span><span>Salesforce</span><span>Contract Pricing</span><span>ERP Integration</span>
-                    </div>
-                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-            </article>
+        <div class="cinema-wrap" data-rb-projects-cinema>
+            <div class="cinema-topo" aria-hidden="true"></div>
+            <div class="cinema-stage">
 
-            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="data-cloud-ai" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
-                <div class="work-editorial-visual">
-                    <span class="work-editorial-watermark" aria-hidden="true">02</span>
-                    <img src="assets/projects/data-cloud-ai.jpg" alt="Data Cloud and AI — enterprise analytics visual" width="1200" height="675" loading="lazy" decoding="async">
-                    <span class="work-editorial-badge">02 / 05</span>
-                    <span class="work-editorial-tag">Retail · QA Lead</span>
-                </div>
-                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
-                    <p class="work-editorial-meta">Data &amp; AI</p>
-                    <h3>Data Cloud &amp; AI Prediction Engine</h3>
-                    <p>Designed test strategies for Salesforce Data Cloud with BYOL data federation via Snowflake. Validated RFM analysis, propensity scoring, and Marketing Cloud activation across multi-source DMOs.</p>
-                    <div class="work-editorial-tech">
-                        <span>Data Cloud</span><span>Snowflake</span><span>Marketing Cloud</span><span>SQL</span>
+                <article class="cinema-spread" data-project="wine-b2b" data-cinema-index="1">
+                    <div class="cinema-spread__art">
+                        <div class="cinema-card" data-flip-card>
+                            <div class="cinema-card__face cinema-card__face--front">
+                                <img class="cinema-card__photo" src="assets/projects/wine-b2b.jpg" alt="B2B Commerce — Wine and Spirits" width="800" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cinema-card__num" aria-hidden="true">01</span>
+                            <div class="cinema-card__face cinema-card__face--back">
+                                <span class="cinema-card__back-eyebrow">Case study · 01</span>
+                                <h4 class="cinema-card__back-title">B2B Commerce — Wine &amp; Spirits</h4>
+                                <p>Currently leading QA for a Salesforce B2B Commerce rollout — account hierarchies, contract pricing, bulk reorder flows, and storefront-to-ERP integration validation across distributor portals.</p>
+                                <ul class="cinema-card__tech"><li>B2B Commerce</li><li>Salesforce</li><li>Contract Pricing</li><li>ERP Integration</li></ul>
+                                <a href="services.html#salesforce-b2b-commerce-qa" class="cinema-card__link" data-cursor="hover">
+                                    <span>Open case study</span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                                <button class="cinema-card__close" type="button" aria-label="Close details">Close</button>
+                            </div>
+                        </div>
                     </div>
-                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-            </article>
-
-            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="shopify-overhaul" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
-                <div class="work-editorial-visual">
-                    <span class="work-editorial-watermark" aria-hidden="true">03</span>
-                    <img src="assets/projects/shopify-overhaul.jpg" alt="Shopify e-commerce — modern retail storefront" width="1200" height="675" loading="lazy" decoding="async">
-                    <span class="work-editorial-badge">03 / 05</span>
-                    <span class="work-editorial-tag">Retail · QA Lead</span>
-                </div>
-                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
-                    <p class="work-editorial-meta">E-commerce</p>
-                    <h3>Shopify E-Commerce Platform Overhaul</h3>
-                    <p>Led requirement analysis, task estimation, and full-spectrum QA on Shopify - smoke, regression, integration, component, and mobile testing - with continuous client communication.</p>
-                    <div class="work-editorial-tech">
-                        <span>Shopify</span><span>Mobile QA</span><span>Regression</span><span>Integration</span>
+                    <div class="cinema-spread__copy">
+                        <span class="cinema-spread__icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 28V11l8-6 8 6v17"/><path d="M11 28V19h6v9"/><path d="M20 15h8v13h-8"/><circle cx="14" cy="13" r="1.4" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <p class="cinema-spread__meta"><span class="cinema-spread__dot"></span>Live · QA Lead</p>
+                        <h3 class="cinema-spread__title">
+                            <span class="cinema-spread__word">B2B</span>
+                            <span class="cinema-spread__word">Commerce —</span>
+                            <span class="cinema-spread__word"><em>Wine &amp; Spirits</em></span>
+                        </h3>
+                        <p class="cinema-spread__lede">Account hierarchies, contract pricing, ERP sync — purpose-built QA for distributor portals.</p>
+                        <button class="cinema-spread__cta" type="button" data-flip-trigger data-cursor="hover">
+                            <span>Read details</span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
                     </div>
-                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-            </article>
+                </article>
 
-            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="sfcc-personal-care" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
-                <div class="work-editorial-visual">
-                    <span class="work-editorial-watermark" aria-hidden="true">04</span>
-                    <img src="assets/projects/sfcc-personal-care.jpg" alt="Personal care — premium beauty product flat lay" width="1200" height="675" loading="lazy" decoding="async">
-                    <span class="work-editorial-badge">04 / 05</span>
-                    <span class="work-editorial-tag">Consumer Goods · QA Engineer</span>
-                </div>
-                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
-                    <p class="work-editorial-meta">SFCC</p>
-                    <h3>SFCC Multi-Site Personal Care Launch</h3>
-                    <p>Managed comprehensive QA on the SFCC platform across multiple international sites for a personal-care brand - adapting test strategies to diverse market requirements.</p>
-                    <div class="work-editorial-tech">
-                        <span>SFCC</span><span>Multi-Site</span><span>UAT</span><span>Cross-Browser</span>
+                <article class="cinema-spread" data-project="data-cloud-ai" data-cinema-index="2">
+                    <div class="cinema-spread__art">
+                        <div class="cinema-card" data-flip-card>
+                            <div class="cinema-card__face cinema-card__face--front">
+                                <img class="cinema-card__photo" src="assets/projects/data-cloud-ai.jpg" alt="Data Cloud and AI Prediction Engine" width="800" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cinema-card__num" aria-hidden="true">02</span>
+                            <div class="cinema-card__face cinema-card__face--back">
+                                <span class="cinema-card__back-eyebrow">Case study · 02</span>
+                                <h4 class="cinema-card__back-title">Data Cloud &amp; AI Prediction Engine</h4>
+                                <p>Designed test strategies for Salesforce Data Cloud with BYOL federation via Snowflake. Validated RFM analysis, propensity scoring, and Marketing Cloud activation across multi-source DMOs.</p>
+                                <ul class="cinema-card__tech"><li>Data Cloud</li><li>Snowflake</li><li>Marketing Cloud</li><li>SQL</li></ul>
+                                <a href="services.html#data-cloud-ai-validation" class="cinema-card__link" data-cursor="hover">
+                                    <span>Open case study</span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                                <button class="cinema-card__close" type="button" aria-label="Close details">Close</button>
+                            </div>
+                        </div>
                     </div>
-                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-            </article>
-
-            <article class="work-editorial-case work-editorial-case--stack reveal" data-cursor="hover" data-project="travel-sfcc" data-rb-border-glow tabindex="0" role="button" aria-label="Open project details">
-                <div class="work-editorial-visual">
-                    <span class="work-editorial-watermark" aria-hidden="true">05</span>
-                    <img src="assets/projects/travel-sfcc.jpg" alt="Travel and hospitality — luxury lobby and booking experience" width="1200" height="675" loading="lazy" decoding="async">
-                    <span class="work-editorial-badge">05 / 05</span>
-                    <span class="work-editorial-tag">Travel · QA Engineer</span>
-                </div>
-                <div class="work-editorial-dock rb-readability-glass rb-readability-glass--heavy">
-                    <p class="work-editorial-meta">Hospitality</p>
-                    <h3>Travel Platform SFCC Redesign</h3>
-                    <p>Validated the Priohub integration and redesign of an enterprise hospitality platform, contributing to measurable lifts in customer engagement and site traffic.</p>
-                    <div class="work-editorial-tech">
-                        <span>SFCC</span><span>API Testing</span><span>Priohub</span>
+                    <div class="cinema-spread__copy">
+                        <span class="cinema-spread__icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 12c0-4 4-7 9-7 4 0 7 2 8 5 4 0 7 3 7 7s-3 7-7 7H8c-3 0-6-3-6-6 0-3 2-5 5-6"/><path d="M12 18l3 3 5-5"/>
+                            </svg>
+                        </span>
+                        <p class="cinema-spread__meta"><span class="cinema-spread__dot"></span>Data &amp; AI · QA Lead</p>
+                        <h3 class="cinema-spread__title">
+                            <span class="cinema-spread__word">Data Cloud</span>
+                            <span class="cinema-spread__word">&amp; AI</span>
+                            <span class="cinema-spread__word"><em>Prediction Engine</em></span>
+                        </h3>
+                        <p class="cinema-spread__lede">BYOL federation, propensity scoring, Marketing Cloud activation — tested end-to-end.</p>
+                        <button class="cinema-spread__cta" type="button" data-flip-trigger data-cursor="hover">
+                            <span>Read details</span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
                     </div>
-                    <span class="work-editorial-link">Read case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-            </article>
+                </article>
 
+                <article class="cinema-spread" data-project="shopify-overhaul" data-cinema-index="3">
+                    <div class="cinema-spread__art">
+                        <div class="cinema-card" data-flip-card>
+                            <div class="cinema-card__face cinema-card__face--front">
+                                <img class="cinema-card__photo" src="assets/projects/shopify-overhaul.jpg" alt="Shopify Platform Overhaul" width="800" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cinema-card__num" aria-hidden="true">03</span>
+                            <div class="cinema-card__face cinema-card__face--back">
+                                <span class="cinema-card__back-eyebrow">Case study · 03</span>
+                                <h4 class="cinema-card__back-title">Shopify Platform Overhaul</h4>
+                                <p>Led requirement analysis, task estimation, and full-spectrum QA on Shopify — smoke, regression, integration, component, and mobile testing with continuous client communication.</p>
+                                <ul class="cinema-card__tech"><li>Shopify</li><li>Mobile QA</li><li>Regression</li><li>Integration</li></ul>
+                                <a href="services.html#shopify-quality-engineering" class="cinema-card__link" data-cursor="hover">
+                                    <span>Open case study</span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                                <button class="cinema-card__close" type="button" aria-label="Close details">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cinema-spread__copy">
+                        <span class="cinema-spread__icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 10h20l-2 18H8L6 10Z"/><path d="M11 10V7a5 5 0 0 1 10 0v3"/>
+                            </svg>
+                        </span>
+                        <p class="cinema-spread__meta"><span class="cinema-spread__dot"></span>E-commerce · QA Lead</p>
+                        <h3 class="cinema-spread__title">
+                            <span class="cinema-spread__word">Shopify</span>
+                            <span class="cinema-spread__word">Platform</span>
+                            <span class="cinema-spread__word"><em>Overhaul</em></span>
+                        </h3>
+                        <p class="cinema-spread__lede">Full-spectrum QA — smoke, regression, integration, mobile — on a global storefront.</p>
+                        <button class="cinema-spread__cta" type="button" data-flip-trigger data-cursor="hover">
+                            <span>Read details</span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cinema-spread" data-project="sfcc-personal-care" data-cinema-index="4">
+                    <div class="cinema-spread__art">
+                        <div class="cinema-card" data-flip-card>
+                            <div class="cinema-card__face cinema-card__face--front">
+                                <img class="cinema-card__photo" src="assets/projects/sfcc-personal-care.jpg" alt="SFCC Multi-Site Personal Care Launch" width="800" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cinema-card__num" aria-hidden="true">04</span>
+                            <div class="cinema-card__face cinema-card__face--back">
+                                <span class="cinema-card__back-eyebrow">Case study · 04</span>
+                                <h4 class="cinema-card__back-title">SFCC Multi-Site Personal Care</h4>
+                                <p>Comprehensive QA on the SFCC platform across multiple international sites for a personal-care brand — adapting test strategies to diverse market requirements and locales.</p>
+                                <ul class="cinema-card__tech"><li>SFCC</li><li>Multi-Site</li><li>UAT</li><li>Cross-Browser</li></ul>
+                                <a href="services.html#salesforce-commerce-cloud-qa" class="cinema-card__link" data-cursor="hover">
+                                    <span>Open case study</span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                                <button class="cinema-card__close" type="button" aria-label="Close details">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cinema-spread__copy">
+                        <span class="cinema-spread__icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/>
+                            </svg>
+                        </span>
+                        <p class="cinema-spread__meta"><span class="cinema-spread__dot"></span>Consumer Goods · QA Engineer</p>
+                        <h3 class="cinema-spread__title">
+                            <span class="cinema-spread__word">SFCC</span>
+                            <span class="cinema-spread__word">Multi-Site</span>
+                            <span class="cinema-spread__word"><em>Personal Care</em></span>
+                        </h3>
+                        <p class="cinema-spread__lede">QA strategy across international sites — locale-aware, brand-consistent, launch-ready.</p>
+                        <button class="cinema-spread__cta" type="button" data-flip-trigger data-cursor="hover">
+                            <span>Read details</span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cinema-spread" data-project="travel-sfcc" data-cinema-index="5">
+                    <div class="cinema-spread__art">
+                        <div class="cinema-card" data-flip-card>
+                            <div class="cinema-card__face cinema-card__face--front">
+                                <img class="cinema-card__photo" src="assets/projects/travel-sfcc.jpg" alt="Travel Platform SFCC Redesign" width="800" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cinema-card__num" aria-hidden="true">05</span>
+                            <div class="cinema-card__face cinema-card__face--back">
+                                <span class="cinema-card__back-eyebrow">Case study · 05</span>
+                                <h4 class="cinema-card__back-title">Travel Platform SFCC Redesign</h4>
+                                <p>Validated the Priohub integration and redesign of an enterprise hospitality platform, contributing to measurable lifts in customer engagement and site traffic.</p>
+                                <ul class="cinema-card__tech"><li>SFCC</li><li>API Testing</li><li>Priohub</li></ul>
+                                <a href="services.html#salesforce-commerce-cloud-qa" class="cinema-card__link" data-cursor="hover">
+                                    <span>Open case study</span>
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                                <button class="cinema-card__close" type="button" aria-label="Close details">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cinema-spread__copy">
+                        <span class="cinema-spread__icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 16l11-4 4-9 4 9 7 4-7 4-4 9-4-9z"/>
+                            </svg>
+                        </span>
+                        <p class="cinema-spread__meta"><span class="cinema-spread__dot"></span>Hospitality · QA Engineer</p>
+                        <h3 class="cinema-spread__title">
+                            <span class="cinema-spread__word">Travel</span>
+                            <span class="cinema-spread__word">Platform</span>
+                            <span class="cinema-spread__word"><em>SFCC Redesign</em></span>
+                        </h3>
+                        <p class="cinema-spread__lede">Validated Priohub integration; measurable lifts in engagement and traffic.</p>
+                        <button class="cinema-spread__cta" type="button" data-flip-trigger data-cursor="hover">
+                            <span>Read details</span>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <ol class="cinema-pager" aria-hidden="true">
+                    <li class="cinema-pager__dot is-active" data-cinema-pager="1"><span>01</span></li>
+                    <li class="cinema-pager__dot" data-cinema-pager="2"><span>02</span></li>
+                    <li class="cinema-pager__dot" data-cinema-pager="3"><span>03</span></li>
+                    <li class="cinema-pager__dot" data-cinema-pager="4"><span>04</span></li>
+                    <li class="cinema-pager__dot" data-cinema-pager="5"><span>05</span></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="container">
             <article class="work-editorial-cta rb-surface-solid reveal" data-cursor="hover">
                 <h3>Have a project?<br>Let's <em>talk quality.</em></h3>
                 <a href="#contact" class="cta-primary">
@@ -857,7 +990,7 @@
             </div>
 
             <div class="services-list">
-                <a href="services.html#salesforce-b2b-commerce-qa" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#salesforce-b2b-commerce-qa" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="Salesforce B2B Commerce QA" data-svc-image="assets/services/b2b-commerce.jpg">
                     <div class="svc-num">01</div>
                     <div class="svc-info">
                         <h3>Salesforce B2B Commerce QA <span class="svc-new-badge">New</span></h3>
@@ -866,7 +999,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#salesforce-commerce-cloud-qa" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#salesforce-commerce-cloud-qa" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="Salesforce Commerce Cloud QA" data-svc-image="assets/services/sfcc-commerce.jpg">
                     <div class="svc-num">02</div>
                     <div class="svc-info">
                         <h3>Salesforce Commerce Cloud QA</h3>
@@ -875,7 +1008,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#data-cloud-ai-validation" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#data-cloud-ai-validation" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="Data Cloud &amp; AI Validation" data-svc-image="assets/services/data-cloud.jpg">
                     <div class="svc-num">03</div>
                     <div class="svc-info">
                         <h3>Data Cloud &amp; AI Validation</h3>
@@ -884,7 +1017,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#shopify-quality-engineering" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#shopify-quality-engineering" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="Shopify Quality Engineering" data-svc-image="assets/services/shopify.jpg">
                     <div class="svc-num">04</div>
                     <div class="svc-info">
                         <h3>Shopify Quality Engineering</h3>
@@ -893,7 +1026,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#test-automation-frameworks" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#test-automation-frameworks" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="Test Automation Frameworks" data-svc-image="assets/services/automation.jpg">
                     <div class="svc-num">05</div>
                     <div class="svc-info">
                         <h3>Test Automation Frameworks</h3>
@@ -902,7 +1035,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#qa-strategy-team-leadership" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#qa-strategy-team-leadership" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="QA Strategy &amp; Team Leadership" data-svc-image="assets/services/leadership.jpg">
                     <div class="svc-num">06</div>
                     <div class="svc-info">
                         <h3>QA Strategy &amp; Team Leadership</h3>
@@ -911,7 +1044,7 @@
                     <div class="svc-arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </a>
 
-                <a href="services.html#api-database-validation" class="svc-row svc-stack reveal" data-cursor="hover">
+                <a href="services.html#api-database-validation" class="svc-row svc-stack reveal" data-cursor="hover" data-svc-title="API &amp; Database Validation" data-svc-image="assets/services/api-database.jpg">
                     <div class="svc-num">07</div>
                     <div class="svc-info">
                         <h3>API &amp; Database Validation</h3>

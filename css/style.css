@@ -113,6 +113,7 @@ body::before {
   .cta-secondary,
   .nav-cta,
   .nav-toggle,
+  .nav-close,
   button {
     cursor: pointer;
   }
@@ -377,6 +378,34 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
 }
 .nav-toggle.open span:first-child { transform: rotate(45deg) translate(5px, 5px); }
 .nav-toggle.open span:last-child { transform: rotate(-45deg) translate(5px, -5px); }
+
+.nav-close {
+  display: none;
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: max(20px, env(safe-area-inset-right, 0px));
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nav-close span {
+  position: absolute;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 1px;
+}
+.nav-close span:first-child { transform: rotate(45deg); }
+.nav-close span:last-child { transform: rotate(-45deg); }
 
 /* ─────────── HERO ─────────── */
 #hero {
@@ -796,8 +825,9 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  padding: 6px 0 4px;
+  gap: 14px;
+  padding: 8px 4px 6px;
+  overflow: visible;
 }
 
 .proof-ribbon-track::before {
@@ -830,29 +860,14 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
 .proof-ribbon-shard {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: stretch;
-  gap: 0 10px;
   flex: 1 1 148px;
   min-width: 0;
   max-width: 196px;
-  padding: 11px 12px 12px 8px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(8, 9, 12, 0.58);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 8px 24px rgba(0, 0, 0, 0.22);
   opacity: 0;
   transform: translateY(28px) scale(0.94);
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    box-shadow 0.28s ease;
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .proof-ribbon.is-animated .proof-ribbon-shard {
@@ -867,12 +882,8 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
 .proof-ribbon.is-animated .proof-ribbon-shard:nth-child(5) { transition-delay: 0.46s; }
 .proof-ribbon.is-animated .proof-ribbon-shard:nth-child(6) { transition-delay: 0.54s; }
 
-.proof-ribbon-shard:hover {
+.proof-ribbon-shard.border-glow-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(233, 211, 145, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 32px rgba(0, 0, 0, 0.3);
 }
 
 .proof-ribbon-index {
@@ -1088,6 +1099,7 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
     transition: none;
   }
 
+
   .proof-ribbon-track::before {
     transform: none;
   }
@@ -1160,6 +1172,7 @@ body.has-gooey-nav .card-nav .card-nav-link:not(.card-nav-cta)::after {
   color: var(--gray-300);
   transition: color 0.4s, transform 0.5s var(--ease-out);
 }
+
 .platform-logo svg {
   width: 100%;
   height: 100%;
@@ -3663,11 +3676,24 @@ body.modal-open { overflow: hidden; }
     opacity: 1;
     visibility: visible;
     pointer-events: all;
-    z-index: 10001;
+    z-index: 1;
     isolation: isolate;
+  }
+
+  body.nav-menu-open #navbar {
+    z-index: 10002;
   }
   .nav-links a { font-size: 1.4rem; }
   .nav-toggle { display: block; z-index: 101; cursor: pointer; }
+
+  .nav-links.open .nav-close {
+    display: flex;
+  }
+
+  body.nav-menu-open .nav-toggle {
+    position: relative;
+    z-index: 3;
+  }
 
   #hero {
     padding: calc(108px + env(safe-area-inset-top, 0px)) 20px 72px;
@@ -5686,4 +5712,185 @@ footer {
 
 @media (min-width: 769px) {
   .mobile-cta-bar { display: none !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Service detail — Aurora art (premium magazine-style composition)
+   Rounded image card with a blurred color-bleed halo behind it,
+   a giant serif-italic section number bleeding off the corner,
+   and a floating glass label chip.
+   ════════════════════════════════════════════════════════════════ */
+.service-detail > .service-hero-art {
+  position: relative;
+  width: min(94%, 1180px);
+  margin: 0 auto clamp(-56px, -5vw, -36px);
+  aspect-ratio: 21 / 9;
+  max-height: clamp(280px, 44vh, 460px);
+  isolation: isolate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Halo: blurred enlarged copy of the same image, bleeding past the frame */
+.service-detail > .service-hero-art::before {
+  content: '';
+  position: absolute;
+  inset: -8% -6% -10% -6%;
+  background-image: var(--art-src);
+  background-size: cover;
+  background-position: center;
+  filter: blur(48px) saturate(1.15);
+  opacity: 0.55;
+  border-radius: 36px;
+  z-index: -1;
+  transform: translateZ(0);
+}
+
+/* Foreground: crisp framed image */
+.service-detail > .service-hero-art .service-hero-art__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  position: relative;
+  z-index: 1;
+  animation: art-breathe 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes art-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.022); }
+}
+
+/* Subtle inner sheen overlay on the image */
+.service-detail > .service-hero-art .service-hero-art__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 55%, rgba(8, 9, 12, 0.45) 100%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.04) 0%, transparent 28%);
+}
+
+/* Floating glass chip — service label */
+.service-detail > .service-hero-art .service-hero-art__chip {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(8, 9, 12, 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 100px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.service-detail > .service-hero-art .service-hero-art__chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  flex-shrink: 0;
+}
+
+/* Giant serif italic number bleeding off the top-right corner */
+.service-detail > .service-hero-art .service-hero-art__num {
+  position: absolute;
+  top: clamp(-32px, -3vw, -16px);
+  right: clamp(-12px, -1vw, -28px);
+  z-index: 4;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  opacity: 0.95;
+  text-shadow:
+    0 6px 30px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Per-section colored numeral */
+.service-detail[data-color="cyan"]   > .service-hero-art .service-hero-art__num { color: var(--accent-cyan); }
+.service-detail[data-color="pink"]   > .service-hero-art .service-hero-art__num { color: var(--accent-pink); }
+.service-detail[data-color="purple"] > .service-hero-art .service-hero-art__num { color: var(--accent-purple); }
+.service-detail[data-color="green"]  > .service-hero-art .service-hero-art__num { color: var(--accent); }
+.service-detail[data-color="amber"]  > .service-hero-art .service-hero-art__num { color: var(--accent-amber); }
+.service-detail[data-color="violet"] > .service-hero-art .service-hero-art__num { color: var(--accent-violet); }
+.service-detail[data-color="cyan2"]  > .service-hero-art .service-hero-art__num { color: #5eead4; }
+
+/* Per-section colored chip dot */
+.service-detail[data-color="cyan"]   > .service-hero-art .service-hero-art__chip::before { background: var(--accent-cyan);   box-shadow: 0 0 8px var(--accent-cyan); }
+.service-detail[data-color="pink"]   > .service-hero-art .service-hero-art__chip::before { background: var(--accent-pink);   box-shadow: 0 0 8px var(--accent-pink); }
+.service-detail[data-color="purple"] > .service-hero-art .service-hero-art__chip::before { background: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple); }
+.service-detail[data-color="green"]  > .service-hero-art .service-hero-art__chip::before { background: var(--accent);        box-shadow: 0 0 8px var(--accent); }
+.service-detail[data-color="amber"]  > .service-hero-art .service-hero-art__chip::before { background: var(--accent-amber);  box-shadow: 0 0 8px var(--accent-amber); }
+.service-detail[data-color="violet"] > .service-hero-art .service-hero-art__chip::before { background: var(--accent-violet); box-shadow: 0 0 8px var(--accent-violet); }
+.service-detail[data-color="cyan2"]  > .service-hero-art .service-hero-art__chip::before { background: #5eead4;              box-shadow: 0 0 8px #5eead4; }
+
+/* Container floats above, icon block tucks under the art card */
+.service-detail > .container { position: relative; z-index: 2; }
+.service-detail .service-icon-block {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(-44px, -3vw, -28px);
+}
+
+/* The small section-num label is now redundant — the giant art number replaces it */
+.service-detail .service-header .service-num { display: none; }
+
+/* Mobile: tighter art card, smaller number */
+@media (max-width: 720px) {
+  .service-detail > .service-hero-art {
+    width: calc(100% - 24px);
+    aspect-ratio: 16 / 9;
+    max-height: 220px;
+    margin-bottom: clamp(-28px, -6vw, -16px);
+  }
+
+  .service-detail > .service-hero-art .service-hero-art__num {
+    font-size: clamp(3.2rem, 16vw, 4.6rem);
+    top: -10px;
+    right: -6px;
+  }
+
+  .service-detail > .service-hero-art .service-hero-art__chip {
+    font-size: 0.6rem;
+    padding: 6px 10px;
+    bottom: 12px;
+    left: 12px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-detail > .service-hero-art .service-hero-art__img {
+    animation: none;
+  }
 }

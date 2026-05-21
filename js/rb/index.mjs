@@ -25,6 +25,9 @@ import { initGradualBlur } from './gradual-blur.js';
 import { initImageTrail } from './image-trail.js';
 
 import { initScrollStack } from './scroll-stack.js';
+import { initServicesHover } from './services-hover.js';
+import { initProjectsCinema } from './projects-cinema.js';
+import { initLenis } from './lenis-scroll.js';
 
 import { initCertGallery } from './cert-gallery.js';
 
@@ -42,6 +45,8 @@ export function initReactBits() {
 
   const steps = [
 
+    ['lenis', initLenis],
+
     ['a11yPolish', initA11yPolish],
 
     ['servicesBg', initServicesBackgrounds],
@@ -53,8 +58,6 @@ export function initReactBits() {
     ['blurText', initBlurText],
 
     ['profileCard', initProfileCard],
-
-    ['borderGlow', initBorderGlow],
 
     ['nav', initReactBitsNav],
 
@@ -69,6 +72,12 @@ export function initReactBits() {
     ['gradualBlur', initGradualBlur],
 
     ['scrollStack', initScrollStack],
+
+    ['servicesHover', initServicesHover],
+
+    ['borderGlow', initBorderGlow],
+
+    ['projectsCinema', initProjectsCinema],
 
     ['imageTrail', initImageTrail],
 

@@ -1,4 +1,4 @@
-/** Scroll Stack — sticky stacking cards (Journey + Services process) */
+/** Scroll Stack — sticky stacking for Journey + Services process (CSS + light GSAP) */
 
 const DESKTOP_MQ = '(min-width: 769px)';
 
@@ -71,7 +71,7 @@ export function initScrollStack() {
   });
 }
 
-/** Mobile services list — scroll-driven expand (sticky stack is desktop-only) */
+/** Mobile services list — scroll-driven expand */
 export function initServicesMobileReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.matchMedia(DESKTOP_MQ).matches) return;

@@ -1,4 +1,4 @@
-﻿/* ════════════════════════════════════════════
+/* ════════════════════════════════════════════
    UMANG SAIJA — Premium Portfolio JS
    GSAP-powered, Astound Digital-inspired
    ═══════════════════════════════════════════ */
@@ -81,46 +81,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ───── Mobile Navigation ───── */
     const toggle = document.getElementById('nav-toggle');
+    const closeBtn = document.getElementById('nav-close');
     const links = document.getElementById('nav-links');
+    const mobileNavMq = window.matchMedia('(max-width: 768px)');
+
+    const setMobileNavOpen = (open) => {
+        if (!toggle || !links) return;
+        const useSimpleNav =
+            mobileNavMq.matches ||
+            document.body.classList.contains('page-services') ||
+            document.body.classList.contains('nav-menu-fallback') ||
+            !links.querySelector('.rb-flowing-menu-host .menu__item');
+
+        if (useSimpleNav) {
+            document.body.classList.add('nav-menu-fallback');
+        }
+
+        toggle.classList.toggle('open', open);
+        links.classList.toggle('open', open);
+        document.body.classList.toggle('nav-menu-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        closeBtn?.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+        links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
+            host.setAttribute('aria-hidden', open && !useSimpleNav ? 'false' : 'true');
+        });
+    };
+
+    const closeMobileNav = () => setMobileNavOpen(false);
+
     if (toggle && links) {
         toggle.addEventListener('click', () => {
-            const willOpen = !links.classList.contains('open');
-            toggle.classList.toggle('open', willOpen);
-            links.classList.toggle('open', willOpen);
-            document.body.classList.toggle('nav-menu-open', willOpen);
-
-            const useSimpleNav =
-                document.body.classList.contains('page-services') ||
-                document.body.classList.contains('nav-menu-fallback') ||
-                !links.querySelector('.rb-flowing-menu-host .menu__item');
-
-            if (useSimpleNav) {
-                document.body.classList.add('nav-menu-fallback');
-            }
-
-            links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
-                host.setAttribute('aria-hidden', willOpen && !useSimpleNav ? 'false' : 'true');
-            });
-
-            if (window.gsap && willOpen && !useSimpleNav) {
-                const items = links.querySelectorAll('.rb-flowing-menu-host .menu__item');
-                if (items.length) {
-                    window.gsap.fromTo(items,
-                        { opacity: 0, y: 16 },
-                        { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,y' }
-                    );
-                }
-            }
+            setMobileNavOpen(!links.classList.contains('open'));
         });
-        links.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => {
-                toggle.classList.remove('open');
-                links.classList.remove('open');
-                document.body.classList.remove('nav-menu-open');
-                links.querySelectorAll('[data-rb-flowing-menu]').forEach((host) => {
-                    host.setAttribute('aria-hidden', 'true');
-                });
-            });
+        closeBtn?.addEventListener('click', closeMobileNav);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && links.classList.contains('open')) closeMobileNav();
+        });
+        links.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', closeMobileNav);
         });
     }
 
@@ -484,8 +484,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    queueMicrotask(() => window.__initServicesHover?.());
+    window.addEventListener('load', () => window.__initServicesHover?.(), { once: true });
+
     /* ───── Subtle 3D tilt on work cards ───── */
-    document.querySelectorAll('.work-card:not(.work-card-cta), .work-editorial-case').forEach(card => {
+    document.querySelectorAll('.work-card:not(.work-card-cta)').forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
@@ -752,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('modal-open');
     };
 
-    document.querySelectorAll('.work-card[data-project], .work-editorial-case[data-project]').forEach(card => {
+    document.querySelectorAll('.work-card[data-project]').forEach(card => {
         card.addEventListener('click', () => openProjectModal(card.dataset.project));
         card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
