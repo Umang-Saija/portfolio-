@@ -24,7 +24,7 @@ LinkedIn places your **profile photo over the bottom-left** of the banner. Do **
 ### Announce your portfolio (post with image)
 
 1. LinkedIn ? **Start a post**
-2. Type your caption + paste `https://umang-saija.netlify.app/` (link preview uses `og-card.png` automatically)
+2. Type your caption + paste `https://umangsaija.in/` (link preview uses `og-card.png` automatically)
 3. Click **Add a photo** ? choose **`linkedin-post.png`** (not `og-card.png`)
 4. Post
 

@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Umangkumar Saija**, ISTQB-certified QA Engineer at Astound Digital — specialising in Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Shopify, and test automation.
 
-**Live site:** [https://umang-saija.netlify.app/](https://umang-saija.netlify.app/)
+**Live site:** [https://umangsaija.in/](https://umangsaija.in/)
 
 ---
 
@@ -104,34 +104,22 @@ Open `index.html` over `file://` for a quick preview; **WebGL backgrounds and ES
 
 ---
 
-## Deploy (Cloudflare Pages — recommended)
+## Deploy (Cloudflare Workers + custom domain)
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → connect this GitHub repo.
-2. **Framework preset:** None (static HTML).
-3. **Build command:** leave **empty**.
-4. **Deploy / build output directory:** `/` (repo root).
-5. **Do not** set a custom deploy command like `npx wrangler deploy` — that uploads `node_modules` and fails (25 MiB asset limit).
+**Production:** [https://umangsaija.in](https://umangsaija.in) (domain at GoDaddy, DNS on Cloudflare).
 
-After deploy, your site is at `https://<project-name>.pages.dev`. Add a custom domain under **Custom domains** if you buy one.
+1. Connect this GitHub repo to **Workers & Pages** (Git integration).
+2. **Build command:** empty · **Deploy command:** `npx wrangler deploy` · **Path:** `/`
+3. Repo includes `wrangler.jsonc` and `.assetsignore` (excludes `node_modules/` from upload).
+4. **Websites** → `umangsaija.in` → nameservers at GoDaddy point to Cloudflare.
+5. Worker project → **Domains** → custom domain `umangsaija.in`.
 
-## Deploy (Wrangler Workers static — optional)
-
-If the dashboard already uses `npx wrangler deploy`, commit `wrangler.jsonc` and `.assetsignore` in this repo (they exclude `node_modules/`). Then redeploy.
-
-## Deploy (Netlify)
-
-Netlify free tier can pause the site when bandwidth/credits are exceeded. Prefer Cloudflare Pages for unlimited static bandwidth.
-
-1. Connect the GitHub repo to Netlify.
-2. **Build command:** leave empty (static site).
-3. **Publish directory:** `/` (repo root).
-
-After any deploy, refresh social previews:
+Pushes to `main` auto-deploy. After deploy, refresh social previews:
 
 - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
 - [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/)
 
-Custom domain (if used): update `canonical`, `og:url`, and JSON-LD URLs in `index.html` / `services.html`.
+**Contact form:** uses [FormSubmit.co](https://formsubmit.co) → `saijaumang@gmail.com`. On first real submission, confirm the activation email from FormSubmit.
 
 ---
 
