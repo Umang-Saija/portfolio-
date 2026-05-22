@@ -1,0 +1,5 @@
+.env
+node_modules/
+
+# 4K intro master — keep local; encode-intro-web.ps1 produces the web derivatives.
+Umang_Intro.mp4
