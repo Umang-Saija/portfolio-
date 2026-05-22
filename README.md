@@ -104,15 +104,32 @@ Open `index.html` over `file://` for a quick preview; **WebGL backgrounds and ES
 
 ---
 
+## Deploy (Cloudflare Pages — recommended)
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → connect this GitHub repo.
+2. **Framework preset:** None (static HTML).
+3. **Build command:** leave **empty**.
+4. **Deploy / build output directory:** `/` (repo root).
+5. **Do not** set a custom deploy command like `npx wrangler deploy` — that uploads `node_modules` and fails (25 MiB asset limit).
+
+After deploy, your site is at `https://<project-name>.pages.dev`. Add a custom domain under **Custom domains** if you buy one.
+
+## Deploy (Wrangler Workers static — optional)
+
+If the dashboard already uses `npx wrangler deploy`, commit `wrangler.jsonc` and `.assetsignore` in this repo (they exclude `node_modules/`). Then redeploy.
+
 ## Deploy (Netlify)
+
+Netlify free tier can pause the site when bandwidth/credits are exceeded. Prefer Cloudflare Pages for unlimited static bandwidth.
 
 1. Connect the GitHub repo to Netlify.
 2. **Build command:** leave empty (static site).
 3. **Publish directory:** `/` (repo root).
-4. Ensure `assets/`, `js/rb/`, and certification media are included in the deploy.
-5. After deploy, refresh social previews:
-   - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
-   - [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/)
+
+After any deploy, refresh social previews:
+
+- [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
+- [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/)
 
 Custom domain (if used): update `canonical`, `og:url`, and JSON-LD URLs in `index.html` / `services.html`.
 

@@ -1,0 +1,21 @@
+# Never upload build tooling or secrets (wrangler deploy uses the repo root as assets).
+node_modules/
+.wrangler/
+.git/
+.env
+.env.*
+
+# Dev / docs — not part of the live site
+scripts/
+docs/
+tools/
+start-dev.bat
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+wrangler.jsonc
+.assetsignore
+
+# Local-only master (web encodes live under assets/intro/)
+Umang_Intro.mp4
