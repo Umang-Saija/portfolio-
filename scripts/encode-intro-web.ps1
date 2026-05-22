@@ -3,7 +3,7 @@
 # Run once after every new master export:
 #   .\scripts\encode-intro-web.ps1
 #
-# Outputs (committed to git, served on Netlify):
+# Outputs (committed to git, served on Cloudflare Workers):
 #   assets/intro/poster.webp     ~80-150 KB
 #   assets/intro/intro-1080.mp4  ~8-12 MB
 #   assets/intro/intro-720.mp4   ~4-6 MB

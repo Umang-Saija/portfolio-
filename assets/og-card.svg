@@ -40,6 +40,6 @@
     <rect x="448" y="0" width="200" height="44" rx="22" fill="rgba(233,211,145,0.08)" stroke="rgba(233,211,145,0.28)" stroke-width="1"/>
     <text x="548" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#e9d391" font-weight="500">Test Automation</text>
   </g>
-  <text x="220" y="560" font-family="system-ui, sans-serif" font-size="20" fill="rgba(245,242,235,0.45)">umang-saija.netlify.app</text>
+  <text x="220" y="560" font-family="system-ui, sans-serif" font-size="20" fill="rgba(245,242,235,0.45)">umang-saija.saijaumang.workers.dev</text>
   <line x1="72" y1="558" x2="1128" y2="558" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
 </svg>
