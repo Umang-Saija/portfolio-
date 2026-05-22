@@ -7,4 +7,4 @@
  *
  * Each submission emails you immediately. Enable autoresponse in the Web3Forms dashboard if desired.
  */
-window.UMANG_WEB3FORMS_KEY = '';
+window.UMANG_WEB3FORMS_KEY = 'f95d00ad-0e45-45fb-8ed3-830fc1219d8f';
