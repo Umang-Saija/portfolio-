@@ -12,7 +12,7 @@ Personal portfolio site for **Umangkumar Saija**, ISTQB-certified QA Engineer at
 - **React Bits (vanilla ports)** — Prism, Silk, Light Rays, Shape Grid, Line Waves, Color Bends, 3D cert gallery, gooey nav, blur text, logo loop, and more (`js/rb/`)
 - **Two pages** — `index.html` (portfolio) and `services.html` (seven QA service deep-dives)
 - **Accessibility** — reduced-motion fallbacks, keyboard cert gallery, focus-friendly modals
-- **SEO & social** — JSON-LD, sitemap, designed OG card (`assets/og-card.png`)
+- **SEO & social** — JSON-LD (Person, WebSite, ProfilePage, VideoObject, Breadcrumbs), `sitemap.xml`, `robots.txt`, `llms.txt`, OG card (`assets/og-card.png`)
 - **Case studies** — five project cards with modal detail (challenge → approach → metrics → outcome)
 
 ---
@@ -119,7 +119,9 @@ Pushes to `main` auto-deploy. After deploy, refresh social previews:
 - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
 - [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/)
 
-**Contact form:** uses [FormSubmit.co](https://formsubmit.co) → `saijaumang@gmail.com`. On first real submission, confirm the activation email from FormSubmit.
+**Contact form:** [Web3Forms](https://web3forms.com) → instant email to your inbox. One-time setup: paste your access key in `js/contact-config.js` — see `docs/CONTACT-FORM-SETUP.md`.
+
+**SEO:** sitemap, robots, JSON-LD, Open Graph, `llms.txt`. Submit `https://umangsaija.in/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) — steps in `docs/SEO-GOOGLE-SETUP.md`.
 
 ---
 

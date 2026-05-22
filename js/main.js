@@ -1018,62 +1018,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ───── Contact form → FormSubmit.co → saijaumang@gmail.com ───── */
-    const form = document.getElementById('contact-form');
-    if (form) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const honeypot = form.querySelector('[name="bot-field"]');
-            if (honeypot && honeypot.value.trim()) return;
-
-            const btn = form.querySelector('button[type="submit"]') || form.querySelector('button');
-            const msg = document.getElementById('form-msg');
-            const original = btn.innerHTML;
-            btn.innerHTML = '<span>Sending...</span>';
-            btn.disabled = true;
-            msg.textContent = '';
-            msg.classList.remove('form-msg-err');
-
-            const fd = new FormData(form);
-            const payload = {
-                name: fd.get('name'),
-                email: fd.get('email'),
-                company: fd.get('company') || '',
-                message: fd.get('message'),
-                _subject: 'Portfolio contact — umangsaija.in',
-                _template: 'table',
-                _captcha: 'false',
-            };
-
-            try {
-                const res = await fetch('https://formsubmit.co/ajax/saijaumang@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Accept: 'application/json',
-                    },
-                    body: JSON.stringify(payload),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (res.ok && data.success !== 'false') {
-                    msg.textContent = '✓ Thanks — your message is on its way. I\'ll be in touch shortly.';
-                    form.reset();
-                } else {
-                    msg.textContent = 'That did not go through. Please email saijaumang@gmail.com directly.';
-                    msg.classList.add('form-msg-err');
-                }
-            } catch {
-                msg.textContent = 'Network error — please try again or email saijaumang@gmail.com.';
-                msg.classList.add('form-msg-err');
-            } finally {
-                setTimeout(() => {
-                    btn.innerHTML = original;
-                    btn.disabled = false;
-                }, 400);
-            }
-        });
-    }
-
     if (document.body.classList.contains('page-services')) {
         document.getElementById('navbar')?.classList.add('scrolled');
     }
