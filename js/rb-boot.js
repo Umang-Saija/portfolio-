@@ -13,7 +13,7 @@
         '  cd to this project folder, then run:\n' +
         '  npx --yes serve .\n\n' +
         '  Open http://localhost:3000 in your browser.\n' +
-        '  (Cloudflare deploy uses https — works there automatically.)',
+        '  (Netlify deploy uses https — works there automatically.)',
       'color:#c9b896;font-weight:700',
       'color:#b8b8b8'
     );
