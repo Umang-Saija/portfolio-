@@ -62,7 +62,10 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html {
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth intentionally removed — Lenis handles smooth
+     scrolling; the native CSS property fights it and causes double-easing
+     that feels choppy / laggy. anchor-click smooth-scroll is handled
+     by Lenis scroll-to internally. */
   scroll-padding-top: 100px;
 }
 body {
@@ -143,8 +146,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   pointer-events: none;
   z-index: 9999;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
-  will-change: transform, width, height;
+  /* Hidden until the first pointermove fires — prevents a flash at 0,0 */
+  opacity: 0;
+  /* JS uses translate3d(x,y,0) translate(-50%,-50%) — no base CSS transform needed */
+  will-change: transform;
+  /* Prevent cursor repaints from triggering ancestor layout/paint */
+  contain: layout style;
+  /* GPU layer promotion for buttery compositing */
+  backface-visibility: hidden;
 }
 .cursor-dot {
   width: 6px;

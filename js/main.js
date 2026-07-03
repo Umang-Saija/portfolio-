@@ -1,4 +1,4 @@
-﻿/* ════════════════════════════════════════════
+/* ════════════════════════════════════════════
    UMANG SAIJA — Premium Portfolio JS
    GSAP-powered, Astound Digital-inspired
    ═══════════════════════════════════════════ */
@@ -23,13 +23,15 @@ document.addEventListener('DOMContentLoaded', () => {
             let rx = mx, ry = my;
             let rafId = null;
             let needsRender = true;
+            let cursorVisible = false;
 
-            const RING_LERP = 0.28; // quicker catch-up = less "laggy" feeling
+            const RING_LERP = 0.28;
             const DOT_LERP  = 0.55;
 
             const render = () => {
+                // Pause entirely when the tab is hidden — resumed via visibilitychange
                 if (document.hidden) {
-                    rafId = requestAnimationFrame(render);
+                    rafId = null;
                     return;
                 }
 
@@ -38,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 rx += (mx - rx) * RING_LERP;
                 ry += (my - ry) * RING_LERP;
 
-                dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
+                dot.style.transform  = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
                 ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
 
                 // keep animating while there is motion remaining, otherwise idle
@@ -55,12 +57,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const wake = () => {
                 needsRender = true;
-                if (!rafId) rafId = requestAnimationFrame(render);
+                if (!rafId && !document.hidden) rafId = requestAnimationFrame(render);
             };
+
+            // Resume rAF when tab becomes visible again
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) wake();
+            });
 
             document.addEventListener('pointermove', (e) => {
                 mx = e.clientX;
                 my = e.clientY;
+                // Reveal cursors on the very first move (avoids 0,0 flash)
+                if (!cursorVisible) {
+                    cursorVisible = true;
+                    dot.style.transition  = 'opacity 0.3s, width 0.25s, height 0.25s, background 0.25s';
+                    ring.style.transition = 'opacity 0.3s, width 0.4s var(--ease-out), height 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background 0.4s var(--ease-out)';
+                    dot.style.opacity  = '1';
+                    ring.style.opacity = '1';
+                    // Snap positions to current mouse immediately (no lerp-in from center)
+                    dx = mx; dy = my; rx = mx; ry = my;
+                }
                 wake();
             }, { passive: true });
 

@@ -24,12 +24,12 @@ export function initLenis() {
   }
 
   const lenis = new window.Lenis({
-    duration: 1.05,
+    duration: 0.9,           // slightly snappier (was 1.05) — less "floating" lag
     easing: (t) => 1 - Math.pow(1 - t, 3),
     smoothWheel: true,
     touchMultiplier: 1.6,
     wheelMultiplier: 1.0,
-    lerp: 0.1,
+    lerp: 0.12,              // slightly higher lerp (was 0.1) = snappier catch-up
   });
 
   // Drive ScrollTrigger updates from Lenis scroll events
