@@ -2,7 +2,7 @@
 
 > https://umangsaija.in
 
-Umangkumar Saija is an ISTQB-certified Quality Assurance Engineer at Astound Digital, based in Ahmedabad, India. He specialises in Salesforce Commerce Cloud, Salesforce B2B Commerce, Salesforce Data Cloud, Agentforce, Shopify, test automation (Robot Framework, Copado), and API/database validation.
+Umangkumar Saija is an ISTQB-certified Quality Assurance Engineer at Astound Digital, based in Ahmedabad, India. He specialises in Salesforce Commerce Cloud, Salesforce B2B Commerce, Salesforce Data Cloud, Agentforce, Shopify, Anthropic Claude AI architecting, test automation (Robot Framework, Copado), and API/database validation.
 
 ## Pages
 

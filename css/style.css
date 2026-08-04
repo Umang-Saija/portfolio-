@@ -4,41 +4,33 @@
    ═══════════════════════════════════════════ */
 
 :root {
-  --black: #000000;
-  --bg: #050505;
-  --bg-2: #0a0a0a;
-  --surface: #0e0e0e;
-  --surface-hover: #161616;
+  /* Phase 1: Foundation & QA Precision Theme */
+  --black: #0A0908;
+  --bg: #0A0908;
+  --bg-2: #0e0d0c;
+  --surface: #121210;
+  --surface-hover: #1c1c1a;
+  
   --border: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.22);
-  --white: #ffffff;
-  --gray-100: #f5f5f5;
-  --gray-300: #b8b8b8;
-  --gray-500: #6a6a6a;
-  --gray-700: #2a2a2a;
+  
+  --white: #F5F3EF;
+  --text-primary: #F5F3EF;
+  --text-muted: #8B8880;
+  
+  /* Primary Accent: Deep Amber/Gold */
+  --accent-gold: #C9A227;
+  --accent-gold-soft: rgba(201, 162, 39, 0.18);
+  --accent-cyan: #00D4C0;
+  
+  /* Legacy Accents (re-mapped for compatibility if needed, but transitioning out) */
+  --accent: var(--accent-gold);
+  --accent-hover: #e0b62b;
+  --accent-rgb: 201, 162, 39;
+  --accent-soft: var(--accent-gold-soft);
+  --accent-muted: rgba(201, 162, 39, 0.85);
 
-  /* Signature — champagne → seafoam (premium on black, not yellow/green) */
-  --accent-champagne: #e9d391;
-  --accent-teal: #a8c6b9;
-  --accent: #bdd4c8;
-  --accent-hover: #dceee6;
-  --accent-rgb: 189, 212, 200;
-  --accent-soft: rgba(168, 198, 185, 0.18);
-  --accent-muted: rgba(189, 212, 200, 0.85);
-
-  /* Supporting accents */
-  --accent-cyan: #8ec4b8;
-  --accent-cyan-soft: rgba(142, 196, 184, 0.16);
-  --accent-pink: #b87d96;
-  --accent-pink-soft: rgba(184, 125, 150, 0.14);
-  --accent-purple: #8f84c4;
-  --accent-purple-soft: rgba(143, 132, 196, 0.14);
-  --accent-amber: #c4a574;
-  --accent-amber-soft: rgba(196, 165, 116, 0.14);
-  --accent-violet: #7a6eb8;
-  --accent-violet-soft: rgba(122, 110, 184, 0.14);
-
-  /* Brand colors — used for platform-logo hover (no neon green!) */
+  /* Brand colors */
   --brand-salesforce: #00a1e0;
   --brand-shopify: #95bf47;
   --brand-snowflake: #29b5e8;
@@ -48,15 +40,13 @@
   --brand-robot: #00b8d9;
   --brand-openai: #74aa9c;
 
-  /* Reusable gradients — shiny champagne-to-teal (reference palette) */
-  --grad-accent: linear-gradient(180deg, #f2e4b5 0%, #e9d391 22%, #c9d9a8 52%, #a8c6b9 100%);
-  --grad-vivid: linear-gradient(165deg, #e9d391 0%, #bdd4c8 48%, #a8c6b9 100%);
-  --grad-cool:  linear-gradient(135deg, #a8c6b9 0%, #8ec4b8 55%, #7ab5a8 100%);
-  --grad-warm:  linear-gradient(135deg, #e9d391 0%, #c9b896 50%, #a8c6b9 100%);
-
+  /* Typography */
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
   --serif: 'Instrument Serif', Georgia, serif;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  
+  /* Signature Ease Curve */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -165,8 +155,26 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   width: 32px;
   height: 32px;
   border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out),
-              border-color 0.4s var(--ease-out), background 0.4s var(--ease-out);
+              border-color 0.4s var(--ease-out), background 0.4s var(--ease-out),
+              border-radius 0.4s var(--ease-out);
+}
+.cursor-label,
+.cursor-icon {
+  opacity: 0;
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  position: absolute;
+  transition: opacity 0.3s var(--ease-out);
 }
 .cursor-hover .cursor-ring {
   width: 60px;
@@ -174,7 +182,28 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.06);
 }
-.cursor-hover .cursor-dot {
+.cursor-hover-pill .cursor-ring {
+  width: 80px;
+  height: 36px;
+  border-radius: 18px;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.cursor-hover-pill .cursor-label {
+  opacity: 1;
+}
+.cursor-hover-icon .cursor-ring {
+  width: 50px;
+  height: 50px;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.cursor-hover-icon .cursor-icon {
+  opacity: 1;
+}
+.cursor-hover .cursor-dot,
+.cursor-hover-pill .cursor-dot,
+.cursor-hover-icon .cursor-dot {
   width: 0;
   height: 0;
 }
@@ -5908,4 +5937,50 @@ footer {
   .service-detail > .service-hero-art .service-hero-art__img {
     animation: none;
   }
+}
+
+/* ─────────── QA TEST RUN PROGRESS BAR ─────────── */
+.test-run-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 10000;
+  pointer-events: auto;
+}
+.test-run-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-gold);
+  transform-origin: left;
+  will-change: width;
+}
+.test-run-tooltip {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  opacity: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 6px;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.test-run-progress:hover .test-run-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.test-run-value {
+  color: var(--accent-gold);
+  font-weight: 600;
 }

@@ -6,20 +6,21 @@ that ships with the page — so you can ship missing files as PNGs roll in.
 
 ## Required filenames
 
-### Certifications grid (10 cards)
+### Certifications grid (11 cards)
 
 | #  | Filename                            | Credential                                  |
 |----|-------------------------------------|---------------------------------------------|
-| 1  | `b2b-commerce-admin.png`            | Salesforce B2B Commerce Admin (Mar 2026)    |
-| 2  | `istqb-ctfl.png`                    | ISTQB · CTFL Foundation Level (Jun 2023)    |
-| 3  | `salesforce-associate.png`          | Salesforce Associate (Oct 2023)             |
-| 4  | `salesforce-administrator.png`      | Salesforce Administrator (Nov 2023)         |
-| 5  | `salesforce-business-analyst.png`   | Salesforce Business Analyst (Mar 2024)      |
-| 6  | `copado-robotic-testing.png`        | Copado Robotic Testing (Mar 2024)           |
-| 7  | `salesforce-ai-associate.png`       | Salesforce AI Associate (Jun 2024)          |
-| 8  | `data-cloud-consultant.png`         | Salesforce Data Cloud Consultant (Nov 2024) |
-| 9  | `shopify-solution-planning.png`     | Shopify Solution Planning (Mar 2025)        |
-| 10 | `agentforce-specialist.png`         | Salesforce Certified Agentforce Specialist  |
+| 1  | `claude-architect.png`              | Anthropic Certified Claude Architect (Jul 2026)|
+| 2  | `b2b-commerce-admin.png`            | Salesforce B2B Commerce Admin (Mar 2026)    |
+| 3  | `istqb-ctfl.png`                    | ISTQB · CTFL Foundation Level (Jun 2023)    |
+| 4  | `salesforce-associate.png`          | Salesforce Associate (Oct 2023)             |
+| 5  | `salesforce-administrator.png`      | Salesforce Administrator (Nov 2023)         |
+| 6  | `salesforce-business-analyst.png`   | Salesforce Business Analyst (Mar 2024)      |
+| 7  | `copado-robotic-testing.png`        | Copado Robotic Testing (Mar 2024)           |
+| 8  | `salesforce-ai-associate.png`       | Salesforce AI Associate (Jun 2024)          |
+| 9  | `data-cloud-consultant.png`         | Salesforce Data Cloud Consultant (Nov 2024) |
+| 10 | `shopify-solution-planning.png`     | Shopify Solution Planning (Mar 2025)        |
+| 11 | `agentforce-specialist.png`         | Salesforce Certified Agentforce Specialist  |
 
 ### Recognition section
 

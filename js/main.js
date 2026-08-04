@@ -82,14 +82,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: true });
 
             // Delegated hover detection (much cheaper than per-element listeners)
-            const hoverSelector = '[data-cursor="hover"], a, button, input, textarea, select, [role="button"]';
+            const hoverSelector = '[data-cursor="hover"], [data-cursor-label], [data-cursor-icon], a, button, input, textarea, select, [role="button"]';
+            const cursorLabel = document.getElementById('cursor-label');
+            const cursorIcon = document.getElementById('cursor-icon');
+            
             document.addEventListener('pointerover', (e) => {
                 const target = e.target instanceof Element ? e.target.closest(hoverSelector) : null;
-                document.body.classList.toggle('cursor-hover', !!target);
+                if (!target) return;
+                
+                document.body.classList.add('cursor-hover');
+                
+                const label = target.getAttribute('data-cursor-label');
+                const icon = target.getAttribute('data-cursor-icon');
+                
+                if (label && cursorLabel) {
+                    cursorLabel.textContent = label;
+                    document.body.classList.add('cursor-hover-pill');
+                } else if (icon && cursorIcon) {
+                    cursorIcon.textContent = icon;
+                    document.body.classList.add('cursor-hover-icon');
+                }
             }, { passive: true });
+            
             document.addEventListener('pointerout', (e) => {
                 const related = e.relatedTarget instanceof Element ? e.relatedTarget.closest(hoverSelector) : null;
-                if (!related) document.body.classList.remove('cursor-hover');
+                if (!related) {
+                    document.body.classList.remove('cursor-hover', 'cursor-hover-pill', 'cursor-hover-icon');
+                    if (cursorLabel) cursorLabel.textContent = '';
+                    if (cursorIcon) cursorIcon.textContent = '';
+                }
             }, { passive: true });
 
             wake();
@@ -155,6 +176,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateNav = () => navbar.classList.toggle('scrolled', window.scrollY > 60);
     updateNav();
     window.addEventListener('scroll', updateNav, { passive: true });
+
+    /* ───── Scroll Progress Bar (QA Test Run) ───── */
+    const testRunBar = document.getElementById('test-run-bar');
+    const testRunValue = document.getElementById('test-run-value');
+    if (testRunBar && window.gsap && window.ScrollTrigger) {
+        gsap.to(testRunBar, {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.1,
+                onUpdate: (self) => {
+                    if (testRunValue) {
+                        const progress = Math.round(self.progress * 100);
+                        if (progress === 100) {
+                            testRunValue.textContent = 'Passed';
+                            testRunValue.style.color = 'var(--accent-cyan)';
+                        } else {
+                            testRunValue.textContent = `Running... ${progress}%`;
+                            testRunValue.style.color = 'var(--accent-gold)';
+                        }
+                    }
+                }
+            }
+        });
+    }
 
     /* ───── Reveal-on-scroll Observer ───── */
     const reveals = document.querySelectorAll('.reveal');

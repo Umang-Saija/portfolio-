@@ -140,7 +140,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/border-glow.css">
@@ -168,6 +168,15 @@
 </head>
 <body>
 
+    <!-- ─── Scroll Progress (Test Run Indicator) ─── -->
+    <div class="test-run-progress" id="test-run-progress" data-cursor="hover">
+        <div class="test-run-bar" id="test-run-bar"></div>
+        <div class="test-run-tooltip" id="test-run-tooltip">
+            <span class="test-run-label">Status:</span>
+            <span class="test-run-value" id="test-run-value">Running</span>
+        </div>
+    </div>
+
     <!-- ─── Hidden SVG filters (used by CSS via filter: url(#id)) ─── -->
     <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
         <defs>
@@ -183,8 +192,11 @@
         </defs>
     </svg>
 
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-ring" id="cursor-ring"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+        <span class="cursor-label" id="cursor-label"></span>
+        <span class="cursor-icon" id="cursor-icon"></span>
+    </div>
 
     <div class="page-loader" id="page-loader" data-loader-page="home" role="status" aria-live="polite" aria-busy="true" aria-label="Loading portfolio">
         <div class="page-loader__grid" aria-hidden="true"></div>

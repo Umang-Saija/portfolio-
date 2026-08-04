@@ -1,6 +1,6 @@
 # Umang Saija — Portfolio
 
-Personal portfolio site for **Umangkumar Saija**, ISTQB-certified QA Engineer at Astound Digital — specialising in Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Shopify, and test automation.
+Personal portfolio site for **Umangkumar Saija**, ISTQB-certified QA Engineer at Astound Digital — specialising in Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Shopify, Anthropic Claude AI, and test automation.
 
 **Live site:** [https://umangsaija.in/](https://umangsaija.in/)
 
