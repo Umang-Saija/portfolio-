@@ -7,6 +7,7 @@ import DennisIntro from './components/DennisIntro';
 import DennisWorkList from './components/DennisWorkList';
 import DennisAppleCards from './components/DennisAppleCards';
 import CareerJourney from './components/CareerJourney';
+import DennisSkills from './components/DennisSkills';
 import DennisCertifications from './components/DennisCertifications';
 import DennisTestimonials from './components/DennisTestimonials';
 import DennisFooter from './components/DennisFooter';
@@ -78,6 +79,9 @@ export default function App() {
 
         {/* The Career Journey (Dark sleek design with live screenshot data) */}
         <CareerJourney />
+
+        {/* The Complete Quality Toolkit (Rich Bento Grid with Exact Live Skills Data) */}
+        <DennisSkills />
 
         {/* 11 Verified Certifications in 3D Holographic Vault with Specular Glare */}
         <DennisCertifications />

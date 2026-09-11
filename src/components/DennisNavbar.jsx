@@ -9,6 +9,7 @@ export default function DennisNavbar() {
   const navItems = [
     { label: 'Work', href: '#work' },
     { label: 'Journey', href: '#journey' },
+    { label: 'Skills', href: '#skills' },
     { label: 'About', href: '#about' },
     { label: 'Credentials', href: '#certifications' },
     { label: 'Contact', href: '#contact' },
@@ -19,7 +20,7 @@ export default function DennisNavbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-      const sections = ['work', 'journey', 'about', 'certifications', 'contact'];
+      const sections = ['work', 'journey', 'skills', 'about', 'certifications', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -69,9 +70,9 @@ export default function DennisNavbar() {
           </div>
         </a>
 
-        {/* Right: Work, About, Contact + Optional actions */}
+        {/* Right: Work, Journey, Skills, About, Contact + Optional actions */}
         <div className="flex items-center gap-8 sm:gap-10">
-          <nav className="hidden md:flex items-center gap-8 sm:gap-10 text-sm sm:text-base font-normal text-white">
+          <nav className="hidden md:flex items-center gap-6 sm:gap-8 text-sm sm:text-base font-normal text-white">
             <a
               href="#work"
               onClick={(e) => {
@@ -91,6 +92,16 @@ export default function DennisNavbar() {
               className="hover:text-white/70 transition-colors"
             >
               Journey
+            </a>
+            <a
+              href="#skills"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="hover:text-white/70 transition-colors"
+            >
+              Skills
             </a>
             <a
               href="#about"
