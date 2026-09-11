@@ -1,7 +1,9 @@
 @echo off
 cd /d "%~dp0"
 echo.
-echo  Umang Web — local preview (required for animated backgrounds)
-echo  Opening http://localhost:3000 ...
+echo  ======================================================
+echo   Umangkumar Saija - Modern Creative Portfolio (Vite + React)
+echo   Starting local dev server at http://localhost:3000 ...
+echo  ======================================================
 echo.
-npx --yes serve . -l 3000
+call npm.cmd run dev
