@@ -138,7 +138,7 @@ export default function ProjectsStack() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
         <div>
           <span className="text-xs font-mono text-blue-400 uppercase tracking-widest block mb-3">
-            Selected Work // 01 — 05
+            Selected Work // 01 - 05
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
             Enterprise Engagements &amp;{' '}

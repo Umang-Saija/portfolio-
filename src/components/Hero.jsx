@@ -55,7 +55,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 text-lg sm:text-2xl text-zinc-400 max-w-3xl font-light leading-relaxed"
           >
-            Hi, I’m <span className="text-white font-medium">Umangkumar Saija</span> — Lead QA Engineer at{' '}
+            Hi, I’m <span className="text-white font-medium">Umangkumar Saija</span> · Lead QA Engineer at{' '}
             <strong className="text-white font-semibold">Astound Digital</strong>. Specializing in Salesforce Commerce Cloud, 
             Data Cloud, Agentforce AI validation, and resilient multi-market automated pipelines.
           </motion.p>

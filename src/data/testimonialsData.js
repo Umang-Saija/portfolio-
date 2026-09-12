@@ -17,6 +17,6 @@ export const testimonials = [
     relation: "Colleague & Technical Lead at Astound Digital",
     initials: "AM",
     accentColor: "from-emerald-500 to-teal-600",
-    quote: "I had the pleasure of working with Umang on the first phase of a Data Cloud project for one of our largest clients. He served as the QA lead and was great at what he did. Seriously, he's outstanding. He's detail-oriented, insightful, and has an advanced understanding of the platform — he caught issues with data outputs that others might have missed and flagged them quickly… it kept us all on track."
+    quote: "I had the pleasure of working with Umang on the first phase of a Data Cloud project for one of our largest clients. He served as the QA lead and was great at what he did. Seriously, he's outstanding. He's detail-oriented, insightful, and has an advanced understanding of the platform: he caught issues with data outputs that others might have missed and flagged them quickly… it kept us all on track."
   }
 ];

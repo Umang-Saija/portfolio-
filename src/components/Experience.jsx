@@ -7,7 +7,7 @@ export default function Experience() {
     {
       role: 'Lead QA Engineer',
       company: 'Astound Digital',
-      period: '2023 — Present',
+      period: '2023 - Present',
       location: 'Ahmedabad, Gujarat, India',
       type: 'Full-time Enterprise Practice',
       description: 'Heading end-to-end quality assurance across premier Salesforce B2B Commerce, B2C Commerce (SFCC), and Salesforce Data Cloud implementations. Directing test architecture, mentoring QA team members, and establishing zero-defect deployment criteria with global PMs and stakeholders.',
@@ -22,7 +22,7 @@ export default function Experience() {
     {
       role: 'Senior QA Engineer',
       company: 'Astound Digital',
-      period: '2021 — 2023',
+      period: '2021 - 2023',
       location: 'Ahmedabad, Gujarat, India',
       type: 'E-Commerce Practice',
       description: 'Owned functional, regression, mobile, and third-party integration testing across high-traffic global storefronts on SFCC and Shopify Plus.',

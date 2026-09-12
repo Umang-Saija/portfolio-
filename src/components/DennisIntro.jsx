@@ -58,7 +58,7 @@ export default function DennisIntro() {
             className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[#1C1D20]/10 shadow-[0_15px_40px_rgba(0,0,0,0.03)]"
           >
             <p className="text-sm sm:text-base text-[#1C1D20]/80 font-normal leading-relaxed">
-              As Consultant QA at <strong>Astound Digital</strong>, I lead quality architecture across premier global Salesforce Commerce Cloud, Data Cloud, and autonomous AI implementations. Quality isn't catching bugs late — it's engineering systems where defects can't survive.
+              As Consultant QA at <strong>Astound Digital</strong>, I lead quality architecture across premier global Salesforce Commerce Cloud, Data Cloud, and autonomous AI implementations. Quality isn't catching bugs late: it's engineering systems where defects cannot survive.
             </p>
           </motion.div>
 

@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import LiveWaveCanvas from './LiveWaveCanvas';
+import { ArrowDownRight } from 'lucide-react';
 
 export default function DennisHero() {
   const containerRef = useRef(null);
@@ -13,6 +14,13 @@ export default function DennisHero() {
 
   const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
 
+  const scrollToWork = () => {
+    const workSection = document.getElementById('work');
+    if (workSection) {
+      workSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section
       ref={containerRef}
@@ -21,7 +29,7 @@ export default function DennisHero() {
       {/* 1. Base Studio Grey Canvas (Matches dennissnellenberg.com) */}
       <div className="absolute inset-0 bg-[#8F9496] pointer-events-none" />
 
-      {/* 1b. Live Fluid Wave Canvas (Harmonic sine waves undulating organically across hero) */}
+      {/* 1b. Live Fluid Wave Canvas */}
       <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
         <LiveWaveCanvas
           opacity={0.55}
@@ -32,7 +40,7 @@ export default function DennisHero() {
         />
       </div>
 
-      {/* 2. Giant Horizontal Sliding Typography (100% Fully Visible Within Screen View, 20vh above bottom with ample breathing room) */}
+      {/* 2. Giant Horizontal Sliding Typography */}
       <div className="absolute bottom-[16vh] sm:bottom-[18vh] md:bottom-[21vh] left-0 w-full overflow-hidden pointer-events-none z-10 select-none pb-2">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
@@ -50,108 +58,102 @@ export default function DennisHero() {
           {/* Loop Segment 1 */}
           <div className="flex shrink-0 items-center">
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
           </div>
 
           {/* Loop Segment 2 (Exact Duplicate for Seamless Infinite Marquee) */}
           <div className="flex shrink-0 items-center">
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
-              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">—</span>
+              Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
           </div>
         </motion.div>
       </div>
 
-      {/* 3. Center Portrait: Umang in Dennis's Attire with Clear-Frame Eyeglasses */}
+      {/* 3. Center Portrait: Umang in Studio Attire */}
       <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-20">
         <motion.img
           src="/umang_dennis_cutout.png"
           alt="Umang Saija"
           style={{
             y: portraitY,
-            maskImage: 'linear-gradient(to bottom, black 82%, rgba(0,0,0,0.85) 94%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 82%, rgba(0,0,0,0.85) 94%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
           }}
-          className="h-[74vh] sm:h-[84vh] md:h-[88vh] max-h-[940px] w-auto object-cover object-bottom select-none drop-shadow-[0_20px_35px_rgba(0,0,0,0.2)]"
+          className="h-[80vh] sm:h-[84vh] md:h-[86vh] max-h-[920px] w-auto object-cover object-bottom select-none"
         />
       </div>
 
-      {/* 4. Left Dennis "Hanger" Badge: Located in India + Light Grey Wireframe Globe (Calibrated for mobile: non-colliding) */}
-      <div className="absolute left-0 top-[18%] sm:top-[48%] -translate-y-1/2 z-30 flex items-center">
-        <div className="relative pl-4 sm:pl-9 pr-2.5 sm:pr-4 py-2 sm:py-3.5 bg-[#1C1D20]/95 backdrop-blur-md text-white rounded-r-full shadow-2xl flex items-center gap-3 sm:gap-5 border-r border-t border-b border-white/10 hover:translate-x-1.5 transition-transform duration-300 overflow-hidden">
-          {/* Indian Tricolor Accent Strip on Left Margin */}
-          <div className="absolute left-0 top-0 bottom-0 w-[3px] sm:w-[4px] flex flex-col">
-            <div className="flex-1 bg-[#FF9933]" title="Saffron" />
-            <div className="flex-1 bg-white" title="White" />
-            <div className="flex-1 bg-[#138808]" title="India Green" />
+      {/* 4. Left Stationary Dennis Snellenberg Location Pod (Fixed Dimensions, Zero Shift, No Clock) */}
+      <div className="absolute left-4 sm:left-8 md:left-14 top-[16%] sm:top-[44%] -translate-y-1/2 z-30 flex items-center pointer-events-auto">
+        <div className="h-12 sm:h-14 px-4 sm:px-5 bg-[#14161B]/95 backdrop-blur-2xl text-white rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex items-center gap-3.5 border border-white/15 hover:border-white/30 transition-colors duration-300">
+          {/* Miniature 3D Gyroscope Radar Orb */}
+          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-700 flex items-center justify-center overflow-hidden shrink-0 border border-white/20 shadow-inner">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.35)_0%,_transparent_70%)]" />
+            <div className="absolute inset-1 rounded-full border border-sky-400/40 animate-[spin_10s_linear_infinite]" />
+            <div
+              className="absolute inset-1.5 rounded-full border border-emerald-400/50 animate-[spin_14s_linear_infinite_reverse]"
+              style={{ transform: 'rotateX(55deg)' }}
+            />
+            {/* Center Core Beacon */}
+            <div className="relative z-10 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
           </div>
 
-          <div className="text-[11px] sm:text-sm font-normal leading-tight tracking-tight pr-0.5 select-none">
-            <span className="block text-white/75">Located</span>
-            <span className="block text-white/75">in</span>
-            <span className="block font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#FF9933] via-[#FFFFFF] to-[#138808] drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-              India
-            </span>
-          </div>
-
-          {/* Light Grey Globe Disk matching Dennis Snellenberg */}
-          <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[#A2A8AC] text-[#1C1D20] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-            <div className="relative w-5 h-5 sm:w-7 sm:h-7 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-[#1C1D20]/50" />
-              <div
-                className="absolute inset-0 rounded-full border border-[#1C1D20]/60 animate-[spin_6s_linear_infinite]"
-                style={{ transform: 'rotateY(60deg)' }}
-              />
-              <div
-                className="absolute inset-0 rounded-full border border-[#1C1D20]/60 animate-[spin_8s_linear_infinite_reverse]"
-                style={{ transform: 'rotateY(120deg)' }}
-              />
-              <div className="absolute w-full h-[1px] bg-[#1C1D20]/60 top-1/2 -translate-y-1/2" />
-              {/* Subtle Live Dot in Indian Saffron */}
-              <div className="w-1.5 h-1.5 rounded-full bg-[#FF9933] shadow-sm animate-pulse" />
+          {/* Location & Practice Info (Rock Solid Fixed Geometry) */}
+          <div className="flex flex-col text-left select-none pr-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs sm:text-sm font-medium tracking-tight text-white">
+                Located in India
+              </span>
+              {/* Subtle Indian Tricolor Pip */}
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             </div>
+            <span className="text-[10px] sm:text-[11px] font-mono text-white/60 tracking-tight">
+              Lead Practice / Global Delivery
+            </span>
           </div>
         </div>
       </div>
 
-      {/* 5. Right Role Description: Arrow + Consultant QA / Quality Architect (Responsive position & scale) */}
-      <div className="absolute right-4 sm:right-16 md:right-24 top-[18%] sm:top-[38%] -translate-y-1/2 z-30 text-white text-right sm:text-left flex flex-col items-end sm:items-start select-none">
-        {/* Dennis Arrow pointing down-right */}
-        <div className="mb-2 sm:mb-4">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 14 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            className="text-white transform rotate-90 sm:w-[22px] sm:h-[22px]"
-          >
-            <polyline points="2.76923077 0 12 0 12 9.23076923" />
-            <line x1="12" y1="0" x2="0" y2="12" />
-          </svg>
-        </div>
+      {/* 5. Right Stationary Role Block (Dennis Snellenberg Typography & Scroll Action on Arrow Button Only) */}
+      <div className="absolute right-4 sm:right-10 md:right-16 top-[16%] sm:top-[38%] -translate-y-1/2 z-30 text-white text-right sm:text-left flex flex-col items-end sm:items-start select-none pointer-events-auto">
+        {/* Dennis Signature Arrow Button (Clicks to Scroll to #work without moving on hover) */}
+        <button
+          onClick={scrollToWork}
+          data-cursor
+          data-cursor-text="WORK"
+          aria-label="Scroll to featured work"
+          className="group mb-2 sm:mb-4 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#14161B]/95 hover:bg-white text-white hover:text-[#1C1D20] border border-white/20 hover:border-white flex items-center justify-center shadow-xl backdrop-blur-2xl transition-colors duration-300 cursor-pointer"
+        >
+          <ArrowDownRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+        </button>
 
         {/* Role title in exact Dennis typography scale */}
-        <h4 className="text-base sm:text-3xl md:text-4xl font-normal text-white leading-tight tracking-tight">
-          <span className="block font-light text-white/90">Consultant QA</span>
-          <span className="block text-white">Quality Architect</span>
+        <h4 className="text-base sm:text-3xl md:text-4xl font-normal leading-tight tracking-tight">
+          <span className="block font-light text-white/90">
+            Consultant QA
+          </span>
+          <span className="block text-white font-medium">
+            Quality Architect
+          </span>
         </h4>
-        <p className="text-[10px] sm:text-sm text-white/70 font-mono mt-1 sm:mt-2">
-          Astound Digital
+
+        {/* Subtitle */}
+        <p className="text-[10px] sm:text-xs font-mono text-white/70 mt-1 sm:mt-2">
+          Enterprise Commerce &amp; AI Systems
         </p>
       </div>
     </section>

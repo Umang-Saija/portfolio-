@@ -5,7 +5,7 @@ import { GraduationCap, Briefcase, ShieldCheck, CheckCircle } from 'lucide-react
 const authenticMilestones = [
   {
     phase: 'Phase 01',
-    period: '2018 — 2022',
+    period: '2018 - 2022',
     tag: 'EDUCATION',
     title: 'Bachelor of Technology',
     subtitle: 'Computer Engineering · Marwadi University, Rajkot',

@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { motion, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
 import { projects } from '../data/projectsData';
 import ProjectModal from './ProjectModal';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function DennisWorkList() {
+export default function DennisWorkList({ onOpenDedicatedProject }) {
   const [modalActive, setModalActive] = useState(false);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -21,6 +21,12 @@ export default function DennisWorkList() {
   const cursorY = useSpring(0, { stiffness: 450, damping: 28 });
 
   useEffect(() => {
+    // Only track mouse on desktop screens (>= lg) with fine pointers
+    if (typeof window === 'undefined' || window.innerWidth < 1024 || window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
+    let tiltTimer = null;
     const handleMouseMove = (e) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
@@ -31,17 +37,20 @@ export default function DennisWorkList() {
       // Calculate vertical velocity for natural card tilt
       const deltaY = e.clientY - lastMouseY.current;
       lastMouseY.current = e.clientY;
-      const tiltVal = Math.min(Math.max(deltaY * 0.35, -10), 10);
+      const tiltVal = Math.min(Math.max(deltaY * 0.3, -8), 8);
       tiltMotion.set(tiltVal);
 
-      clearTimeout(window._workTiltTimer);
-      window._workTiltTimer = setTimeout(() => {
+      if (tiltTimer) clearTimeout(tiltTimer);
+      tiltTimer = setTimeout(() => {
         tiltMotion.set(0);
-      }, 120);
+      }, 100);
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (tiltTimer) clearTimeout(tiltTimer);
+    };
   }, [springY, cursorX, cursorY, tiltMotion]);
 
   const categories = ['All', 'Salesforce B2B', 'Data Cloud', 'Headless', 'SFCC Multi-Site'];
@@ -49,11 +58,21 @@ export default function DennisWorkList() {
   const filteredProjects =
     filter === 'All'
       ? projects
-      : projects.filter(
-          (p) =>
-            p.category.toLowerCase().includes(filter.toLowerCase()) ||
-            p.tags.some((t) => t.toLowerCase().includes(filter.toLowerCase()))
-        );
+      : projects.filter((p) => {
+          const term = filter.toLowerCase();
+          if (term === 'sfcc multi-site' || term === 'sfcc') {
+            return (
+              p.title.toLowerCase().includes('sfcc') ||
+              p.category.toLowerCase().includes('sfcc') ||
+              p.tags.some((t) => t.toLowerCase().includes('sfcc'))
+            );
+          }
+          return (
+            p.title.toLowerCase().includes(term) ||
+            p.category.toLowerCase().includes(term) ||
+            p.tags.some((t) => t.toLowerCase().includes(term))
+          );
+        });
 
   return (
     <section
@@ -68,7 +87,7 @@ export default function DennisWorkList() {
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-[#1C1D20]/15 gap-6">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#999D9E] block mb-2">
-              Recent Engagements // 01 — 05
+              Recent Engagements // 01 - 05
             </span>
             <h3 className="text-3xl sm:text-5xl font-normal tracking-tight text-[#1C1D20]">
               Featured Client Work
@@ -225,12 +244,16 @@ export default function DennisWorkList() {
       </motion.div>
 
       {/* Deep Case Study Modal Drawer */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onOpenDedicatedPage={onOpenDedicatedProject}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
