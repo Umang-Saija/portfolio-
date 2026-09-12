@@ -93,7 +93,7 @@ export default function DennisWorkList() {
           </div>
         </div>
 
-        {/* Editorial Project List */}
+        {/* Editorial Project List with Adaptive Mobile Visual Layout */}
         <div
           onMouseEnter={() => setModalActive(true)}
           onMouseLeave={() => setModalActive(false)}
@@ -103,19 +103,49 @@ export default function DennisWorkList() {
             <motion.div
               layout
               key={project.id}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-5% 0px' }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
+              transition={{ duration: 0.5, delay: idx * 0.07 }}
               onMouseEnter={() => setActiveProjectIndex(idx)}
               onClick={() => setSelectedProject(project)}
-              className="group py-12 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6 cursor-pointer hover:px-6 rounded-2xl transition-all duration-300 relative"
+              className="group py-5 sm:py-12 lg:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 cursor-pointer hover:px-4 sm:hover:px-6 rounded-2xl transition-all duration-300 relative"
             >
               {/* Background Hover Highlight Pill */}
-              <div className="absolute inset-0 bg-[#EFF2F6]/70 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
+              <div className="absolute inset-0 bg-[#EFF2F6]/80 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
 
-              {/* Left Column: Project Number & Large Title (Never Blocked by Preview) */}
-              <div className="flex items-center gap-6 sm:gap-10 max-w-2xl">
+              {/* Mobile Card Layout (Visible only on mobile/tablet < lg) */}
+              <div className="flex lg:hidden items-center gap-4 justify-between w-full">
+                <div className="flex items-center gap-3.5 flex-1 min-w-0">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-black/10 bg-zinc-200">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-[11px] font-mono text-[#999D9E]">
+                        {project.number}
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/5 text-[#1C1D20]/70 truncate">
+                        {project.category}
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-2xl font-normal tracking-tight text-[#1C1D20] truncate group-hover:text-[#455CE9] transition-colors">
+                      {project.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#1C1D20]/20 flex items-center justify-center shrink-0 text-xs sm:text-sm text-[#1C1D20] group-hover:bg-[#455CE9] group-hover:text-white group-hover:border-[#455CE9] transition-colors shadow-sm">
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+              </div>
+
+              {/* Desktop Row Layout (Visible on lg+) */}
+              <div className="hidden lg:flex items-center gap-6 sm:gap-10 max-w-2xl">
                 <span className="text-xs font-mono text-[#999D9E] group-hover:text-[#455CE9] transition-colors shrink-0">
                   {project.number}
                 </span>
@@ -124,9 +154,9 @@ export default function DennisWorkList() {
                 </h3>
               </div>
 
-              {/* Right Column: Metadata & Action Arrow */}
-              <div className="flex items-center gap-6 sm:gap-10 text-sm sm:text-base text-[#1C1D20]/60 group-hover:text-[#1C1D20] transition-colors">
-                <span className="font-normal hidden sm:inline">{project.category}</span>
+              {/* Desktop Right Column: Metadata & Action Arrow (Visible on lg+) */}
+              <div className="hidden lg:flex items-center gap-6 sm:gap-10 text-sm sm:text-base text-[#1C1D20]/60 group-hover:text-[#1C1D20] transition-colors">
+                <span className="font-normal">{project.category}</span>
                 <span className="font-mono text-xs">{project.year}</span>
                 <div className="w-10 h-10 rounded-full border border-[#1C1D20]/20 flex items-center justify-center group-hover:bg-[#455CE9] group-hover:border-[#455CE9] group-hover:text-white transition-all text-base shadow-sm">
                   <ArrowUpRight className="w-4 h-4" />

@@ -70,11 +70,11 @@ export default function CareerJourney() {
     <section
       id="journey"
       ref={containerRef}
-      className="relative bg-[#121316] text-white py-28 sm:py-36 px-6 sm:px-12 md:px-20 overflow-hidden"
+      className="relative bg-[#121316] text-white py-14 sm:py-32 px-4 sm:px-12 md:px-20 overflow-hidden"
     >
       {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-10 w-[500px] h-[500px] rounded-full bg-[#455CE9]/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-[500px] h-[500px] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-[#455CE9]/10 blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none" />
 
       {/* Architectural Dot Grid */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none opacity-40" />
@@ -82,30 +82,30 @@ export default function CareerJourney() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header with Reveal Animation */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end justify-between pb-12 border-b border-white/10 gap-6"
+          viewport={{ once: true, margin: '-5% 0px' }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col md:flex-row md:items-end justify-between pb-8 sm:pb-12 border-b border-white/10 gap-4 sm:gap-6"
         >
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#455CE9] uppercase tracking-widest mb-2">
               <ShieldCheck className="w-4 h-4" />
               <span>Career Trajectory // Education to Consultant QA</span>
             </div>
-            <h3 className="text-3xl sm:text-5xl font-normal tracking-tight text-white">
+            <h3 className="text-2xl sm:text-5xl font-normal tracking-tight text-white">
               The Path to Quality Leadership
             </h3>
           </div>
-          <p className="text-sm text-[#999D9E] max-w-md font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#999D9E] max-w-md font-normal leading-relaxed">
             From Computer Engineering education and Associate QA to Consultant QA leading enterprise architecture at Astound Digital.
           </p>
         </motion.div>
 
         {/* Timeline Container */}
-        <div className="relative mt-16 sm:mt-24">
-          {/* Vertical Progress Line */}
-          <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 hidden sm:block">
+        <div className="relative mt-10 sm:mt-24">
+          {/* Continuous Vertical Progress Rail (Visible on both mobile & desktop!) */}
+          <div className="absolute left-3 sm:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 block">
             <motion.div
               style={{ height: lineHeight }}
               className="w-full bg-gradient-to-b from-amber-400 via-blue-500 to-[#455CE9] shadow-[0_0_14px_#455CE9]"
@@ -113,7 +113,7 @@ export default function CareerJourney() {
           </div>
 
           {/* Timeline Milestones */}
-          <div className="space-y-16 sm:space-y-24">
+          <div className="space-y-8 sm:space-y-20">
             {authenticMilestones.map((m, idx) => {
               const isEven = idx % 2 === 0;
               const Icon = m.icon;
@@ -123,51 +123,51 @@ export default function CareerJourney() {
                   key={m.phase}
                   className={`relative flex flex-col sm:flex-row items-start ${
                     isEven ? 'sm:flex-row-reverse' : ''
-                  } gap-8 sm:gap-16`}
+                  } gap-4 sm:gap-16 pl-8 sm:pl-0`}
                 >
-                  {/* Center Milestone Node Dot */}
-                  <div className="hidden sm:flex absolute left-1/2 top-8 -translate-x-1/2 w-10 h-10 rounded-full bg-[#1C1D20] border-2 border-[#455CE9] items-center justify-center z-20 shadow-lg shadow-[#455CE9]/30">
-                    <Icon className="w-4 h-4 text-white" />
+                  {/* Milestone Node Dot (Connected to rail on mobile & desktop) */}
+                  <div className="absolute left-3 sm:left-1/2 top-4 sm:top-8 -translate-x-1/2 w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-[#1C1D20] border-2 border-[#455CE9] flex items-center justify-center z-20 shadow-lg shadow-[#455CE9]/30">
+                    <Icon className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                   </div>
 
-                  {/* Content Card (Takes Half Width) */}
+                  {/* Content Card (Takes Half Width on desktop, full width on mobile) */}
                   <div className="w-full sm:w-1/2">
                     <motion.div
-                      initial={{ opacity: 0, y: 35 }}
+                      initial={{ opacity: 0, y: 25 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-10% 0px' }}
-                      transition={{ duration: 0.6, delay: 0.1 }}
-                      className="group rounded-3xl bg-[#1C1D20] border border-white/10 hover:border-[#455CE9]/50 p-8 transition-all duration-300 shadow-2xl hover:shadow-[0_20px_60px_rgba(69,92,233,0.15)] hover:-translate-y-1"
+                      viewport={{ once: true, margin: '-5% 0px' }}
+                      transition={{ duration: 0.55, delay: 0.08 }}
+                      className="group rounded-2xl sm:rounded-3xl bg-[#1C1D20] border border-white/10 hover:border-[#455CE9]/50 p-5 sm:p-8 transition-all duration-300 shadow-2xl hover:shadow-[0_20px_60px_rgba(69,92,233,0.15)] hover:-translate-y-1"
                     >
                       {/* Top Year & Tag Pill */}
-                      <div className="flex items-center justify-between gap-4 mb-5">
-                        <span className="px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#999D9E]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono text-[#999D9E]">
                           {m.period} · {m.tag}
                         </span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                           <span className="text-xs font-mono text-emerald-400 font-medium">
                             {m.metrics.value}
                           </span>
-                          <span className="text-[11px] font-mono text-[#999D9E]">
+                          <span className="text-[10px] sm:text-[11px] font-mono text-[#999D9E]">
                             ({m.metrics.label})
                           </span>
                         </div>
                       </div>
 
                       {/* Role & Title */}
-                      <h4 className="text-xl sm:text-2xl font-normal text-white group-hover:text-[#455CE9] transition-colors leading-snug">
+                      <h4 className="text-lg sm:text-2xl font-normal text-white group-hover:text-[#455CE9] transition-colors leading-snug">
                         {m.title}
                       </h4>
-                      <p className="text-xs font-mono text-[#999D9E] mt-1 mb-4">
+                      <p className="text-xs font-mono text-[#999D9E] mt-1 mb-3 sm:mb-4">
                         {m.subtitle}
                       </p>
 
-                      <p className="text-sm text-white/70 leading-relaxed font-light mb-6">
+                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light mb-4 sm:mb-6">
                         {m.description}
                       </p>
 
                       {/* Highlight Deliverables */}
-                      <div className="space-y-2 pt-4 border-t border-white/5">
+                      <div className="space-y-1.5 sm:space-y-2 pt-3 sm:pt-4 border-t border-white/5">
                         {m.highlights.map((h, hIdx) => (
                           <div
                             key={hIdx}

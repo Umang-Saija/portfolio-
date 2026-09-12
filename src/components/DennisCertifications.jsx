@@ -106,6 +106,7 @@ function HolographicCertCard({ cert, onInspect }) {
 export default function DennisCertifications() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [inspectedCert, setInspectedCert] = useState(null);
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   const categories = ['All', 'Salesforce', 'AI & Anthropic', 'Quality Engineering', 'E-Commerce'];
 
@@ -114,31 +115,39 @@ export default function DennisCertifications() {
       ? certifications
       : certifications.filter((c) => c.category === activeCategory);
 
+  const displayedCerts =
+    activeCategory === 'All' && !showAllMobile
+      ? filteredCerts
+      : filteredCerts;
+
   return (
     <section
       id="certifications"
-      className="relative bg-[#141517] text-white py-28 sm:py-36 px-6 sm:px-12 md:px-20 overflow-hidden"
+      className="relative bg-[#141517] text-white py-14 sm:py-32 px-4 sm:px-12 md:px-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/10">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#455CE9] uppercase tracking-widest mb-2">
               <Award className="w-4 h-4" />
               <span>Credentials // 11 Certifications + Ecosystem Honor</span>
             </div>
-            <h3 className="text-3xl sm:text-5xl font-normal tracking-tight text-white">
+            <h3 className="text-2xl sm:text-5xl font-normal tracking-tight text-white">
               Enterprise Credentials Vault
             </h3>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          {/* Category Filter Pills (Horizontal scroll on mobile) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-mono transition-all duration-300 ${
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setShowAllMobile(true);
+                }}
+                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-mono transition-all duration-300 whitespace-nowrap cursor-pointer ${
                   activeCategory === cat
                     ? 'bg-[#455CE9] text-white shadow-lg shadow-[#455CE9]/30'
                     : 'bg-white/5 text-[#999D9E] hover:text-white hover:bg-white/10 border border-white/5'
@@ -151,15 +160,33 @@ export default function DennisCertifications() {
         </div>
 
         {/* 3D Holographic Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredCerts.map((cert) => (
-            <HolographicCertCard
-              key={cert.id}
-              cert={cert}
-              onInspect={(c) => setInspectedCert(c)}
-            />
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+          {displayedCerts.map((cert, idx) => {
+            // On small mobile screens, if activeCategory is All and !showAllMobile, hide beyond index 3
+            const isHiddenOnMobile = activeCategory === 'All' && !showAllMobile && idx >= 4;
+            return (
+              <div key={cert.id} className={isHiddenOnMobile ? 'hidden sm:block' : 'block'}>
+                <HolographicCertCard
+                  cert={cert}
+                  onInspect={(c) => setInspectedCert(c)}
+                />
+              </div>
+            );
+          })}
         </div>
+
+        {/* Mobile View All Toggle Button */}
+        {activeCategory === 'All' && !showAllMobile && (
+          <div className="mt-8 flex sm:hidden justify-center">
+            <button
+              onClick={() => setShowAllMobile(true)}
+              className="px-6 py-3 rounded-full bg-[#1C1D20] text-white border border-white/20 text-xs font-mono font-medium hover:bg-[#455CE9] hover:border-[#455CE9] transition-all shadow-lg flex items-center gap-2 cursor-pointer"
+            >
+              <span>View All 11 Verified Credentials</span>
+              <span className="text-white/60">↓</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Certificate Inspection Modal Popup */}

@@ -449,11 +449,11 @@ export default function DennisSkills() {
   return (
     <section
       id="skills"
-      className="py-24 sm:py-32 bg-[#121316] text-white relative overflow-hidden selection:bg-[#455CE9] selection:text-white"
+      className="py-14 sm:py-32 bg-[#121316] text-white relative overflow-hidden selection:bg-[#455CE9] selection:text-white"
     >
       {/* Background Ambience & Dennis Mesh */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#455CE9]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF9933]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#455CE9]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#FF9933]/5 rounded-full blur-3xl pointer-events-none" />
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -463,17 +463,17 @@ export default function DennisSkills() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-12 relative z-10">
         {/* Section Header with Dennis Snellenberg Editorial Layout */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-8 border-b border-white/10 pb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-6 sm:gap-8 border-b border-white/10 pb-6 sm:pb-10">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#455CE9] animate-ping" />
-              <span className="text-xs sm:text-sm font-mono tracking-widest uppercase text-white/50">
+            <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+              <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#455CE9] animate-ping" />
+              <span className="text-[11px] sm:text-sm font-mono tracking-widest uppercase text-white/50">
                 (03) / Capabilities &amp; Architecture
               </span>
             </div>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.08]">
+            <h2 className="text-2xl sm:text-6xl md:text-7xl font-light tracking-tight leading-[1.1]">
               A complete <span className="font-serif italic text-white/90">quality</span> toolkit.
             </h2>
           </div>

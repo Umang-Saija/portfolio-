@@ -75,12 +75,12 @@ export default function DennisFooter() {
         <LiveWaveCanvas opacity={0.35} colorScheme="blue" waveCount={3} speed={0.006} amplitudeScale={0.8} />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-20 relative z-10 flex flex-col justify-between min-h-[85vh]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-12 md:px-20 relative z-10 flex flex-col justify-between min-h-[75vh] sm:min-h-[85vh]">
         {/* Main Content Area */}
-        <div className="pt-6">
+        <div className="pt-4 sm:pt-6">
           {/* Top Portrait & Subtitle */}
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-white/20">
+          <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-white/20 shrink-0">
               <img
                 src="/umang_photo.jpg"
                 alt="Umang Saija"
@@ -88,17 +88,17 @@ export default function DennisFooter() {
               />
             </div>
             <div>
-              <span className="text-xs font-mono text-[#999D9E] uppercase tracking-wider block">
+              <span className="text-[11px] sm:text-xs font-mono text-[#999D9E] uppercase tracking-wider block">
                 Enterprise QA Leadership
               </span>
-              <h3 className="text-lg sm:text-xl font-normal text-white">
+              <h3 className="text-base sm:text-xl font-normal text-white">
                 Let's make something great together.
               </h3>
             </div>
           </div>
 
           {/* Huge Headline: Let's work together */}
-          <h2 className="text-[13vw] sm:text-[9.5vw] font-normal tracking-tight text-white leading-[0.92] select-none">
+          <h2 className="text-[12vw] sm:text-[9.5vw] font-normal tracking-tight text-white leading-[0.92] select-none">
             Let’s work <br />
             <span className="text-[#999D9E] hover:text-white transition-colors duration-500">
               together.
@@ -106,25 +106,25 @@ export default function DennisFooter() {
           </h2>
 
           {/* Giant Magnetic Circular Blue Button */}
-          <div className="my-16 sm:my-20 flex items-center justify-start sm:justify-center">
+          <div className="my-10 sm:my-20 flex items-center justify-center">
             <motion.a
               ref={buttonRef}
               style={{ x: btnX, y: btnY }}
               href={`mailto:${email}`}
-              className="w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-[#455CE9] hover:bg-[#334BD3] text-white flex flex-col items-center justify-center font-normal text-lg sm:text-2xl shadow-2xl transition-colors duration-300 group cursor-pointer"
+              className="w-36 h-36 sm:w-60 sm:h-60 rounded-full bg-[#455CE9] hover:bg-[#334BD3] text-white flex flex-col items-center justify-center font-normal text-base sm:text-2xl shadow-2xl transition-colors duration-300 group cursor-pointer"
             >
               <span>Get in touch</span>
-              <span className="text-xs font-mono text-white/70 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform mt-1">
+              <span className="text-[10px] sm:text-xs font-mono text-white/70 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform mt-0.5 sm:mt-1">
                 Direct Email ↗
               </span>
             </motion.a>
           </div>
 
           {/* Action Pills */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-4 mt-6 sm:mt-8">
             <button
               onClick={handleCopy}
-              className="px-6 py-3.5 rounded-full border border-white/20 hover:border-white/50 text-sm font-mono text-white transition-colors cursor-pointer"
+              className="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full border border-white/20 hover:border-white/50 text-xs sm:text-sm font-mono text-white transition-colors cursor-pointer"
             >
               {copied ? '✓ saijaumang@gmail.com (Copied!)' : `${email} 📋`}
             </button>
@@ -133,7 +133,7 @@ export default function DennisFooter() {
               href="https://www.linkedin.com/in/umang-saija-141358245/"
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3.5 rounded-full border border-white/20 hover:border-white/50 text-sm font-mono text-white transition-colors cursor-pointer"
+              className="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full border border-white/20 hover:border-white/50 text-xs sm:text-sm font-mono text-white transition-colors cursor-pointer"
             >
               LinkedIn Profile ↗
             </a>

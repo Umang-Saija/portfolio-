@@ -5,25 +5,25 @@ import { MessageSquareQuote, Linkedin } from 'lucide-react';
 
 export default function DennisTestimonials() {
   return (
-    <section className="bg-[#121316] text-white py-28 sm:py-36 px-6 sm:px-12 md:px-20 border-t border-white/10 relative overflow-hidden">
+    <section className="bg-[#121316] text-white py-14 sm:py-32 px-4 sm:px-12 md:px-20 border-t border-white/10 relative overflow-hidden">
       {/* Delicate Architectural Dot Grid */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none opacity-50" />
 
       {/* Ambient soft glow */}
-      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] rounded-full bg-[#455CE9]/[0.05] blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-[#455CE9]/[0.05] blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 0.7 }}
-          className="mb-14"
+          viewport={{ once: true, margin: '-5% 0px' }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 sm:mb-14"
         >
           <span className="text-xs font-mono uppercase tracking-widest text-[#999D9E] block mb-2">
             Praise // Astound Digital Colleagues
           </span>
-          <h3 className="text-3xl sm:text-5xl font-normal tracking-tight text-white">
+          <h3 className="text-2xl sm:text-5xl font-normal tracking-tight text-white">
             Trusted by Enterprise Leaders
           </h3>
         </motion.div>
