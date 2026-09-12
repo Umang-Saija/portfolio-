@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lock, ArrowRight, Globe, RotateCw } from 'lucide-react';
+import { Lock, ArrowRight, Globe, RotateCw, Flashlight, Camera } from 'lucide-react';
 
 // Precision Apple-Style Cursive Handwriting Paths for "Umang" (viewBox: 0 0 640 260)
 const pathU =
@@ -71,34 +71,34 @@ export default function Preloader({ onComplete }) {
     }, 750);
 
     // Timeline Progression:
-    // 0ms - 3600ms: Stage 1 - Closed cover screen cycling greetings
+    // 0ms - 3200ms: Stage 1 - Closed cover screen cycling greetings on real wallpaper
     addTimer(() => {
       clearInterval(greetingInterval);
       setStage('unfolding');
 
-      // Animate left panel depth blur from 14px to 0px as it unfolds to flat 180°
-      let blurStep = 14;
+      // Animate left panel depth blur from 18px to 0px as it unfolds to flat 180°
+      let blurStep = 18;
       const blurInterval = setInterval(() => {
-        blurStep -= 2;
+        blurStep -= 1.5;
         if (blurStep <= 0) {
           setUnfoldBlur(0);
           clearInterval(blurInterval);
         } else {
-          setUnfoldBlur(blurStep);
+          setUnfoldBlur(Math.max(0, blurStep));
         }
-      }, 90);
-    }, 3600);
+      }, 55);
+    }, 3200);
 
-    // 3600ms - 4600ms: Stage 2 - Unfolding completes into seamless flat canvas
+    // 3200ms - 4400ms: Stage 2 - Unfolding completes into seamless flat canvas
     addTimer(() => {
       setUnfoldBlur(0);
       setStage('liquid_writing');
-    }, 4600);
+    }, 4400);
 
-    // 4600ms - 6900ms: Stage 3 - Liquid metal "Umang" writing
+    // 4400ms - 6800ms: Stage 3 - Liquid metal "Umang" writing over wallpaper
     addTimer(() => {
       setStage('browser_typing');
-    }, 6900);
+    }, 6800);
 
     return () => {
       clearInterval(clockInterval);
@@ -235,8 +235,18 @@ export default function Preloader({ onComplete }) {
               transition={{ duration: 0.5 }}
               className="relative w-full h-full rounded-[38px] bg-[#08090C] border-[4px] border-[#2E2F38] shadow-[0_25px_65px_rgba(0,0,0,0.95),inset_0_1px_1px_rgba(255,255,255,0.2)] overflow-hidden flex flex-col justify-between p-6"
             >
+              {/* Authentic Apple iOS Wallpaper */}
+              <div className="absolute inset-0 z-0 overflow-hidden">
+                <img
+                  src="/assets/apple-fold-wallpaper.jpg"
+                  alt="Apple iOS Wallpaper"
+                  className="w-full h-full object-cover filter brightness-[0.78] contrast-[1.05]"
+                />
+                <div className="absolute inset-0 bg-black/30 backdrop-blur-[0.5px]" />
+              </div>
+
               {/* Sapphire Glass Sheen */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.03] via-white/[0.07] to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.03] via-white/[0.07] to-transparent pointer-events-none z-10" />
 
               {/* Cover Screen Status Bar */}
               <div className="relative z-10 flex items-center justify-between text-xs font-medium text-white/90">
@@ -254,11 +264,11 @@ export default function Preloader({ onComplete }) {
 
               {/* Cover Screen Lock & Date */}
               <div className="relative z-10 flex flex-col items-center mt-2">
-                <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center mb-2">
-                  <Lock className="w-3 h-3 text-white/80" />
+                <div className="w-6 h-6 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center mb-2 shadow-sm">
+                  <Lock className="w-3 h-3 text-white/90" />
                 </div>
-                <span className="text-[11px] font-mono text-white/60">{currentDate}</span>
-                <span className="text-3xl sm:text-4xl font-light text-white tracking-tight mt-0.5">{currentTime}</span>
+                <span className="text-[11px] font-mono text-white/70 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">{currentDate}</span>
+                <span className="text-3xl sm:text-4xl font-light text-white tracking-tight mt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">{currentTime}</span>
               </div>
 
               {/* Multilingual Cycling Greetings: Zero-Flicker Crossfade with Fixed Height */}
@@ -274,21 +284,31 @@ export default function Preloader({ onComplete }) {
                   >
                     <span
                       style={{ fontFamily: "'Neue Montreal', -apple-system, sans-serif" }}
-                      className="text-4xl sm:text-5xl font-light tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-400 drop-shadow-[0_2px_14px_rgba(255,255,255,0.35)]"
+                      className="text-4xl sm:text-5xl font-light tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-300 drop-shadow-[0_2px_14px_rgba(255,255,255,0.45)]"
                     >
                       {COVER_GREETINGS[greetingIdx].text}
                     </span>
-                    <span className="text-[11px] font-mono text-white/50 tracking-widest uppercase mt-1.5">
+                    <span className="text-[11px] font-mono text-white/70 tracking-widest uppercase mt-1.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                       {COVER_GREETINGS[greetingIdx].sub}
                     </span>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              {/* Cover Screen Bottom Home Indicator */}
-              <div className="relative z-10 flex flex-col items-center gap-2">
-                <span className="text-[10px] font-mono text-white/40 tracking-wider">Unfolding experience</span>
-                <div className="w-24 h-1 rounded-full bg-white/40" />
+              {/* Cover Screen Bottom: iOS Lockscreen Flashlight, Home Indicator, and Camera */}
+              <div className="relative z-10 flex items-center justify-between px-1">
+                <div className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 shadow-lg">
+                  <Flashlight className="w-4 h-4" />
+                </div>
+
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className="text-[9px] font-mono text-white/60 tracking-wider">Unfolding experience</span>
+                  <div className="w-24 h-1 rounded-full bg-white/70 shadow-sm" />
+                </div>
+
+                <div className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/90 shadow-lg">
+                  <Camera className="w-4 h-4" />
+                </div>
               </div>
             </motion.div>
           )}
@@ -303,37 +323,35 @@ export default function Preloader({ onComplete }) {
               transition={{ duration: 0.4 }}
               className="relative w-full h-full rounded-[32px] sm:rounded-[38px] bg-[#060709] border-[4px] border-[#2E2F38] shadow-[0_28px_80px_rgba(0,0,0,0.95),inset_0_1px_1px_rgba(255,255,255,0.15)] overflow-hidden flex [transform-style:preserve-3d]"
             >
+              {/* Authentic Full-Width Apple Wallpaper across Unfolded Display */}
+              <div className="absolute inset-0 z-0 overflow-hidden">
+                <img
+                  src="/assets/apple-fold-wallpaper.jpg"
+                  alt="Apple Foldable Wallpaper"
+                  className="w-full h-full object-cover filter brightness-[0.82] contrast-[1.05]"
+                />
+                <div className="absolute inset-0 bg-black/25" />
+              </div>
+
               {/* Seamless Sapphire Glass Sheen across entire display */}
               <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-white/[0.04] to-transparent pointer-events-none z-10" />
 
-              {/* 3D Unfolding Mechanics: Left Leaf rotates with Dynamic Depth Blur */}
+              {/* 3D Unfolding Mechanics: Left Leaf rotates with Dynamic Depth Blur over Wallpaper */}
               {stage === 'unfolding' && (
-                <>
-                  <motion.div
-                    initial={{ rotateY: 55, z: -25 }}
-                    animate={{ rotateY: 0, z: 0 }}
-                    transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ filter: `blur(${unfoldBlur}px)` }}
-                    className="absolute inset-y-0 left-0 w-1/2 origin-right bg-[#060709] z-20 pointer-events-none shadow-[-12px_15px_35px_rgba(0,0,0,0.8)]"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ rotateY: -20, z: -10 }}
-                    animate={{ rotateY: 0, z: 0 }}
-                    transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-y-0 right-0 w-1/2 origin-left bg-[#060709] z-20 pointer-events-none"
+                <motion.div
+                  initial={{ rotateY: 55, z: -25 }}
+                  animate={{ rotateY: 0, z: 0 }}
+                  transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ filter: `blur(${unfoldBlur}px)` }}
+                  className="absolute inset-y-0 left-0 w-1/2 origin-right overflow-hidden z-20 pointer-events-none"
+                >
+                  <img
+                    src="/assets/apple-fold-wallpaper.jpg"
+                    alt="Wallpaper Fold Left"
+                    className="absolute top-0 left-0 w-[200%] h-full object-cover object-left filter brightness-[0.82]"
                   />
-
-                  {/* Reflection along bend radius that vanishes to 0 when flat */}
-                  <motion.div
-                    initial={{ opacity: 0.45 }}
-                    animate={{ opacity: 0 }}
-                    transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-4 bg-gradient-to-r from-transparent via-white/20 to-transparent z-25 pointer-events-none"
-                  />
-                </>
+                  <div className="absolute inset-0 bg-black/15" />
+                </motion.div>
               )}
 
               {/* SEAMLESS DISPLAY: ZERO CREASE / ZERO SPLIT LINE */}
