@@ -1,194 +1,350 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { GraduationCap, Briefcase, ShieldCheck, CheckCircle } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { GraduationCap, Briefcase, ShieldCheck, MapPin, Sparkles } from 'lucide-react';
 
-const authenticMilestones = [
+const milestones = [
   {
-    phase: 'Phase 01',
-    period: '2018 - 2022',
-    tag: 'EDUCATION',
+    id: 'education',
+    period: "2018 - '22",
+    current: false,
     title: 'Bachelor of Technology',
-    subtitle: 'Computer Engineering · Marwadi University, Rajkot',
-    description:
-      'Built the foundation in software engineering, computer science, and database systems - focusing on quality, testing methodologies, and SDLC throughout the curriculum.',
-    highlights: [
-      'Foundational software engineering, data structures, and database management systems.',
-      'Mastered core SDLC, STLC, boundary value analysis, and equivalence partitioning.',
-      'Hands-on coursework in relational database integrity testing and automated test principles.',
+    company: 'Marwadi University',
+    location: 'Rajkot, GJ',
+    points: [
+      'Foundations in software engineering, **data structures**, and database management systems.',
+      'Mastered core **SDLC and STLC**, boundary value analysis, and equivalence partitioning.',
+      'Hands-on coursework in **relational database integrity** testing and automation principles.',
     ],
-    metrics: { label: 'Specialization', value: 'Computer Engineering' },
     icon: GraduationCap,
-    accent: 'text-amber-400 border-amber-500/30',
+    accent: 'amber',
   },
   {
-    phase: 'Phase 02',
-    period: 'SEP 2022',
-    tag: 'JOINED ASTOUND DIGITAL',
+    id: 'associate',
+    period: "Sep '22 - Jul '25",
+    current: false,
     title: 'Associate QA Engineer',
-    subtitle: 'Astound Digital · Ahmedabad',
-    description:
-      'Onboarded into the global QA practice. Got hands-on with Salesforce Commerce Cloud and core test management tools (JIRA, Zephyr, Confluence) on live enterprise programs.',
-    highlights: [
-      'Onboarded into Astound Digital’s premier digital commerce engineering practice.',
-      'Hands-on validation with Salesforce Commerce Cloud storefront functional and regression suites.',
-      'Logged, prioritized, and tracked high-priority defects across live enterprise client programs.',
+    company: 'Astound Digital',
+    location: 'Ahmedabad, GJ',
+    points: [
+      "Onboarded into Astound Digital's premier **digital commerce** engineering practice.",
+      'Functional and regression validation across **Salesforce Commerce Cloud** storefronts.',
+      'Logged and tracked **high-priority defects** across live enterprise client programs.',
     ],
-    metrics: { label: 'Platform', value: 'Salesforce Commerce' },
     icon: Briefcase,
-    accent: 'text-blue-400 border-blue-500/30',
+    accent: 'sky',
   },
   {
-    phase: 'Phase 03',
-    period: 'JUL 2025',
-    tag: 'PROMOTED TO CONSULTANT QA',
+    id: 'consultant',
+    period: "Jul '25 -",
+    current: true,
     title: 'Consultant QA Engineer',
-    subtitle: 'Astound Digital',
-    description:
-      'Promoted to Consultant QA in recognition of consistent delivery and leadership. Mentoring junior QAs, conducting hiring interviews, and partnering with leadership to evolve the QA process - driving a quality-first engineering culture across the team.',
-    highlights: [
-      'Promoted to Consultant QA in recognition of consistent enterprise delivery and technical leadership.',
-      'Mentors and leads QA engineers across Astound Digital while driving quality-first engineering culture.',
-      'Conducts technical hiring interviews and partners with practice leadership to evolve QA processes.',
+    company: 'Astound Digital',
+    location: 'Ahmedabad, GJ',
+    points: [
+      'Promoted in recognition of consistent **enterprise delivery** and technical leadership.',
+      'Mentors QA engineers while driving a **quality-first** engineering culture across teams.',
+      'Runs technical hiring interviews and partners with leadership to **evolve QA process**.',
     ],
-    metrics: { label: 'Launch Success', value: '100% Zero Defects' },
     icon: ShieldCheck,
-    accent: 'text-[#455CE9] border-[#455CE9]/40',
+    accent: 'indigo',
   },
 ];
 
-export default function CareerJourney() {
-  const containerRef = useRef(null);
+const ACCENTS = {
+  amber: { dot: 'bg-amber-400', ring: 'shadow-amber-400/40', tile: 'text-amber-300 bg-amber-400/10 border-amber-400/25' },
+  sky: { dot: 'bg-sky-400', ring: 'shadow-sky-400/40', tile: 'text-sky-300 bg-sky-400/10 border-sky-400/25' },
+  indigo: { dot: 'bg-[#6C82FF]', ring: 'shadow-[#455CE9]/50', tile: 'text-[#9DACFF] bg-[#455CE9]/15 border-[#455CE9]/35' },
+};
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
+/** Renders **bolded** spans without pulling in a markdown dependency. */
+function Emphasised({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((chunk, i) =>
+    chunk.startsWith('**') && chunk.endsWith('**') ? (
+      <strong key={i} className="font-medium text-white">
+        {chunk.slice(2, -2)}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{chunk}</React.Fragment>
+    )
+  );
+}
+
+function DatePill({ milestone }) {
+  const accent = ACCENTS[milestone.accent];
+  return (
+    <div
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] sm:text-xs font-mono ${
+        milestone.current
+          ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300'
+          : 'border-white/15 bg-white/[0.06] text-[#B6BABC]'
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${milestone.current ? 'bg-emerald-400' : accent.dot}`} />
+      {milestone.period}
+      {milestone.current && <span className="text-emerald-400">Present</span>}
+    </div>
+  );
+}
+
+function Card({ milestone, focus }) {
+  const Icon = milestone.icon;
+  const accent = ACCENTS[milestone.accent];
+
+  return (
+    <motion.article
+      style={focus ? { opacity: focus.opacity, scale: focus.scale } : undefined}
+      className="w-[min(84vw,var(--stop-w))] shrink-0 rounded-3xl border border-white/10 bg-[#1A1B1F] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)] sm:p-7"
+    >
+      <header className="flex items-start gap-3.5">
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${accent.tile}`}>
+          <Icon className="h-5 w-5" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h4 className="text-lg font-normal leading-snug tracking-tight text-white">{milestone.title}</h4>
+          <p className="mt-0.5 truncate text-sm text-[#999D9E]">{milestone.company}</p>
+        </div>
+        <span className="mt-1 inline-flex shrink-0 items-center gap-1 text-[11px] font-mono text-[#999D9E]">
+          <MapPin className="h-3 w-3" />
+          {milestone.location}
+        </span>
+      </header>
+
+      <ul className="mt-5 space-y-3 border-t border-white/[0.07] pt-5">
+        {milestone.points.map((point) => (
+          <li key={point} className="flex gap-2.5 text-[13px] font-light leading-relaxed text-white/60">
+            <span className={`mt-[7px] h-1 w-1 shrink-0 rounded-full ${accent.dot}`} />
+            <span>
+              <Emphasised text={point} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </motion.article>
+  );
+}
+
+/** One rail position: pill, tether and card, flipped above or below the line. */
+function TimelineStop({ milestone, index, x, viewportWidth }) {
+  const ref = useRef(null);
+  const below = index % 2 === 0;
+  const accent = ACCENTS[milestone.accent];
+
+  // The compact strip has no scrub to read from, so the cards stay at rest.
+  const still = useMotionValue(0);
+  const source = x ?? still;
+
+  // Distance from the centre of the screen drives the focus falloff, so the
+  // card being read is the only one at full strength.
+  const focusValue = useTransform(source, (xv) => {
+    const el = ref.current;
+    if (!el || !viewportWidth) return 1;
+    const centre = el.offsetLeft + el.offsetWidth / 2 + xv;
+    const distance = Math.abs(centre - viewportWidth / 2);
+    return Math.max(0, Math.min(1, 1 - distance / (viewportWidth * 0.46)));
   });
 
-  const lineHeight = useTransform(scrollYProgress, [0.1, 0.9], ['0%', '100%']);
+  const focus = {
+    opacity: useTransform(focusValue, [0, 1], [0.18, 1]),
+    scale: useTransform(focusValue, [0, 1], [0.93, 1]),
+  };
+
+  const tether = (
+    <div className="flex flex-col items-center" aria-hidden="true">
+      <div className={`h-9 w-px ${below ? 'bg-gradient-to-b' : 'bg-gradient-to-t'} from-white/25 to-transparent`} />
+      <span className={`-mt-1 h-2 w-2 rounded-full ${accent.dot} shadow-[0_0_10px] ${accent.ring}`} />
+    </div>
+  );
+
+  return (
+    <div ref={ref} className={`flex shrink-0 flex-col items-center ${below ? 'pt-8' : 'pb-8'}`}>
+      {below ? (
+        <>
+          <DatePill milestone={milestone} />
+          {tether}
+          <Card milestone={milestone} focus={focus} />
+        </>
+      ) : (
+        <>
+          <Card milestone={milestone} focus={focus} />
+          <div className="flex flex-col items-center" aria-hidden="true">
+            <span className={`mb-[-4px] h-2 w-2 rounded-full ${accent.dot} shadow-[0_0_10px] ${accent.ring}`} />
+            <div className="h-9 w-px bg-gradient-to-b from-transparent to-white/25" />
+          </div>
+          <DatePill milestone={milestone} />
+        </>
+      )}
+    </div>
+  );
+}
+
+function SectionHeading() {
+  return (
+    <div className="pointer-events-none relative z-20 px-5 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#6C82FF]">
+          <Sparkles className="h-3.5 w-3.5" />
+          Experience
+        </span>
+        <h3 className="mt-3 text-3xl font-normal tracking-tight text-white sm:text-5xl">
+          the journey so far
+        </h3>
+        <p className="mx-auto mt-3 max-w-md text-sm font-light leading-relaxed text-[#999D9E]">
+          From a Computer Engineering degree to Consultant QA leading enterprise quality architecture at Astound Digital.
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+export default function CareerJourney() {
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const [metrics, setMetrics] = useState({ distance: 0, viewportWidth: 0, viewportHeight: 0 });
+
+  // Under 1024px, or with reduced motion, the rail becomes a swipeable strip:
+  // hijacking vertical scroll to move content sideways is hostile on touch.
+  const [compact, setCompact] = useState(true);
+
+  useEffect(() => {
+    const narrow = window.matchMedia('(max-width: 1023px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setCompact(narrow.matches || reduced.matches);
+    sync();
+    narrow.addEventListener('change', sync);
+    reduced.addEventListener('change', sync);
+    return () => {
+      narrow.removeEventListener('change', sync);
+      reduced.removeEventListener('change', sync);
+    };
+  }, []);
+
+  const measure = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    setMetrics({
+      distance: Math.max(0, track.scrollWidth - window.innerWidth),
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (compact) return undefined;
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (trackRef.current) observer.observe(trackRef.current);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [compact, measure]);
+
+  // Progress is read from the section's own rect each frame. useScroll caches
+  // the target's height on mount, and this section only learns its height once
+  // the track has been measured, so the cached value is always wrong.
+  const x = useMotionValue(0);
+
+  useEffect(() => {
+    if (compact) return undefined;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const span = rect.height - window.innerHeight;
+      const progress = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+      x.set(-progress * metrics.distance);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [compact, metrics.distance, x]);
+
+  if (compact) {
+    return (
+      <section id="journey" className="relative overflow-hidden bg-[#121316] py-16 text-white">
+        <Backdrop />
+        <SectionHeading />
+        <div
+          style={{ '--stop-w': '340px' }}
+          className="relative z-10 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {milestones.map((milestone, index) => (
+            <div key={milestone.id} className="snap-center">
+              <TimelineStop milestone={milestone} index={index} x={null} viewportWidth={0} />
+            </div>
+          ))}
+        </div>
+        <p className="relative z-10 text-center text-[11px] font-mono text-[#6F7477]">swipe to move through the roles</p>
+      </section>
+    );
+  }
+
+  // The section stays pinned for exactly as long as the track needs to travel.
+  const height = metrics.viewportHeight + metrics.distance;
 
   return (
     <section
       id="journey"
-      ref={containerRef}
-      className="relative bg-[#121316] text-white py-14 sm:py-32 px-4 sm:px-12 md:px-20 overflow-hidden"
+      ref={sectionRef}
+      className="relative bg-[#121316] text-white"
+      style={{ height: height ? `${height}px` : '100vh' }}
     >
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-[#455CE9]/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-emerald-500/5 blur-[140px] pointer-events-none" />
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+        <Backdrop />
+        <SectionHeading />
 
-      {/* Architectural Dot Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none opacity-40" />
+        <div className="relative mt-10">
+          {/* The rail sits behind the cards and spans the full viewport. */}
+          <div className="pointer-events-none absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header with Reveal Animation */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-5% 0px' }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row md:items-end justify-between pb-8 sm:pb-12 border-b border-white/10 gap-4 sm:gap-6"
-        >
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#455CE9] uppercase tracking-widest mb-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Career Trajectory // Education to Consultant QA</span>
-            </div>
-            <h3 className="text-2xl sm:text-5xl font-normal tracking-tight text-white">
-              The Path to Quality Leadership
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-[#999D9E] max-w-md font-normal leading-relaxed">
-            From Computer Engineering education and Associate QA to Consultant QA leading enterprise architecture at Astound Digital.
-          </p>
-        </motion.div>
-
-        {/* Timeline Container */}
-        <div className="relative mt-10 sm:mt-24">
-          {/* Continuous Vertical Progress Rail (Visible on both mobile & desktop!) */}
-          <div className="absolute left-3 sm:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 block">
-            <motion.div
-              style={{ height: lineHeight }}
-              className="w-full bg-gradient-to-b from-amber-400 via-blue-500 to-[#455CE9] shadow-[0_0_14px_#455CE9]"
-            />
-          </div>
-
-          {/* Timeline Milestones */}
-          <div className="space-y-8 sm:space-y-20">
-            {authenticMilestones.map((m, idx) => {
-              const isEven = idx % 2 === 0;
-              const Icon = m.icon;
-
-              return (
-                <div
-                  key={m.phase}
-                  className={`relative flex flex-col sm:flex-row items-start ${
-                    isEven ? 'sm:flex-row-reverse' : ''
-                  } gap-4 sm:gap-16 pl-8 sm:pl-0`}
-                >
-                  {/* Milestone Node Dot (Connected to rail on mobile & desktop) */}
-                  <div className="absolute left-3 sm:left-1/2 top-4 sm:top-8 -translate-x-1/2 w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-[#1C1D20] border-2 border-[#455CE9] flex items-center justify-center z-20 shadow-lg shadow-[#455CE9]/30">
-                    <Icon className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
-                  </div>
-
-                  {/* Content Card (Takes Half Width on desktop, full width on mobile) */}
-                  <div className="w-full sm:w-1/2">
-                    <motion.div
-                      initial={{ opacity: 0, y: 25 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-5% 0px' }}
-                      transition={{ duration: 0.55, delay: 0.08 }}
-                      className="group rounded-2xl sm:rounded-3xl bg-[#1C1D20] border border-white/10 hover:border-[#455CE9]/50 p-5 sm:p-8 transition-all duration-300 shadow-2xl hover:shadow-[0_20px_60px_rgba(69,92,233,0.15)] hover:-translate-y-1"
-                    >
-                      {/* Top Year & Tag Pill */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono text-[#999D9E]">
-                          {m.period} · {m.tag}
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-mono text-emerald-400 font-medium">
-                            {m.metrics.value}
-                          </span>
-                          <span className="text-[10px] sm:text-[11px] font-mono text-[#999D9E]">
-                            ({m.metrics.label})
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Role & Title */}
-                      <h4 className="text-lg sm:text-2xl font-normal text-white group-hover:text-[#455CE9] transition-colors leading-snug">
-                        {m.title}
-                      </h4>
-                      <p className="text-xs font-mono text-[#999D9E] mt-1 mb-3 sm:mb-4">
-                        {m.subtitle}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light mb-4 sm:mb-6">
-                        {m.description}
-                      </p>
-
-                      {/* Highlight Deliverables */}
-                      <div className="space-y-1.5 sm:space-y-2 pt-3 sm:pt-4 border-t border-white/5">
-                        {m.highlights.map((h, hIdx) => (
-                          <div
-                            key={hIdx}
-                            className="flex items-start gap-2.5 text-xs text-white/80 font-light"
-                          >
-                            <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  </div>
-
-                  {/* Spacer for Alternate Side on Desktop */}
-                  <div className="hidden sm:block sm:w-1/2" />
-                </div>
-              );
-            })}
-          </div>
+          {/* Half a viewport of lead-in and lead-out either side, so the first
+              and last cards each come to rest dead centre. This padding is also
+              what creates the scroll distance when there are only a few roles. */}
+          <motion.div
+            ref={trackRef}
+            style={{ x, '--stop-w': '440px' }}
+            className="relative flex w-max items-center gap-16 px-[calc(50vw-220px)]"
+          >
+            {milestones.map((milestone, index) => (
+              <TimelineStop
+                key={milestone.id}
+                milestone={milestone}
+                index={index}
+                x={x}
+                viewportWidth={metrics.viewportWidth}
+              />
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Backdrop() {
+  return (
+    <>
+      <div className="pointer-events-none absolute left-10 top-1/4 h-[420px] w-[420px] rounded-full bg-[#455CE9]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-1/4 right-10 h-[380px] w-[380px] rounded-full bg-emerald-500/[0.06] blur-[140px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] opacity-40" />
+    </>
   );
 }

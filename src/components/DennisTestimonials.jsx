@@ -1,154 +1,153 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { testimonials } from '../data/testimonialsData';
-import { MessageSquareQuote, Linkedin, ExternalLink } from 'lucide-react';
+import { Linkedin, ExternalLink, Sparkles } from 'lucide-react';
+
+/**
+ * Metal paperclip. Drawn rather than imported so it inherits the card's tilt
+ * and stays crisp at any size.
+ */
+function Paperclip({ className = '' }) {
+  return (
+    <svg viewBox="0 0 40 84" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="clipSteel" x1="0%" y1="0%" x2="100%" y2="10%">
+          <stop offset="0%" stopColor="#6E737A" />
+          <stop offset="28%" stopColor="#E6EAEF" />
+          <stop offset="52%" stopColor="#9BA2AA" />
+          <stop offset="76%" stopColor="#F2F5F8" />
+          <stop offset="100%" stopColor="#70757C" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M13 74 V22 a10 10 0 0 1 20 0 v44 a16 16 0 0 1 -32 0 V26"
+        fill="none"
+        stroke="url(#clipSteel)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Polaroid-style pin under the paperclip — LinkedIn photo when available. */
+function InitialsTag({ item }) {
+  return (
+    <div className="w-[132px] shrink-0 -rotate-[1.5deg] rounded-[2px] bg-[#EDE7DB] p-2.5 pb-3 shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+      <div className="relative h-[112px] overflow-hidden bg-[#D8D2C6]">
+        {item.photo ? (
+          <img
+            src={item.photo}
+            alt={item.name}
+            className="h-full w-full object-cover object-top"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className={`flex h-full items-center justify-center bg-gradient-to-br ${item.accentColor} text-3xl font-normal tracking-wide text-white/95`}
+          >
+            {item.initials}
+          </div>
+        )}
+      </div>
+      <p className="note-hand mt-2 text-center text-lg leading-none text-[#2A2723]">{item.name}</p>
+      <p className="note-hand mt-1 text-center text-[13px] leading-tight text-[#6B655B]">
+        {item.role} @ {item.company}
+      </p>
+    </div>
+  );
+}
+
+function RecommendationNote({ item, index }) {
+  const tilt = index % 2 === 0 ? -1.1 : 1.3;
+
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 40, rotate: tilt * 3 }}
+      whileInView={{ opacity: 1, y: 0, rotate: tilt }}
+      viewport={{ once: true, margin: '-12% 0px' }}
+      transition={{ duration: 0.65, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+      className="relative flex-1"
+    >
+      <Paperclip className="absolute -top-7 left-9 z-20 h-[74px] w-[34px] drop-shadow-[0_5px_8px_rgba(0,0,0,0.55)]" />
+
+      <div className="note-paper relative flex gap-6 rounded-[3px] border border-white/[0.06] p-7 pt-9 shadow-[0_28px_70px_rgba(0,0,0,0.6)] sm:p-9 sm:pt-11">
+        <InitialsTag item={item} />
+
+        <div className="min-w-0 flex-1">
+          <blockquote className="note-hand text-[21px] leading-[1.55] text-[#E9E2D4] sm:text-[23px]">
+            {item.quote}
+          </blockquote>
+
+          <figcaption className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/[0.07] pt-4">
+            <span className="text-[11px] font-mono text-[#8C867A]">{item.relation}</span>
+            <a
+              href={item.linkedin || 'https://www.linkedin.com/in/umang-saija-141358245/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-mono text-[#B6BABC] transition-colors hover:bg-white/[0.09]"
+            >
+              <Linkedin className="h-3 w-3 text-[#0a66c2]" />
+              Verified
+              <ExternalLink className="h-2.5 w-2.5" />
+            </a>
+          </figcaption>
+        </div>
+      </div>
+    </motion.figure>
+  );
+}
 
 export default function DennisTestimonials() {
   return (
-    <section id="recommendations" className="relative bg-[#121316] text-white py-20 sm:py-36 px-4 sm:px-12 md:px-20 border-t border-white/10 overflow-hidden">
-      {/* ─── Ethereal Live Motion Video Background (From Previous Theme) ─── */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover filter grayscale-[12%] brightness-[0.65] contrast-[1.15]"
-        >
-          <source
-            src="https://cdn.prod.website-files.com/696560bebdce86e38f979619/698212566957c270c227da2b_AdobeStock_1703567105_webm.webm"
-            type="video/webm"
-          />
-        </video>
+    <section
+      id="recommendations"
+      className="relative overflow-hidden border-t border-white/10 bg-[#121316] px-4 py-20 text-white sm:px-12 sm:py-32 md:px-20"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] opacity-40" />
+      <div className="pointer-events-none absolute -top-20 left-1/3 h-[460px] w-[460px] rounded-full bg-[#455CE9]/10 blur-[150px]" />
 
-        {/* Ambient Vignette & Smooth Gradient Blending */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#121316] via-[#121316]/60 to-[#121316]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_0%,#121316_100%)]" />
-        {/* Subtle dot texture */}
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:28px_28px] opacity-40" />
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* ─── Personal Manifesto Quote Card (From Previous Theme) ─── */}
+      <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-8% 0px' }}
-          transition={{ duration: 0.7 }}
-          className="relative rounded-3xl p-8 sm:p-12 mb-16 sm:mb-24 bg-white/[0.04] backdrop-blur-2xl border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.6)] overflow-hidden"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center"
         >
-          {/* Subtle decorative quotation glyph */}
-          <span className="absolute -top-3 left-4 text-7xl sm:text-9xl font-serif text-white/[0.08] select-none pointer-events-none leading-none">
-            “
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#6C82FF]">
+            <Sparkles className="h-3.5 w-3.5" />
+            Recommendations
           </span>
-          <blockquote className="relative z-10 text-xl sm:text-2xl md:text-3xl font-light text-white leading-snug sm:leading-relaxed italic max-w-4xl">
-            "Quality isn't about catching bugs: it's about building systems where they can't survive. Every release is a promise to the customer, and my job is to make sure that promise holds."
-          </blockquote>
-          <div className="mt-6 sm:mt-8 flex items-center gap-3 relative z-10">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <cite className="not-italic text-xs sm:text-sm font-mono text-[#A1A1AA] tracking-wider">
-              <span className="text-white font-medium">Umangkumar Saija</span> · QA Engineer &amp; Architecture, Astound Digital
-            </cite>
-          </div>
+          <h3 className="mt-3 text-3xl font-normal tracking-tight text-white sm:text-5xl">
+            what people say about me
+          </h3>
+          <p className="mx-auto mt-3 max-w-lg text-sm font-light leading-relaxed text-[#999D9E]">
+            A few words from the managers and technical leads I have shipped enterprise releases alongside.
+          </p>
         </motion.div>
 
-        {/* ─── LinkedIn Recommendations Header ─── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-5% 0px' }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-xs font-mono uppercase tracking-widest text-[#A1A1AA] block mb-2">
-              Peer Endorsements // Astound Digital
-            </span>
-            <h3 className="text-3xl sm:text-5xl font-normal tracking-tight text-white">
-              What Leaders Say About Working Together
-            </h3>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-5% 0px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-4 md:mt-0 text-sm sm:text-base text-[#A1A1AA] max-w-md font-light leading-relaxed"
-          >
-            Verbatim recommendations from project managers and technical leads who have directly collaborated with Umang on enterprise releases.
-          </motion.p>
-        </div>
-
-        {/* ─── Frosted Glass Recommendation Cards Grid ─── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              className="bg-[#1C1D20]/80 backdrop-blur-2xl rounded-3xl p-8 sm:p-10 border border-white/10 hover:border-white/25 shadow-2xl hover:shadow-[0_25px_60px_rgba(69,92,233,0.15)] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white">
-                    <MessageSquareQuote className="w-5 h-5" />
-                  </div>
-                  <a
-                    href="https://www.linkedin.com/in/umang-saija-141358245/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4D4D8] px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-                  >
-                    <Linkedin className="w-3.5 h-3.5 text-[#0a66c2]" />
-                    <span>Verified Recommendation</span>
-                    <ExternalLink className="w-3 h-3 text-[#A1A1AA] ml-0.5" />
-                  </a>
-                </div>
-
-                <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed italic">
-                  "{item.quote}"
-                </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-4">
-                <div
-                  className={`w-12 h-12 rounded-full bg-gradient-to-tr ${item.accentColor} text-white flex items-center justify-center font-medium text-sm shadow-md`}
-                >
-                  {item.initials}
-                </div>
-                <div>
-                  <h4 className="text-base font-medium text-white">
-                    {item.name}
-                  </h4>
-                  <p className="text-xs text-blue-400 font-medium">
-                    {item.role} · {item.company}
-                  </p>
-                  <p className="text-[11px] font-mono text-[#A1A1AA] mt-0.5">
-                    {item.relation}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+        <div className="mt-14 flex flex-col gap-12 sm:mt-20 lg:flex-row lg:gap-8">
+          {testimonials.map((item, index) => (
+            <RecommendationNote key={item.id} item={item} index={index} />
           ))}
         </div>
 
-        {/* ─── Bottom CTA on Glass ─── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-12 sm:mt-16 flex justify-center"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-16 flex justify-center"
         >
           <a
             href="https://www.linkedin.com/in/umang-saija-141358245/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-white/30 text-white text-sm font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] px-7 py-3.5 text-sm font-medium text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.14]"
           >
-            <Linkedin className="w-4 h-4 text-[#0a66c2]" />
+            <Linkedin className="h-4 w-4 text-[#0a66c2]" />
             <span>Read all recommendations on LinkedIn</span>
             <span className="text-white/60">→</span>
           </a>
@@ -157,4 +156,3 @@ export default function DennisTestimonials() {
     </section>
   );
 }
-

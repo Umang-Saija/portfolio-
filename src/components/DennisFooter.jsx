@@ -78,35 +78,57 @@ export default function DennisFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-12 md:px-20 relative z-10 flex flex-col justify-between min-h-[75vh] sm:min-h-[85vh]">
         {/* Main Content Area */}
         <div className="pt-4 sm:pt-6">
-          {/* Top Portrait & Subtitle */}
-          <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
-            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-white/20 shrink-0">
-              <img
-                src="/umang_photo.jpg"
-                alt="Umang Saija"
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 mb-8 sm:mb-12">
             <div>
-              <span className="text-[11px] sm:text-xs font-mono text-[#999D9E] uppercase tracking-wider block">
-                Enterprise QA Leadership
-              </span>
-              <h3 className="text-base sm:text-xl font-normal text-white">
-                Let's make something great together.
-              </h3>
+              <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-white/20 shrink-0">
+                  <img
+                    src="/assets/portraits/umang-footer-studio.png"
+                    alt="Umang Saija"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <span className="text-[11px] sm:text-xs font-mono text-[#999D9E] uppercase tracking-wider block">
+                    Enterprise QA Leadership
+                  </span>
+                  <h3 className="text-base sm:text-xl font-normal text-white">
+                    Let's make something great together.
+                  </h3>
+                </div>
+              </div>
+
+              <h2 className="text-[12vw] sm:text-[9.5vw] font-normal tracking-tight text-white leading-[0.92] select-none">
+                Let’s work <br />
+                <span className="text-[#999D9E] hover:text-white transition-colors duration-500">
+                  together.
+                </span>
+              </h2>
             </div>
+
+            {/* Studio portrait — same green sweater as hero, contact-page frame */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative mx-auto w-full max-w-[320px] lg:mx-0 lg:justify-self-end"
+            >
+              <div className="overflow-hidden rounded-[28px] border border-white/15 bg-[#121316] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+                <img
+                  src="/assets/portraits/umang-footer-studio.png"
+                  alt="Umang Saija in studio"
+                  className="aspect-[3/4] w-full object-cover object-top"
+                />
+              </div>
+              <p className="mt-3 text-center text-[11px] font-mono text-[#999D9E] lg:text-right">
+                Based in Ahmedabad · Open for the next release
+              </p>
+            </motion.div>
           </div>
 
-          {/* Huge Headline: Let's work together */}
-          <h2 className="text-[12vw] sm:text-[9.5vw] font-normal tracking-tight text-white leading-[0.92] select-none">
-            Let’s work <br />
-            <span className="text-[#999D9E] hover:text-white transition-colors duration-500">
-              together.
-            </span>
-          </h2>
-
           {/* Giant Magnetic Circular Blue Button */}
-          <div className="my-10 sm:my-20 flex items-center justify-center">
+          <div className="my-10 sm:my-16 flex items-center justify-center">
             <motion.a
               ref={buttonRef}
               style={{ x: btnX, y: btnY }}

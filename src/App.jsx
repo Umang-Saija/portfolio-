@@ -87,7 +87,9 @@ function AppContent() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#121316] text-white selection:bg-[#455CE9] selection:text-white font-sans overflow-x-hidden">
+    /* overflow-x-clip, not hidden: hidden makes this a scroll container and
+       breaks position:sticky for the pinned career timeline. */
+    <div className="relative min-h-screen bg-[#121316] text-white selection:bg-[#455CE9] selection:text-white font-sans overflow-x-clip">
       {/* 0. Magnetic Cursor with Interactive States (Disabled on touch devices) */}
       <MagneticCursor />
 

@@ -1,13 +1,83 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import LiveWaveCanvas from './LiveWaveCanvas';
 import HeroAurora from './HeroAurora';
 import { ArrowDownRight } from 'lucide-react';
 
+function SignalOrigin() {
+  const [ist, setIst] = useState('');
+
+  useEffect(() => {
+    const tick = () => {
+      setIst(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      );
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="absolute left-3 sm:left-8 md:left-12 top-[12%] sm:top-[40%] -translate-y-1/2 z-30 pointer-events-none select-none">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        className="flex items-center gap-4 sm:gap-5"
+      >
+        {/* Radar lock — no card, just signal geometry */}
+        <div className="relative h-[72px] w-[72px] sm:h-[88px] sm:w-[88px] shrink-0">
+          <span className="absolute inset-0 rounded-full border border-white/25" />
+          <span className="absolute inset-[14%] rounded-full border border-white/20" />
+          <span className="absolute inset-[28%] rounded-full border border-emerald-400/35" />
+          <motion.span
+            className="absolute left-1/2 top-1/2 h-[1px] w-1/2 origin-left bg-gradient-to-r from-emerald-400/90 to-transparent"
+            style={{ marginTop: -0.5 }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'linear' }}
+          />
+          <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_14px_#34D399]" />
+          <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300/50 animate-ping" />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-white/70">
+              Live · IST
+            </span>
+          </div>
+
+          <p
+            className="text-[1.65rem] sm:text-[2.15rem] font-medium leading-none tracking-tight text-white"
+            style={{ fontFamily: "'Neue Montreal', -apple-system, sans-serif" }}
+          >
+            Ahmedabad
+          </p>
+
+          <p className="font-mono text-[11px] tabular-nums tracking-wide text-white/65">
+            23°02′N&nbsp;&nbsp;72°57′E
+          </p>
+
+          <p className="font-mono text-sm tabular-nums tracking-tight text-white/90">
+            {ist || '--:--:--'}
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function DennisHero() {
   const containerRef = useRef(null);
 
-  // Parallax on scroll
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
@@ -27,12 +97,10 @@ export default function DennisHero() {
       ref={containerRef}
       className="relative w-full h-[100vh] min-h-[640px] max-h-[1080px] bg-[#8F9496] overflow-hidden flex flex-col justify-between select-none"
     >
-      {/* 1. Procedural Colour Field (studio grey base, drifting blue/cyan/amber) */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <HeroAurora intensity={0.9} />
       </div>
 
-      {/* 1b. Live Fluid Wave Canvas layered over the colour field */}
       <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
         <LiveWaveCanvas
           opacity={0.32}
@@ -43,7 +111,6 @@ export default function DennisHero() {
         />
       </div>
 
-      {/* 2. Giant Horizontal Sliding Typography */}
       <div className="absolute bottom-[16vh] sm:bottom-[18vh] md:bottom-[21vh] left-0 w-full overflow-hidden pointer-events-none z-10 select-none pb-2">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
@@ -58,7 +125,6 @@ export default function DennisHero() {
           style={{ fontFamily: "'Neue Montreal', -apple-system, sans-serif" }}
           className="flex whitespace-nowrap w-max text-[14vw] sm:text-[13vw] md:text-[11.5vw] font-normal tracking-tight text-white leading-none will-change-transform"
         >
-          {/* Loop Segment 1 */}
           <div className="flex shrink-0 items-center">
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
               Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
@@ -70,8 +136,6 @@ export default function DennisHero() {
               Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
             </span>
           </div>
-
-          {/* Loop Segment 2 (Exact Duplicate for Seamless Infinite Marquee) */}
           <div className="flex shrink-0 items-center">
             <span className="pr-8 sm:pr-14 md:pr-18 flex items-center">
               Umang Saija <span className="px-6 sm:px-10 font-light opacity-80">·</span>
@@ -86,54 +150,24 @@ export default function DennisHero() {
         </motion.div>
       </div>
 
-      {/* 3. Center Portrait: Umang in Studio Attire */}
       <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-20">
         <motion.img
           src="/umang_dennis_cutout.png"
           alt="Umang Saija"
           style={{
             y: portraitY,
-            maskImage: 'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, black 80%, rgba(0,0,0,0.85) 92%, transparent 100%)',
           }}
           className="h-[80vh] sm:h-[84vh] md:h-[86vh] max-h-[920px] w-auto object-cover object-bottom select-none"
         />
       </div>
 
-      {/* 4. Left Stationary Dennis Snellenberg Location Pod (Fixed Dimensions, Zero Shift, No Clock) */}
-      <div className="absolute left-4 sm:left-8 md:left-14 top-[16%] sm:top-[44%] -translate-y-1/2 z-30 flex items-center pointer-events-auto">
-        <div className="h-12 sm:h-14 px-4 sm:px-5 bg-[#14161B]/95 backdrop-blur-2xl text-white rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex items-center gap-3.5 border border-white/15 hover:border-white/30 transition-colors duration-300">
-          {/* Miniature 3D Gyroscope Radar Orb */}
-          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-700 flex items-center justify-center overflow-hidden shrink-0 border border-white/20 shadow-inner">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.35)_0%,_transparent_70%)]" />
-            <div className="absolute inset-1 rounded-full border border-sky-400/40 animate-[spin_10s_linear_infinite]" />
-            <div
-              className="absolute inset-1.5 rounded-full border border-emerald-400/50 animate-[spin_14s_linear_infinite_reverse]"
-              style={{ transform: 'rotateX(55deg)' }}
-            />
-            {/* Center Core Beacon */}
-            <div className="relative z-10 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-          </div>
+      <SignalOrigin />
 
-          {/* Location & Practice Info (Rock Solid Fixed Geometry) */}
-          <div className="flex flex-col text-left select-none pr-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-medium tracking-tight text-white">
-                Located in India
-              </span>
-              {/* Subtle Indian Tricolor Pip */}
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            </div>
-            <span className="text-[10px] sm:text-[11px] font-mono text-white/60 tracking-tight">
-              Lead Practice / Global Delivery
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 5. Right Stationary Role Block (Dennis Snellenberg Typography & Scroll Action on Arrow Button Only) */}
       <div className="absolute right-4 sm:right-10 md:right-16 top-[16%] sm:top-[38%] -translate-y-1/2 z-30 text-white text-right sm:text-left flex flex-col items-end sm:items-start select-none pointer-events-auto">
-        {/* Dennis Signature Arrow Button (Clicks to Scroll to #work without moving on hover) */}
         <button
           onClick={scrollToWork}
           data-cursor
@@ -144,17 +178,11 @@ export default function DennisHero() {
           <ArrowDownRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
         </button>
 
-        {/* Role title in exact Dennis typography scale */}
         <h4 className="text-base sm:text-3xl md:text-4xl font-normal leading-tight tracking-tight">
-          <span className="block font-light text-white/90">
-            Consultant QA
-          </span>
-          <span className="block text-white font-medium">
-            Quality Architect
-          </span>
+          <span className="block font-light text-white/90">Consultant QA</span>
+          <span className="block text-white font-medium">Quality Architect</span>
         </h4>
 
-        {/* Subtitle */}
         <p className="text-[10px] sm:text-xs font-mono text-white/70 mt-1 sm:mt-2">
           Enterprise Commerce &amp; AI Systems
         </p>

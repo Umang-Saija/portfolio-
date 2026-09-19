@@ -7,5 +7,14 @@ node_modules/
 Umang_Intro.mp4
 scratch/
 
+# Local noise — never push
+*.log
 dev.out.log
 dev.err.log
+.DS_Store
+Thumbs.db
+*.bak
+*.bak-*
+playwright-report/
+test-results/
+.cursor/
