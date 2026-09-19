@@ -89,3 +89,29 @@ p, a, span, li {
 ::-webkit-scrollbar-thumb:hover {
   background: #455CE9;
 }
+
+/* Shown only when the hero cannot get a WebGL context. */
+.hero-aurora-fallback {
+  background:
+    radial-gradient(ellipse 70% 60% at 25% 30%, rgba(69, 92, 233, 0.55), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 78% 65%, rgba(79, 214, 224, 0.32), transparent 62%),
+    radial-gradient(ellipse 80% 70% at 55% 90%, rgba(224, 166, 60, 0.22), transparent 70%),
+    #8F9496;
+  background-size: 180% 180%, 170% 170%, 200% 200%, auto;
+  animation: hero-aurora-drift 32s ease-in-out infinite alternate;
+}
+
+@keyframes hero-aurora-drift {
+  0% {
+    background-position: 0% 30%, 100% 70%, 50% 100%, 0 0;
+  }
+  100% {
+    background-position: 35% 60%, 65% 35%, 20% 60%, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora-fallback {
+    animation: none;
+  }
+}

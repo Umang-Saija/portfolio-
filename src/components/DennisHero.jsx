@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import LiveWaveCanvas from './LiveWaveCanvas';
+import HeroAurora from './HeroAurora';
 import { ArrowDownRight } from 'lucide-react';
 
 export default function DennisHero() {
@@ -26,13 +27,15 @@ export default function DennisHero() {
       ref={containerRef}
       className="relative w-full h-[100vh] min-h-[640px] max-h-[1080px] bg-[#8F9496] overflow-hidden flex flex-col justify-between select-none"
     >
-      {/* 1. Base Studio Grey Canvas (Matches dennissnellenberg.com) */}
-      <div className="absolute inset-0 bg-[#8F9496] pointer-events-none" />
+      {/* 1. Procedural Colour Field (studio grey base, drifting blue/cyan/amber) */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <HeroAurora intensity={0.9} />
+      </div>
 
-      {/* 1b. Live Fluid Wave Canvas */}
+      {/* 1b. Live Fluid Wave Canvas layered over the colour field */}
       <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
         <LiveWaveCanvas
-          opacity={0.55}
+          opacity={0.32}
           colorScheme="dennis"
           waveCount={4}
           speed={0.007}

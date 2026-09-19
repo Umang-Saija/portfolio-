@@ -5,6 +5,7 @@ import DennisNavbar from './components/DennisNavbar';
 import DennisFloatingMenu from './components/DennisFloatingMenu';
 import MagneticCursor from './components/MagneticCursor';
 import { PageTransitionProvider, usePageTransition } from './components/CurvedPageTransition';
+import { shouldPlayIntro, markIntroPlayed } from './lib/introPolicy';
 import DennisHero from './components/DennisHero';
 import DennisIntro from './components/DennisIntro';
 import DennisWorkList from './components/DennisWorkList';
@@ -18,7 +19,9 @@ import CurvedArchTransition from './components/CurvedArchTransition';
 import DennisProjectDetail from './components/DennisProjectDetail';
 
 function AppContent() {
-  const [preloaderComplete, setPreloaderComplete] = useState(false);
+  // Resolved before first paint so a returning visitor never sees a flash of
+  // the intro overlay.
+  const [preloaderComplete, setPreloaderComplete] = useState(() => !shouldPlayIntro());
   const [activeProject, setActiveProject] = useState(null);
   const { navigateWithTransition, registerNavigateHandler } = usePageTransition();
 
@@ -30,6 +33,12 @@ function AppContent() {
       });
     }
   }, [registerNavigateHandler]);
+
+  // Recorded when the intro starts, not when it finishes, so refreshing or
+  // leaving part way through still counts as seen.
+  useEffect(() => {
+    if (!preloaderComplete) markIntroPlayed();
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = '';
