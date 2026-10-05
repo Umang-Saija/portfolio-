@@ -79,12 +79,12 @@ export default function Credentials() {
           <div>
             <p className="eyebrow"><b>05</b> Credentials</p>
             <h2 id="cr-h" className="h2 creds__h">
-              Ten credentials,<br /><em>one direction.</em>
+              Eleven credentials,<br /><em>one direction.</em>
             </h2>
           </div>
           <p className="creds__meta mono">
             <span ref={count}>01</span> / {String(certifications.length).padStart(2, '0')}
-            <br /><span className="creds__range">Jun 2023 → Mar 2026</span>
+            <br /><span className="creds__range">Jun 2023 → Jun 2026</span>
           </p>
         </div>
 

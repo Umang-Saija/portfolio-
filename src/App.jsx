@@ -42,6 +42,18 @@ export default function App() {
     if (!loaded) stopScroll();
   }, [loaded]);
 
+  // Scroll-linked animations measure the page once; fonts, images and wrapping move it afterwards.
+  // Re-measure (debounced) whenever the document's height changes.
+  useEffect(() => {
+    let t;
+    const refresh = () => { clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 160); };
+    document.fonts?.ready.then(refresh);
+    window.addEventListener('load', refresh);
+    const ro = new ResizeObserver(refresh);
+    ro.observe(document.getElementById('main'));
+    return () => { clearTimeout(t); window.removeEventListener('load', refresh); ro.disconnect(); };
+  }, []);
+
   const done = useCallback(() => {
     markSeen();
     setRevealed(true);

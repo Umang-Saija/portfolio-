@@ -60,7 +60,7 @@ export const manifesto = [
 export const stats = [
   { value: 6, suffix: '+', label: 'Enterprise client engagements', note: 'E-commerce, consumer goods, hospitality, B2B distribution' },
   { value: 0, suffix: '', label: 'P1 escapes', note: 'Across all of them', hero: true },
-  { value: 10, suffix: '', label: 'Salesforce & platform certifications', note: 'Jun 2023 → Mar 2026' },
+  { value: 11, suffix: '', label: 'Certifications', note: 'Salesforce, Shopify, Copado, ISTQB, Anthropic' },
   { value: 2, suffix: '×', label: 'Agentblazer Legend', note: '2025 and 2026' },
 ];
 
@@ -241,6 +241,7 @@ export const certifications = [
   { id: 'shopify', name: 'Shopify Solution Planning', full: 'Shopify Solution Planning', issuer: 'Shopify Partner Academy', date: 'Mar 2025', year: 2025, img: 'shopify-solution-planning' },
   { id: 'agentforce', name: 'Agentforce Specialist', full: 'Salesforce Agentforce Specialist', issuer: 'Salesforce', date: '2025', year: 2025, img: 'agentforce-specialist' },
   { id: 'b2b', name: 'B2B Commerce Admin', full: 'Salesforce B2B Commerce Admin', issuer: 'Salesforce', date: 'Mar 2026', year: 2026, img: 'b2b-commerce-admin' },
+  { id: 'claude', name: 'Claude Certified Architect', full: 'Claude Certified Architect, Foundations', issuer: 'Anthropic', date: 'Jun 2026', year: 2026, img: 'claude-architect' },
 ];
 
 export const legend = {
