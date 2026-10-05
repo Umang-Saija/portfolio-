@@ -81,6 +81,7 @@ export default function Contact() {
             </div>
           </div>
 
+          <div className="rpt__paper">
           <header className="rpt__head">
             <h3>Test report</h3>
             <p>{today()} · build v4</p>
@@ -103,6 +104,7 @@ export default function Contact() {
             ))}
           </ul>
           <div className="rpt__bar" aria-hidden="true" />
+          </div>
         </aside>
       </div>
       <div className="ct__wordwrap"><p className="ct__word" aria-hidden="true">Umang Saija</p></div>

@@ -88,6 +88,17 @@ function Case({ c, onOpen }) {
   );
 }
 
+
+const S = { viewBox: '0 0 32 32', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+/** One small line icon per case, drawn for the card fan. */
+const CASE_ICON = {
+  b2b: <svg {...S}><path d="M10 4h12l-.8 8.2a5.2 5.2 0 0 1-10.4 0z" /><path d="M16 17.4V27M11.5 27h9" /><path d="M10.6 9.5h10.8" /></svg>,
+  datacloud: <svg {...S}><path d="M9.5 21a5 5 0 0 1-.6-9.9A7 7 0 0 1 22.4 9.6 5.2 5.2 0 0 1 22.5 21" /><ellipse cx="16" cy="18" rx="4.6" ry="1.9" /><path d="M11.4 18v5c0 1 2 1.9 4.6 1.9s4.6-.9 4.6-1.9v-5" /></svg>,
+  shopify: <svg {...S}><path d="M6.5 10h19l-1.4 15.2a1.6 1.6 0 0 1-1.6 1.4h-13a1.6 1.6 0 0 1-1.6-1.4z" /><path d="M11.5 13.5V9.2a4.5 4.5 0 0 1 9 0v4.3" /></svg>,
+  'sfcc-pc': <svg {...S}><rect x="3.5" y="6" width="19" height="13" rx="2" /><path d="M9 24h8M13 19v5" /><rect x="22" y="12" width="6.5" height="12.5" rx="1.6" /></svg>,
+  travel: <svg {...S}><path d="M3.5 17.2 28 5.5 23.8 26l-7-5.6-4.3 4.7-.6-6.4z" /><path d="m12.4 19 11.4-9.3" /></svg>,
+};
+
 export default function Work() {
   const [file, setFile] = useState(null);
   const go = (d) => setFile((f) => ({ ...f, id: cases[(cases.findIndex((c) => c.id === f.id) + d + cases.length) % cases.length].id }));
@@ -102,6 +113,8 @@ export default function Work() {
             {cases.map((c, i) => (
               <li key={c.id} style={{ '--bg': c.bg, '--fg': c.fg, '--r': `${(i - 2) * 7}deg`, '--i': i }}>
                 <a href={`#case-${c.id}`} onClick={(e) => { e.preventDefault(); scrollToId(`case-${c.id}`); }}>
+                  <i className="fan__ico">{CASE_ICON[c.id]}</i>
+                  <em className="fan__num">0{i + 1}</em>
                   <b>{c.big}</b>
                   <span>{c.sub}</span>
                 </a>
