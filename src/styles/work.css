@@ -147,9 +147,14 @@
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor calc((1 - var(--on)) * 24%), transparent), inset 0 1px 0 rgb(255 255 255 / calc(var(--on) * 0.9)), inset 0 0 0 calc(var(--on) * 1px) rgb(255 255 255 / 0.5), 0 calc(var(--on) * 12px) 26px -16px rgb(11 12 18 / 0.35);
 }
 .mx__cell::after { content: ''; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.16), transparent); transform: skewX(-18deg) translateX(calc(var(--on) * 520%)); opacity: var(--on); pointer-events: none; }
-.mx__ok { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #0b0c12; color: #fff; opacity: var(--on); transform: scale(calc(0.3 + var(--on) * 0.7)); box-shadow: 0 0 0 calc(var(--on) * 5px) rgb(11 12 18 / 0.1); }
-.mx__ok svg { width: 15px; height: 15px; }
-.mx__cell b { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c12; opacity: var(--on); }
+.mx__cell { flex-direction: column; gap: 4px; }
+.mx__dev { width: clamp(44px, 4.6vw, 64px); height: auto; opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 8px)); overflow: visible; }
+.mx__frame { fill: none; stroke: #0b0c12; stroke-width: 2; stroke-linecap: round; }
+.mx__scr { fill: #0b0c12; transform-box: fill-box; transform-origin: bottom; transform: scaleY(var(--on)); }
+.mx__bar { fill: #ffd84a; opacity: calc(var(--on) * var(--on)); transform-box: fill-box; transform-origin: left; transform: scaleX(var(--on)); }
+.mx__dot { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #17b26a; opacity: var(--on); box-shadow: 0 0 0 calc(var(--on) * 4px) rgb(23 178 106 / 0.2); animation: mxping 2.4s ease-in-out infinite; }
+@keyframes mxping { 50% { box-shadow: 0 0 0 7px rgb(23 178 106 / 0); } }
+@media (prefers-reduced-motion: reduce) { .mx__dot { animation: none; } }
 .mx__cell em { position: absolute; left: 12px; bottom: 6px; font-style: normal; font-size: 0.6rem; font-weight: 700; color: #0b0c12; opacity: calc(var(--on) * 0.5); }
 
 /* Short laptop windows (e.g. 1280x600 after display scaling): tighten the pinned stage */
@@ -251,4 +256,4 @@
   .fan span { display: none; }
   .work__introin .h2 { font-size: clamp(2.6rem, 14vw, 4.4rem); }
 }
-@media (max-width: 640px) { .mx__cell b { display: none; } }
+@media (max-width: 640px) { .mx__dev { width: 40px; } }
