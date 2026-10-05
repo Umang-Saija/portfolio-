@@ -1,165 +1,220 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ShieldCheck, Sparkles, Terminal, ChevronDown } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { gsap, ScrollTrigger, useGSAP, reducedMotion, finePointer } from '../lib/gsap';
+import { profile, lede } from '../data/content';
+import { useMood } from '../lib/useMood';
+import { asset } from '../lib/asset';
+import Inspectable from './Inspectable';
+import HeroGL from './HeroGL';
+import Words from './Words';
 
-export default function Hero() {
-  const techPills = [
-    { label: 'Salesforce B2B Commerce', color: 'border-blue-500/40 text-blue-300 bg-blue-500/10' },
-    { label: 'Data Cloud & Snowflake BYOL', color: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10' },
-    { label: 'Agentforce AI Specialization', color: 'border-purple-500/40 text-purple-300 bg-purple-500/10' },
-    { label: 'Robot Framework Automation', color: 'border-amber-500/40 text-amber-300 bg-amber-500/10' },
-    { label: 'Shopify Plus Headless', color: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10' },
-    { label: 'ISTQB Certified Quality Lead', color: 'border-indigo-500/40 text-indigo-300 bg-indigo-500/10' },
-  ];
+const CHIPS = [
+  { k: 'commerce', label: 'Commerce', sub: 'SFCC · B2B · Shopify', color: '#ffb347', d: 30 },
+  { k: 'data', label: 'Data Cloud', sub: 'BYOL · DMOs · RFM', color: '#4cc9ff', d: -38 },
+  { k: 'agents', label: 'Agentforce', sub: 'Agentblazer Legend ×2', color: '#a58bff', d: 22 },
+];
+
+const Chars = ({ text }) => (
+  <span className="hf__word" aria-hidden="true">
+    {[...text].map((c, i) => (
+      <span className="chm" key={i}>
+        <span className="ch">{c}</span>
+      </span>
+    ))}
+  </span>
+);
+
+function HeroFace({ mode }) {
+  const inspect = mode === 'inspect';
+  const Name = inspect ? 'div' : 'h1';
+  return (
+    <div className={`hf hf--${mode}`}>
+      {!inspect && <div className="hf__glow" aria-hidden="true" />}
+
+      <div className="hf__bar">
+        <span className="label hf__tag">{inspect ? 'layer 02 · inspect' : 'layer 01 · surface'}</span>
+        <span className="label">{profile.location}</span>
+      </div>
+
+      <div className="hf__top">
+        <p className="hf__lede serif dt" data-dt="p.lede">
+          <Words parts={lede} mode={mode} penDelay={1.9} />
+        </p>
+        <dl className="hf__meta dt" data-dt="dl.meta">
+          <div><dt>Role</dt><dd>{profile.role}</dd></div>
+          <div><dt>At</dt><dd>{profile.company}</dd></div>
+          <div><dt>Works on</dt><dd>Commerce · Data Cloud · Agentforce</dd></div>
+          <div><dt>Since</dt><dd>Sep 2022</dd></div>
+        </dl>
+      </div>
+
+      <div className="hf__stage">
+        <Name className="hf__name dt" data-dt="h1.name">
+          {!inspect && <span className="sr-only">{profile.name}</span>}
+          <Chars text="UMANG" />
+          <Chars text="SAIJA" />
+        </Name>
+
+        <div className="hf__pwrap dt" data-dt="img.portrait">
+          {inspect ? (
+            <img className="hf__photo" src={asset('assets/v3/umang-scan.webp')} width="896" height="1200" alt="" decoding="async" draggable="false" />
+          ) : (
+            <>
+              <img className="hf__photo" src={asset('assets/v3/umang-cutout.webp')} width="896" height="1200" alt="Portrait of Umang Saija" decoding="async" fetchpriority="high" draggable="false" />
+              <img className="hf__scan" src={asset('assets/v3/umang-scan.webp')} width="896" height="1200" alt="" aria-hidden="true" decoding="async" draggable="false" />
+              <i className="hf__beam" aria-hidden="true" />
+            </>
+          )}
+          <ul className="hf__chips" aria-label={inspect ? undefined : 'Areas of focus'}>
+            {CHIPS.map((c) => (
+              <li key={c.k} className={`hf__chip hf__chip--${c.k}`} style={{ '--c': c.color, '--d': c.d }}>
+                <span className="hf__chipin glass">
+                  <i className="hf__chipdot" />
+                  <b>{c.label}</b>
+                  <small className="mono">{c.sub}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="hf__foot">
+        <p className="hf__proof mono">
+          <b>0</b> P1 escapes <i>/</i> <b>6+</b> enterprise engagements
+        </p>
+        <p className="hf__hint label">
+          {inspect ? 'hold to deep-scan' : 'move your cursor to inspect · press I to toggle'}
+        </p>
+        <span className="hf__cue label">
+          Scroll <span className="hf__cue-line" aria-hidden="true" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero({ ready }) {
+  const root = useRef(null);
+  const gl = useRef(null);
+  const played = useRef(false);
+  useMood(root, 'hero');
+
+  // Hide the entrance targets before first paint; reveal when the preloader hands over.
+  useGSAP(
+    () => {
+      if (reducedMotion()) return;
+      const s = '.hf--surface';
+      gsap.set(`${s} .ch`, { yPercent: 118, filter: 'blur(14px)' });
+      gsap.set(`${s} .hf__photo`, { clipPath: 'inset(0% 0% 100% 0%)' });
+      gsap.set(`${s} .hf__scan`, { autoAlpha: 0 });
+      gsap.set(`${s} .wd__in`, { yPercent: 115 });
+      gsap.set(`${s} .hf__chip`, { autoAlpha: 0, scale: 0.6 });
+      gsap.set(`${s} .hf__glow`, { autoAlpha: 0 });
+      gsap.set([`${s} .hf__bar`, `${s} .hf__meta`, `${s} .hf__foot`], { autoAlpha: 0, y: 14 });
+    },
+    { scope: root },
+  );
+
+  useGSAP(
+    () => {
+      if (!ready || played.current || reducedMotion()) return;
+      played.current = true;
+      const s = '.hf--surface';
+      const sweep = { p: 0 };
+      const photo = root.current.querySelector(`${s} .hf__photo`);
+      const scan = root.current.querySelector(`${s} .hf__scan`);
+      const beam = root.current.querySelector(`${s} .hf__beam`);
+      const paint = () => {
+        photo.style.clipPath = `inset(0% 0% ${(100 - sweep.p).toFixed(2)}% 0%)`;
+        scan.style.clipPath = `inset(${sweep.p.toFixed(2)}% 0% 0% 0%)`;
+        beam.style.top = `${sweep.p.toFixed(2)}%`;
+      };
+
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      tl.to(`${s} .hf__glow`, { autoAlpha: 1, duration: 2.2, ease: 'power2.out' }, 0)
+        .to(`${s} .ch`, { yPercent: 0, filter: 'blur(0px)', duration: 1.6, stagger: 0.06 }, 0.1)
+        // the scan: an x-ray portrait, swept into the photograph by a beam of light
+        .set(scan, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' }, 0.2)
+        .set(photo, { clipPath: 'inset(0% 0% 100% 0%)' }, 0.2)
+        .to(beam, { autoAlpha: 1, duration: 0.3, ease: 'none' }, 0.55)
+        .to(sweep, { p: 100, duration: 2.1, ease: 'power2.inOut', onUpdate: paint }, 0.7)
+        .to(beam, { autoAlpha: 0, duration: 0.4, ease: 'none' }, 2.7)
+        .to(scan, { autoAlpha: 0, duration: 0.5, ease: 'none' }, 2.75)
+        .to(`${s} .wd__in`, { yPercent: 0, duration: 1.3, stagger: 0.028 }, 0.9)
+        .to([`${s} .hf__bar`, `${s} .hf__meta`, `${s} .hf__foot`], { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 1.4)
+        .to(`${s} .hf__chip`, { autoAlpha: 1, scale: 1, duration: 1.1, stagger: 0.14, ease: 'back.out(1.6)' }, 2.2);
+    },
+    { scope: root, dependencies: [ready] },
+  );
+
+  // Scroll: one CSS variable drives both layers so they never drift apart.
+  useGSAP(
+    () => {
+      const st = ScrollTrigger.create({
+        trigger: root.current,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => root.current.style.setProperty('--hp', self.progress.toFixed(4)),
+      });
+      return () => st.kill();
+    },
+    { scope: root },
+  );
+
+  // Pointer parallax (depth): shared CSS variables, both layers read them.
+  useEffect(() => {
+    if (reducedMotion() || !finePointer()) return undefined;
+    const el = root.current;
+    const s = { x: 0, y: 0, tx: 0, ty: 0, vis: true };
+    const io = new IntersectionObserver(([e]) => { s.vis = e.isIntersecting; });
+    io.observe(el);
+    const onMove = (e) => { s.tx = (e.clientX / window.innerWidth) * 2 - 1; s.ty = (e.clientY / window.innerHeight) * 2 - 1; };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    const tick = () => {
+      if (!s.vis) return;
+      s.x += (s.tx - s.x) * 0.07;
+      s.y += (s.ty - s.y) * 0.07;
+      el.style.setProperty('--mx', s.x.toFixed(3));
+      el.style.setProperty('--my', s.y.toFixed(3));
+    };
+    gsap.ticker.add(tick);
+    return () => { gsap.ticker.remove(tick); window.removeEventListener('pointermove', onMove); io.disconnect(); };
+  }, []);
+
+  // DevTools-style measurements: real rendered sizes, mirrored into the inspect layer.
+  useEffect(() => {
+    const el = root.current;
+    const measure = () => {
+      el.querySelectorAll('.hf--surface [data-dt]').forEach((node) => {
+        const r = node.getBoundingClientRect();
+        const dim = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+        const key = node.dataset.dt;
+        el.querySelectorAll(`[data-dt="${key}"]`).forEach((n) => { n.dataset.dim = dim; });
+      });
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    document.fonts?.ready.then(measure);
+    measure();
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Ambient background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/15 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-indigo-600/10 blur-[120px] pointer-events-none rounded-full" />
-
-      {/* Top Banner & Status */}
-      <div className="relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-dark-900/80 border border-white/10 backdrop-blur-md mb-8 shadow-inner"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span className="text-xs font-mono text-zinc-300">
-            Available for Enterprise Advisory & QA Leadership
-          </span>
-        </motion.div>
-
-        {/* Main Kinetic Headline */}
-        <div className="max-w-5xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-display font-extrabold tracking-tight text-white leading-[1.05]"
-          >
-            Engineering flawless releases for{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300">
-              global commerce.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 text-lg sm:text-2xl text-zinc-400 max-w-3xl font-light leading-relaxed"
-          >
-            Hi, I’m <span className="text-white font-medium">Umangkumar Saija</span> · Lead QA Engineer at{' '}
-            <strong className="text-white font-semibold">Astound Digital</strong>. Specializing in Salesforce Commerce Cloud, 
-            Data Cloud, Agentforce AI validation, and resilient multi-market automated pipelines.
-          </motion.p>
-        </div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <a
-            href="#work"
-            className="group px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm tracking-wide shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 flex items-center gap-2 transition-all duration-300"
-            data-cursor="link"
-          >
-            <span>Explore Selected Work</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-
-          <a
-            href="#qa-engine"
-            className="px-6 py-3.5 rounded-full bg-dark-800/80 hover:bg-dark-700/80 text-zinc-200 hover:text-white font-semibold text-sm border border-white/10 hover:border-white/20 backdrop-blur-md flex items-center gap-2 transition-all duration-300"
-            data-cursor="link"
-          >
-            <Terminal className="w-4 h-4 text-cyan-400" />
-            <span>Try Interactive QA Simulator</span>
-          </a>
-
-          <a
-            href="#contact"
-            className="px-6 py-3.5 rounded-full text-zinc-400 hover:text-white font-medium text-sm transition-colors"
-            data-cursor="link"
-          >
-            Get in touch →
-          </a>
-        </motion.div>
-
-        {/* Draggable Interactive Skill Pills */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          className="mt-14"
-        >
-          <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-            <Sparkles className="w-3 h-3 text-blue-400" />
-            <span>Interactive Core Domains (Drag &amp; Explore)</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            {techPills.map((pill, idx) => (
-              <motion.div
-                key={idx}
-                drag
-                dragConstraints={{ left: -15, right: 15, top: -10, bottom: 10 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`cursor-grab active:cursor-grabbing px-4 py-2 rounded-full border text-xs font-mono font-medium backdrop-blur-md shadow-sm transition-shadow ${pill.color}`}
-              >
-                {pill.label}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Bottom Metric Strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="relative z-10 mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6"
-      >
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-white">5+ Years</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Enterprise QA Leadership</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-blue-400">11</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Industry Certifications</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-cyan-400">14</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Global Locales Launched</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-emerald-400">0</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Critical Go-Live Defects</div>
-        </div>
-      </motion.div>
-
-      {/* Scroll Down Indicator */}
-      <div className="flex justify-center mt-6">
-        <a
-          href="#work"
-          className="text-zinc-500 hover:text-zinc-300 transition-colors flex flex-col items-center gap-1"
-          aria-label="Scroll to work"
-        >
-          <span className="text-[10px] font-mono tracking-widest uppercase">Scroll</span>
-          <ChevronDown className="w-4 h-4 animate-bounce" />
-        </a>
-      </div>
+    <section id="top" ref={root} className="hero" aria-label="Introduction">
+      <Inspectable
+        className="hero__insp"
+        auto
+        autoRadius={170}
+        onFrame={(f) => gl.current && gl.current.draw(f)}
+        surface={<HeroFace mode="surface" />}
+        inspect={
+          <>
+            <HeroGL ref={gl} />
+            <HeroFace mode="inspect" />
+          </>
+        }
+      />
     </section>
   );
 }
