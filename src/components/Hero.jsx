@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, useGSAP, MQ } from '../lib/gsap';
+import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
 import { pointerParallax } from '../lib/fx';
 import { lede, profile } from '../data/content';
 import { asset } from '../lib/asset';
@@ -45,7 +45,51 @@ export default function Hero() {
         const bail = setTimeout(play, waiting ? 6500 : 1400);
 
         const drift = gsap.to(q('.hero__me'), { yPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
-        const un = [pointerParallax(root.current, q('.dial')[0], 14), ...q('.gcard').map((c) => pointerParallax(root.current, c, Number(c.dataset.amp) || 20))];
+        // Cursor light: a warm pool that follows the pointer (a transform on one layer, so no repaint of the hero)
+        const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const spot = q('.hero__spot')[0];
+        const cleanups = [];
+        if (fine && spot) {
+          const sx = gsap.quickTo(spot, 'x', { duration: 0.9, ease: 'power3' });
+          const sy = gsap.quickTo(spot, 'y', { duration: 0.9, ease: 'power3' });
+          const mv = (e) => { const r = root.current.getBoundingClientRect(); sx(e.clientX - r.left); sy(e.clientY - r.top); };
+          root.current.addEventListener('pointermove', mv, { passive: true });
+          cleanups.push(() => root.current.removeEventListener('pointermove', mv));
+
+          // Magnetic type: letters near the pointer open up along the font's width axis (125% -> 148%)
+          const chs = q('.hero__name .ch');
+          const cur = chs.map(() => 125);
+          const tgt = chs.map(() => 125);
+          let raf = 0;
+          const loop = () => {
+            let moving = false;
+            chs.forEach((c, i) => {
+              cur[i] += (tgt[i] - cur[i]) * 0.14;
+              if (Math.abs(tgt[i] - cur[i]) > 0.15) moving = true; else cur[i] = tgt[i];
+              c.style.fontStretch = `${cur[i].toFixed(1)}%`;
+            });
+            raf = moving ? requestAnimationFrame(loop) : 0;
+          };
+          const type = (e) => {
+            chs.forEach((c, i) => {
+              const r = c.getBoundingClientRect();
+              const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+              tgt[i] = 125 + 23 * Math.max(0, 1 - d / 280);
+            });
+            if (!raf) raf = requestAnimationFrame(loop);
+          };
+          const rest = () => { tgt.fill(125); if (!raf) raf = requestAnimationFrame(loop); };
+          const nameEl = q('.hero__name')[0];
+          nameEl.addEventListener('pointermove', type, { passive: true });
+          nameEl.addEventListener('pointerleave', rest);
+          cleanups.push(() => { nameEl.removeEventListener('pointermove', type); nameEl.removeEventListener('pointerleave', rest); cancelAnimationFrame(raf); });
+        }
+
+        // Depth on scroll: each glass card drifts at its own speed
+        const depth = q('.gcard').map((c, i) => gsap.to(c, { yPercent: [-30, 18, -50][i] ?? -20, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }));
+        cleanups.push(() => depth.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }));
+
+        const un = [...cleanups, pointerParallax(root.current, q('.dial')[0], 14), ...q('.gcard').map((c) => pointerParallax(root.current, c, Number(c.dataset.amp) || 20))];
         gsap.set(q('.gcard'), { autoAlpha: 0, y: 40, scale: 0.94 });
         const cards = () => gsap.to(q('.gcard'), { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, stagger: 0.16, ease: 'expo.out', delay: 0.9 });
         if (waiting) window.addEventListener('introdone', cards, { once: true }); else cards();
@@ -67,6 +111,7 @@ export default function Hero() {
         ))}
       </h1>
 
+      <div className="hero__spot" aria-hidden="true" />
       <div className="hero__stage">
         <div className="hero__me">
           <svg className="dial" viewBox="0 0 100 100" aria-hidden="true">

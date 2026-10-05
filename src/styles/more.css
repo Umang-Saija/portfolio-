@@ -406,3 +406,5 @@
 @media (prefers-reduced-motion: reduce) { .card::before, .log::before, .quote::after, .edu::before { animation: none; opacity: 0; } }
 .toggle--file { background: rgb(255 255 255 / 0.92); color: var(--ink); }
 .toggle--file:hover { background: var(--ac); color: var(--acfg); }
+/* The shine rule must not turn the absolutely-placed deck cards into in-flow boxes */
+.deck__cards .card { position: absolute; }
