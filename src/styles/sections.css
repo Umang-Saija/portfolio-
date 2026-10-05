@@ -31,6 +31,7 @@
 }
 .row__word { font-size: clamp(2.6rem, 11.4vw, 15rem); line-height: 0.92; font-stretch: 122%; transition: transform 0.6s var(--ease-out); }
 .row[data-open='true'] .row__word { transform: translateX(1.4vw) skewX(-5deg); }
+@media (hover: hover) { .row:not([data-open='true']) .row__head:hover .row__word { transform: translateX(1vw); } }
 .row__area {
   font-family: var(--f-display); font-weight: 800; font-stretch: 116%; text-transform: uppercase; letter-spacing: 0.04em;
   font-size: 0.82rem; padding: 0.5em 1em; border-radius: 999px; box-shadow: inset 0 0 0 2.5px currentColor; width: fit-content; margin-bottom: 14px;

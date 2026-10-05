@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { tests } from '../data/content';
-import { useMedia } from '../lib/hooks';
 
 /**
  * "What I test": the hero line unpacked. Three full-bleed rows; the open one floods with its colour.
- * Hover opens on a mouse, tap/Enter on anything else. Pure CSS motion (grid-rows + background-color).
+ * Click, tap or Enter opens a row (opening on hover would make the rows jump out from under the cursor).
+ * Pure CSS motion (grid-rows + background-color).
  */
 export default function Tests() {
   const [open, setOpen] = useState('money');
-  const hover = useMedia('(hover: hover) and (pointer: fine)');
 
   return (
     <section id="tests" className="sheet sheet--chalk tests" data-tone="light" aria-labelledby="tests-h">
@@ -32,7 +31,6 @@ export default function Tests() {
                 aria-expanded={on}
                 aria-controls={`row-${t.id}`}
                 onClick={() => setOpen(t.id)}
-                onMouseEnter={hover ? () => setOpen(t.id) : undefined}
               >
                 <span className="row__word disp">{t.word}</span>
                 <span className="row__plus" aria-hidden="true" />
