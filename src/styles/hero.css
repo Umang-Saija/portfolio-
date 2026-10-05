@@ -4,7 +4,7 @@
   min-height: max(100svh, 560px);
   margin-top: 0;
   border-radius: 0;
-  padding: calc(var(--header-h) + 1.2svh) var(--gutter) calc(var(--radius-sheet) + clamp(120px, 13vw, 200px));
+  padding: calc(var(--header-h) + 1.2svh) var(--gutter) calc(var(--radius-sheet) + clamp(96px, 11svh, 130px));
   display: flex;
   flex-direction: column;
   overflow: clip;
@@ -16,9 +16,9 @@
 }
 .hero__name {
   position: relative; z-index: 2;
-  margin-top: clamp(8px, 1.6svh, 20px);
+  margin-top: clamp(6px, 1.2svh, 16px);
   font-family: var(--f-display); font-weight: 900; font-stretch: 118%;
-  font-size: clamp(4.4rem, min(19vw, 32svh), 23rem);
+  font-size: clamp(4.4rem, min(19vw, 27svh), 23rem);
   line-height: 0.76; letter-spacing: -0.03em; text-transform: uppercase;
   color: var(--white);
 }
@@ -41,7 +41,7 @@
   max-width: min(41rem, 52vw);
 }
 .hero__lede {
-  font-weight: 600; font-size: clamp(1.25rem, min(2.5vw, 4.6svh), 2.7rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance;
+  font-weight: 600; font-size: clamp(1.2rem, min(2.4vw, 3.9svh), 2.7rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance;
 }
 .hl {
   color: var(--ink);
@@ -57,10 +57,10 @@
   position: absolute; left: -6%; right: -6%; z-index: 1;
   overflow: clip; white-space: nowrap;
   font-family: var(--f-display); font-weight: 800; font-stretch: 128%; text-transform: uppercase; color: var(--ink);
-  font-size: clamp(1.2rem, 3.3vw, 3.3rem); line-height: 1;
+  font-size: clamp(1rem, min(2.2vw, 4.2svh), 2.5rem); line-height: 1;
 }
 .band--a { bottom: calc(var(--radius-sheet) * 0.3); background: var(--tangerine); transform: rotate(-2.6deg); }
-.band--b { bottom: calc(var(--radius-sheet) * 0.3 + clamp(46px, 5.8vw, 96px)); background: var(--sun); transform: rotate(1.9deg); z-index: 0; }
+.band--b { bottom: calc(var(--radius-sheet) * 0.3 + clamp(36px, min(3.6vw, 6.4svh), 64px)); background: var(--sun); transform: rotate(1.9deg); z-index: 0; }
 .band__track { display: flex; width: max-content; padding: 0.42em 0; animation: band 46s linear infinite; }
 .band--b .band__track { animation-direction: reverse; animation-duration: 58s; }
 .band__item { display: inline-flex; align-items: center; gap: 0.8em; padding-right: 0.8em; }

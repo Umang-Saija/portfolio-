@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Umang Saija">
-  <defs>
-    <linearGradient id="bg" x1="12%" y1="0%" x2="88%" y2="100%">
-      <stop offset="0%" stop-color="#121212"/>
-      <stop offset="100%" stop-color="#050505"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="210" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"/>
-  <!-- Monogram U — stroke reads clearly at 16–32px -->
-  <path
-    fill="none"
-    stroke="#a8c6b9"
-    stroke-width="52"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M 168 148 L 168 292 Q 168 364 256 364 Q 344 364 344 292 L 344 148"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#2a3bff"/>
+  <path d="M17 14v20a15 15 0 0 0 30 0V14" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m25.5 33 5.2 5.4L41 27" fill="none" stroke="#ffd84a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
