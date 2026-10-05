@@ -9,6 +9,10 @@ Design brief and the reasoning behind the look: [`docs/DESIGN-DIRECTION.md`](doc
 ## Stack
 
 React 18 · Vite 5 · GSAP 3 (ScrollTrigger, Draggable, `@gsap/react`). Native scrolling, no WebGL, no smooth-scroll library, no custom cursor.
+
+## What is on the page
+
+First-visit "test run" intro (once per session, skippable, off with reduced motion) · hero · what I test · proof · film · five stacked case studies, each with an openable case file · experience as a JIRA-style board · "find the 5 bugs" game and boundary lab · toolkit briefing board (pick a mission) · eleven draggable certification stickers · recognition · recommendations · contact. A live "you are here" dock in the header, a section rail, and light pointer effects (mouse only) sit on top.
 Type: Anybody (variable width axis) and Schibsted Grotesk, both bundled.
 
 ## Develop
@@ -25,7 +29,7 @@ npm run preview
 ```
 src/
   data/content.js      every fact on the site, taken from the résumé (single source of truth)
-  components/          one file per section (Hero, Tests, Proof, Film, Work, Experience, Bench, ...)
+  components/          one file per section (Intro, Hero, Tests, Proof, Film, Work, CaseFile, Experience, Bench, Toolkit, ...)
   components/diagrams/ the scroll-driven case-study diagrams
   lib/                 gsap setup, hooks, the bug-hunt store
   styles/              tokens, base, then one stylesheet per area
@@ -45,8 +49,8 @@ node scripts/build-stickers.mjs   # die-cut sticker pass (white outline + baked 
 
 ## Deploy
 
-Cloudflare Workers serves the committed `dist/` folder (`wrangler.jsonc`). Run `npm run build` and commit `dist/` before merging to `main`.
-Pushes to `main` deploy automatically. After a deploy, refresh social previews in the
+Cloudflare Workers serves the committed `dist/` folder (`wrangler.jsonc`). Run `npm run build` and commit `dist/` with every change that should go live; pushes to `main` then deploy. The legacy static site (`services.html`, `css/`, `js/`) has been removed.
+After a deploy, refresh social previews in the
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and the [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/).
 
 SEO files live in `public/` (`sitemap.xml`, `robots.txt`, `llms.txt`, `humans.txt`). Search Console steps: `docs/SEO-GOOGLE-SETUP.md`.
