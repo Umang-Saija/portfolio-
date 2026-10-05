@@ -15,7 +15,7 @@ The man in the attached reference image: identical face, short dark hair, trimme
 
 Setting: a modern, professional QA engineer's workspace, shot as a medium shot (chest up), camera at eye level on a locked-off tripod, no zoom, no shake. He sits slightly left of centre, turned to the camera, with a clean wooden desk edge visible in the lower frame.
 
-Background, softly out of focus (shallow depth of field, 50mm look): on the right, two wide monitors at a slight angle showing abstract dark dashboards with green pass indicators, a progress ring and test-run bars in tangerine and yellow accents. The screens are too blurred to read any text or logos. Behind him, a tidy dark shelf with a few framed certificates and a small glass award, all blurred and unreadable, warm lit by a small shelf lamp. A subtle warm orange rim light glows behind the left shoulder. The room palette is charcoal, deep grey-blue, and warm amber. Slight natural bokeh from small lights.
+Background, softly out of focus (shallow depth of field, 50mm look): directly behind him, filling the whole back wall, a gallery wall of about eleven neatly framed certificate badges arranged in a tidy grid of three rows, slim black frames with white mats, each frame holding a small colourful round or shield-shaped badge emblem and a line of tiny abstract text, evenly spaced and perfectly aligned. The frames are lit by soft warm picture lights above them. On the far right edge, a hint of a monitor glowing with an abstract dark dashboard with green pass indicators. The wall is deep charcoal grey-blue. A subtle warm orange rim light glows behind his left shoulder. Palette: charcoal, deep grey-blue, warm amber, small touches of tangerine and yellow. Slight natural bokeh.
 
 Lighting: soft key light from front-left, gentle fill, warm back light, natural skin texture, sharp eyes. Cinematic, photorealistic, 4K look.
 
@@ -24,7 +24,7 @@ Performance: he looks straight into the lens like a confident presenter, relaxed
 Strictly no subtitles, no on-screen text, no captions, no logos, no brand marks, no company names, no readable writing anywhere, no music, no background noise, no other people.
 ```
 
-Note: video models cannot draw real certificates or logos, so achievements appear only as blurred props. Claude adds the real achievements ("6+ enterprise engagements, 0 P1 escapes, 11 certifications") as clean on-screen graphics during editing.
+Note: video models cannot draw real certificates or logos, so the frames on the wall will be generic badge-style art with unreadable text. Claude adds the real achievements ("6+ enterprise engagements, 0 P1 escapes, 11 certifications") as clean on-screen graphics during editing.
 
 ## SHOT 1 (about 6 s)
 He gives a small friendly nod, smiles slightly, then says: "Hi, I'm Umang Saija. I'm a QA engineer based in Ahmedabad."
