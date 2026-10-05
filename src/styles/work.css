@@ -257,7 +257,7 @@
 
 @media (max-width: 899px) {
   .fan { justify-content: center; padding: 0 0 8px; min-height: 0; overflow: clip; max-width: 100%; }
-  .fan { padding-inline: 22px; }
+  .fan { padding: 20px 22px 8px; }
   .fan li { width: 16.6vw; margin-left: -1.2vw; }
   .fan a { padding: 8px; }
   .fan b { font-size: 3.7vw; }

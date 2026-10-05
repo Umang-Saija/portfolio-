@@ -75,7 +75,7 @@ export default function Contact() {
             <i className="rpt__lanyard" />
             <div className="rpt__id">
               <span className="rpt__slot" />
-              <img src={asset('assets/v4/umang-suit.webp')} alt="" width="760" height="929" loading="lazy" decoding="async" />
+              <img src={asset('assets/v4/umang-suit.webp')} alt="" width="760" height="929" loading="eager" decoding="sync" />
               <b>Umang Saija</b>
               <small>QA · Astound Digital</small>
             </div>
