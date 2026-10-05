@@ -44,7 +44,7 @@ export default function Contact() {
   const rows = [
     { k: 'Book', v: '30-minute call', href: profile.calendly, ext: true },
     { k: 'Email', v: profile.email, href: `mailto:${profile.email}` },
-    { k: 'LinkedIn', v: 'umang-saija', href: profile.linkedin, ext: true },
+    { k: 'LinkedIn', v: 'in/umang-saija', href: profile.linkedin, ext: true },
     { k: 'Résumé', v: 'PDF, 2 pages', href: asset(profile.resume), ext: true },
     { k: 'Phone', v: profile.phone, href: `tel:${profile.phoneHref}` },
   ];

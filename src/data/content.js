@@ -14,7 +14,7 @@ export const profile = {
   email: 'saijaumang@gmail.com',
   phone: '+91 72020 11650',
   phoneHref: '+917202011650',
-  linkedin: 'https://www.linkedin.com/in/umang-saija',
+  linkedin: 'https://www.linkedin.com/in/umang-saija-141358245',
   site: 'https://umangsaija.in',
   calendly: 'https://calendly.com/saijaumang/30min',
   resume: '/resume.pdf',
