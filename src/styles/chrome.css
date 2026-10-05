@@ -155,3 +155,44 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 .in__line { display: block; white-space: nowrap; overflow: clip; padding: 0.045em 0 0.03em; }
 .in__line:nth-child(2) { color: var(--sun); }
 @media (max-width: 899px) { .in__name { font-size: 19.4vw; } }
+
+/* ───────── Header v2: studio wordmark, test-run dock, quieter type ───────── */
+.pill { font-family: var(--f-text); font-weight: 700; font-stretch: 100%; font-size: 0.86rem; letter-spacing: -0.005em; text-transform: none; gap: 0.6em; }
+.pill--brand { padding: 0 1.15em 0 6px; font-size: 0.92rem; font-weight: 600; }
+.pill--brand b { font-weight: 800; }
+.brand__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--sun); font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: 0.95rem; transition: background-color 0.3s, color 0.3s, transform 0.5s var(--ease-out); }
+.hdr[data-tone='light'] .brand__mark { background: var(--sun); color: var(--ink); }
+.pill--brand:hover .brand__mark { transform: rotate(-12deg) scale(1.08); }
+
+.pill--dock { gap: 0.9em; padding: 0 1.1em 0 0.95em; min-width: 0; justify-content: flex-start; }
+.dock__no { display: inline-flex; align-items: center; gap: 0.55em; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.78rem; }
+.dock__no small { font-size: inherit; opacity: 0.5; margin-left: -0.45em; font-weight: 600; }
+.dock__here { min-width: 7.6em; font-weight: 700; }
+.dock__segs { display: inline-flex; gap: 3px; align-items: center; }
+.dock__segs i { width: 14px; height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); transition: background-color 0.4s, width 0.5s var(--ease-out), transform 0.4s; }
+.dock__segs i[data-s='done'] { background: currentColor; opacity: 0.85; }
+.dock__segs i[data-s='now'] { width: 28px; background: var(--sun); box-shadow: 0 0 10px -1px var(--sun); }
+.hdr[data-tone='light'] .dock__segs i[data-s='now'] { background: var(--tangerine); box-shadow: 0 0 10px -1px var(--tangerine); }
+.hdr[data-tone='light'] .dock__segs i[data-s='done'] { opacity: 0.9; }
+
+.pill--cta { gap: 0.5em; }
+.cta__arrow { display: grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: -0.55em; border-radius: 50%; background: var(--ink); color: var(--sun); font-size: 0.8em; transition: transform 0.4s var(--ease-out); }
+.hdr[data-tone='light'] .cta__arrow { color: var(--tangerine); }
+.pill--cta:hover .cta__arrow { transform: rotate(45deg); }
+
+.pill--menu { gap: 0.7em; }
+.burger { display: grid; gap: 4px; width: 16px; }
+.burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.45s var(--ease-out), width 0.3s; }
+.burger i:last-child { width: 10px; justify-self: end; }
+.pill--menu:hover .burger i:last-child { width: 16px; }
+.hdr[data-menu='open'] .burger i:first-child { transform: translateY(3px) rotate(45deg); }
+.hdr[data-menu='open'] .burger i:last-child { width: 16px; transform: translateY(-3px) rotate(-45deg); }
+
+@media (max-width: 1000px) { .dock__segs i { width: 9px; } .dock__segs i[data-s='now'] { width: 18px; } }
+@media (max-width: 720px) {
+  .pill--brand { width: auto; padding: 0 6px; }
+  .b-full { display: none; }
+  .dock__no small, .dock__segs { display: none; }
+  .pill--dock { padding: 0 1em 0 0.9em; }
+  .pill--menu .burger { display: none; }
+}

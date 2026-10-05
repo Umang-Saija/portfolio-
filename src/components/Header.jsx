@@ -15,12 +15,14 @@ const LABELS = {
   bench: 'Bug hunt', toolkit: 'Toolkit', credentials: 'Credentials', contact: 'Say hello',
 };
 
+const ORDER = Object.keys(LABELS);
+
 export default function Header({ menuOpen, onMenu }) {
   const time = useLocalTime();
   const hdr = useRef(null);
   const found = useBugs().length;
   const [here, setHere] = useState('Hello');
-  const fill = useRef(null);
+  const [idx, setIdx] = useState(0);
 
   useEffect(() => {
     const el = hdr.current;
@@ -45,6 +47,7 @@ export default function Header({ menuOpen, onMenu }) {
         window.__sheet = { tone, rail };
         window.dispatchEvent(new CustomEvent('sheetchange', { detail: window.__sheet }));
         setHere(LABELS[rail] || 'Hello');
+        setIdx(Math.max(0, ORDER.indexOf(rail)));
       }
     };
     measure();
@@ -56,7 +59,6 @@ export default function Header({ menuOpen, onMenu }) {
       onRefresh: () => { measure(); apply(window.scrollY); },
       onUpdate: (self) => {
         apply(self.scroll());
-        if (fill.current) fill.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
         el.toggleAttribute('data-cta', self.scroll() > window.innerHeight * 0.7);
       },
     });
@@ -66,14 +68,16 @@ export default function Header({ menuOpen, onMenu }) {
   return (
     <header ref={hdr} className="hdr" data-tone="dark" data-menu={menuOpen ? 'open' : 'closed'}>
       <a className="pill pill--brand" href="#top" aria-label="Umang Saija, back to top" onClick={(e) => { e.preventDefault(); scrollToId('top'); }}>
-        <span className="b-full">Umang Saija</span><span className="b-mono" aria-hidden="true">US</span>
+        <span className="brand__mark" aria-hidden="true">U</span>
+        <span className="b-full">Umang <b>Saija</b></span>
       </a>
 
       <button type="button" className="pill pill--dock" onClick={onMenu} aria-label={`You are in: ${here}. Open menu`}>
-        <span className="hdr__pulse" aria-hidden="true" />
+        <span className="dock__no" aria-hidden="true"><span className="hdr__pulse" />{String(idx + 1).padStart(2, '0')}<small>/{String(ORDER.length).padStart(2, '0')}</small></span>
         <span className="dock__here" aria-hidden="true"><span key={here} className="dock__word">{here}</span></span>
-        <span className="dock__track" aria-hidden="true"><i ref={fill} /></span>
-        <time className="dock__time" aria-hidden="true">{time}</time>
+        <span className="dock__segs" aria-hidden="true">
+          {ORDER.map((k, i) => <i key={k} data-s={i < idx ? 'done' : i === idx ? 'now' : 'todo'} />)}
+        </span>
       </button>
 
       <div className="hdr__right">
@@ -82,8 +86,9 @@ export default function Header({ menuOpen, onMenu }) {
             <Bug /> <span>{found}/{TOTAL_BUGS}<span className="sr-only"> bugs found</span></span>
           </a>
         )}
-        <a className="pill pill--cta" href={profile.calendly} target="_blank" rel="noopener noreferrer">Book a call</a>
+        <a className="pill pill--cta" href={profile.calendly} target="_blank" rel="noopener noreferrer">Book a call <span className="cta__arrow" aria-hidden="true">↗</span></a>
         <button type="button" className="pill pill--menu" aria-expanded={menuOpen} aria-controls="menu" onClick={onMenu}>
+          <span className="burger" aria-hidden="true"><i /><i /></span>
           {menuOpen ? 'Close' : 'Menu'}
         </button>
       </div>
