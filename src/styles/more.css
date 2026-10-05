@@ -227,14 +227,11 @@
   --paper: #f7f4ec;
   position: relative; justify-self: end; width: min(100%, 460px); margin-top: clamp(70px, 9vw, 120px); rotate: 1.8deg; color: var(--ink);
 }
-.rpt::before { content: ''; position: absolute; inset: 0; translate: 12px 12px; background: var(--tangerine); border-radius: 6px 6px 0 0; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%; }
-.rpt__paper { position: relative; }
-.rpt__paper {
-  padding: clamp(76px, 7vw, 100px) clamp(20px, 2.4vw, 32px) clamp(28px, 3vw, 40px);
-  background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
-}
+/* Receipt: plain shapes only (no CSS mask), so iOS WebKit never drops the badge photo above it */
+.rpt::before { content: ''; z-index: -1; position: absolute; inset: 0 0 0 0; translate: 12px 12px; background: var(--tangerine); border-radius: 6px 6px 0 0; }
+.rpt::after, .rpt__paper::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6px; background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, transparent 0) 50% 0 / 12px 6px; }
+.rpt::after { z-index: -1; translate: 12px 12px; background-image: conic-gradient(from -45deg at bottom, var(--tangerine) 90deg, transparent 0); }
+.rpt__paper { position: relative; padding: clamp(76px, 7vw, 100px) clamp(20px, 2.4vw, 32px) clamp(28px, 3vw, 40px); background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; }
 .rpt__badge { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: center; }
 .rpt__tag { translate: 0 -52%; width: clamp(150px, 15vw, 190px); flex: none; display: grid; justify-items: center; }
 .rpt__lanyard { width: 26px; height: clamp(46px, 5vw, 66px); background: var(--tangerine); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25); border-radius: 3px 3px 0 0; }
@@ -262,7 +259,7 @@
 .rpt__row a:hover .rpt__k, .rpt__row a:focus-visible .rpt__k { opacity: 0.8; }
 .rpt__bar { margin-top: 20px; height: 38px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 15px); opacity: 0.85; }
 @media (max-width: 1099px) { .ct__grid { grid-template-columns: minmax(0, 1fr); } .rpt { justify-self: center; margin-top: clamp(90px, 18vw, 120px); } }
-@media (max-width: 899px) { .rpt { rotate: 0deg; } .rpt::before { translate: 9px 9px; } }
+@media (max-width: 899px) { .rpt { rotate: 0deg; } .rpt::before, .rpt::after { translate: 9px 9px; } }
 
 /* ───────── Section atmospheres: one drawn idea per section, all static CSS ───────── */
 .sheet--bgx::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
