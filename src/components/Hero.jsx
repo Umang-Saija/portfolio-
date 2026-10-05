@@ -31,7 +31,9 @@ export default function Hero() {
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(root.current);
         // Initial state is set before first paint (layout effect), then released once the type is ready.
-        gsap.set(q('.ch'), { fontStretch: '42%', yPercent: 108 });
+        const waiting = document.documentElement.dataset.intro === 'on';
+        // When the intro ran, the real name is already on screen under its cover, so only the rest of the hero animates in.
+        if (!waiting) gsap.set(q('.ch'), { fontStretch: '42%', yPercent: 108 });
         gsap.set(q('.hero__me'), { y: 160, rotate: 7, scale: 0.9, autoAlpha: 0 });
         gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
         gsap.set(q('.hl'), { backgroundSize: '0% 100%' });
@@ -45,8 +47,11 @@ export default function Hero() {
           if (started) return;
           started = true;
           tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-          tl.to(q('.ch'), { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0)
-            .to(q('.ch'), { fontStretch: '118%', duration: 1.7, stagger: 0.055, ease: 'power4.out' }, 0.05)
+          if (!waiting) {
+            tl.to(q('.ch'), { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0)
+              .to(q('.ch'), { fontStretch: '118%', duration: 1.7, stagger: 0.055, ease: 'power4.out' }, 0.05);
+          }
+          tl
             .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.45)
             .to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.2)
             .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.75)
@@ -56,7 +61,6 @@ export default function Hero() {
             .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.55)
             .to(q('.band--b'), { xPercent: 0, duration: 1.6 }, 0.7);
         };
-        const waiting = document.documentElement.dataset.intro === 'on';
         const ready = () => document.fonts?.ready.then(play);
         if (waiting) window.addEventListener('introdone', ready, { once: true });
         else ready();

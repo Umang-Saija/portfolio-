@@ -107,18 +107,25 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 .dock__time { font-variant-numeric: tabular-nums; opacity: 0.75; }
 @media (max-width: 720px) { .pill--dock { display: inline-flex; min-width: 0; padding: 0 1em; } .dock__track, .dock__time { display: none; } .dock__here { min-width: 6.5em; } }
 
-/* ───────── First-visit intro ───────── */
-.intro { position: fixed; inset: 0; z-index: 400; background: var(--ink); color: var(--chalk); display: grid; overflow: clip; }
-.intro__ui { position: relative; z-index: 1; padding: clamp(20px, 4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; }
-.intro__tag { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-.intro__num { font-family: var(--f-display); font-weight: 900; font-stretch: 130%; font-size: clamp(7rem, 30vw, 30rem); line-height: 0.8; letter-spacing: -0.04em; color: var(--sun); font-variant-numeric: tabular-nums; }
-.intro__list { display: grid; gap: 8px; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(0.9rem, 1.6vw, 1.4rem); letter-spacing: 0.04em; }
-.intro__chk { display: flex; align-items: center; gap: 0.7em; opacity: 0; }
-.intro__chk i { width: 1.2em; height: 1.2em; border-radius: 50%; background: var(--pass); transform: scale(0); position: relative; flex: none; }
-.intro__chk i::after { content: ''; position: absolute; left: 36%; top: 18%; width: 24%; height: 50%; border: solid var(--ink); border-width: 0 0.18em 0.18em 0; transform: rotate(45deg); }
-.intro__pass { position: absolute; right: clamp(20px, 6vw, 110px); bottom: clamp(60px, 18vh, 200px); opacity: 0; background: var(--pass); color: var(--ink); padding: 0.15em 0.5em; border-radius: 12px; font-family: var(--f-display); font-weight: 900; font-stretch: 130%; font-size: clamp(2.4rem, 8vw, 8rem); text-transform: uppercase; box-shadow: 0 0 0 0.06em var(--ink), 0.06em 0.06em 0 0.06em var(--chalk); }
-.intro__cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 2; pointer-events: none; }
-.intro__col { display: block; transform: translateY(100%); }
+/* ───────── First-visit intro: a tester finds three defects in the hero, then stamps it ───────── */
+.intro { position: fixed; inset: 0; z-index: 400; background: var(--cobalt); color: var(--white); overflow: clip; }
+.intro__stage { padding: calc(var(--header-h) + 1.2svh) var(--gutter) 0; }
+.intro .hero__name.is-glitch { text-shadow: 0.035em 0 0 #ff3b5c, -0.035em 0 0 #00e5ff; }
+.intro__lens { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; box-shadow: 0 0 0 9999px rgb(11 12 18 / 0.28); }
+.intro__lens i { position: absolute; width: 22px; height: 22px; border: solid var(--sun); }
+.intro__lens i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; }
+.intro__lens i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; }
+.intro__lens i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 4px 4px; }
+.intro__lens i:nth-child(4) { right: 0; bottom: 0; border-width: 0 4px 4px 0; }
+.intro__chip { position: absolute; left: -4px; bottom: calc(100% + 10px); white-space: nowrap; background: var(--fail); color: var(--white); padding: 0.4em 0.9em; border-radius: 8px 8px 8px 0; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: clamp(0.72rem, 1.1vw, 0.95rem); letter-spacing: 0.08em; text-transform: uppercase; }
+.intro__log { position: absolute; left: var(--gutter); bottom: clamp(18px, 5svh, 56px); z-index: 3; display: grid; gap: 8px; font-weight: 700; font-size: clamp(0.8rem, 1.2vw, 1.05rem); }
+.intro__row { display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap; }
+.intro__row i { width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--pass); position: relative; flex: none; }
+.intro__row i::after { content: ''; position: absolute; left: 36%; top: 16%; width: 24%; height: 50%; border: solid var(--ink); border-width: 0 0.17em 0.17em 0; transform: rotate(45deg); }
+.intro__row b { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: 0.04em; }
+.intro__row em { font-style: normal; opacity: 0.7; text-decoration: line-through; }
+.intro__row span { color: var(--sun); font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.intro__stamp { position: absolute; right: clamp(16px, 5vw, 90px); bottom: clamp(70px, 16svh, 190px); z-index: 4; background: var(--sun); color: var(--ink); padding: 0.2em 0.55em; border-radius: 14px; font-family: var(--f-display); font-weight: 900; font-stretch: 130%; text-transform: uppercase; font-size: clamp(2rem, 7vw, 7rem); box-shadow: 0 0 0 0.05em var(--ink), 0.07em 0.07em 0 0.05em var(--chalk); }
 
 /* ───────── Mobile header + menu ───────── */
 .b-mono { display: none; }
@@ -139,3 +146,5 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
   a.pill:hover, button.pill:hover { transform: none; }
   .btn:hover { transform: none; }
 }
+
+@media (max-width: 899px) { .intro__stage { padding-top: calc(var(--header-h) + 8px); } .intro__log { font-size: 0.74rem; } }
