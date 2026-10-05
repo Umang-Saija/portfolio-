@@ -24,14 +24,19 @@ function Case({ c, total }) {
         { desk: '(min-width: 900px)', motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)' },
         (ctx) => {
           const { desk, motion } = ctx.conditions;
-          if (!motion) { root.current.style.setProperty('--p', '1'); return undefined; }
+          if (!motion) { root.current.querySelectorAll('.dgm').forEach((d) => d.style.setProperty('--p', '1')); return undefined; }
 
+          let last = -1;
+          const dgms = [...root.current.querySelectorAll('.dgm')];
           const st = ScrollTrigger.create({
             trigger: root.current,
             start: desk ? 'top top' : 'top 78%',
             end: desk ? 'bottom bottom' : 'bottom 62%',
-            scrub: 0.35,
-            onUpdate: (self) => root.current.style.setProperty('--p', self.progress.toFixed(4)),
+            scrub: true,
+            onUpdate: (self) => {
+              const p = Math.round(self.progress * 500) / 500;
+              if (p !== last) { last = p; const v = p.toFixed(3); dgms.forEach((d) => d.style.setProperty('--p', v)); }
+            },
           });
 
           const intro = gsap.from(root.current.querySelectorAll('.case__head > *'), {
@@ -51,7 +56,7 @@ function Case({ c, total }) {
   );
 
   return (
-    <article id={`case-${c.id}`} ref={root} className="case" aria-labelledby={`h-${c.id}`} style={{ '--p': 0, '--accent': c.accent }}>
+    <article id={`case-${c.id}`} ref={root} className="case" aria-labelledby={`h-${c.id}`} style={{ '--accent': c.accent }}>
       <div className="case__sticky">
         <span className="case__bg mono" aria-hidden="true">{c.n}</span>
         <header className="case__head">
@@ -68,7 +73,6 @@ function Case({ c, total }) {
 
         <Inspectable
           className="case__stage"
-          toggle
           toggleLabel="Inspect"
           surface={<Diagram d={c.diagram} mode="surface" />}
           inspect={<Diagram d={c.diagram} mode="inspect" />}
@@ -88,7 +92,7 @@ export default function Work() {
         </h2>
         <p className="work__note">
           Client names are withheld. The diagrams show the <em>scope</em> of testing on each engagement, not client data.
-          Move the lens over a diagram to see what gets asserted.
+          Press Inspect on any diagram to see what gets asserted.
         </p>
       </div>
       {cases.map((c) => (

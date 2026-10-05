@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import 'lenis/dist/lenis.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chrome.css';

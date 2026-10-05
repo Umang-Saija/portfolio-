@@ -1,55 +1,23 @@
-import Lenis from 'lenis';
-import { gsap, ScrollTrigger, reducedMotion } from './gsap';
-
-let lenis = null;
-let tick = null;
+import { reducedMotion } from './gsap';
 
 /**
- * One loop to rule them all: Lenis is driven from GSAP's ticker and
- * ScrollTrigger is updated on every Lenis scroll, so they never disagree.
- * With reduced motion we skip smooth-scroll entirely and use native scroll.
+ * Native scrolling. Smooth-scroll libraries add input lag; the browser's own
+ * compositor-driven scroll is the most responsive thing we can offer, and
+ * ScrollTrigger reads it directly.
  */
-export function initScroll() {
-  if (lenis || reducedMotion()) return null;
-  lenis = new Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false, anchors: false });
-  lenis.on('scroll', ScrollTrigger.update);
-  tick = (t) => lenis.raf(t * 1000);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
-  window.__lenis = lenis;
-  return lenis;
-}
+export function initScroll() { return null; }
+export function destroyScroll() {}
+export const getLenis = () => null;
 
-export function destroyScroll() {
-  if (!lenis) return;
-  gsap.ticker.remove(tick);
-  lenis.destroy();
-  lenis = null;
-  tick = null;
-  delete window.__lenis;
-}
+export function stopScroll() { document.documentElement.style.overflow = 'hidden'; }
+export function startScroll() { document.documentElement.style.overflow = ''; }
 
-export const getLenis = () => lenis;
-
-export function stopScroll() {
-  if (lenis) lenis.stop();
-  else document.documentElement.style.overflow = 'hidden';
-}
-
-export function startScroll() {
-  if (lenis) lenis.start();
-  else document.documentElement.style.overflow = '';
-}
-
-/** Smooth-scroll to a section id (or 'top' / 'bottom'). */
-export function scrollToId(id, opts = {}) {
-  const target = id === 'top' ? 0 : id === 'bottom' || id === 'contact' ? document.documentElement.scrollHeight : document.getElementById(id);
-  if (target === null || target === undefined) return;
-  if (lenis) {
-    lenis.scrollTo(target, { duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4), ...opts });
-  } else if (typeof target === 'number') {
-    window.scrollTo({ top: target });
-  } else {
-    target.scrollIntoView();
-  }
+/** Scroll to a section id (or 'top' / 'bottom'). */
+export function scrollToId(id) {
+  const behavior = reducedMotion() ? 'auto' : 'smooth';
+  if (id === 'top') return window.scrollTo({ top: 0, behavior });
+  if (id === 'bottom' || id === 'contact') return window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior });
+  return undefined;
 }

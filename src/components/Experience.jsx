@@ -13,12 +13,13 @@ export default function Experience() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        const line = root.current.querySelector('.xp__line');
         const st = ScrollTrigger.create({
           trigger: '.xp__list',
           start: 'top 65%',
           end: 'bottom 70%',
-          scrub: 0.4,
-          onUpdate: (s) => root.current.style.setProperty('--tl', s.progress.toFixed(4)),
+          scrub: true,
+          onUpdate: (s) => { line.style.transform = `scaleY(${s.progress.toFixed(4)})`; },
         });
         gsap.utils.toArray('.xp__item').forEach((item) => {
           gsap.from(item.querySelectorAll('.xp__what > *:not(.xp__pts), .xp__when > *'), {
@@ -32,13 +33,13 @@ export default function Experience() {
         });
         return () => st.kill();
       });
-      mm.add(MQ.reduce, () => root.current.style.setProperty('--tl', '1'));
+      mm.add(MQ.reduce, () => { root.current.querySelector('.xp__line').style.transform = 'scaleY(1)'; });
     },
     { scope: root },
   );
 
   return (
-    <section id="experience" ref={root} className="section wrap xp" aria-labelledby="xp-h" style={{ '--tl': 0 }}>
+    <section id="experience" ref={root} className="section wrap xp" aria-labelledby="xp-h">
       <p className="eyebrow"><b>03</b> Experience</p>
       <div className="xp__top">
         <h2 id="xp-h" className="h2">
@@ -54,6 +55,7 @@ export default function Experience() {
       </div>
 
       <ol className="xp__list">
+        <span className="xp__line" aria-hidden="true" />
         {experience.map((r) => (
           <li key={r.id} className="xp__item">
             <div className="xp__when">

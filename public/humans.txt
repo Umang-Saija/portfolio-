@@ -1,0 +1,9 @@
+/* TEAM */
+Portfolio: Umangkumar Saija, Consultant QA Engineer
+Site: https://umangsaija.in
+Location: Ahmedabad, Gujarat, India
+Contact: saijaumang@gmail.com
+
+/* SITE */
+Built with: React, GSAP, WebGL
+Fonts: Bricolage Grotesque, Instrument Serif, JetBrains Mono (SIL Open Font License)

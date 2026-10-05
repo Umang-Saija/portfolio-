@@ -1,16 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollTrigger, reducedMotion } from './lib/gsap';
-import { initScroll, destroyScroll, startScroll, stopScroll } from './lib/scroll';
-import { startLens, stopLens, setLensReady } from './lib/lens';
+import { startScroll, stopScroll } from './lib/scroll';
 import Preloader from './components/Preloader';
 import Atmosphere from './components/Atmosphere';
-import LensRing from './components/LensRing';
 import Header from './components/Header';
 import Menu from './components/Menu';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import Manifesto from './components/Manifesto';
 import Facts from './components/Facts';
+import Film from './components/Film';
 import Work from './components/Work';
 import Experience from './components/Experience';
 import Toolkit from './components/Toolkit';
@@ -25,18 +24,18 @@ const markSeen = () => { try { sessionStorage.setItem('pl', '1'); } catch { /* p
 export default function App() {
   const skipIntro = reducedMotion();
   const [loaded, setLoaded] = useState(skipIntro);
+  const [revealed, setRevealed] = useState(skipIntro);
   const [quick] = useState(seen);
   const [menu, setMenu] = useState(false);
+  const bar = useRef(null);
 
   useEffect(() => {
-    initScroll();
-    startLens();
     const st = ScrollTrigger.create({
       start: 0,
       end: 'max',
-      onUpdate: (s) => document.documentElement.style.setProperty('--sp', s.progress.toFixed(4)),
+      onUpdate: (s) => { if (bar.current) bar.current.style.transform = `scaleX(${s.progress.toFixed(4)})`; },
     });
-    return () => { st.kill(); stopLens(); destroyScroll(); };
+    return () => st.kill();
   }, []);
 
   useEffect(() => {
@@ -45,15 +44,14 @@ export default function App() {
 
   const done = useCallback(() => {
     markSeen();
+    setRevealed(true);
     setLoaded(true);
     startScroll();
-    setLensReady(true);
   }, []);
 
   useEffect(() => {
-    if (skipIntro) setLensReady(true);
     // Fail-safe: never trap a visitor behind the intro.
-    const id = setTimeout(done, 7000);
+    const id = setTimeout(done, 6000);
     return () => clearTimeout(id);
   }, [skipIntro, done]);
 
@@ -61,17 +59,16 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Atmosphere />
-      <div className="progress" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-      {!loaded && <Preloader onDone={done} quick={quick} />}
+      <div ref={bar} className="progress" aria-hidden="true" />
+      {!loaded && <Preloader onDone={done} onReveal={() => setRevealed(true)} quick={quick} />}
       <Header menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
       <Menu open={menu} onClose={() => setMenu(false)} />
-      <LensRing />
       <main id="main">
-        <Hero ready={loaded} />
+        <Hero ready={revealed} />
         <Marquee />
         <Manifesto />
         <Facts />
+        <Film />
         <Work />
         <Experience />
         <Toolkit />

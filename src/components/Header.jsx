@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
-import { lens, setLensEnabled } from '../lib/lens';
-import { useLocalTime, useMedia } from '../lib/hooks';
-import { LensIcon, Monogram } from './Icons';
+import { useLocalTime } from '../lib/hooks';
+import { Monogram } from './Icons';
 
 export default function Header({ menuOpen, onMenu }) {
   const time = useLocalTime();
-  const fine = useMedia('(hover: hover) and (pointer: fine)');
-  const [lensOn, setLensOn] = useState(lens.enabled);
   const hdr = useRef(null);
 
   // Hide on the way down, return on the way up.
@@ -23,17 +20,6 @@ export default function Header({ menuOpen, onMenu }) {
     });
     return () => st.kill();
   }, []);
-
-  // Keep the button in sync when the user presses "I".
-  useEffect(() => {
-    const id = setInterval(() => setLensOn(lens.enabled), 250);
-    return () => clearInterval(id);
-  }, []);
-
-  const toggleLens = () => {
-    setLensEnabled(!lens.enabled);
-    setLensOn(lens.enabled);
-  };
 
   return (
     <header ref={hdr} className="hdr" data-menu={menuOpen ? 'open' : 'closed'}>
@@ -52,12 +38,6 @@ export default function Header({ menuOpen, onMenu }) {
       </p>
 
       <div className="hdr__right">
-        {fine && (
-          <button type="button" className="hdr__lens" aria-pressed={lensOn} onClick={toggleLens} title="Toggle the inspect lens (I)">
-            <LensIcon />
-            <span>Lens {lensOn ? 'on' : 'off'}</span>
-          </button>
-        )}
         <button
           type="button"
           className="hdr__menu"

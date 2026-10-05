@@ -11,7 +11,7 @@ const LINES = [
  * Three PASS lines, one per domain Umang tests — then the curtain lifts.
  * Replays quickly on repeat visits within a session.
  */
-export default function Preloader({ onDone, quick = false }) {
+export default function Preloader({ onDone, onReveal, quick = false }) {
   const root = useRef(null);
   const num = useRef(null);
 
@@ -22,13 +22,15 @@ export default function Preloader({ onDone, quick = false }) {
       const k = quick ? 0.35 : 1;
       const tl = gsap.timeline({ onComplete: onDone });
 
-      tl.from('.pl__brand', { autoAlpha: 0, y: 10, duration: 0.5 * k, ease: 'power3.out' }, 0)
-        .from('.pl__line', { autoAlpha: 0, y: 14, duration: 0.5 * k, stagger: 0.42 * k, ease: 'power3.out' }, 0.12 * k)
-        .fromTo('.pl__pass', { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35 * k, stagger: 0.42 * k, ease: 'back.out(3)' }, 0.5 * k)
-        .to(counter, { v: 100, duration: 1.85 * k, ease: 'power2.inOut', onUpdate: paint }, 0)
-        .to('.pl__bar', { scaleX: 1, duration: 1.85 * k, ease: 'power2.inOut' }, 0)
-        .to('.pl__content', { autoAlpha: 0, y: -18, duration: 0.45 * k, ease: 'power2.in' }, `+=${0.18 * k}`)
-        .to(root.current, { '--hole': '165vmax', duration: 1.5 * k + 0.2, ease: 'expo.inOut' }, '<0.1');
+      tl.from('.pl__brand', { autoAlpha: 0, y: 10, duration: 0.4 * k, ease: 'power3.out' }, 0)
+        .from('.pl__line', { autoAlpha: 0, y: 12, duration: 0.4 * k, stagger: 0.24 * k, ease: 'power3.out' }, 0.08 * k)
+        .fromTo('.pl__pass', { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3 * k, stagger: 0.24 * k, ease: 'back.out(3)' }, 0.3 * k)
+        .to(counter, { v: 100, duration: 1.2 * k, ease: 'power2.inOut', onUpdate: paint }, 0)
+        .to('.pl__bar', { scaleX: 1, duration: 1.2 * k, ease: 'power2.inOut' }, 0)
+        .to('.pl__content', { autoAlpha: 0, y: -14, duration: 0.3 * k, ease: 'power2.in' }, `+=${0.1 * k}`)
+        .addLabel('iris', '>-0.05')
+        .call(() => onReveal && onReveal(), null, 'iris')
+        .to(root.current, { '--hole': '165vmax', duration: 1.15 * k + 0.15, ease: 'expo.inOut' }, 'iris');
     },
     { scope: root },
   );

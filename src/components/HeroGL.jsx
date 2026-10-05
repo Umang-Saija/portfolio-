@@ -4,7 +4,7 @@ import { reducedMotion } from '../lib/gsap';
 
 /**
  * The WebGL contour field that lives inside the hero's inspect layer.
- * Only draws while the lens is showing it. Falls back to a CSS grid if
+ * Only draws while the Inspect view is showing it. Falls back to a CSS grid if
  * WebGL2 is unavailable or the context is lost.
  */
 const HeroGL = forwardRef(function HeroGL(_props, ref) {

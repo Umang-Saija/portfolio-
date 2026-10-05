@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP, reducedMotion, finePointer } from '../lib/gsap';
 import { profile, lede } from '../data/content';
 import { useMood } from '../lib/useMood';
@@ -66,7 +66,7 @@ function HeroFace({ mode }) {
           )}
           <ul className="hf__chips" aria-label={inspect ? undefined : 'Areas of focus'}>
             {CHIPS.map((c) => (
-              <li key={c.k} className={`hf__chip hf__chip--${c.k}`} style={{ '--c': c.color, '--d': c.d }}>
+              <li key={c.k} className={`hf__chip hf__chip--${c.k}`} data-d={c.d} style={{ '--c': c.color }}>
                 <span className="hf__chipin glass">
                   <i className="hf__chipdot" />
                   <b>{c.label}</b>
@@ -82,9 +82,6 @@ function HeroFace({ mode }) {
         <p className="hf__proof mono">
           <b>0</b> P1 escapes <i>/</i> <b>6+</b> enterprise engagements
         </p>
-        <p className="hf__hint label">
-          {inspect ? 'hold to deep-scan' : 'move your cursor to inspect · press I to toggle'}
-        </p>
         <span className="hf__cue label">
           Scroll <span className="hf__cue-line" aria-hidden="true" />
         </span>
@@ -97,6 +94,7 @@ export default function Hero({ ready }) {
   const root = useRef(null);
   const gl = useRef(null);
   const played = useRef(false);
+  const [P] = useState(() => ({ hp: 0, x: 0, y: 0, render: () => {} }));
   useMood(root, 'hero');
 
   // Hide the entrance targets before first paint; reveal when the preloader hands over.
@@ -108,7 +106,7 @@ export default function Hero({ ready }) {
       gsap.set(`${s} .hf__photo`, { clipPath: 'inset(0% 0% 100% 0%)' });
       gsap.set(`${s} .hf__scan`, { autoAlpha: 0 });
       gsap.set(`${s} .wd__in`, { yPercent: 115 });
-      gsap.set(`${s} .hf__chip`, { autoAlpha: 0, scale: 0.6 });
+      gsap.set(`${s} .hf__chipin`, { autoAlpha: 0, scale: 0.6 });
       gsap.set(`${s} .hf__glow`, { autoAlpha: 0 });
       gsap.set([`${s} .hf__bar`, `${s} .hf__meta`, `${s} .hf__foot`], { autoAlpha: 0, y: 14 });
     },
@@ -132,17 +130,17 @@ export default function Hero({ ready }) {
 
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
       tl.to(`${s} .hf__glow`, { autoAlpha: 1, duration: 2.2, ease: 'power2.out' }, 0)
-        .to(`${s} .ch`, { yPercent: 0, filter: 'blur(0px)', duration: 1.6, stagger: 0.06 }, 0.1)
+        .to(`${s} .ch`, { yPercent: 0, filter: 'blur(0px)', duration: 1.3, stagger: 0.045 }, 0.05)
         // the scan: an x-ray portrait, swept into the photograph by a beam of light
         .set(scan, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' }, 0.2)
         .set(photo, { clipPath: 'inset(0% 0% 100% 0%)' }, 0.2)
-        .to(beam, { autoAlpha: 1, duration: 0.3, ease: 'none' }, 0.55)
-        .to(sweep, { p: 100, duration: 2.1, ease: 'power2.inOut', onUpdate: paint }, 0.7)
-        .to(beam, { autoAlpha: 0, duration: 0.4, ease: 'none' }, 2.7)
-        .to(scan, { autoAlpha: 0, duration: 0.5, ease: 'none' }, 2.75)
-        .to(`${s} .wd__in`, { yPercent: 0, duration: 1.3, stagger: 0.028 }, 0.9)
-        .to([`${s} .hf__bar`, `${s} .hf__meta`, `${s} .hf__foot`], { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 1.4)
-        .to(`${s} .hf__chip`, { autoAlpha: 1, scale: 1, duration: 1.1, stagger: 0.14, ease: 'back.out(1.6)' }, 2.2);
+        .to(beam, { autoAlpha: 1, duration: 0.25, ease: 'none' }, 0.3)
+        .to(sweep, { p: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: paint }, 0.4)
+        .to(beam, { autoAlpha: 0, duration: 0.3, ease: 'none' }, 2.0)
+        .to(scan, { autoAlpha: 0, duration: 0.4, ease: 'none' }, 2.05)
+        .to(`${s} .wd__in`, { yPercent: 0, duration: 1.1, stagger: 0.024 }, 0.55)
+        .to([`${s} .hf__bar`, `${s} .hf__meta`, `${s} .hf__foot`], { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 1.0)
+        .to(`${s} .hf__chipin`, { autoAlpha: 1, scale: 1, duration: 0.9, stagger: 0.1, ease: 'back.out(1.6)' }, 1.5);
     },
     { scope: root, dependencies: [ready] },
   );
@@ -155,31 +153,50 @@ export default function Hero({ ready }) {
         start: 'top top',
         end: 'bottom top',
         scrub: true,
-        onUpdate: (self) => root.current.style.setProperty('--hp', self.progress.toFixed(4)),
+        onUpdate: (self) => { P.hp = self.progress; P.render(); },
       });
       return () => st.kill();
     },
     { scope: root },
   );
 
-  // Pointer parallax (depth): shared CSS variables, both layers read them.
+  // Depth: scroll + pointer parallax. Written straight onto the handful of elements that
+  // move (both layers), never as inherited CSS variables, which would restyle the whole hero.
   useEffect(() => {
-    if (reducedMotion() || !finePointer()) return undefined;
     const el = root.current;
-    const s = { x: 0, y: 0, tx: 0, ty: 0, vis: true };
+    const q = (sel) => [...el.querySelectorAll(sel)];
+    const els = {
+      top: q('.hf__top'), name: q('.hf__name'), pwrap: q('.hf__pwrap'), glow: q('.hf__glow'),
+      chips: q('.hf__chip').map((n) => ({ n, d: Number(n.dataset.d) || 0 })),
+    };
+    P.render = () => {
+      const { hp, x, y } = P;
+      const vh = window.innerHeight / 100;
+      els.top.forEach((n) => { n.style.transform = `translate3d(0,${(-hp * 6 * vh).toFixed(1)}px,0)`; n.style.opacity = Math.max(0, 1 - hp * 1.25).toFixed(3); });
+      els.name.forEach((n) => { n.style.transform = `translate3d(${(-14 * x).toFixed(1)}px,${(-9 * hp * vh - 8 * y).toFixed(1)}px,0)`; });
+      els.pwrap.forEach((n) => { n.style.transform = `translate3d(calc(-50% + ${(12 * x).toFixed(1)}px),${(7 * hp * vh + 8 * y).toFixed(1)}px,0)`; });
+      els.glow.forEach((n) => { n.style.transform = `translate3d(${(28 * x).toFixed(1)}px,${(18 * y).toFixed(1)}px,0)`; });
+      els.chips.forEach(({ n, d }) => { n.style.transform = `translate3d(${(x * d).toFixed(1)}px,${(y * d * 0.7).toFixed(1)}px,0)`; });
+    };
+    P.render();
+    if (reducedMotion() || !finePointer()) return () => { P.render = () => {}; };
+
+    const s = { tx: 0, ty: 0, vis: true };
     const io = new IntersectionObserver(([e]) => { s.vis = e.isIntersecting; });
     io.observe(el);
     const onMove = (e) => { s.tx = (e.clientX / window.innerWidth) * 2 - 1; s.ty = (e.clientY / window.innerHeight) * 2 - 1; };
     window.addEventListener('pointermove', onMove, { passive: true });
     const tick = () => {
       if (!s.vis) return;
-      s.x += (s.tx - s.x) * 0.07;
-      s.y += (s.ty - s.y) * 0.07;
-      el.style.setProperty('--mx', s.x.toFixed(3));
-      el.style.setProperty('--my', s.y.toFixed(3));
+      const dx = s.tx - P.x;
+      const dy = s.ty - P.y;
+      if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) return; // idle: no writes at all
+      P.x += dx * 0.07;
+      P.y += dy * 0.07;
+      P.render();
     };
     gsap.ticker.add(tick);
-    return () => { gsap.ticker.remove(tick); window.removeEventListener('pointermove', onMove); io.disconnect(); };
+    return () => { gsap.ticker.remove(tick); window.removeEventListener('pointermove', onMove); io.disconnect(); P.render = () => {}; };
   }, []);
 
   // DevTools-style measurements: real rendered sizes, mirrored into the inspect layer.
@@ -204,8 +221,8 @@ export default function Hero({ ready }) {
     <section id="top" ref={root} className="hero" aria-label="Introduction">
       <Inspectable
         className="hero__insp"
-        auto
-        autoRadius={170}
+        toggleLabel="Inspect view"
+        toggleClass="insp__toggle--hero"
         onFrame={(f) => gl.current && gl.current.draw(f)}
         surface={<HeroFace mode="surface" />}
         inspect={

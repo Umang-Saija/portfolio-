@@ -43,6 +43,7 @@ export default function Credentials() {
           const setH = () => { root.current.style.height = `${window.innerHeight + dist()}px`; };
           setH();
           const n = certifications.length;
+          const fill = root.current.querySelector('.creds__line i');
           const tween = gsap.to(track.current, {
             x: () => -dist(),
             ease: 'none',
@@ -50,11 +51,11 @@ export default function Credentials() {
               trigger: root.current,
               start: 'top top',
               end: () => `+=${dist()}`,
-              scrub: 0.5,
+              scrub: true,
               invalidateOnRefresh: true,
               onRefresh: setH,
               onUpdate: (s) => {
-                root.current.style.setProperty('--cp', s.progress.toFixed(4));
+                fill.style.transform = `scaleX(${s.progress.toFixed(4)})`;
                 if (count.current) count.current.textContent = String(Math.min(n, Math.floor(s.progress * (n - 0.001)) + 1)).padStart(2, '0');
               },
             },
@@ -72,7 +73,7 @@ export default function Credentials() {
   );
 
   return (
-    <section id="credentials" ref={root} className="creds" aria-labelledby="cr-h" style={{ '--cp': 0 }}>
+    <section id="credentials" ref={root} className="creds" aria-labelledby="cr-h">
       <div className="creds__sticky">
         <div className="creds__head wrap">
           <div>

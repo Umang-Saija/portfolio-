@@ -21,7 +21,8 @@ export default function Marquee() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const loop = gsap.to(track.current, { xPercent: -50, ease: 'none', duration: 46, repeat: -1 });
-        const st = { speed: 1, skew: 0, tSpeed: 1, tSkew: 0, dir: 1 };
+        const st = { speed: 1, skew: 0, tSpeed: 1, tSkew: 0, dir: 1, shown: 0 };
+        const skewEl = root.current.querySelector('.mq__skew');
 
         const trig = ScrollTrigger.create({
           onUpdate: (self) => {
@@ -39,7 +40,10 @@ export default function Marquee() {
           st.speed += (st.tSpeed - st.speed) * Math.min(1, k * 2);
           st.skew += (st.tSkew - st.skew) * Math.min(1, k * 2);
           loop.timeScale(st.speed);
-          root.current.style.setProperty('--mq-skew', `${st.skew.toFixed(2)}deg`);
+          if (Math.abs(st.skew - st.shown) > 0.02) {
+            st.shown = st.skew;
+            skewEl.style.transform = `skewX(${st.skew.toFixed(2)}deg)`;
+          }
         };
         gsap.ticker.add(tick);
 
