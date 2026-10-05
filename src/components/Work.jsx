@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
 import { cases } from '../data/content';
 import { useMedia } from '../lib/hooks';
+import { scrollToId } from '../lib/scroll';
 import Pipeline from './diagrams/Pipeline';
 import Deck from './diagrams/Deck';
 import Matrix from './diagrams/Matrix';
@@ -91,6 +92,16 @@ export default function Work() {
           <h2 id="work-h" className="disp h2" data-stretch>
             <span className="ln">Selected</span> <span className="ln">work</span>
           </h2>
+          <ul className="fan" aria-label="Jump to a case study">
+            {cases.map((c, i) => (
+              <li key={c.id} style={{ '--bg': c.bg, '--fg': c.fg, '--r': `${(i - 2) * 7}deg`, '--i': i }}>
+                <a href={`#case-${c.id}`} onClick={(e) => { e.preventDefault(); scrollToId(`case-${c.id}`); }}>
+                  <b>{c.big}</b>
+                  <span>{c.sub}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="work__note">
             Five engagements, five colourways. Client names are withheld, and the diagrams show the <em>scope</em> of testing on each one, not client data.
             Flip <b>Show the checks</b> on any of them, or just hover a step, to see what actually gets asserted.

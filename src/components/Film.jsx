@@ -35,9 +35,18 @@ export default function Film() {
   return (
     <section id="film" ref={root} className="sheet sheet--tangerine film" data-tone="light" data-rail="tests" aria-labelledby="film-h">
       <div className="inner">
+        <div className="film__head">
         <h2 id="film-h" className="disp h2" data-stretch>
           <span className="ln">Forty seconds.</span> <span className="ln">Sound on.</span>
         </h2>
+        <div className="hero__badge film__badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200" className="hero__badge-ring">
+            <defs><path id="ring2" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+            <text><textPath href="#ring2" textLength="456" lengthAdjust="spacing">PRESS PLAY • SOUND ON • 0:40 •</textPath></text>
+          </svg>
+          <Play className="hero__badge-tick" />
+        </div>
+        </div>
 
         <div className={`film__frame ${started ? 'is-playing' : ''}`}>
           {!started && <span className="film__tape" aria-hidden="true">Press play, it’s short</span>}

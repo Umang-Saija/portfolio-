@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
 import { useLocalTime } from '../lib/hooks';
@@ -10,10 +10,17 @@ import { Bug } from './Icons';
  * Three solid pills (brand, clock, menu) that flip light/dark with the sheet underneath.
  * Tone flips are plain attribute writes from ScrollTrigger: no React renders while scrolling.
  */
+const LABELS = {
+  top: 'Hello', tests: 'What I test', work: 'Selected work', experience: 'Experience',
+  bench: 'Bug hunt', toolkit: 'Toolkit', credentials: 'Credentials', contact: 'Say hello',
+};
+
 export default function Header({ menuOpen, onMenu }) {
   const time = useLocalTime();
   const hdr = useRef(null);
   const found = useBugs().length;
+  const [here, setHere] = useState('Hello');
+  const fill = useRef(null);
 
   useEffect(() => {
     const el = hdr.current;
@@ -37,6 +44,7 @@ export default function Header({ menuOpen, onMenu }) {
         el.dataset.tone = tone;
         window.__sheet = { tone, rail };
         window.dispatchEvent(new CustomEvent('sheetchange', { detail: window.__sheet }));
+        setHere(LABELS[rail] || 'Hello');
       }
     };
     measure();
@@ -48,6 +56,7 @@ export default function Header({ menuOpen, onMenu }) {
       onRefresh: () => { measure(); apply(window.scrollY); },
       onUpdate: (self) => {
         apply(self.scroll());
+        if (fill.current) fill.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
         el.toggleAttribute('data-hidden', self.direction === 1 && self.scroll() > 320);
         el.toggleAttribute('data-cta', self.scroll() > window.innerHeight * 0.7);
       },
@@ -61,10 +70,12 @@ export default function Header({ menuOpen, onMenu }) {
         Umang Saija
       </a>
 
-      <p className="pill pill--clock" aria-hidden="true">
-        <span className="hdr__pulse" />
-        Ahmedabad <time>{time}</time>
-      </p>
+      <button type="button" className="pill pill--dock" onClick={onMenu} aria-label={`You are in: ${here}. Open menu`}>
+        <span className="hdr__pulse" aria-hidden="true" />
+        <span className="dock__here" aria-hidden="true"><span key={here} className="dock__word">{here}</span></span>
+        <span className="dock__track" aria-hidden="true"><i ref={fill} /></span>
+        <time className="dock__time" aria-hidden="true">{time}</time>
+      </button>
 
       <div className="hdr__right">
         {found > 0 && (

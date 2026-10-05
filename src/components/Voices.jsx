@@ -36,10 +36,17 @@ export default function Voices() {
   return (
     <section id="voices" ref={root} className="sheet sheet--blush voices" data-tone="light" data-rail="credentials" aria-labelledby="vo-h">
       <div className="inner">
-        <h2 id="vo-h" className="disp h2" data-stretch>
-          <span className="ln">In their</span> <span className="ln">words.</span>
-        </h2>
-        <p className="voices__note">Recommendations from colleagues, as written on LinkedIn.</p>
+        <div className="voices__head">
+          <h2 id="vo-h" className="disp h2" data-stretch>
+            <span className="ln">In their</span> <span className="ln">words.</span>
+          </h2>
+          <div className="voices__side">
+            <span className="voices__faces" aria-hidden="true">
+              {voices.map((v) => <img key={v.name} src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" />)}
+            </span>
+            <p className="voices__note">Recommendations from colleagues, as written on LinkedIn.</p>
+          </div>
+        </div>
 
         <div className="quotes">
           {voices.map((v, i) => (

@@ -63,9 +63,9 @@ export default function Contact() {
           </div>
         </div>
 
-        <img className="ct__me" src={asset('assets/v4/umang-sticker.webp')} alt="" width="968" height="1237" loading="lazy" decoding="async" />
+        <div className="ct__me"><img src={asset('assets/v4/umang-sticker.webp')} alt="" width="968" height="1237" loading="lazy" decoding="async" /></div>
       </div>
-      <p className="ct__word" aria-hidden="true">Umang Saija</p>
+      <div className="ct__wordwrap"><p className="ct__word" aria-hidden="true">Umang Saija</p></div>
     </footer>
   );
 }

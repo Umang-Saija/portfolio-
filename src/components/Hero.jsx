@@ -85,8 +85,8 @@ export default function Hero() {
       </h1>
 
       <div className="hero__stage">
+      <div className="hero__me">
       <img
-        className="hero__me"
         src={asset('assets/v4/umang-sticker.webp')}
         width="968"
         height="1237"
@@ -95,6 +95,7 @@ export default function Hero() {
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority="high"
       />
+      </div>
 
       <div className="hero__badge" aria-hidden="true">
         <svg viewBox="0 0 200 200" className="hero__badge-ring">

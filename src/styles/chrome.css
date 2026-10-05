@@ -96,3 +96,14 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 /* Sun pills vanish on sun-coloured sheets, so on light sheets they swap to solid colours */
 .hdr[data-tone='light'] .pill--cta { --pbg: var(--cobalt) !important; --pfg: var(--white) !important; }
 .hdr[data-tone='light'] .pill--bug { --pbg: var(--ink) !important; --pfg: var(--sun) !important; }
+
+/* ───────── Dock: a live "you are here" capsule with a scroll-progress track ───────── */
+.pill--dock { gap: 0.8em; padding: 0 1.3em; min-width: clamp(240px, 24vw, 340px); justify-content: space-between; }
+.dock__here { display: inline-block; height: 1.2em; overflow: clip; min-width: 8.5em; text-align: left; }
+.dock__word { display: block; line-height: 1.2em; animation: roll 0.55s var(--ease-out); white-space: nowrap; }
+@keyframes roll { from { transform: translateY(110%); opacity: 0; } }
+.dock__track { flex: 1; min-width: 40px; height: 4px; border-radius: 4px; background: color-mix(in srgb, currentColor 22%, transparent); overflow: clip; }
+.dock__track i { display: block; height: 100%; width: 100%; background: var(--sun); transform: scaleX(0); transform-origin: 0 50%; }
+.hdr[data-tone='light'] .dock__track i { background: var(--tangerine); }
+.dock__time { font-variant-numeric: tabular-nums; opacity: 0.75; }
+@media (max-width: 720px) { .pill--dock { display: inline-flex; min-width: 0; padding: 0 1em; } .dock__track, .dock__time { display: none; } .dock__here { min-width: 6.5em; } }

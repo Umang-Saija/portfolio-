@@ -87,3 +87,7 @@
 @media (max-width: 899px) {
   .row__panelin { grid-template-columns: 1fr; }
 }
+
+.film__head { position: relative; }
+.film__badge { top: auto; bottom: clamp(30px, 4.4vw, 64px); right: 0; background: var(--ink); color: var(--sun); }
+@media (max-width: 1599px) { .film__badge { display: none; } }
