@@ -4,10 +4,8 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 14px;
   pointer-events: none;
-  transition: transform 0.55s var(--ease-out);
 }
 .hdr > * { pointer-events: auto; }
-.hdr[data-hidden] { transform: translateY(-120%); }
 .hdr[data-menu='open'] { transform: none; }
 .hdr__right { display: flex; align-items: center; gap: 8px; }
 
@@ -65,11 +63,12 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 }
 
 /* "Book a call" appears once the hero has been scrolled past */
-.pill--cta { --pbg: var(--sun) !important; --pfg: var(--ink) !important; display: none; }
+.pill--cta { --pbg: var(--sun) !important; --pfg: var(--ink) !important; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.3s, transform 0.4s var(--ease-out), visibility 0s 0.3s; }
 @media (min-width: 900px) {
-  .hdr[data-cta] .pill--cta { display: inline-flex; animation: pop 0.5s var(--ease-out); }
+  .hdr[data-cta] .pill--cta { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 }
-.hdr[data-menu='open'] .pill--cta { display: none; }
+.hdr[data-menu='open'] .pill--cta { opacity: 0; visibility: hidden; }
+@media (max-width: 899px) { .pill--cta { display: none; } }
 
 /* ───────── Section rail ───────── */
 .rail {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { gsap, ScrollTrigger, MQ } from './lib/gsap';
 import Header from './components/Header';
 import Rail from './components/Rail';
-import { initFx, initWheel } from './lib/fx';
+import { initFx } from './lib/fx';
 import Menu from './components/Menu';
 import Hero from './components/Hero';
 import Tests from './components/Tests';
@@ -34,7 +34,6 @@ export default function App() {
 
   // Pointer effects (tilt, magnet) are delegated from one pair of listeners.
   useEffect(() => initFx(), []);
-  useEffect(() => initWheel(), []);
 
   // Section headings stretch in once (variable-font width axis), desktop only so mobile line breaks never move.
   useEffect(() => {

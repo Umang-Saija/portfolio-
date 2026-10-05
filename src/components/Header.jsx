@@ -57,7 +57,6 @@ export default function Header({ menuOpen, onMenu }) {
       onUpdate: (self) => {
         apply(self.scroll());
         if (fill.current) fill.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
-        el.toggleAttribute('data-hidden', self.direction === 1 && self.scroll() > 320);
         el.toggleAttribute('data-cta', self.scroll() > window.innerHeight * 0.7);
       },
     });
