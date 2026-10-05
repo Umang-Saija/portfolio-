@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { gsap, ScrollTrigger, MQ } from './lib/gsap';
+import { gsap, ScrollTrigger, MQ, reducedMotion } from './lib/gsap';
 import Header from './components/Header';
 import Rail from './components/Rail';
+import Intro from './components/Intro';
 import { initFx } from './lib/fx';
 import Menu from './components/Menu';
 import Hero from './components/Hero';
@@ -19,6 +20,19 @@ import Contact from './components/Contact';
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  // The intro plays once per session, never with reduced motion. Hero reads this flag before it animates in.
+  const [intro, setIntro] = useState(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem('intro') === '1'; } catch { /* private mode */ }
+    const on = !seen && !reducedMotion();
+    if (on) document.documentElement.dataset.intro = 'on';
+    return on;
+  });
+  const introDone = () => {
+    try { sessionStorage.setItem('intro', '1'); } catch { /* private mode */ }
+    delete document.documentElement.dataset.intro;
+    setIntro(false);
+  };
 
   // Scroll-linked animations measure the page once; fonts, images and wrapping move it afterwards.
   // Re-measure (debounced) whenever the document's height changes.
@@ -51,6 +65,7 @@ export default function App() {
 
   return (
     <>
+      {intro && <Intro onDone={introDone} />}
       <a className="skip" href="#main">Skip to content</a>
       <Header menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
       <Menu open={menu} onClose={() => setMenu(false)} />

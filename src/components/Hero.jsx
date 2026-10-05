@@ -56,8 +56,11 @@ export default function Hero() {
             .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.55)
             .to(q('.band--b'), { xPercent: 0, duration: 1.6 }, 0.7);
         };
-        document.fonts?.ready.then(play);
-        const bail = setTimeout(play, 1400);
+        const waiting = document.documentElement.dataset.intro === 'on';
+        const ready = () => document.fonts?.ready.then(play);
+        if (waiting) window.addEventListener('introdone', ready, { once: true });
+        else ready();
+        const bail = setTimeout(play, waiting ? 6500 : 1400);
 
         // Scroll life: the two name lines drift apart, the portrait lags a little.
         const drift = [
@@ -66,7 +69,7 @@ export default function Hero() {
           gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
         ];
         const unparallax = pointerParallax(root.current, q('.hero__stage')[0], 14);
-        return () => { unparallax(); clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
+        return () => { window.removeEventListener('introdone', ready); unparallax(); clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
       });
     },
     { scope: root },

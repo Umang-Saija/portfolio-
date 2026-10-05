@@ -66,7 +66,7 @@ export default function Header({ menuOpen, onMenu }) {
   return (
     <header ref={hdr} className="hdr" data-tone="dark" data-menu={menuOpen ? 'open' : 'closed'}>
       <a className="pill pill--brand" href="#top" aria-label="Umang Saija, back to top" onClick={(e) => { e.preventDefault(); scrollToId('top'); }}>
-        Umang Saija
+        <span className="b-full">Umang Saija</span><span className="b-mono" aria-hidden="true">US</span>
       </a>
 
       <button type="button" className="pill pill--dock" onClick={onMenu} aria-label={`You are in: ${here}. Open menu`}>
