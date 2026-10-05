@@ -44,7 +44,7 @@ export default function Intro({ onDone }) {
       const chars = q('.ch');
       const N = chars[3];
       const J = chars[8];
-      const line2 = q('.hero__line')[1];
+      const line2 = q('.in__line')[1];
       const targets = [N, J, line2];
 
       // Broken build
@@ -62,10 +62,10 @@ export default function Intro({ onDone }) {
       tl = gsap.timeline({ onComplete: finish });
       tl.timeScale(1.2);
       // 0 → 0.6: the broken build flickers in
-      tl.fromTo(q('.hero__line'), { x: () => gsap.utils.random(-30, 30), skewX: -8, autoAlpha: 0 }, { x: 0, skewX: 0, autoAlpha: 1, duration: 0.45, stagger: 0.1, ease: 'steps(5)' }, 0)
-        .fromTo(q('.hero__tag'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.2)
-        .add(() => el.querySelector('.hero__name').classList.add('is-glitch'), 0.05)
-        .add(() => el.querySelector('.hero__name').classList.remove('is-glitch'), 0.6);
+      tl.fromTo(q('.in__line'), { x: () => gsap.utils.random(-30, 30), skewX: -8, autoAlpha: 0 }, { x: 0, skewX: 0, autoAlpha: 1, duration: 0.45, stagger: 0.1, ease: 'steps(5)' }, 0)
+        .fromTo(q('.in__tag'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.2)
+        .add(() => el.querySelector('.in__name').classList.add('is-glitch'), 0.05)
+        .add(() => el.querySelector('.in__name').classList.remove('is-glitch'), 0.6);
 
       const hunt = (i, at, fix) => {
         tl.add(() => chipText(i), at)
@@ -82,7 +82,7 @@ export default function Intro({ onDone }) {
       hunt(2, 2.7, () => gsap.to(line2, { color: '#ffd84a', duration: 0.45, ease: 'power2.out' }));
 
       // Verdict: the inspector frames the whole name, then the stamp lands and the cover lifts.
-      tl.to(lens, { ...box(el.querySelector('.hero__name')), duration: 0.5, ease: 'expo.inOut' }, 3.7)
+      tl.to(lens, { ...box(el.querySelector('.in__name')), duration: 0.5, ease: 'expo.inOut' }, 3.7)
         .to(q('.intro__chip'), { autoAlpha: 0, duration: 0.2 }, 3.7)
         .fromTo(q('.intro__stamp'), { scale: 2.6, rotate: -26, autoAlpha: 0 }, { scale: 1, rotate: -5, autoAlpha: 1, duration: 0.4, ease: 'power4.in' }, 4.0)
         .add(() => window.dispatchEvent(new Event('introdone')), 4.75)
@@ -103,10 +103,10 @@ export default function Intro({ onDone }) {
   return (
     <div ref={root} className="intro" role="status" aria-label="Running a quick test pass, then loading the portfolio">
       <div className="intro__stage">
-        <p className="hero__tag">{profile.role} · {profile.company}</p>
-        <div className="hero__name" aria-hidden="true">
+        <p className="in__tag">{profile.role} · {profile.company}</p>
+        <div className="in__name" aria-hidden="true">
           {NAME.map((word) => (
-            <span key={word.join('')} className="hero__line">
+            <span key={word.join('')} className="in__line">
               {word.map((c, i) => <span key={i} className="ch">{c}</span>)}
             </span>
           ))}

@@ -7,12 +7,15 @@ import { Burst, Play, ArrowUpRight } from './Icons';
 import { scrollToId } from '../lib/scroll';
 
 const NAME = [['U', 'M', 'A', 'N', 'G'], ['S', 'A', 'I', 'J', 'A']];
+/** The three things the hero line says I test, rolled one at a time. Same words as `lede`. */
+const ROLL = lede.filter((p) => typeof p !== 'string').map((p) => p.hl);
+const PLAIN = lede.map((p) => (typeof p === 'string' ? p : p.hl)).join('');
 
-function Band({ items, className }) {
+function Band({ items }) {
   // The list is doubled so the loop is seamless at translateX(-50%).
   const run = [...items, ...items];
   return (
-    <div className={`band ${className}`} aria-hidden="true">
+    <div className="band band--a" aria-hidden="true">
       <div className="band__track">
         {run.map((t, i) => (
           <span key={i} className="band__item">{t}<Burst /></span>
@@ -30,14 +33,10 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(root.current);
-        // Initial state is set before first paint (layout effect), then released once the type is ready.
-        const waiting = document.documentElement.dataset.intro === 'on';
-        // When the intro ran, the real name is already on screen under its cover, so only the rest of the hero animates in.
-        if (!waiting) gsap.set(q('.ch'), { fontStretch: '42%', yPercent: 108 });
+        gsap.set(q('.ch'), { yPercent: 108 });
         gsap.set(q('.hero__me'), { y: 160, rotate: 7, scale: 0.9, autoAlpha: 0 });
         gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
-        gsap.set(q('.hl'), { backgroundSize: '0% 100%', color: '#ffffff' });
-        gsap.set(q('.band--a'), { xPercent: -110, rotation: -1.7 });
+        gsap.set(q('.band--a'), { xPercent: -110, rotation: -1.2 });
 
         let started = false;
         let tl;
@@ -45,32 +44,22 @@ export default function Hero() {
           if (started) return;
           started = true;
           tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-          if (!waiting) {
-            tl.to(q('.ch'), { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0)
-              .to(q('.ch'), { fontStretch: '118%', duration: 1.7, stagger: 0.055, ease: 'power4.out' }, 0.05);
-          }
-          tl
-            .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.45)
+          tl.to(q('.ch'), { yPercent: 0, duration: 1.1, stagger: 0.05 }, 0)
+            .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.35)
             .to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.2)
-            .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.75)
-            .to(q('.hl'), { backgroundSize: '100% 100%', color: '#0b0c12', duration: 0.8, stagger: 0.16, ease: 'power3.inOut' }, 1.15)
-            .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 1.0)
-            .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.55);
-
+            .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.6)
+            .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 0.9)
+            .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.5);
         };
+        const waiting = document.documentElement.dataset.intro === 'on';
         const ready = () => document.fonts?.ready.then(play);
         if (waiting) window.addEventListener('introdone', ready, { once: true });
         else ready();
         const bail = setTimeout(play, waiting ? 6500 : 1400);
 
-        // Scroll life: the two name lines drift apart, the portrait lags a little.
-        const drift = [
-          gsap.to(q('.hero__line:nth-child(1)'), { xPercent: -7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
-          gsap.to(q('.hero__line:nth-child(2)'), { xPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
-          gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
-        ];
+        const drift = gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
         const unparallax = pointerParallax(root.current, q('.hero__stage')[0], 14);
-        return () => { window.removeEventListener('introdone', ready); unparallax(); clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
+        return () => { window.removeEventListener('introdone', ready); unparallax(); clearTimeout(bail); tl?.kill(); drift.scrollTrigger?.kill(); drift.kill(); };
       });
     },
     { scope: root },
@@ -89,27 +78,22 @@ export default function Hero() {
       </h1>
 
       <div className="hero__stage">
-      <div className="hero__me">
-      <img
-        src={asset('assets/v4/umang-sticker.webp')}
-        width="968"
-        height="1237"
-        alt="Portrait of Umang Saija"
-        decoding="async"
-        // eslint-disable-next-line react/no-unknown-property
-        fetchpriority="high"
-      />
-      <span className="scan" aria-hidden="true" />
-      <span className="bbox" aria-hidden="true"><i /><i /><i /><i /></span>
-      </div>
-
+        <div className="hero__me">
+          <img src={asset('assets/v4/umang-sticker.webp')} width="968" height="1237" alt="Portrait of Umang Saija" decoding="async"
+            // eslint-disable-next-line react/no-unknown-property
+            fetchpriority="high" />
+        </div>
       </div>
 
       <div className="hero__copy">
-        <p className="hero__lede">
-          {lede.map((p, i) =>
-            typeof p === 'string' ? p : <span key={i} className="hl">{p.hl}</span>,
-          )}
+        <p className="sr-only">{PLAIN}</p>
+        <p className="hero__lede" aria-hidden="true">
+          <span className="hero__lead">I test the systems that</span>
+          <span className="roll">
+            <span className="roll__in">
+              {[...ROLL, ROLL[0]].map((t, i) => <span key={i} className={`roll__it roll__it--${i % 3}`}>{t}</span>)}
+            </span>
+          </span>
         </p>
         <div className="hero__cta">
           <a className="btn btn--sun" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
@@ -122,7 +106,7 @@ export default function Hero() {
       </div>
 
       <div className="bands">
-        <Band items={marquee} className="band--a" />
+        <Band items={marquee} />
       </div>
     </section>
   );

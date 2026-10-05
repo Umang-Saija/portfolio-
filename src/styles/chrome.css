@@ -110,7 +110,7 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 /* ───────── First-visit intro: a tester finds three defects in the hero, then stamps it ───────── */
 .intro { position: fixed; inset: 0; z-index: 400; background: var(--ink); color: var(--white); overflow: clip; }
 .intro__stage { padding: calc(var(--header-h) + 1.2svh) var(--gutter) 0; }
-.intro .hero__name.is-glitch { text-shadow: 0.035em 0 0 #ff3b5c, -0.035em 0 0 #00e5ff; }
+.intro .in__name.is-glitch { text-shadow: 0.035em 0 0 #ff3b5c, -0.035em 0 0 #00e5ff; }
 .intro__lens { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; box-shadow: 0 0 0 9999px rgb(11 12 18 / 0.28); }
 .intro__lens i { position: absolute; width: 22px; height: 22px; border: solid var(--sun); }
 .intro__lens i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; }
@@ -148,3 +148,10 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 }
 
 @media (max-width: 899px) { .intro__stage { padding-top: calc(var(--header-h) + 8px); } .intro__log { font-size: 0.74rem; } }
+
+/* Intro stage type (self-contained so the live hero can be restyled freely) */
+.in__tag { font-family: var(--f-display); font-weight: 700; font-stretch: 112%; font-size: clamp(0.78rem, 1vw, 0.95rem); letter-spacing: 0.14em; text-transform: uppercase; }
+.in__name { margin-top: clamp(6px, 1.2svh, 16px); font-family: var(--f-display); font-weight: 900; font-stretch: 118%; font-size: clamp(3.8rem, min(17vw, 24svh), 20rem); line-height: 0.76; letter-spacing: -0.03em; text-transform: uppercase; color: var(--white); }
+.in__line { display: block; white-space: nowrap; overflow: clip; padding: 0.045em 0 0.03em; }
+.in__line:nth-child(2) { color: var(--sun); }
+@media (max-width: 899px) { .in__name { font-size: 19.4vw; } }

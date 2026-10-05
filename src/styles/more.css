@@ -310,3 +310,10 @@
 .rpt__id img { height: auto; }
 .ct .ct__word { padding-inline: 0; margin-left: -0.03em; }
 @media (max-width: 899px) { .rpt__row a { grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 8px; } .rpt__v { font-size: clamp(0.78rem, 3.5vw, 0.95rem); overflow-wrap: normal; } }
+
+/* Footer aurora: three slow colour pools drifting (transform only) */
+.ct::after { content: ''; position: absolute; inset: -20% -10%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 20% 30%, rgb(255 90 31 / 0.38), transparent 32%), radial-gradient(circle at 78% 62%, rgb(255 216 74 / 0.22), transparent 30%), radial-gradient(circle at 50% 100%, rgb(42 59 255 / 0.4), transparent 38%);
+  animation: aurora 18s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(5%, 4%, 0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ct::after { animation: none; } }

@@ -22,11 +22,11 @@
   padding: calc(var(--header-h) + 1svh) var(--gutter) 4svh;
 }
 .case__big {
-  position: absolute; right: -0.02em; bottom: -0.14em; z-index: 0; pointer-events: none; user-select: none;
+  position: absolute; right: 1.2vw; bottom: 0.2vw; z-index: 0; pointer-events: none; user-select: none;
   font-family: var(--f-display); font-weight: 900; font-stretch: 150%; line-height: 0.8; letter-spacing: -0.04em;
-  font-size: clamp(14rem, 36vw, 52rem); color: currentColor; opacity: 0.08; white-space: nowrap;
+  font-size: min(21vw, 38rem); color: currentColor; opacity: 0.09; white-space: nowrap;
 }
-.case--left .case__big, .case--matrix .case__big { right: auto; left: -0.02em; }
+.case--left .case__big, .case--matrix .case__big { right: auto; left: 1.2vw; }
 .case__head, .case__fig { position: relative; z-index: 1; min-width: 0; }
 
 /* Layout variants: the diagram's side and shape change per case */
@@ -170,8 +170,8 @@
   .sheet--cover { margin-top: calc(var(--radius-sheet) * -1); }
   .case__stage { position: relative; height: auto; display: block; padding: 0; overflow: visible; }
   .case--bottom .case__head { display: block; }
-  .case__big { font-size: 62vw; top: -0.2em; bottom: auto; right: -0.06em; left: auto; }
-  .case--left .case__big, .case--matrix .case__big { left: auto; right: -0.06em; }
+  .case__big { font-size: 24vw; top: 4px; bottom: auto; right: 4vw; left: auto; }
+  .case--left .case__big, .case--matrix .case__big { left: auto; right: 4vw; }
   .case__fig { height: auto; margin-top: 34px; }
   .pipe__body { min-height: 400px; }
   .pipe[data-dir='v'] .node:nth-child(even) { margin-left: 8%; }
@@ -198,7 +198,7 @@
   position: fixed; inset: 0; z-index: 140; overflow-y: auto; overscroll-behavior: contain;
   background: var(--bg); color: var(--fg); padding: clamp(18px, 3vw, 48px) var(--gutter) clamp(40px, 6vw, 90px);
 }
-.cf__big { position: fixed; right: -0.02em; bottom: -0.14em; font-family: var(--f-display); font-weight: 900; font-stretch: 150%; font-size: clamp(14rem, 34vw, 48rem); line-height: 0.8; opacity: 0.07; pointer-events: none; white-space: nowrap; }
+.cf__big { position: fixed; right: 1.2vw; bottom: 0.2vw; font-family: var(--f-display); font-weight: 900; font-stretch: 150%; font-size: min(21vw, 36rem); line-height: 0.8; opacity: 0.07; pointer-events: none; white-space: nowrap; }
 .cf__in { position: relative; max-width: 1180px; margin-inline: auto; display: grid; gap: clamp(22px, 3vw, 40px); }
 .cf__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .cf__tab { background: var(--fg); color: var(--bg); padding: 0.5em 1.2em; border-radius: 12px 12px 12px 0; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
