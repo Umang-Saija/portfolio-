@@ -13,7 +13,7 @@ export default function Toolkit() {
   const count = skillGroups.reduce((n, g) => n + g.items.filter((i) => lit.has(i)).length, 0);
 
   return (
-    <section id="toolkit" className="sheet sheet--chalk toolkit" data-tone="light" data-rail="toolkit" aria-labelledby="tk-h">
+    <section id="toolkit" className="sheet sheet--chalk toolkit" data-bg="SKILLS" data-tone="light" data-rail="toolkit" aria-labelledby="tk-h">
       <div className="inner">
         <div className="tk__head">
           <h2 id="tk-h" className="disp h2" data-stretch><span className="ln">Toolkit</span></h2>

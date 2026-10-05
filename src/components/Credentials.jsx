@@ -43,7 +43,7 @@ export default function Credentials() {
   );
 
   return (
-    <section id="credentials" ref={root} className="sheet sheet--tangerine creds" data-tone="light" data-rail="credentials" aria-labelledby="cr-h">
+    <section id="credentials" ref={root} className="sheet sheet--tangerine creds" data-bg="CERTIFIED" data-tone="light" data-rail="credentials" aria-labelledby="cr-h">
       <div className="inner">
         <div className="creds__head">
           <h2 id="cr-h" className="disp h2" data-stretch>

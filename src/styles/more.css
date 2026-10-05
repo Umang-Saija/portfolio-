@@ -223,3 +223,23 @@
 .ct__word { color: var(--white); }
 .ct__mail:hover { color: var(--sun); }
 @media (max-width: 899px) { .ct__me { height: auto; width: min(62vw, 300px); margin: 28px 0 28px auto; } }
+
+/* ───────── Ghost words: each sheet gets one oversized word behind its content, like the case studies ───────── */
+.sheet[data-bg] { overflow: clip; }
+.sheet[data-bg]::before {
+  content: attr(data-bg); position: absolute; z-index: -1; right: -0.03em; top: 50%; translate: 0 -50%;
+  font-family: var(--f-display); font-weight: 900; font-stretch: 150%; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.04em;
+  font-size: clamp(9rem, 27vw, 40rem); white-space: nowrap; color: currentColor; opacity: 0.07; pointer-events: none; user-select: none;
+}
+.sheet--ink[data-bg]::before { opacity: 0.09; }
+.sheet--cobalt[data-bg]::before, .sheet--tangerine[data-bg]::before { opacity: 0.1; }
+.exp[data-bg]::before, .toolkit[data-bg]::before, .voices[data-bg]::before { right: auto; left: -0.03em; }
+.creds[data-bg]::before { top: 62%; }
+.recog[data-bg]::before { font-size: clamp(7rem, 20vw, 30rem); }
+.ct[data-bg]::before { top: 36%; right: -0.05em; }
+.proof[data-bg]::before { top: 50%; }
+@media (max-width: 899px) { .sheet[data-bg]::before { font-size: 46vw; top: 18%; } }
+.sheet[data-bg]::before { opacity: 0.1; }
+.sheet--ink[data-bg]::before { opacity: 0.11; }
+.sheet--cobalt[data-bg]::before, .sheet--tangerine[data-bg]::before { opacity: 0.13; }
+.creds[data-bg]::before { top: 40%; font-size: clamp(8rem, 24vw, 36rem); }

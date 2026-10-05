@@ -34,7 +34,7 @@ export default function Voices() {
   );
 
   return (
-    <section id="voices" ref={root} className="sheet sheet--blush voices" data-tone="light" data-rail="credentials" aria-labelledby="vo-h">
+    <section id="voices" ref={root} className="sheet sheet--blush voices" data-bg="TRUST" data-tone="light" data-rail="credentials" aria-labelledby="vo-h">
       <div className="inner">
         <div className="voices__head">
           <h2 id="vo-h" className="disp h2" data-stretch>

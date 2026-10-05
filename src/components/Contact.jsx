@@ -31,7 +31,7 @@ export default function Contact() {
   };
 
   return (
-    <footer id="contact" ref={root} className="sheet sheet--ink ct" data-tone="dark" data-rail="contact" aria-labelledby="ct-h">
+    <footer id="contact" ref={root} className="sheet sheet--ink ct" data-bg="HELLO" data-tone="dark" data-rail="contact" aria-labelledby="ct-h">
       <div className="inner ct__grid">
         <div className="ct__main">
           <h2 id="ct-h" className="disp ct__h" data-stretch>
