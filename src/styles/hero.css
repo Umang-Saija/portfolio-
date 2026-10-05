@@ -141,3 +141,5 @@
   .hero__name { font-size: clamp(2.2rem, min(6.2vw, 11svh), 6.2rem); }
   .hero__me { height: min(88svh, 54vw); }
 }
+/* Face: warm rim light from the glow, plus a touch of local contrast */
+.hero__me img { filter: drop-shadow(-18px 0 36px rgb(255 120 40 / 0.38)) drop-shadow(0 30px 60px rgb(0 0 0 / 0.5)) contrast(1.04) saturate(1.05); }
