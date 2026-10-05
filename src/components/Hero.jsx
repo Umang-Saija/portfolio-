@@ -1,29 +1,15 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap';
 import { pointerParallax } from '../lib/fx';
-import { lede, marquee, profile } from '../data/content';
+import { lede, profile } from '../data/content';
 import { asset } from '../lib/asset';
-import { Burst, Play, ArrowUpRight } from './Icons';
+import { Play, ArrowUpRight } from './Icons';
 import { scrollToId } from '../lib/scroll';
 
 const NAME = [['U', 'M', 'A', 'N', 'G'], ['S', 'A', 'I', 'J', 'A']];
 /** The three things the hero line says I test, rolled one at a time. Same words as `lede`. */
 const ROLL = lede.filter((p) => typeof p !== 'string').map((p) => p.hl);
 const PLAIN = lede.map((p) => (typeof p === 'string' ? p : p.hl)).join('');
-
-function Band({ items }) {
-  // The list is doubled so the loop is seamless at translateX(-50%).
-  const run = [...items, ...items];
-  return (
-    <div className="band band--a" aria-hidden="true">
-      <div className="band__track">
-        {run.map((t, i) => (
-          <span key={i} className="band__item">{t}<Burst /></span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const root = useRef(null);
@@ -33,10 +19,10 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const q = gsap.utils.selector(root.current);
-        gsap.set(q('.ch'), { yPercent: 108 });
-        gsap.set(q('.hero__me'), { y: 160, rotate: 7, scale: 0.9, autoAlpha: 0 });
-        gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
-        gsap.set(q('.band--a'), { xPercent: -110, rotation: -1.2 });
+        gsap.set(q('.ch'), { yPercent: 110 });
+        gsap.set(q('.hero__me img'), { y: 70, autoAlpha: 0, scale: 0.97 });
+        gsap.set(q('.dial'), { autoAlpha: 0, scale: 0.86 });
+        gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *, .hero__cue'), { y: 22, autoAlpha: 0 });
 
         let started = false;
         let tl;
@@ -44,12 +30,13 @@ export default function Hero() {
           if (started) return;
           started = true;
           tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-          tl.to(q('.ch'), { yPercent: 0, duration: 1.1, stagger: 0.05 }, 0)
-            .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.35)
-            .to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.2)
-            .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.6)
-            .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 0.9)
-            .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.5);
+          tl.to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0)
+            .to(q('.ch'), { yPercent: 0, duration: 1.2, stagger: 0.045 }, 0.1)
+            .to(q('.dial'), { autoAlpha: 1, scale: 1, duration: 1.8 }, 0.3)
+            .to(q('.hero__me img'), { y: 0, autoAlpha: 1, scale: 1, duration: 1.6 }, 0.35)
+            .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.7)
+            .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 0.95)
+            .to(q('.hero__cue'), { y: 0, autoAlpha: 1, duration: 0.9 }, 1.3);
         };
         const waiting = document.documentElement.dataset.intro === 'on';
         const ready = () => document.fonts?.ready.then(play);
@@ -57,8 +44,8 @@ export default function Hero() {
         else ready();
         const bail = setTimeout(play, waiting ? 6500 : 1400);
 
-        const drift = gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
-        const unparallax = pointerParallax(root.current, q('.hero__stage')[0], 14);
+        const drift = gsap.to(q('.hero__me'), { yPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
+        const unparallax = pointerParallax(root.current, q('.dial')[0], 18);
         return () => { window.removeEventListener('introdone', ready); unparallax(); clearTimeout(bail); tl?.kill(); drift.scrollTrigger?.kill(); drift.kill(); };
       });
     },
@@ -67,7 +54,7 @@ export default function Hero() {
 
   return (
     <section id="top" ref={root} className="hero sheet sheet--hero" data-tone="dark" data-rail="top" aria-labelledby="hero-h">
-      <p className="hero__tag">{profile.role} · {profile.company}</p>
+      <p className="hero__tag">{profile.role}, {profile.company}</p>
 
       <h1 id="hero-h" className="hero__name" aria-label={profile.short}>
         {NAME.map((word) => (
@@ -79,7 +66,12 @@ export default function Hero() {
 
       <div className="hero__stage">
         <div className="hero__me">
-          <img src={asset('assets/v4/umang-sticker.webp')} width="968" height="1237" alt="Portrait of Umang Saija" decoding="async"
+          <svg className="dial" viewBox="0 0 100 100" aria-hidden="true">
+            <circle className="dial__c" cx="50" cy="50" r="49" />
+            <circle className="dial__b" cx="50" cy="50" r="42" />
+            <circle className="dial__a" cx="50" cy="50" r="35" />
+          </svg>
+          <img src={asset('assets/v4/umang-cutout.webp')} width="896" height="1200" alt="Portrait of Umang Saija" decoding="async"
             // eslint-disable-next-line react/no-unknown-property
             fetchpriority="high" />
         </div>
@@ -91,12 +83,12 @@ export default function Hero() {
           <span className="hero__lead">I test the systems that</span>
           <span className="roll">
             <span className="roll__in">
-              {[...ROLL, ROLL[0]].map((t, i) => <span key={i} className={`roll__it roll__it--${i % 3}`}>{t}</span>)}
+              {[...ROLL, ROLL[0]].map((t, i) => <span key={i} className="roll__it">{t}</span>)}
             </span>
           </span>
         </p>
         <div className="hero__cta">
-          <a className="btn btn--sun" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
+          <a className="btn btn--white" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
             <Play /> Meet me <span className="hero__dur">0:40</span>
           </a>
           <a className="btn btn--line" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
@@ -105,9 +97,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="bands">
-        <Band items={marquee} />
-      </div>
+      <p className="hero__cue" aria-hidden="true"><i /> Scroll</p>
     </section>
   );
 }
