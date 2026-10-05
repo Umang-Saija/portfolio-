@@ -22,6 +22,7 @@ function relPos(el, container) {
 export default function Pipeline({ d, checks, dir = 'v' }) {
   const body = useRef(null);
   const [path, setPath] = useState('');
+  const [hot, setHot] = useState(-1);
   const n = d.nodes.length;
 
   useLayoutEffect(() => {
@@ -65,11 +66,20 @@ export default function Pipeline({ d, checks, dir = 'v' }) {
         {path && <i className="pipe__packet" style={{ offsetPath: `path("${path}")` }} aria-hidden="true" />}
         <ol className="pipe__nodes">
           {d.nodes.map((nd, i) => (
-            <li key={nd.label} className="node" style={{ '--i': i }}>
+            <li
+              key={nd.label}
+              className="node"
+              style={{ '--i': i }}
+              tabIndex={0}
+              onPointerEnter={() => setHot(i)}
+              onPointerLeave={() => setHot(-1)}
+              onFocus={() => setHot(i)}
+              onBlur={() => setHot(-1)}
+            >
               <span className="node__dot"><Tick /></span>
               <div className="node__text">
                 <b className="node__label">{nd.label}</b>
-                <span key={checks ? 'c' : 's'} className={`node__sub ${checks ? 'is-check' : ''}`}>{checks ? nd.check : nd.sub}</span>
+                <span key={checks || hot === i ? 'c' : 's'} className={`node__sub ${checks || hot === i ? 'is-check' : ''}`}>{checks || hot === i ? nd.check : nd.sub}</span>
               </div>
             </li>
           ))}

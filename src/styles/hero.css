@@ -1,7 +1,7 @@
 /* ───────── Hero: cobalt sheet, monumental name, die-cut portrait, crossing bands ───────── */
 .hero {
   min-height: 100svh;
-  min-height: max(100svh, 720px);
+  min-height: max(100svh, 560px);
   margin-top: 0;
   border-radius: 0;
   padding: calc(var(--header-h) + 1.2svh) var(--gutter) calc(var(--radius-sheet) + clamp(120px, 13vw, 200px));
@@ -18,7 +18,7 @@
   position: relative; z-index: 2;
   margin-top: clamp(8px, 1.6svh, 20px);
   font-family: var(--f-display); font-weight: 900; font-stretch: 118%;
-  font-size: clamp(4.4rem, 19vw, 23rem);
+  font-size: clamp(4.4rem, min(19vw, 32svh), 23rem);
   line-height: 0.76; letter-spacing: -0.03em; text-transform: uppercase;
   color: var(--white);
 }
@@ -26,6 +26,7 @@
 .hero__line:nth-child(2) { color: var(--sun); }
 .ch { display: inline-block; font-stretch: inherit; }
 
+.hero__stage { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .hero__me {
   position: absolute; z-index: 3;
   right: clamp(-70px, -2.6vw, -20px); bottom: calc(var(--radius-sheet) * -0.2);
@@ -40,7 +41,7 @@
   max-width: min(41rem, 52vw);
 }
 .hero__lede {
-  font-weight: 600; font-size: clamp(1.4rem, 2.5vw, 2.7rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance;
+  font-weight: 600; font-size: clamp(1.25rem, min(2.5vw, 4.6svh), 2.7rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance;
 }
 .hl {
   color: var(--ink);
@@ -84,6 +85,7 @@
   .hero__tag { font-size: 0.72rem; max-width: 22em; }
   .hero__name { font-size: 19.4vw; line-height: 0.8; }
   .hero__line:nth-child(2) { padding-left: 9vw; }
+  .hero__stage { position: static; display: contents; }
   .hero__me { position: relative; right: auto; bottom: auto; align-self: flex-end; height: 76vw; margin: -9vw -5vw 0 0; }
   .hero__copy { max-width: none; padding-top: 18px; margin-top: 0; }
   .hero__lede { font-size: clamp(1.3rem, 5.8vw, 1.7rem); max-width: 22em; }

@@ -8,7 +8,7 @@ const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'E
 
 function Ticket({ role, state }) {
   return (
-    <article className={`ticket ticket--${state}`}>
+    <article className={`ticket ticket--${state}`} data-tilt="4">
       <header className="ticket__top">
         <span className="status">{state === 'now' ? 'In progress' : 'Done'}</span>
         <span className="ticket__dates">{role.from} → {role.to}</span>
@@ -36,6 +36,11 @@ export default function Experience() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        gsap.from('.ticket__stamp', {
+          scale: 2.6, rotate: -28, autoAlpha: 0, duration: 0.7, ease: 'power4.in',
+          scrollTrigger: { trigger: '.board', start: 'top 55%', once: true },
+          delay: 0.9,
+        });
         gsap.from('.col', {
           y: 70, rotate: (i) => [-2.2, 1.4, -1.2][i] ?? 0, autoAlpha: 0, duration: 1.2, stagger: 0.14, ease: 'expo.out',
           scrollTrigger: { trigger: '.board', start: 'top 82%', once: true },
@@ -46,7 +51,7 @@ export default function Experience() {
   );
 
   return (
-    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-tone="light" aria-labelledby="exp-h">
+    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-tone="light" data-rail="experience" aria-labelledby="exp-h">
       <div className="inner">
         <div className="exp__head">
           <h2 id="exp-h" className="disp h2" data-stretch>
@@ -71,12 +76,12 @@ export default function Experience() {
 
           <section className="col col--todo" aria-label="To do">
             <h3 className="col__h">To do <i>1</i></h3>
-            <article className="ticket ticket--ghost">
+            <article className="ticket ticket--ghost" data-tilt="4">
               <h4 className="ticket__title">Your next release</h4>
               <p className="ticket__ghost">
                 Launching something that can’t fail? The cheapest bug is the one that never ships. Let’s talk before it does.
               </p>
-              <a className="btn" href={profile.calendly} target="_blank" rel="noopener noreferrer">
+              <a className="btn" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
                 Book a 30-min call <ArrowUpRight />
               </a>
             </article>

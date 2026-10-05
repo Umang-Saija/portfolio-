@@ -3,6 +3,7 @@ import { ScrollTrigger } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
 import { useLocalTime } from '../lib/hooks';
 import { useBugs, TOTAL_BUGS } from '../lib/bugs';
+import { profile } from '../data/content';
 import { Bug } from './Icons';
 
 /**
@@ -27,8 +28,16 @@ export default function Header({ menuOpen, onMenu }) {
     const apply = (y) => {
       let hit = -1;
       for (let i = 0; i < tops.length; i++) if (tops[i] <= y + 44) hit = i;
-      const tone = hit >= 0 ? secs[hit].dataset.tone : 'dark';
-      if (tone !== last) { last = tone; el.dataset.tone = tone; }
+      const sec = hit >= 0 ? secs[hit] : null;
+      const tone = sec ? sec.dataset.tone : 'dark';
+      const rail = sec ? sec.dataset.rail || '' : 'top';
+      const key = `${tone}|${rail}`;
+      if (key !== last) {
+        last = key;
+        el.dataset.tone = tone;
+        window.__sheet = { tone, rail };
+        window.dispatchEvent(new CustomEvent('sheetchange', { detail: window.__sheet }));
+      }
     };
     measure();
     apply(window.scrollY);
@@ -40,6 +49,7 @@ export default function Header({ menuOpen, onMenu }) {
       onUpdate: (self) => {
         apply(self.scroll());
         el.toggleAttribute('data-hidden', self.direction === 1 && self.scroll() > 320);
+        el.toggleAttribute('data-cta', self.scroll() > window.innerHeight * 0.7);
       },
     });
     return () => st.kill();
@@ -62,6 +72,7 @@ export default function Header({ menuOpen, onMenu }) {
             <Bug /> <span>{found}/{TOTAL_BUGS}<span className="sr-only"> bugs found</span></span>
           </a>
         )}
+        <a className="pill pill--cta" href={profile.calendly} target="_blank" rel="noopener noreferrer">Book a call</a>
         <button type="button" className="pill pill--menu" aria-expanded={menuOpen} aria-controls="menu" onClick={onMenu}>
           {menuOpen ? 'Close' : 'Menu'}
         </button>

@@ -1,12 +1,40 @@
+import { useRef, Fragment } from 'react';
+import { gsap, useGSAP, MQ } from '../lib/gsap';
 import { voices } from '../data/content';
 import { asset } from '../lib/asset';
 import { ArrowUpRight } from './Icons';
 
 const PHOTO = { 'Sara Góez': 'sara-goez', 'Aaron Maass, MBA, MPH': 'aaron-maass' };
 
+/** Splits the quote around the phrases worth highlighting. */
+function Marked({ text, marks = [] }) {
+  const re = new RegExp(`(${marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+  return text.split(re).map((part, i) =>
+    marks.includes(part) ? <mark key={i} className="mk">{part}</mark> : <Fragment key={i}>{part}</Fragment>,
+  );
+}
+
 export default function Voices() {
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.set('.mk', { backgroundSize: '0% 100%' });
+        gsap.utils.toArray('.quote', root.current).forEach((q) => {
+          gsap.to(q.querySelectorAll('.mk'), {
+            backgroundSize: '100% 100%', duration: 1.1, stagger: 0.35, ease: 'power3.inOut',
+            scrollTrigger: { trigger: q, start: 'top 62%', once: true },
+          });
+        });
+      });
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="voices" className="sheet sheet--blush voices" data-tone="light" aria-labelledby="vo-h">
+    <section id="voices" ref={root} className="sheet sheet--blush voices" data-tone="light" data-rail="credentials" aria-labelledby="vo-h">
       <div className="inner">
         <h2 id="vo-h" className="disp h2" data-stretch>
           <span className="ln">In their</span> <span className="ln">words.</span>
@@ -15,8 +43,8 @@ export default function Voices() {
 
         <div className="quotes">
           {voices.map((v, i) => (
-            <figure key={v.name} className={`quote ${i % 2 ? 'quote--b' : ''}`}>
-              <blockquote className="quote__text">{v.quote}</blockquote>
+            <figure key={v.name} className={`quote ${i % 2 ? 'quote--b' : ''}`} data-tilt="3">
+              <blockquote className="quote__text"><Marked text={v.quote} marks={v.marks} /></blockquote>
               <figcaption className="quote__who">
                 <img src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" loading="lazy" decoding="async" />
                 <span>

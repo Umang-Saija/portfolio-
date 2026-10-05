@@ -33,13 +33,14 @@ export default function Film() {
   };
 
   return (
-    <section id="film" ref={root} className="sheet sheet--tangerine film" data-tone="light" aria-labelledby="film-h">
+    <section id="film" ref={root} className="sheet sheet--tangerine film" data-tone="light" data-rail="tests" aria-labelledby="film-h">
       <div className="inner">
         <h2 id="film-h" className="disp h2" data-stretch>
           <span className="ln">Forty seconds.</span> <span className="ln">Sound on.</span>
         </h2>
 
         <div className={`film__frame ${started ? 'is-playing' : ''}`}>
+          {!started && <span className="film__tape" aria-hidden="true">Press play, it’s short</span>}
           <video
             ref={video}
             className="film__video"
@@ -52,7 +53,7 @@ export default function Film() {
             <source src={asset('assets/v4/film/intro-720.webm')} type='video/webm; codecs="vp9, opus"' />
           </video>
           {!started && (
-            <button type="button" className="film__play" onClick={play} aria-label="Play the introduction film, forty seconds">
+            <button type="button" className="film__play" data-magnet="" onClick={play} aria-label="Play the introduction film, forty seconds">
               <span className="film__btn" aria-hidden="true"><Play /></span>
               <span className="film__cap">Play · 0:40</span>
             </button>

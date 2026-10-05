@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { gsap, ScrollTrigger, MQ } from './lib/gsap';
 import Header from './components/Header';
+import Rail from './components/Rail';
+import { initFx } from './lib/fx';
 import Menu from './components/Menu';
 import Hero from './components/Hero';
 import Tests from './components/Tests';
@@ -30,6 +32,9 @@ export default function App() {
     return () => { clearTimeout(t); window.removeEventListener('load', refresh); ro.disconnect(); };
   }, []);
 
+  // Pointer effects (tilt, magnet) are delegated from one pair of listeners.
+  useEffect(() => initFx(), []);
+
   // Section headings stretch in once (variable-font width axis), desktop only so mobile line breaks never move.
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -49,6 +54,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <Header menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
       <Menu open={menu} onClose={() => setMenu(false)} />
+      <Rail />
       <main id="main">
         <Hero />
         <Tests />

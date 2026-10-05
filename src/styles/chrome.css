@@ -63,3 +63,36 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
   .pill--clock { display: none; }
   .menu__word { font-size: clamp(2.6rem, 13.6vw, 5rem); }
 }
+
+/* "Book a call" appears once the hero has been scrolled past */
+.pill--cta { --pbg: var(--sun) !important; --pfg: var(--ink) !important; display: none; }
+@media (min-width: 900px) {
+  .hdr[data-cta] .pill--cta { display: inline-flex; animation: pop 0.5s var(--ease-out); }
+}
+.hdr[data-menu='open'] .pill--cta { display: none; }
+
+/* ───────── Section rail ───────── */
+.rail {
+  --rf: var(--chalk); --rb: var(--ink);
+  position: fixed; right: clamp(8px, 1.1vw, 20px); top: 50%; translate: 0 -50%; z-index: 90;
+  display: none;
+}
+.rail[data-tone='light'] { --rf: var(--ink); --rb: var(--chalk); }
+@media (min-width: 1100px) and (min-height: 520px) { .rail { display: block; } }
+.rail ul { display: grid; gap: 4px; }
+.rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: 100%; min-height: 26px; padding: 0 6px; }
+.rail__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rf); opacity: 0.4; transition: transform 0.35s var(--ease-out), opacity 0.25s; }
+.rail button[data-on] .rail__dot { opacity: 1; transform: scale(1.7); }
+.rail button:hover .rail__dot { opacity: 1; }
+.rail__label {
+  position: absolute; right: 100%; margin-right: 6px; white-space: nowrap; pointer-events: none;
+  background: var(--rf); color: var(--rb); border-radius: 999px; padding: 0.35em 0.9em;
+  font-family: var(--f-display); font-weight: 800; font-stretch: 110%; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0; translate: 6px 0; transition: opacity 0.2s, translate 0.3s var(--ease-out);
+}
+.rail button:hover .rail__label, .rail button:focus-visible .rail__label { opacity: 1; translate: 0 0; }
+.rail button[data-on]:not(:hover) .rail__label { opacity: 0; }
+
+/* Sun pills vanish on sun-coloured sheets, so on light sheets they swap to solid colours */
+.hdr[data-tone='light'] .pill--cta { --pbg: var(--cobalt) !important; --pfg: var(--white) !important; }
+.hdr[data-tone='light'] .pill--bug { --pbg: var(--ink) !important; --pfg: var(--sun) !important; }

@@ -10,7 +10,7 @@ export default function Tests() {
   const [open, setOpen] = useState('money');
 
   return (
-    <section id="tests" className="sheet sheet--chalk tests" data-tone="light" aria-labelledby="tests-h">
+    <section id="tests" className="sheet sheet--chalk tests" data-tone="light" data-rail="tests" aria-labelledby="tests-h">
       <div className="tests__head">
         <h2 id="tests-h" className="disp h2" data-stretch>
           <span className="ln">What</span> <span className="ln">I test</span>

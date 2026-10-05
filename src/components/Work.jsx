@@ -51,6 +51,7 @@ function Case({ c }) {
       ref={root}
       className={`sheet case case--${c.layout}`}
       data-tone={c.tone}
+      data-rail="work"
       aria-labelledby={`h-${c.id}`}
       style={{ '--bg': c.bg, '--fg': c.fg, '--ac': c.accent, '--acfg': c.accent === '#ffd84a' ? '#0b0c12' : '#ffffff' }}
     >
@@ -85,14 +86,14 @@ function Case({ c }) {
 export default function Work() {
   return (
     <section id="work" className="work" aria-labelledby="work-h">
-      <div className="sheet sheet--ink work__intro" data-tone="dark">
+      <div className="sheet sheet--ink work__intro" data-tone="dark" data-rail="work">
         <div className="inner work__introin">
           <h2 id="work-h" className="disp h2" data-stretch>
             <span className="ln">Selected</span> <span className="ln">work</span>
           </h2>
           <p className="work__note">
             Five engagements, five colourways. Client names are withheld, and the diagrams show the <em>scope</em> of testing on each one, not client data.
-            Flip <b>Show the checks</b> on any of them to see what actually gets asserted.
+            Flip <b>Show the checks</b> on any of them, or just hover a step, to see what actually gets asserted.
           </p>
         </div>
       </div>

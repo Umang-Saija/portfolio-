@@ -4,7 +4,7 @@ import BoundaryLab from './BoundaryLab';
 /** The test bench: two small playable proofs that I do this for a living. */
 export default function Bench() {
   return (
-    <section id="bench" className="sheet sheet--ink bench" data-tone="dark" aria-labelledby="bench-h">
+    <section id="bench" className="sheet sheet--ink bench" data-tone="dark" data-rail="bench" aria-labelledby="bench-h">
       <div className="inner">
         <div className="bench__head">
           <h2 id="bench-h" className="disp h2" data-stretch>

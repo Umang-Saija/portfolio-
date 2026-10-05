@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap';
+import { pointerParallax } from '../lib/fx';
 import { lede, marquee, profile } from '../data/content';
 import { asset } from '../lib/asset';
 import { Burst, Play, ArrowUpRight, Tick } from './Icons';
@@ -64,14 +65,15 @@ export default function Hero() {
           gsap.to(q('.hero__line:nth-child(2)'), { xPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
           gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
         ];
-        return () => { clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
+        const unparallax = pointerParallax(root.current, q('.hero__stage')[0], 14);
+        return () => { unparallax(); clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
       });
     },
     { scope: root },
   );
 
   return (
-    <section id="top" ref={root} className="hero sheet sheet--cobalt" data-tone="dark" aria-labelledby="hero-h">
+    <section id="top" ref={root} className="hero sheet sheet--cobalt" data-tone="dark" data-rail="top" aria-labelledby="hero-h">
       <p className="hero__tag">{profile.role} · {profile.company}</p>
 
       <h1 id="hero-h" className="hero__name" aria-label={profile.short}>
@@ -82,6 +84,7 @@ export default function Hero() {
         ))}
       </h1>
 
+      <div className="hero__stage">
       <img
         className="hero__me"
         src={asset('assets/v4/umang-sticker.webp')}
@@ -100,6 +103,7 @@ export default function Hero() {
         </svg>
         <Tick className="hero__badge-tick" />
       </div>
+      </div>
 
       <div className="hero__copy">
         <p className="hero__lede">
@@ -108,10 +112,10 @@ export default function Hero() {
           )}
         </p>
         <div className="hero__cta">
-          <a className="btn btn--sun" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
+          <a className="btn btn--sun" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
             <Play /> Meet me <span className="hero__dur">0:40</span>
           </a>
-          <a className="btn btn--line" href={profile.calendly} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--line" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
             Book a call <ArrowUpRight />
           </a>
         </div>
