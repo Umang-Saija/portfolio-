@@ -19,7 +19,8 @@ export default function Matrix({ d, checks }) {
             <span className="mx__row">{r}</span>
             {cols.map((c, ci) => (
               <span key={c} className="mx__cell" style={{ '--i': ri * cols.length + ci }}>
-                <Tick />
+                <i className="mx__ok"><Tick /></i>
+                <b>Pass</b>
                 {checks && <em>{r.slice(0, 2).toLowerCase()}×{c.slice(0, 1).toLowerCase()}</em>}
               </span>
             ))}
