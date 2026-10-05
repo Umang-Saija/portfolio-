@@ -148,3 +148,10 @@
 @keyframes runline { 0% { opacity: 0; } 4%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
 @media (max-width: 1099px) { .hero__run, .pins { display: none; } .hero__name { font-size: 19.4vw; } }
 @media (prefers-reduced-motion: reduce) { .hero__run li { opacity: 1; animation: none; } .pin { animation: none; } .scan { display: none; } }
+
+/* Decluttered: one band, one inspected face. Name regains its size. */
+.hero__name { font-size: clamp(3.8rem, min(17vw, 24svh), 20rem); }
+.hero__copy { max-width: min(40rem, 44vw); }
+.bands { height: calc(var(--bf) * 1.9 + 14px); --gap: 0px; }
+.band--a { rotate: 0deg; transform: rotate(-1.2deg); }
+@media (max-width: 899px) { .hero__name { font-size: 19.4vw; } }
