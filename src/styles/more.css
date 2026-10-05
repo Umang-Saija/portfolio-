@@ -214,3 +214,12 @@
 .quote--wide .quote__who { grid-template-columns: auto 1fr; }
 .voices__faces .quote__ini { width: clamp(56px, 6vw, 84px); height: clamp(56px, 6vw, 84px); box-shadow: 0 0 0 4px var(--blush), 0 0 0 7px var(--ink); }
 .voices__faces > * + * { margin-left: -14px; }
+
+/* Footer: ink sheet, a framed studio portrait in a different outfit (no disc, no cut-out) */
+.ct.sheet--ink { background: var(--ink); }
+.ct__me { aspect-ratio: 760 / 929; height: min(64svh, 38vw); border-radius: clamp(18px, 2vw, 30px); overflow: hidden; background: #d9dbe3; box-shadow: 0 0 0 clamp(5px, 0.5vw, 8px) var(--white), clamp(12px, 1.4vw, 22px) clamp(12px, 1.4vw, 22px) 0 clamp(5px, 0.5vw, 8px) var(--cobalt); rotate: 2.5deg; margin-bottom: clamp(18px, 3vw, 44px); transform-origin: 50% 100%; }
+.ct__me::before { display: none; }
+.ct__me img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.ct__word { color: var(--white); }
+.ct__mail:hover { color: var(--sun); }
+@media (max-width: 899px) { .ct__me { height: auto; width: min(62vw, 300px); margin: 28px 0 28px auto; } }

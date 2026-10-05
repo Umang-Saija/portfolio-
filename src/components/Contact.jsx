@@ -31,7 +31,7 @@ export default function Contact() {
   };
 
   return (
-    <footer id="contact" ref={root} className="sheet sheet--cobalt ct" data-tone="dark" data-rail="contact" aria-labelledby="ct-h">
+    <footer id="contact" ref={root} className="sheet sheet--ink ct" data-tone="dark" data-rail="contact" aria-labelledby="ct-h">
       <div className="inner ct__grid">
         <div className="ct__main">
           <h2 id="ct-h" className="disp ct__h" data-stretch>
@@ -63,7 +63,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="ct__me"><img src={asset('assets/v4/umang-sticker.webp')} alt="" width="968" height="1237" loading="lazy" decoding="async" /></div>
+        <div className="ct__me"><img src={asset('assets/v4/umang-suit.webp')} alt="Umang Saija in a navy suit" width="760" height="929" loading="lazy" decoding="async" /></div>
       </div>
       <div className="ct__wordwrap"><p className="ct__word" aria-hidden="true">Umang Saija</p></div>
     </footer>
