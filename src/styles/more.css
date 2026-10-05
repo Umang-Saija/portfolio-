@@ -317,3 +317,18 @@
   animation: aurora 18s ease-in-out infinite alternate; }
 @keyframes aurora { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(5%, 4%, 0) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .ct::after { animation: none; } }
+
+/* Certification list: frosted-glass cards over the sunburst (small, static backdrop, so the blur stays cheap) */
+.clist { border-top: 0; gap: 12px clamp(14px, 2vw, 28px); }
+.clist li {
+  padding: 16px 20px; border-bottom: 0; border-radius: 20px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.12));
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 10px 30px -12px rgb(110 20 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .clist li { -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
+}
+@media (hover: hover) { .clist li:hover { transform: translateY(-4px); } }
+.clist__iss { color: rgb(11 12 18 / 0.7); }
