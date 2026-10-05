@@ -42,26 +42,28 @@ export default function Voices() {
           </h2>
           <div className="voices__side">
             <span className="voices__faces" aria-hidden="true">
-              {voices.map((v) => <img key={v.name} src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" />)}
+              {voices.map((v) => (PHOTO[v.name] ? <img key={v.name} src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" /> : <span key={v.name} className="quote__ini" aria-hidden="true">{v.initials}</span>))}
             </span>
-            <p className="voices__note">Recommendations from colleagues, as written on LinkedIn.</p>
+            <p className="voices__note">Three recommendations from colleagues and leads, as written on LinkedIn.</p>
           </div>
         </div>
 
         <div className="quotes">
           {voices.map((v, i) => (
-            <figure key={v.name} className={`quote ${i % 2 ? 'quote--b' : ''}`} data-tilt="3">
-              <blockquote className="quote__text"><Marked text={v.quote} marks={v.marks} /></blockquote>
+            <figure key={v.name} className={`quote ${v.featured ? 'quote--wide' : i % 2 ? 'quote--b' : ''}`} data-tilt="3">
+              <blockquote className="quote__text">
+                {v.quote.split('\n\n').map((para, k) => <p key={k}><Marked text={para} marks={v.marks} /></p>)}
+              </blockquote>
               <figcaption className="quote__who">
-                <img src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" loading="lazy" decoding="async" />
+                {PHOTO[v.name] ? <img src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" loading="lazy" decoding="async" /> : <span className="quote__ini" aria-hidden="true">{v.initials}</span>}
                 <span>
                   <b>{v.name}</b>
                   <small>{v.role}</small>
                   <small>{v.relation}</small>
                 </span>
-                <a className="quote__link" href={v.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${v.name} on LinkedIn`}>
+                {v.linkedin && <a className="quote__link" href={v.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${v.name} on LinkedIn`}>
                   LinkedIn <ArrowUpRight />
-                </a>
+                </a>}
               </figcaption>
             </figure>
           ))}

@@ -308,6 +308,16 @@ export const education = {
  */
 export const voices = [
   {
+    name: 'Nitin Solanki',
+    role: 'Chief Transformation Officer, Enterprise Digital & AI Transformation',
+    relation: 'Managed Umang directly · July 2026',
+    initials: 'NS',
+    featured: true,
+    marks: ['one of the most reliable QA engineers on the project', 'a sharp eye for edge cases'],
+    quote:
+      'I had the pleasure of working with Umang on a large, complex B2B Commerce implementation, and he consistently stood out as one of the most reliable QA engineers on the project. Beyond his day-to-day QA responsibilities, testing across a high volume of user stories and workflows, Umang regularly stepped up to lead the team whenever other members were unavailable, ensuring delivery stayed on track without disruption to the client.\n\nWhat impressed me most was how naturally he balanced hands-on QA execution with informal leadership. He has a sharp eye for edge cases, a strong grasp of the platform’s complexity, and the communication skills to keep both the team and client stakeholders aligned even under pressure. Any team would be lucky to have him, whether as a QA specialist or someone ready to take on more ownership.',
+  },
+  {
     name: 'Sara Góez',
     role: 'Project Manager, Astound Digital',
     relation: 'Managed Umang directly',

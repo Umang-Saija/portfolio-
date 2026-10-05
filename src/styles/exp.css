@@ -47,3 +47,5 @@
   .col--now { order: -1; }
   .ticket__stamp { right: 8px; }
 }
+
+@media (max-width: 420px) { .ticket__stamp { right: 4px; font-size: 0.7rem; } }

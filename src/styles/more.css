@@ -205,3 +205,12 @@
   .sheet:not(.hero):not(.case):not(.tests) { padding-block: clamp(64px, min(11vw, 13svh), 168px); }
   .belt__set li { font-size: clamp(3rem, min(9vw, 16svh), 10rem); }
 }
+
+/* Third recommendation: full-width lead card with two text columns on wide screens */
+.quote p + p { margin-top: 1em; }
+.quote--wide { grid-column: 1 / -1; rotate: 0deg !important; }
+@media (min-width: 1100px) { .quote--wide .quote__text { columns: 2; column-gap: clamp(28px, 4vw, 64px); } .quote--wide .quote__text p { break-inside: avoid-column; } }
+.quote__ini { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--cobalt); color: var(--white); box-shadow: 0 0 0 3px var(--ink); font-family: var(--f-display); font-weight: 900; font-stretch: 120%; font-size: 1.05rem; }
+.quote--wide .quote__who { grid-template-columns: auto 1fr; }
+.voices__faces .quote__ini { width: clamp(56px, 6vw, 84px); height: clamp(56px, 6vw, 84px); box-shadow: 0 0 0 4px var(--blush), 0 0 0 7px var(--ink); }
+.voices__faces > * + * { margin-left: -14px; }

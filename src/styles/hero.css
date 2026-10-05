@@ -4,7 +4,7 @@
   min-height: max(100svh, 560px);
   margin-top: 0;
   border-radius: 0;
-  padding: calc(var(--header-h) + 1.2svh) var(--gutter) calc(var(--radius-sheet) + clamp(138px, 20svh, 220px));
+  padding: calc(var(--header-h) + 1.2svh) var(--gutter) calc(var(--radius-sheet) * 1.15);
   display: flex;
   flex-direction: column;
   overflow: clip;
@@ -53,14 +53,22 @@
 .hero__dur { opacity: 0.6; font-weight: 600; }
 
 /* Bands: two tickers that cross like tape across the sheet's foot */
+.bands {
+  --bf: clamp(0.95rem, min(1.9vw, 3.6svh), 2.2rem);
+  --gap: clamp(30px, min(3vw, 5.4svh), 56px);
+  position: relative; z-index: 1; flex: none;
+  margin: clamp(26px, 4.4svh, 56px) calc(var(--gutter) * -1) 0;
+  height: calc(var(--bf) * 1.9 + var(--gap) + 18px);
+}
 .band {
   position: absolute; left: -6%; right: -6%; z-index: 1;
   overflow: clip; white-space: nowrap;
   font-family: var(--f-display); font-weight: 800; font-stretch: 128%; text-transform: uppercase; color: var(--ink);
-  font-size: clamp(0.95rem, min(1.9vw, 3.6svh), 2.2rem); line-height: 1;
+  font-size: var(--bf); line-height: 1;
 }
-.band--a { bottom: calc(var(--radius-sheet) * 0.3); background: var(--tangerine); transform: rotate(-1.7deg); }
-.band--b { bottom: calc(var(--radius-sheet) * 0.3 + clamp(34px, min(3.2vw, 5.8svh), 60px)); background: var(--sun); transform: rotate(1.3deg); z-index: 0; }
+
+.band--a { bottom: 0; background: var(--tangerine); transform: rotate(-1.7deg); }
+.band--b { bottom: var(--gap); background: var(--sun); transform: rotate(1.3deg); z-index: 0; }
 .band__track { display: flex; width: max-content; padding: 0.42em 0; animation: band 46s linear infinite; }
 .band--b .band__track { animation-direction: reverse; animation-duration: 58s; }
 .band__item { display: inline-flex; align-items: center; gap: 0.8em; padding-right: 0.8em; }
@@ -96,6 +104,6 @@
   .hero__me { position: relative; right: auto; bottom: auto; align-self: flex-end; height: 76vw; width: 59.5vw; margin: -9vw -5vw 0 0; }
   .hero__copy { max-width: none; padding-top: 18px; margin-top: 0; }
   .hero__lede { font-size: clamp(1.3rem, 5.8vw, 1.7rem); max-width: 22em; }
-  .band { font-size: 1.15rem; }
+  .bands { --bf: 1.05rem; --gap: 36px; }
   .hero__badge { top: calc(var(--header-h) + 120px + 24vw); right: auto; left: 4vw; width: 29vw; }
 }

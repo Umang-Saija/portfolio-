@@ -129,8 +129,10 @@ export default function Hero() {
         </div>
       </div>
 
-      <Band items={marquee} className="band--a" />
-      <Band items={[...marquee].reverse()} className="band--b" />
+      <div className="bands">
+        <Band items={[...marquee].reverse()} className="band--b" />
+        <Band items={marquee} className="band--a" />
+      </div>
     </section>
   );
 }

@@ -51,7 +51,7 @@ function distanceToInside(inside, w, h) {
   return g;
 }
 
-async function sticker(src, dst, { width, outline, pad, shadow = 0.3, flatBottom = false, quality = 86 }) {
+async function sticker(src, dst, { width, outline, pad, shadow = 0.3, flatBottom = false, quality = 86, enhance = false }) {
   const { data: rgba, info } = await sharp(src)
     .resize({ width, withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const bottom = flatBottom ? 0 : pad;
@@ -66,7 +66,15 @@ async function sticker(src, dst, { width, outline, pad, shadow = 0.3, flatBottom
     for (let x = 0; x < info.width; x++) {
       const s = (y * info.width + x) * 4;
       const t = ((y + pad) * W + (x + pad)) * 4;
-      subject[t] = rgba[s]; subject[t + 1] = rgba[s + 1]; subject[t + 2] = rgba[s + 2]; subject[t + 3] = rgba[s + 3];
+      let r = rgba[s], g = rgba[s + 1], b = rgba[s + 2];
+      if (enhance) {
+        // Lift the mid-tones (the photo is dark and flat), add gentle contrast and a touch of warmth + saturation.
+        const lift = (v) => { const n = Math.pow(v / 255, 0.78); return n * n * (3 - 2 * n) * 0.35 + n * 0.65; };
+        const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        r = L + (r - L) * 1.14; g = L + (g - L) * 1.1; b = L + (b - L) * 1.06;
+        r = Math.min(255, 255 * lift(Math.max(0, r)) * 1.03); g = Math.min(255, 255 * lift(Math.max(0, g))); b = Math.min(255, 255 * lift(Math.max(0, b)) * 0.985);
+      }
+      subject[t] = r; subject[t + 1] = g; subject[t + 2] = b; subject[t + 3] = rgba[s + 3];
       if (rgba[s + 3] > 40) inside[(y + pad) * W + (x + pad)] = 1;
     }
   }
@@ -102,7 +110,7 @@ async function sticker(src, dst, { width, outline, pad, shadow = 0.3, flatBottom
 }
 
 // Hero portrait: flat bottom so it can sit on the sheet's lower edge.
-await sticker('scripts/.cache/umang-cutout.webp', `${out}/umang-sticker.webp`, { width: 880, outline: 18, pad: 44, shadow: 0.3, flatBottom: true, quality: 84 });
+await sticker('scripts/.cache/umang-cutout.webp', `${out}/umang-sticker.webp`, { width: 880, outline: 18, pad: 44, shadow: 0.3, flatBottom: true, quality: 86, enhance: true });
 
 // Certification stickers.
 const ids = [
