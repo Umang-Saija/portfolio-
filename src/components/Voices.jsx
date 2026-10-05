@@ -1,53 +1,37 @@
-import { useRef } from 'react';
-import { gsap, useGSAP, MQ } from '../lib/gsap';
-import { useMood } from '../lib/useMood';
 import { voices } from '../data/content';
 import { asset } from '../lib/asset';
 import { ArrowUpRight } from './Icons';
 
-/* NOTE for the owner: these two recommendations came from the previous site
-   (LinkedIn). They are not in the resume — please confirm they are verbatim. */
+const PHOTO = { 'Sara Góez': 'sara-goez', 'Aaron Maass, MBA, MPH': 'aaron-maass' };
+
 export default function Voices() {
-  const root = useRef(null);
-  useMood(root, 'voices');
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MQ.motion, () => {
-        gsap.from('.vc', {
-          y: 50, autoAlpha: 0, duration: 1.2, stagger: 0.15, ease: 'expo.out',
-          scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
-        });
-      });
-    },
-    { scope: root },
-  );
-
   return (
-    <section id="voices" ref={root} className="section wrap vo" aria-labelledby="vo-h">
-      <p className="eyebrow"><b>07</b> Voices</p>
-      <h2 id="vo-h" className="h2">
-        What colleagues <em>say.</em>
-      </h2>
-      <ul className="vo__grid">
-        {voices.map((v) => (
-          <li key={v.name} className="vc">
-            <blockquote className="vc__q serif">“{v.quote}”</blockquote>
-            <footer className="vc__who">
-              <img src={asset(v.photo.replace('/assets/testimonials/', 'assets/v3/').replace(/\.(png|jpg)$/, '.webp'))} alt="" width="52" height="52" loading="lazy" />
-              <div>
-                <p className="vc__n">{v.name}</p>
-                <p className="vc__r">{v.role}</p>
-                <p className="vc__rel mono">{v.relation}</p>
-              </div>
-              <a className="vc__a" href={v.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${v.name} on LinkedIn`}>
-                <ArrowUpRight />
-              </a>
-            </footer>
-          </li>
-        ))}
-      </ul>
+    <section id="voices" className="sheet sheet--blush voices" data-tone="light" aria-labelledby="vo-h">
+      <div className="inner">
+        <h2 id="vo-h" className="disp h2" data-stretch>
+          <span className="ln">In their</span> <span className="ln">words.</span>
+        </h2>
+        <p className="voices__note">Recommendations from colleagues, as written on LinkedIn.</p>
+
+        <div className="quotes">
+          {voices.map((v, i) => (
+            <figure key={v.name} className={`quote ${i % 2 ? 'quote--b' : ''}`}>
+              <blockquote className="quote__text">{v.quote}</blockquote>
+              <figcaption className="quote__who">
+                <img src={asset(`assets/v4/people/${PHOTO[v.name]}.webp`)} alt="" width="120" height="120" loading="lazy" decoding="async" />
+                <span>
+                  <b>{v.name}</b>
+                  <small>{v.role}</small>
+                  <small>{v.relation}</small>
+                </span>
+                <a className="quote__link" href={v.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${v.name} on LinkedIn`}>
+                  LinkedIn <ArrowUpRight />
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -22,13 +22,14 @@ export const profile = {
   careerStart: '2022-09-01T09:00:00+05:30',
 };
 
+/** Hero line. `hl` phrases are set in sun yellow. */
 export const lede = [
   'I test the systems that ',
-  { pen: 'take people’s money' },
+  { hl: 'take people’s money' },
   ', ',
-  { pen: 'remember their names' },
+  { hl: 'remember their names' },
   ', and ',
-  { pen: 'answer their questions' },
+  { hl: 'answer their questions' },
   '.',
 ];
 
@@ -45,23 +46,48 @@ export const marquee = [
   'SQL',
 ];
 
-/** Summary, re-voiced from the resume. Keys are highlighted with red-pen marks. */
-export const manifesto = [
-  'ISTQB-certified. Since 2022, inside ',
-  { pen: 'enterprise delivery', shape: 'underline' },
-  ' at Astound Digital. I specialise in ',
-  { pen: 'Salesforce Commerce Cloud', shape: 'underline' },
-  ', B2B Commerce, Data Cloud, Agentforce and Shopify quality, across e-commerce, consumer goods, hospitality and B2B distribution. ',
-  'Across six-plus enterprise engagements, ',
-  { pen: 'zero P1 escapes', shape: 'circle' },
-  '.',
+/** The three kinds of system, in the hero line's own order. Every claim comes from the résumé. */
+export const tests = [
+  {
+    id: 'money',
+    word: 'Money',
+    area: 'Commerce',
+    colour: 'sun',
+    body:
+      'Storefronts where a wrong price or a lost order is the whole story: contract and tier pricing, bulk reorder, multi-site, multi-locale storefronts, and the hand-off from storefront to ERP.',
+    stack: ['Salesforce Commerce Cloud', 'B2B Commerce', 'Shopify', 'Priohub integration'],
+  },
+  {
+    id: 'names',
+    word: 'Names',
+    area: 'Data',
+    colour: 'tangerine',
+    body:
+      'Customer data that has to be right before anyone is marketed to: Snowflake federation, multi-source data model objects, Calculated Insights, RFM and propensity scoring, and Marketing Cloud activation.',
+    stack: ['Data Cloud', 'Snowflake (BYOL)', 'SQL / MySQL', 'Marketing Cloud'],
+  },
+  {
+    id: 'questions',
+    word: 'Questions',
+    area: 'Agents',
+    colour: 'cobalt',
+    body:
+      'Agentforce implementations and the data behind them, tested as a system rather than a demo. Agentforce Specialist certified; Salesforce Agentblazer Legend in 2025 and 2026.',
+    stack: ['Agentforce', 'Data Cloud', 'AI tooling', 'API contracts (Postman)'],
+  },
 ];
 
-export const stats = [
-  { value: 6, suffix: '+', label: 'Enterprise client engagements', note: 'E-commerce, consumer goods, hospitality, B2B distribution' },
-  { value: 0, suffix: '', label: 'P1 escapes', note: 'Across all of them', hero: true },
-  { value: 11, suffix: '', label: 'Certifications', note: 'Salesforce, Shopify, Copado, ISTQB, Anthropic' },
-  { value: 2, suffix: '×', label: 'Agentblazer Legend', note: '2025 and 2026' },
+/** The proof sentence. `n` is counted up once when it scrolls into view. */
+export const proof = [
+  'Across ',
+  { n: 6, suffix: '+', label: 'enterprise engagements' },
+  ', ',
+  { word: 'Zero', label: 'P1 escapes' },
+  '. Backed by ',
+  { n: 11, suffix: '', label: 'certifications' },
+  ' and ',
+  { n: 2, suffix: '×', label: 'Agentblazer Legend' },
+  '.',
 ];
 
 export const experience = [
@@ -119,11 +145,14 @@ export const skillGroups = [
 export const cases = [
   {
     id: 'b2b',
-    accent: '#ffb347',
-    mood: 'b2b',
-    n: '01',
+    tone: 'dark',
+    bg: '#6e1230',
+    fg: '#fff3ea',
+    accent: '#ffd84a',
+    layout: 'right',
     title: 'B2B Commerce',
     sub: 'Wine and Spirits',
+    big: 'B2B',
     role: 'QA Lead',
     status: 'Live',
     platform: 'Salesforce B2B Commerce',
@@ -143,11 +172,14 @@ export const cases = [
   },
   {
     id: 'datacloud',
-    accent: '#4cc9ff',
-    mood: 'datacloud',
-    n: '02',
+    tone: 'dark',
+    bg: '#2a3bff',
+    fg: '#ffffff',
+    accent: '#ffd84a',
+    layout: 'bottom',
     title: 'Data Cloud & AI Prediction Engine',
     sub: 'Customer data platform',
+    big: 'DATA',
     role: 'QA Lead',
     platform: 'Salesforce Data Cloud',
     summary:
@@ -166,11 +198,14 @@ export const cases = [
   },
   {
     id: 'shopify',
-    accent: '#3be88f',
-    mood: 'shopify',
-    n: '03',
+    tone: 'dark',
+    bg: '#0f6b47',
+    fg: '#eafff4',
+    accent: '#ffd84a',
+    layout: 'deck',
     title: 'Shopify Platform Overhaul',
     sub: 'Global storefront',
+    big: 'SHOP',
     role: 'QA Lead',
     platform: 'Shopify',
     summary:
@@ -189,11 +224,14 @@ export const cases = [
   },
   {
     id: 'sfcc-pc',
-    accent: '#ff8fb0',
-    mood: 'sfcc',
-    n: '04',
+    tone: 'light',
+    bg: '#ffb7cb',
+    fg: '#0b0c12',
+    accent: '#2a3bff',
+    layout: 'matrix',
     title: 'SFCC Multi-Site',
     sub: 'Personal care brand',
+    big: 'SFCC',
     role: 'QA Engineer',
     platform: 'Salesforce Commerce Cloud',
     summary:
@@ -208,11 +246,14 @@ export const cases = [
   },
   {
     id: 'travel',
-    accent: '#35e0cc',
-    mood: 'travel',
-    n: '05',
+    tone: 'dark',
+    bg: '#0a8396',
+    fg: '#eafcff',
+    accent: '#ffd84a',
+    layout: 'left',
     title: 'Travel Platform Redesign',
     sub: 'Enterprise hospitality',
+    big: 'TRIP',
     role: 'QA Engineer',
     platform: 'Salesforce Commerce Cloud',
     summary:
@@ -286,6 +327,7 @@ export const voices = [
 export const nav = [
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
+  { id: 'bench', label: 'Bug hunt', tag: 'Play' },
   { id: 'toolkit', label: 'Toolkit' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },

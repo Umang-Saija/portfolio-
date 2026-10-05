@@ -15,11 +15,11 @@ function relPos(el, container) {
 
 /**
  * A chain of nodes joined by a curve that is traced as the case scrolls.
- * Progress is a single CSS variable (--p on the case); a "test run" packet
- * rides the curve via CSS motion-path, so there is no per-frame JS here.
+ * Progress is a single CSS variable (--p, written on .dgm); a "test run" packet
+ * rides the curve with CSS motion-path, so there is no per-frame JS here.
+ * `dir` is 'v' (nodes stacked) or 'h' (nodes in a row).
  */
-export default function Pipeline({ d, mode }) {
-  const root = useRef(null);
+export default function Pipeline({ d, checks, dir = 'v' }) {
   const body = useRef(null);
   const [path, setPath] = useState('');
   const n = d.nodes.length;
@@ -37,8 +37,13 @@ export default function Pipeline({ d, mode }) {
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1];
         const b = pts[i];
-        const dy = (b.y - a.y) / 2;
-        s += ` C${a.x.toFixed(1)} ${(a.y + dy).toFixed(1)} ${b.x.toFixed(1)} ${(b.y - dy).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+        if (dir === 'h') {
+          const dx = (b.x - a.x) / 2;
+          s += ` C${(a.x + dx).toFixed(1)} ${a.y.toFixed(1)} ${(b.x - dx).toFixed(1)} ${b.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+        } else {
+          const dy = (b.y - a.y) / 2;
+          s += ` C${a.x.toFixed(1)} ${(a.y + dy).toFixed(1)} ${b.x.toFixed(1)} ${(b.y - dy).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+        }
       }
       setPath(s);
     };
@@ -47,11 +52,11 @@ export default function Pipeline({ d, mode }) {
     ro.observe(el);
     document.fonts?.ready.then(build);
     return () => ro.disconnect();
-  }, []);
+  }, [dir]);
 
   return (
-    <div ref={root} className="dgm pipe" data-mode={mode} style={{ '--n': n }}>
-      <p className="dgm__title label">{d.title}</p>
+    <div className="dgm pipe" data-dir={dir} style={{ '--n': n }}>
+      <p className="dgm__title">{d.title}</p>
       <div ref={body} className="pipe__body">
         <svg className="pipe__svg" aria-hidden="true" focusable="false">
           <path className="pipe__rail" d={path} />
@@ -64,11 +69,7 @@ export default function Pipeline({ d, mode }) {
               <span className="node__dot"><Tick /></span>
               <div className="node__text">
                 <b className="node__label">{nd.label}</b>
-                {mode === 'surface' ? (
-                  <span className="node__sub">{nd.sub}</span>
-                ) : (
-                  <code className="node__check">{nd.check}</code>
-                )}
+                <span key={checks ? 'c' : 's'} className={`node__sub ${checks ? 'is-check' : ''}`}>{checks ? nd.check : nd.sub}</span>
               </div>
             </li>
           ))}

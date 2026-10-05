@@ -1,125 +1,82 @@
 import { useRef } from 'react';
-import { gsap, useGSAP } from '../lib/gsap';
-import { useMood } from '../lib/useMood';
+import { gsap, Draggable, useGSAP, MQ } from '../lib/gsap';
 import { certifications } from '../data/content';
 import { asset } from '../lib/asset';
 
-const years = [...new Set(certifications.map((c) => c.year))].map((y) => ({
-  y,
-  at: certifications.findIndex((c) => c.year === y) / (certifications.length - 1),
-}));
-
-function tilt(e) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
-  el.style.setProperty('--rx', `${(-y * 12).toFixed(2)}deg`);
-  el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
-  el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
-}
-function untilt(e) {
-  const el = e.currentTarget;
-  ['--ry', '--rx'].forEach((k) => el.style.setProperty(k, '0deg'));
-}
+const NUM = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+// Hand-placed tilt and size so the board reads as a loosely stuck sheet, not a grid.
+const TILT = [-7, 5, -3, 8, -6, 3, -9, 6, -4, 7, -2];
+const SIZE = [1.12, 0.96, 1, 1.04, 1.1, 0.94, 1, 1.08, 0.98, 1.04, 1.16];
+const LIFT = [0, 26, -10, 18, -22, 12, 30, -14, 8, 24, -6];
 
 export default function Credentials() {
   const root = useRef(null);
-  useMood(root, 'credentials');
-  const track = useRef(null);
-  const vp = useRef(null);
-  const count = useRef(null);
+  const count = certifications.length;
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(
-        { desk: '(min-width: 900px)', motion: '(prefers-reduced-motion: no-preference)' },
-        (ctx) => {
-          const { desk, motion } = ctx.conditions;
-          if (!desk || !motion) return undefined;
-          const dist = () => Math.max(0, track.current.scrollWidth - vp.current.clientWidth);
-          const setH = () => { root.current.style.height = `${window.innerHeight + dist()}px`; };
-          setH();
-          const n = certifications.length;
-          const fill = root.current.querySelector('.creds__line i');
-          const tween = gsap.to(track.current, {
-            x: () => -dist(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: root.current,
-              start: 'top top',
-              end: () => `+=${dist()}`,
-              scrub: true,
-              invalidateOnRefresh: true,
-              onRefresh: setH,
-              onUpdate: (s) => {
-                fill.style.transform = `scaleX(${s.progress.toFixed(4)})`;
-                if (count.current) count.current.textContent = String(Math.min(n, Math.floor(s.progress * (n - 0.001)) + 1)).padStart(2, '0');
-              },
-            },
-          });
-          return () => {
-            tween.scrollTrigger && tween.scrollTrigger.kill();
-            tween.kill();
-            root.current.style.height = '';
-            gsap.set(track.current, { clearProps: 'transform' });
-          };
-        },
-      );
+      mm.add(`${MQ.desktop} and ${MQ.fine}`, () => {
+        const stickers = gsap.utils.toArray('.stk', root.current);
+        let z = 10;
+        const drags = Draggable.create(stickers, {
+          type: 'x,y',
+          bounds: root.current.querySelector('.stk-board'),
+          zIndexBoost: false,
+          onPress() { this.target.style.zIndex = ++z; gsap.to(this.target, { scale: 1.1, duration: 0.25, ease: 'power3.out' }); },
+          onRelease() { gsap.to(this.target, { scale: 1, duration: 0.6, ease: 'back.out(2.2)' }); },
+        });
+        const reset = root.current.querySelector('.stk-reset');
+        const onReset = () => gsap.to(stickers, { x: 0, y: 0, scale: 1, duration: 0.9, ease: 'expo.out', stagger: 0.03 });
+        reset?.addEventListener('click', onReset);
+        return () => { reset?.removeEventListener('click', onReset); drags.forEach((d) => d.kill()); gsap.set(stickers, { clearProps: 'x,y,scale' }); };
+      });
+
+      mm.add(MQ.motion, () => {
+        gsap.from('.stk', {
+          y: -260, scale: 1.5, autoAlpha: 0, duration: 1.1, stagger: 0.07, ease: 'back.out(1.5)',
+          scrollTrigger: { trigger: '.stk-board', start: 'top 78%', once: true },
+        });
+      });
     },
     { scope: root },
   );
 
   return (
-    <section id="credentials" ref={root} className="creds" aria-labelledby="cr-h">
-      <div className="creds__sticky">
-        <div className="creds__head wrap">
-          <div>
-            <p className="eyebrow"><b>05</b> Credentials</p>
-            <h2 id="cr-h" className="h2 creds__h">
-              Eleven credentials,<br /><em>one direction.</em>
-            </h2>
-          </div>
-          <p className="creds__meta mono">
-            <span ref={count}>01</span> / {String(certifications.length).padStart(2, '0')}
-            <br /><span className="creds__range">Jun 2023 → Jun 2026</span>
+    <section id="credentials" ref={root} className="sheet sheet--tangerine creds" data-tone="light" aria-labelledby="cr-h">
+      <div className="inner">
+        <div className="creds__head">
+          <h2 id="cr-h" className="disp h2" data-stretch>
+            <span className="ln">{NUM[count] || count}</span> <span className="ln">certifications.</span>
+          </h2>
+          <p className="creds__note">
+            Jun 2023 to Jun 2026, across Salesforce, Shopify, Copado, ISTQB and Anthropic.
+            <span className="creds__drag"> They’re stickers, so peel them off and move them around.</span>
           </p>
         </div>
 
-        <div ref={vp} className="creds__vp">
-          <ul ref={track} className="creds__track">
-            {certifications.map((c, i) => (
-              <li key={c.id} className="cc" onPointerMove={tilt} onPointerLeave={untilt}>
-                <article className="cc__in">
-                  <header className="cc__top">
-                    <span className="mono">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="mono">{c.date}</span>
-                  </header>
-                  <div className={`cc__badge ${c.pad ? 'cc__badge--pad' : ''}`}>
-                    <img src={asset(`assets/v3/badges/${c.img}.webp`)} alt={`${c.full} certification badge`} decoding="async" draggable="false" />
-                  </div>
-                  <footer>
-                    <h3 className="cc__name">{c.name}</h3>
-                    <p className="cc__iss">{c.issuer}</p>
-                  </footer>
-                  <i className="cc__holo" aria-hidden="true" />
-                  <i className="cc__glare" aria-hidden="true" />
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="stk-board">
+          {certifications.map((c, i) => (
+            <li key={c.id} className="stk" style={{ '--r': `${TILT[i % TILT.length]}deg`, '--s': SIZE[i % SIZE.length], '--y': `${LIFT[i % LIFT.length]}px` }}>
+              <img
+                src={asset(`assets/v4/stickers/${c.img}.webp`)}
+                alt={`${c.full} certification badge`}
+                width="472" height="472" loading="lazy" decoding="async" draggable="false"
+              />
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="stk-reset btn btn--line">Put them back</button>
 
-        <div className="creds__axis wrap" aria-hidden="true">
-          <div className="creds__line">
-            <i />
-            {years.map((y) => (
-              <span key={y.y} className="creds__year mono" style={{ left: `${y.at * 100}%` }}>{y.y}</span>
-            ))}
-          </div>
-        </div>
+        <ol className="clist" aria-label="Certifications in date order">
+          {certifications.map((c) => (
+            <li key={c.id}>
+              <span className="clist__date">{c.date}</span>
+              <span className="clist__name">{c.full}</span>
+              <span className="clist__iss">{c.issuer}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

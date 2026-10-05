@@ -1,47 +1,38 @@
-*,
-*::before,
-*::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--bg);
+  background: var(--ink);
+  scroll-padding-top: 12px;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--ink);
   color: var(--ink);
-  font-family: var(--f-display);
+  font-family: var(--f-text);
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  line-height: 1.55;
-  font-optical-sizing: auto;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-img, svg, canvas, video { display: block; max-width: 100%; }
+img, svg, video { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--pen); color: #fff; }
+::selection { background: var(--sun); color: var(--ink); }
 
-:focus-visible {
-  outline: 2px solid var(--pen);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Lenis */
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+.sheet--sun :focus-visible, .sheet--chalk :focus-visible, .sheet--blush :focus-visible { outline-color: var(--cobalt); }
 
 .skip {
-  position: fixed; left: 12px; top: -80px; z-index: 200;
-  background: var(--ink); color: var(--paper);
-  padding: 10px 14px; font-family: var(--f-mono); font-size: 13px;
+  position: fixed; left: 12px; top: -80px; z-index: 300;
+  background: var(--sun); color: var(--ink); padding: 10px 16px; font-weight: 700; border-radius: 999px;
   transition: top 0.2s;
 }
 .skip:focus { top: 12px; }
@@ -51,90 +42,51 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Type helpers */
-.mono { font-family: var(--f-mono); font-feature-settings: 'zero' 1; letter-spacing: 0; }
-.serif { font-family: var(--f-serif); font-weight: 400; }
-.label {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.wrap { padding-inline: var(--gutter); }
-
-/* Section scaffolding */
-.section { position: relative; padding-block: clamp(88px, 14vw, 200px); }
-.eyebrow {
-  display: flex; align-items: center; gap: 14px;
-  font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink-2);
-}
-.eyebrow::before { content: ''; width: 36px; height: 1px; background: currentColor; }
-.eyebrow b { color: var(--pen-text); font-weight: 600; }
-.h2 {
-  font-size: clamp(2.6rem, 7.4vw, 7.6rem);
-  font-weight: 300;
-  font-stretch: 88%;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
-}
-.h2 { color: var(--ink); text-wrap: balance; }
-.h2 em, .grad {
-  font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; padding-right: 0.06em;
-  background: linear-gradient(95deg, #fff 0%, var(--accent, #b9a8ff) 38%, var(--magenta) 78%, var(--amber) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-
-/* The atmosphere: fixed WebGL canvas behind everything */
-.atmo, .atmo-fallback { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
-.atmo--off { display: none; }
-.atmo-fallback { display: none;
-  background:
-    radial-gradient(60% 50% at 20% 20%, rgba(80, 50, 200, 0.55), transparent 70%),
-    radial-gradient(50% 45% at 85% 30%, rgba(196, 38, 127, 0.45), transparent 70%),
-    radial-gradient(60% 50% at 60% 95%, rgba(30, 200, 255, 0.3), transparent 70%),
-    #05060d; }
-.atmo-fallback.is-on { display: block; }
-
-/* Glass */
-.glass {
+/* ───────── Sheets: full-bleed colour blocks that stack like lookbook pages ───────── */
+.sheet {
   position: relative;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 40px 80px -42px rgba(0, 0, 0, 0.75);
+  padding: clamp(72px, 11vw, 168px) var(--gutter);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  margin-top: calc(var(--radius-sheet) * -1);
+  isolation: isolate;
 }
+.sheet--cobalt { background: var(--cobalt); color: var(--white); }
+.sheet--ink { background: var(--ink); color: var(--chalk); }
+.sheet--chalk { background: var(--chalk); color: var(--ink); }
+.sheet--tangerine { background: var(--tangerine); color: var(--ink); }
+.sheet--sun { background: var(--sun); color: var(--ink); }
+.sheet--blush { background: var(--blush); color: var(--ink); }
 
-/* Scroll progress */
-.progress {
-  position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 120;
-  background: var(--pen); transform-origin: 0 50%; transform: scaleX(0);
-  pointer-events: none;
+.inner { width: 100%; max-width: 1480px; margin-inline: auto; }
+
+/* Display type: Anybody, set wide and heavy. Width is the axis the page plays with. */
+.disp {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
+.h2 { font-size: clamp(2.6rem, 8.4vw, 9rem); }
 
 /* Buttons */
 .btn {
-  position: relative; display: inline-flex; align-items: center; gap: 0.7em;
-  padding: 0.95em 1.5em; border-radius: 999px;
-  font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
-  border: 1px solid var(--line-strong); overflow: hidden; isolation: isolate;
-  transition: color 0.4s var(--ease-out), border-color 0.4s;
+  --bg: var(--ink); --fg: var(--chalk);
+  display: inline-flex; align-items: center; gap: 0.6em;
+  min-height: 52px; padding: 0 1.5em; border-radius: 999px;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-display); font-weight: 700; font-stretch: 108%; font-size: 0.95rem; letter-spacing: 0.01em; text-transform: uppercase;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s, color 0.25s;
 }
-.btn::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: var(--ink); transform: translateY(101%); border-radius: inherit;
-  transition: transform 0.5s var(--ease-out);
-}
-.btn:hover, .btn:focus-visible { color: var(--paper); border-color: var(--ink); }
-.btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
-.btn--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn--solid::before { background: var(--pen); }
-.btn--solid:hover, .btn--solid:focus-visible { color: #fff; border-color: var(--pen); }
-
-.arrow { display: inline-block; width: 1.1em; height: 1.1em; }
+.btn:hover { transform: translateY(-3px) rotate(-1deg); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn--sun { --bg: var(--sun); --fg: var(--ink); }
+.btn--white { --bg: var(--white); --fg: var(--ink); }
+.btn--line { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 2px currentColor; }
+.btn .arrow { width: 1.1em; height: 1.1em; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }

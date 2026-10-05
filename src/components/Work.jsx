@@ -1,54 +1,44 @@
-import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { useRef, useState } from 'react';
+import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
 import { cases } from '../data/content';
-import { useMood } from '../lib/useMood';
-import Inspectable from './Inspectable';
+import { useMedia } from '../lib/hooks';
 import Pipeline from './diagrams/Pipeline';
 import Deck from './diagrams/Deck';
 import Matrix from './diagrams/Matrix';
 
-const Diagram = ({ d, mode }) => {
-  if (d.kind === 'deck' || d.kind === 'layers') return <Deck d={d} mode={mode} />;
-  if (d.kind === 'matrix') return <Matrix d={d} mode={mode} />;
-  return <Pipeline d={d} mode={mode} />;
+const Diagram = ({ c, checks, wide }) => {
+  const d = c.diagram;
+  if (d.kind === 'layers' || d.kind === 'deck') return <Deck d={d} checks={checks} />;
+  if (d.kind === 'matrix') return <Matrix d={d} checks={checks} />;
+  return <Pipeline d={d} checks={checks} dir={c.layout === 'bottom' && wide ? 'h' : 'v'} />;
 };
 
-function Case({ c, total }) {
+function Case({ c }) {
   const root = useRef(null);
-  useMood(root, c.mood);
+  const [checks, setChecks] = useState(false);
+  const wide = useMedia(MQ.desktop);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(
-        { desk: '(min-width: 900px)', motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)' },
+        { desk: MQ.desktop, motion: MQ.motion },
         (ctx) => {
           const { desk, motion } = ctx.conditions;
-          if (!motion) { root.current.querySelectorAll('.dgm').forEach((d) => d.style.setProperty('--p', '1')); return undefined; }
-
+          const dgm = root.current.querySelector('.dgm');
+          if (!motion) { dgm.style.setProperty('--p', '1'); return undefined; }
           let last = -1;
-          const dgms = [...root.current.querySelectorAll('.dgm')];
           const st = ScrollTrigger.create({
             trigger: root.current,
-            start: desk ? 'top top' : 'top 78%',
-            end: desk ? 'bottom bottom' : 'bottom 62%',
+            start: desk ? 'top top' : 'top 70%',
+            end: desk ? () => `+=${Math.round(window.innerHeight * 0.8)}` : 'bottom 62%',
             scrub: true,
             onUpdate: (self) => {
-              const p = Math.round(self.progress * 500) / 500;
-              if (p !== last) { last = p; const v = p.toFixed(3); dgms.forEach((d) => d.style.setProperty('--p', v)); }
+              const p = Math.round(self.progress * 400) / 400;
+              if (p !== last) { last = p; dgm.style.setProperty('--p', p.toFixed(3)); }
             },
           });
-
-          const intro = gsap.from(root.current.querySelectorAll('.case__head > *'), {
-            y: 34, autoAlpha: 0, duration: 1.1, stagger: 0.07, ease: 'expo.out',
-            scrollTrigger: { trigger: root.current, start: 'top 72%', once: true },
-          });
-          const bg = gsap.fromTo(
-            root.current.querySelector('.case__bg'),
-            { yPercent: 14 },
-            { yPercent: -14, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
-          );
-          return () => { st.kill(); intro.kill(); bg.kill(); };
+          return () => st.kill();
         },
       );
     },
@@ -56,27 +46,37 @@ function Case({ c, total }) {
   );
 
   return (
-    <article id={`case-${c.id}`} ref={root} className="case" aria-labelledby={`h-${c.id}`} style={{ '--accent': c.accent }}>
-      <div className="case__sticky">
-        <span className="case__bg mono" aria-hidden="true">{c.n}</span>
+    <article
+      id={`case-${c.id}`}
+      ref={root}
+      className={`sheet case case--${c.layout}`}
+      data-tone={c.tone}
+      aria-labelledby={`h-${c.id}`}
+      style={{ '--bg': c.bg, '--fg': c.fg, '--ac': c.accent, '--acfg': c.accent === '#ffd84a' ? '#0b0c12' : '#ffffff' }}
+    >
+      <div className="case__stage">
+        <span className="case__big" aria-hidden="true">{c.big}</span>
         <header className="case__head">
-          <p className="case__no mono">{c.n}<i> / 0{total}</i></p>
-          <h3 className="case__title" id={`h-${c.id}`}>{c.title}</h3>
-          <p className="case__sub serif">{c.sub}</p>
-          <ul className="case__chips">
-            <li className="chip chip--role">{c.role}</li>
-            {c.status && <li className="chip chip--live"><i aria-hidden="true" />{c.status}</li>}
+          <div className="case__lead">
+          <ul className="chips">
+            <li className="chip chip--solid">{c.role}</li>
+            {c.status && <li className="chip chip--live">{c.status}</li>}
             <li className="chip">{c.platform}</li>
           </ul>
-          <p className="case__sum">{c.summary}</p>
+          <h3 className="case__title disp" id={`h-${c.id}`}>{c.title}</h3>
+          <p className="case__sub">{c.sub}</p>
+          </div>
+          <div className="case__more">
+            <p className="case__sum">{c.summary}</p>
+            <button type="button" className="toggle" aria-pressed={checks} onClick={() => setChecks((v) => !v)}>
+              <span className="toggle__sw" aria-hidden="true"><i /></span>
+              {checks ? 'Showing the checks' : 'Show the checks'}
+            </button>
+          </div>
         </header>
-
-        <Inspectable
-          className="case__stage"
-          toggleLabel="Inspect"
-          surface={<Diagram d={c.diagram} mode="surface" />}
-          inspect={<Diagram d={c.diagram} mode="inspect" />}
-        />
+        <div className="case__fig">
+          <Diagram c={c} checks={checks} wide={wide} />
+        </div>
       </div>
     </article>
   );
@@ -85,19 +85,20 @@ function Case({ c, total }) {
 export default function Work() {
   return (
     <section id="work" className="work" aria-labelledby="work-h">
-      <div className="section wrap work__intro">
-        <p className="eyebrow"><b>02</b> Selected work</p>
-        <h2 id="work-h" className="h2">
-          Five engagements,<br /><em>one standard.</em>
-        </h2>
-        <p className="work__note">
-          Client names are withheld. The diagrams show the <em>scope</em> of testing on each engagement, not client data.
-          Press Inspect on any diagram to see what gets asserted.
-        </p>
+      <div className="sheet sheet--ink work__intro" data-tone="dark">
+        <div className="inner work__introin">
+          <h2 id="work-h" className="disp h2" data-stretch>
+            <span className="ln">Selected</span> <span className="ln">work</span>
+          </h2>
+          <p className="work__note">
+            Five engagements, five colourways. Client names are withheld, and the diagrams show the <em>scope</em> of testing on each one, not client data.
+            Flip <b>Show the checks</b> on any of them to see what actually gets asserted.
+          </p>
+        </div>
       </div>
-      {cases.map((c) => (
-        <Case key={c.id} c={c} total={cases.length} />
-      ))}
+      <div className="cases">
+        {cases.map((c) => <Case key={c.id} c={c} />)}
+      </div>
     </section>
   );
 }

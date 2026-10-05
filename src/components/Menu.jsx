@@ -14,9 +14,9 @@ export default function Menu({ open, onClose }) {
     () => {
       const t = gsap.timeline({ paused: true });
       t.set(root.current, { visibility: 'visible' })
-        .fromTo(root.current, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut' }, 0)
-        .fromTo('.menu__word', { yPercent: 112 }, { yPercent: 0, duration: 1.05, stagger: 0.07, ease: 'expo.out' }, 0.38)
-        .fromTo('.menu__meta > *', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.06, ease: 'expo.out' }, 0.62);
+        .fromTo(root.current, { clipPath: 'inset(0% 0% 100% 0% round 0 0 40px 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0 0 0px 0px)', duration: 0.8, ease: 'expo.inOut' }, 0)
+        .fromTo('.menu__word', { yPercent: 115 }, { yPercent: 0, duration: 0.95, stagger: 0.06, ease: 'expo.out' }, 0.28)
+        .fromTo('.menu__meta > *', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out' }, 0.55);
       t.eventCallback('onReverseComplete', () => gsap.set(root.current, { visibility: 'hidden' }));
       tl.current = t;
     },
@@ -48,31 +48,27 @@ export default function Menu({ open, onClose }) {
   const go = (e, id) => {
     e.preventDefault();
     onClose();
-    setTimeout(() => scrollToId(id), 520);
+    setTimeout(() => scrollToId(id), 480);
   };
 
   return (
-    <div id="menu" ref={root} className="menu theme-void" role="dialog" aria-modal="true" aria-label="Site menu" inert="">
+    <div id="menu" ref={root} className="menu" role="dialog" aria-modal="true" aria-label="Site menu" inert="">
       <nav className="menu__nav" aria-label="Primary">
         <ol>
           {nav.map((n, i) => (
             <li key={n.id} className="menu__item">
-              <a ref={i === 0 ? first : null} href={`#${n.id}`} onClick={(e) => go(e, n.id)} data-lens="small">
-                <span className="menu__no mono">0{i + 1}</span>
+              <a ref={i === 0 ? first : null} href={`#${n.id}`} onClick={(e) => go(e, n.id)}>
                 <span className="menu__mask"><span className="menu__word">{n.label}</span></span>
+                {n.tag && <span className="menu__tag">{n.tag}</span>}
               </a>
             </li>
           ))}
         </ol>
       </nav>
       <div className="menu__meta">
-        <a href={`mailto:${profile.email}`} className="mono">{profile.email}</a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="mono">
-          LinkedIn <ArrowUpRight />
-        </a>
-        <a href={asset(profile.resume)} target="_blank" rel="noopener noreferrer" className="mono">
-          Résumé (PDF) <ArrowUpRight />
-        </a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight /></a>
+        <a href={asset(profile.resume)} target="_blank" rel="noopener noreferrer">Résumé (PDF) <ArrowUpRight /></a>
       </div>
     </div>
   );

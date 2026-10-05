@@ -6,6 +6,8 @@ import './styles/chrome.css';
 import './styles/hero.css';
 import './styles/sections.css';
 import './styles/work.css';
+import './styles/exp.css';
+import './styles/bench.css';
 import './styles/more.css';
 import App from './App';
 

@@ -18,3 +18,4 @@ Thumbs.db
 playwright-report/
 test-results/
 .cursor/
+scripts/.cache/

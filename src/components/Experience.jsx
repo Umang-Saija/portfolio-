@@ -1,79 +1,88 @@
 import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
-import { useMood } from '../lib/useMood';
+import { gsap, useGSAP, MQ } from '../lib/gsap';
 import { experience, profile } from '../data/content';
-import { useUptime } from '../lib/hooks';
+import { tenure } from '../lib/hooks';
+import { ArrowUpRight, Tick } from './Icons';
 
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+function Ticket({ role, state }) {
+  return (
+    <article className={`ticket ticket--${state}`}>
+      <header className="ticket__top">
+        <span className="status">{state === 'now' ? 'In progress' : 'Done'}</span>
+        <span className="ticket__dates">{role.from} → {role.to}</span>
+      </header>
+      <h4 className="ticket__title">{role.title}</h4>
+      <p className="ticket__where">{role.company}, {role.place}</p>
+      {role.badge && <span className="ticket__stamp" aria-label="Promoted">Promoted</span>}
+      <ul className="ticket__list">
+        {role.points.map((p) => (
+          <li key={p}><span className="ticket__tick" aria-hidden="true"><Tick /></span><span>{p}</span></li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/** Experience as a board: the promotion is a card that moved a column to the right. */
 export default function Experience() {
   const root = useRef(null);
-  useMood(root, 'experience');
-  const up = useUptime(profile.careerStart);
+  const t = tenure();
+  const [now, done] = [experience[0], experience[1]];
+  const years = t.years >= WORDS.length ? String(t.years) : WORDS[t.years];
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        const line = root.current.querySelector('.xp__line');
-        const st = ScrollTrigger.create({
-          trigger: '.xp__list',
-          start: 'top 65%',
-          end: 'bottom 70%',
-          scrub: true,
-          onUpdate: (s) => { line.style.transform = `scaleY(${s.progress.toFixed(4)})`; },
+        gsap.from('.col', {
+          y: 70, rotate: (i) => [-2.2, 1.4, -1.2][i] ?? 0, autoAlpha: 0, duration: 1.2, stagger: 0.14, ease: 'expo.out',
+          scrollTrigger: { trigger: '.board', start: 'top 82%', once: true },
         });
-        gsap.utils.toArray('.xp__item').forEach((item) => {
-          gsap.from(item.querySelectorAll('.xp__what > *:not(.xp__pts), .xp__when > *'), {
-            y: 28, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'expo.out',
-            scrollTrigger: { trigger: item, start: 'top 78%', once: true },
-          });
-          gsap.from(item.querySelectorAll('.xp__pt'), {
-            y: 22, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out',
-            scrollTrigger: { trigger: item.querySelector('.xp__pts'), start: 'top 85%', once: true },
-          });
-        });
-        return () => st.kill();
       });
-      mm.add(MQ.reduce, () => { root.current.querySelector('.xp__line').style.transform = 'scaleY(1)'; });
     },
     { scope: root },
   );
 
   return (
-    <section id="experience" ref={root} className="section wrap xp" aria-labelledby="xp-h">
-      <p className="eyebrow"><b>03</b> Experience</p>
-      <div className="xp__top">
-        <h2 id="xp-h" className="h2">
-          From QA Engineer<br />to <em>Consultant.</em>
-        </h2>
-        <div className="xp__up">
-          <p className="label"><span className="xp__dot" aria-hidden="true" /> Uptime at Astound Digital</p>
-          <p className="xp__clock mono">
-            <b>{up.y}</b><span>y</span> <b>{String(up.m).padStart(2, '0')}</b><span>m</span>
+    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-tone="light" aria-labelledby="exp-h">
+      <div className="inner">
+        <div className="exp__head">
+          <h2 id="exp-h" className="disp h2" data-stretch>
+            <span className="ln">{years} years,</span> <span className="ln">two titles.</span>
+          </h2>
+          <p className="exp__since">
+            Joined Astound Digital as a QA Engineer in Sep 2022. Promoted to Consultant QA Engineer in Jul 2025.
+            <b> {t.years} yr {t.months} mo</b> and counting.
           </p>
-          <p className="xp__since mono">since Sep 2022 · and counting</p>
+        </div>
+
+        <div className="board">
+          <section className="col" aria-label="Done">
+            <h3 className="col__h">Done <i>1</i></h3>
+            <Ticket role={done} state="done" />
+          </section>
+
+          <section className="col col--now" aria-label="In progress">
+            <h3 className="col__h">In progress <i>1</i></h3>
+            <Ticket role={now} state="now" />
+          </section>
+
+          <section className="col col--todo" aria-label="To do">
+            <h3 className="col__h">To do <i>1</i></h3>
+            <article className="ticket ticket--ghost">
+              <h4 className="ticket__title">Your next release</h4>
+              <p className="ticket__ghost">
+                Launching something that can’t fail? The cheapest bug is the one that never ships. Let’s talk before it does.
+              </p>
+              <a className="btn" href={profile.calendly} target="_blank" rel="noopener noreferrer">
+                Book a 30-min call <ArrowUpRight />
+              </a>
+            </article>
+          </section>
         </div>
       </div>
-
-      <ol className="xp__list">
-        <span className="xp__line" aria-hidden="true" />
-        {experience.map((r) => (
-          <li key={r.id} className="xp__item">
-            <div className="xp__when">
-              <p className="xp__dates mono">{r.from} <i>→</i> {r.to}</p>
-              {r.badge && <span className="xp__badge">{r.badge}</span>}
-            </div>
-            <div className="xp__what">
-              <h3 className="xp__role">{r.title}</h3>
-              <p className="xp__co">{r.company} · {r.place}</p>
-              <ul className="xp__pts">
-                {r.points.map((p) => (
-                  <li key={p} className="xp__pt">{p}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
