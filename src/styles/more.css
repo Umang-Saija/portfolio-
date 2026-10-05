@@ -190,3 +190,18 @@
 .voices__faces { display: flex; }
 .voices__faces img { width: clamp(56px, 6vw, 84px); height: clamp(56px, 6vw, 84px); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--blush), 0 0 0 7px var(--ink); }
 .voices__faces img + img { margin-left: -14px; }
+
+/* ───────── Viewport-height caps: headings never take more than ~2 lines of the visible screen ───────── */
+@media (min-width: 900px) {
+  .h2 { font-size: clamp(2.6rem, min(8.4vw, 17svh), 9rem); }
+  .tests .h2, .work__intro .h2, .bench .h2, .toolkit .h2 { font-size: clamp(2.8rem, min(10.4vw, 19svh), 11rem); }
+  .film .h2 { font-size: clamp(2.6rem, min(9.6vw, 18svh), 10.4rem); }
+  .exp .h2 { font-size: clamp(2.8rem, min(9.6vw, 18svh), 10.6rem); }
+  .creds .h2 { font-size: clamp(2.6rem, min(9.4vw, 17svh), 10.4rem); }
+  .voices .h2 { font-size: clamp(2.8rem, min(9.6vw, 18svh), 10.4rem); }
+  .pf { font-size: clamp(2.2rem, min(6.4vw, 11svh), 7.4rem); }
+  .ct__h { font-size: clamp(2.4rem, min(8.6vw, 12svh), 9.8rem); }
+  .row__word { font-size: clamp(2.6rem, min(11.4vw, 19svh), 15rem); }
+  .sheet:not(.hero):not(.case):not(.tests) { padding-block: clamp(64px, min(11vw, 13svh), 168px); }
+  .belt__set li { font-size: clamp(3rem, min(9vw, 16svh), 10rem); }
+}

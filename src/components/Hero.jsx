@@ -38,8 +38,8 @@ export default function Hero() {
         gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
         gsap.set(q('.hl'), { backgroundSize: '0% 100%' });
         gsap.set(q('.hero__badge'), { scale: 0.2, rotate: -90, autoAlpha: 0 });
-        gsap.set(q('.band--a'), { xPercent: -110, rotation: -2.6 });
-        gsap.set(q('.band--b'), { xPercent: 110, rotation: 1.9 });
+        gsap.set(q('.band--a'), { xPercent: -110, rotation: -1.7 });
+        gsap.set(q('.band--b'), { xPercent: 110, rotation: 1.3 });
 
         let started = false;
         let tl;
