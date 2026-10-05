@@ -1,0 +1,108 @@
+/* ───────── Header pills ───────── */
+.hdr {
+  position: fixed; inset: 0 0 auto 0; z-index: 110;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 14px;
+  pointer-events: none;
+}
+.hdr > * { pointer-events: auto; }
+.hdr[data-menu='open'] { transform: none; }
+.hdr__right { display: flex; align-items: center; gap: 8px; }
+
+.pill {
+  --pbg: var(--chalk); --pfg: var(--ink);
+  display: inline-flex; align-items: center; gap: 0.55em;
+  min-height: 44px; padding: 0 1.2em; border-radius: 999px;
+  background: var(--pbg); color: var(--pfg);
+  font-family: var(--f-display); font-weight: 700; font-stretch: 112%; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s, transform 0.35s var(--ease-out);
+}
+.hdr[data-tone='light'] .pill { --pbg: var(--ink); --pfg: var(--chalk); }
+.hdr[data-menu='open'] .pill { --pbg: var(--chalk); --pfg: var(--ink); }
+a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.pill--brand { font-weight: 800; font-size: 0.86rem; }
+.pill--bug { --pbg: var(--sun) !important; --pfg: var(--ink) !important; animation: pop 0.5s var(--ease-out); }
+.pill--bug svg { width: 1.2em; height: 1.2em; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+
+.hdr__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.7); opacity: 0.4; } }
+.pill--clock time { font-variant-numeric: tabular-nums; }
+
+/* ───────── Full-screen menu ───────── */
+.menu {
+  position: fixed; inset: 0; z-index: 105; visibility: hidden;
+  background: var(--cobalt); color: var(--white);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(var(--header-h) + 2svh) var(--gutter) clamp(22px, 4vw, 48px);
+  overflow-y: auto;
+}
+.menu__nav { margin-block: auto; }
+.menu__item a { display: inline-flex; align-items: center; gap: 0.35em; }
+.menu__mask { display: block; overflow: clip; padding: 0.04em 0.08em 0.02em; }
+.menu__word {
+  display: block;
+  font-family: var(--f-display); font-weight: 900; font-stretch: 126%; text-transform: uppercase; letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, min(9.4vw, 10.6svh), 8.6rem); line-height: 0.96;
+  transition: color 0.2s, transform 0.5s var(--ease-out);
+}
+.menu__item a:hover .menu__word, .menu__item a:focus-visible .menu__word { color: var(--sun); transform: translateX(0.12em) skewX(-4deg); }
+.menu__tag {
+  align-self: flex-start; margin-top: 0.5em; transform: rotate(-6deg);
+  background: var(--sun); color: var(--ink); border-radius: 999px; padding: 0.3em 0.9em;
+  font-family: var(--f-display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.menu__meta { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; padding-top: 24px; }
+.menu__meta a { display: inline-flex; align-items: center; gap: 0.4em; }
+.menu__meta a:hover { color: var(--sun); }
+.menu__meta .arrow { width: 1em; height: 1em; }
+
+@media (max-width: 720px) {
+  .pill--clock { display: none; }
+  .menu__word { font-size: clamp(2.6rem, 13.6vw, 5rem); }
+}
+
+/* "Book a call" appears once the hero has been scrolled past */
+.pill--cta { --pbg: var(--sun) !important; --pfg: var(--ink) !important; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.3s, transform 0.4s var(--ease-out), visibility 0s 0.3s; }
+@media (min-width: 900px) {
+  .hdr[data-cta] .pill--cta { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+.hdr[data-menu='open'] .pill--cta { opacity: 0; visibility: hidden; }
+@media (max-width: 899px) { .pill--cta { display: none; } }
+
+/* ───────── Section rail ───────── */
+.rail {
+  --rf: var(--chalk); --rb: var(--ink);
+  position: fixed; right: clamp(8px, 1.1vw, 20px); top: 50%; translate: 0 -50%; z-index: 90;
+  display: none;
+}
+.rail[data-tone='light'] { --rf: var(--ink); --rb: var(--chalk); }
+@media (min-width: 1100px) and (min-height: 520px) { .rail { display: block; } }
+.rail ul { display: grid; gap: 4px; }
+.rail button { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: 100%; min-height: 26px; padding: 0 6px; }
+.rail__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rf); opacity: 0.4; transition: transform 0.35s var(--ease-out), opacity 0.25s; }
+.rail button[data-on] .rail__dot { opacity: 1; transform: scale(1.7); }
+.rail button:hover .rail__dot { opacity: 1; }
+.rail__label {
+  position: absolute; right: 100%; margin-right: 6px; white-space: nowrap; pointer-events: none;
+  background: var(--rf); color: var(--rb); border-radius: 999px; padding: 0.35em 0.9em;
+  font-family: var(--f-display); font-weight: 800; font-stretch: 110%; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0; translate: 6px 0; transition: opacity 0.2s, translate 0.3s var(--ease-out);
+}
+.rail button:hover .rail__label, .rail button:focus-visible .rail__label { opacity: 1; translate: 0 0; }
+.rail button[data-on]:not(:hover) .rail__label { opacity: 0; }
+
+/* Sun pills vanish on sun-coloured sheets, so on light sheets they swap to solid colours */
+.hdr[data-tone='light'] .pill--cta { --pbg: var(--cobalt) !important; --pfg: var(--white) !important; }
+.hdr[data-tone='light'] .pill--bug { --pbg: var(--ink) !important; --pfg: var(--sun) !important; }
+
+/* ───────── Dock: a live "you are here" capsule with a scroll-progress track ───────── */
+.pill--dock { gap: 0.8em; padding: 0 1.3em; min-width: clamp(240px, 24vw, 340px); justify-content: space-between; }
+.dock__here { display: inline-block; height: 1.2em; overflow: clip; min-width: 8.5em; text-align: left; }
+.dock__word { display: block; line-height: 1.2em; animation: roll 0.55s var(--ease-out); white-space: nowrap; }
+@keyframes roll { from { transform: translateY(110%); opacity: 0; } }
+.dock__track { flex: 1; min-width: 40px; height: 4px; border-radius: 4px; background: color-mix(in srgb, currentColor 22%, transparent); overflow: clip; }
+.dock__track i { display: block; height: 100%; width: 100%; background: var(--sun); transform: scaleX(0); transform-origin: 0 50%; }
+.hdr[data-tone='light'] .dock__track i { background: var(--tangerine); }
+.dock__time { font-variant-numeric: tabular-nums; opacity: 0.75; }
+@media (max-width: 720px) { .pill--dock { display: inline-flex; min-width: 0; padding: 0 1em; } .dock__track, .dock__time { display: none; } .dock__here { min-width: 6.5em; } }

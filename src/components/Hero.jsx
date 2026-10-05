@@ -1,165 +1,129 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ShieldCheck, Sparkles, Terminal, ChevronDown } from 'lucide-react';
+import { useRef } from 'react';
+import { gsap, useGSAP, MQ } from '../lib/gsap';
+import { pointerParallax } from '../lib/fx';
+import { lede, marquee, profile } from '../data/content';
+import { asset } from '../lib/asset';
+import { Burst, Play, ArrowUpRight, Tick } from './Icons';
+import { scrollToId } from '../lib/scroll';
+
+const NAME = [['U', 'M', 'A', 'N', 'G'], ['S', 'A', 'I', 'J', 'A']];
+
+function Band({ items, className }) {
+  // The list is doubled so the loop is seamless at translateX(-50%).
+  const run = [...items, ...items];
+  return (
+    <div className={`band ${className}`} aria-hidden="true">
+      <div className="band__track">
+        {run.map((t, i) => (
+          <span key={i} className="band__item">{t}<Burst /></span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
-  const techPills = [
-    { label: 'Salesforce B2B Commerce', color: 'border-blue-500/40 text-blue-300 bg-blue-500/10' },
-    { label: 'Data Cloud & Snowflake BYOL', color: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10' },
-    { label: 'Agentforce AI Specialization', color: 'border-purple-500/40 text-purple-300 bg-purple-500/10' },
-    { label: 'Robot Framework Automation', color: 'border-amber-500/40 text-amber-300 bg-amber-500/10' },
-    { label: 'Shopify Plus Headless', color: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10' },
-    { label: 'ISTQB Certified Quality Lead', color: 'border-indigo-500/40 text-indigo-300 bg-indigo-500/10' },
-  ];
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        const q = gsap.utils.selector(root.current);
+        // Initial state is set before first paint (layout effect), then released once the type is ready.
+        gsap.set(q('.ch'), { fontStretch: '42%', yPercent: 108 });
+        gsap.set(q('.hero__me'), { y: 160, rotate: 7, scale: 0.9, autoAlpha: 0 });
+        gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
+        gsap.set(q('.hl'), { backgroundSize: '0% 100%' });
+        gsap.set(q('.hero__badge'), { scale: 0.2, rotate: -90, autoAlpha: 0 });
+        gsap.set(q('.band--a'), { xPercent: -110, rotation: -2.6 });
+        gsap.set(q('.band--b'), { xPercent: 110, rotation: 1.9 });
+
+        let started = false;
+        let tl;
+        const play = () => {
+          if (started) return;
+          started = true;
+          tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+          tl.to(q('.ch'), { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0)
+            .to(q('.ch'), { fontStretch: '118%', duration: 1.7, stagger: 0.055, ease: 'power4.out' }, 0.05)
+            .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.45)
+            .to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.2)
+            .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.75)
+            .to(q('.hl'), { backgroundSize: '100% 100%', duration: 0.8, stagger: 0.16, ease: 'power3.inOut' }, 1.15)
+            .to(q('.hero__badge'), { scale: 1, rotate: 8, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.6)' }, 1.5)
+            .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 1.0)
+            .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.55)
+            .to(q('.band--b'), { xPercent: 0, duration: 1.6 }, 0.7);
+        };
+        document.fonts?.ready.then(play);
+        const bail = setTimeout(play, 1400);
+
+        // Scroll life: the two name lines drift apart, the portrait lags a little.
+        const drift = [
+          gsap.to(q('.hero__line:nth-child(1)'), { xPercent: -7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
+          gsap.to(q('.hero__line:nth-child(2)'), { xPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
+          gsap.to(q('.hero__me'), { yPercent: 7, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } }),
+        ];
+        const unparallax = pointerParallax(root.current, q('.hero__stage')[0], 14);
+        return () => { unparallax(); clearTimeout(bail); tl?.kill(); drift.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); }); };
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Ambient background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/15 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-indigo-600/10 blur-[120px] pointer-events-none rounded-full" />
+    <section id="top" ref={root} className="hero sheet sheet--cobalt" data-tone="dark" data-rail="top" aria-labelledby="hero-h">
+      <p className="hero__tag">{profile.role} · {profile.company}</p>
 
-      {/* Top Banner & Status */}
-      <div className="relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-dark-900/80 border border-white/10 backdrop-blur-md mb-8 shadow-inner"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+      <h1 id="hero-h" className="hero__name" aria-label={profile.short}>
+        {NAME.map((word) => (
+          <span key={word.join('')} className="hero__line" aria-hidden="true">
+            {word.map((c, i) => <span key={i} className="ch">{c}</span>)}
           </span>
-          <span className="text-xs font-mono text-zinc-300">
-            Available for Enterprise Advisory & QA Leadership
-          </span>
-        </motion.div>
+        ))}
+      </h1>
 
-        {/* Main Kinetic Headline */}
-        <div className="max-w-5xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-display font-extrabold tracking-tight text-white leading-[1.05]"
-          >
-            Engineering flawless releases for{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300">
-              global commerce.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 text-lg sm:text-2xl text-zinc-400 max-w-3xl font-light leading-relaxed"
-          >
-            Hi, I’m <span className="text-white font-medium">Umangkumar Saija</span> · Lead QA Engineer at{' '}
-            <strong className="text-white font-semibold">Astound Digital</strong>. Specializing in Salesforce Commerce Cloud, 
-            Data Cloud, Agentforce AI validation, and resilient multi-market automated pipelines.
-          </motion.p>
-        </div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <a
-            href="#work"
-            className="group px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm tracking-wide shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 flex items-center gap-2 transition-all duration-300"
-            data-cursor="link"
-          >
-            <span>Explore Selected Work</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-
-          <a
-            href="#qa-engine"
-            className="px-6 py-3.5 rounded-full bg-dark-800/80 hover:bg-dark-700/80 text-zinc-200 hover:text-white font-semibold text-sm border border-white/10 hover:border-white/20 backdrop-blur-md flex items-center gap-2 transition-all duration-300"
-            data-cursor="link"
-          >
-            <Terminal className="w-4 h-4 text-cyan-400" />
-            <span>Try Interactive QA Simulator</span>
-          </a>
-
-          <a
-            href="#contact"
-            className="px-6 py-3.5 rounded-full text-zinc-400 hover:text-white font-medium text-sm transition-colors"
-            data-cursor="link"
-          >
-            Get in touch →
-          </a>
-        </motion.div>
-
-        {/* Draggable Interactive Skill Pills */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          className="mt-14"
-        >
-          <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-            <Sparkles className="w-3 h-3 text-blue-400" />
-            <span>Interactive Core Domains (Drag &amp; Explore)</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            {techPills.map((pill, idx) => (
-              <motion.div
-                key={idx}
-                drag
-                dragConstraints={{ left: -15, right: 15, top: -10, bottom: 10 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`cursor-grab active:cursor-grabbing px-4 py-2 rounded-full border text-xs font-mono font-medium backdrop-blur-md shadow-sm transition-shadow ${pill.color}`}
-              >
-                {pill.label}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+      <div className="hero__stage">
+      <div className="hero__me">
+      <img
+        src={asset('assets/v4/umang-sticker.webp')}
+        width="968"
+        height="1237"
+        alt="Portrait of Umang Saija"
+        decoding="async"
+        // eslint-disable-next-line react/no-unknown-property
+        fetchpriority="high"
+      />
       </div>
 
-      {/* Bottom Metric Strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="relative z-10 mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6"
-      >
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-white">5+ Years</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Enterprise QA Leadership</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-blue-400">11</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Industry Certifications</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-cyan-400">14</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Global Locales Launched</div>
-        </div>
-        <div>
-          <div className="text-3xl sm:text-4xl font-display font-bold text-emerald-400">0</div>
-          <div className="text-xs font-mono text-zinc-400 mt-1">Critical Go-Live Defects</div>
-        </div>
-      </motion.div>
-
-      {/* Scroll Down Indicator */}
-      <div className="flex justify-center mt-6">
-        <a
-          href="#work"
-          className="text-zinc-500 hover:text-zinc-300 transition-colors flex flex-col items-center gap-1"
-          aria-label="Scroll to work"
-        >
-          <span className="text-[10px] font-mono tracking-widest uppercase">Scroll</span>
-          <ChevronDown className="w-4 h-4 animate-bounce" />
-        </a>
+      <div className="hero__badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200" className="hero__badge-ring">
+          <defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+          <text><textPath href="#ring" textLength="456" lengthAdjust="spacing">ZERO P1 ESCAPES • 6+ ENGAGEMENTS •</textPath></text>
+        </svg>
+        <Tick className="hero__badge-tick" />
       </div>
+      </div>
+
+      <div className="hero__copy">
+        <p className="hero__lede">
+          {lede.map((p, i) =>
+            typeof p === 'string' ? p : <span key={i} className="hl">{p.hl}</span>,
+          )}
+        </p>
+        <div className="hero__cta">
+          <a className="btn btn--sun" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
+            <Play /> Meet me <span className="hero__dur">0:40</span>
+          </a>
+          <a className="btn btn--line" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
+            Book a call <ArrowUpRight />
+          </a>
+        </div>
+      </div>
+
+      <Band items={marquee} className="band--a" />
+      <Band items={[...marquee].reverse()} className="band--b" />
     </section>
   );
 }

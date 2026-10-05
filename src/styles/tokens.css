@@ -1,0 +1,41 @@
+/* ───────── Fonts ───────── */
+@font-face {
+  font-family: 'Anybody';
+  src: url('../fonts/anybody-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* ───────── Tokens: "The Drop" ───────── */
+:root {
+  --cobalt: #2a3bff;
+  --cobalt-deep: #1a27c9;
+  --tangerine: #ff5a1f;
+  --sun: #ffd84a;
+  --ink: #0b0c12;
+  --ink-2: #1a1c28;
+  --chalk: #f4f6fb;
+  --white: #ffffff;
+  --blush: #ffb7cb;
+  --burgundy: #6e1230;
+  --moss: #0f6b47;
+  --teal: #0a8396;
+  --pass: #17b26a;
+  --fail: #ff3b5c;
+
+  --f-display: 'Anybody', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --f-text: 'Schibsted Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  --gutter: clamp(18px, 4vw, 64px);
+  --header-h: 76px;
+  --radius-sheet: clamp(26px, 3.4vw, 54px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}

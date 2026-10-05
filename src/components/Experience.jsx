@@ -1,117 +1,92 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2, TrendingUp, Users, Shield } from 'lucide-react';
+import { useRef } from 'react';
+import { gsap, useGSAP, MQ } from '../lib/gsap';
+import { experience, profile } from '../data/content';
+import { tenure } from '../lib/hooks';
+import { ArrowUpRight, Tick } from './Icons';
 
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+function Ticket({ role, state }) {
+  return (
+    <article className={`ticket ticket--${state}`} data-tilt="4">
+      <header className="ticket__top">
+        <span className="status">{state === 'now' ? 'In progress' : 'Done'}</span>
+        <span className="ticket__dates">{role.from} → {role.to}</span>
+      </header>
+      <h4 className="ticket__title">{role.title}</h4>
+      <p className="ticket__where">{role.company}, {role.place}</p>
+      {role.badge && <span className="ticket__stamp" aria-label="Promoted">Promoted</span>}
+      <ul className="ticket__list">
+        {role.points.map((p) => (
+          <li key={p}><span className="ticket__tick" aria-hidden="true"><Tick /></span><span>{p}</span></li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+/** Experience as a board: the promotion is a card that moved a column to the right. */
 export default function Experience() {
-  const experiences = [
-    {
-      role: 'Lead QA Engineer',
-      company: 'Astound Digital',
-      period: '2023 - Present',
-      location: 'Ahmedabad, Gujarat, India',
-      type: 'Full-time Enterprise Practice',
-      description: 'Heading end-to-end quality assurance across premier Salesforce B2B Commerce, B2C Commerce (SFCC), and Salesforce Data Cloud implementations. Directing test architecture, mentoring QA team members, and establishing zero-defect deployment criteria with global PMs and stakeholders.',
-      highlights: [
-        'Spearheaded QA delivery for high-visibility multi-currency luxury retail and beverage commerce storefronts.',
-        'Engineered automated regression and API test suites cutting release cycle duration by over 40%.',
-        'Audited data integrity, Calculated Insights, and identity resolution rules across 14M+ customer records in Salesforce Data Cloud.',
-        'Mentored junior and mid-level QA engineers in automation frameworks, test analysis, and Salesforce Business Manager.',
-      ],
-      skills: ['Salesforce B2B', 'SFCC', 'Data Cloud', 'Robot Framework', 'Copado Robotic', 'API Testing'],
+  const root = useRef(null);
+  const t = tenure();
+  const [now, done] = [experience[0], experience[1]];
+  const years = t.years >= WORDS.length ? String(t.years) : WORDS[t.years];
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.from('.ticket__stamp', {
+          scale: 2.6, rotate: -28, autoAlpha: 0, duration: 0.7, ease: 'power4.in',
+          scrollTrigger: { trigger: '.board', start: 'top 55%', once: true },
+          delay: 0.9,
+        });
+        gsap.from('.col', {
+          y: 70, rotate: (i) => [-2.2, 1.4, -1.2][i] ?? 0, autoAlpha: 0, duration: 1.2, stagger: 0.14, ease: 'expo.out',
+          scrollTrigger: { trigger: '.board', start: 'top 82%', once: true },
+        });
+      });
     },
-    {
-      role: 'Senior QA Engineer',
-      company: 'Astound Digital',
-      period: '2021 - 2023',
-      location: 'Ahmedabad, Gujarat, India',
-      type: 'E-Commerce Practice',
-      description: 'Owned functional, regression, mobile, and third-party integration testing across high-traffic global storefronts on SFCC and Shopify Plus.',
-      highlights: [
-        'Executed multi-locale QA across 14 international regional storefronts with localized currencies, languages, and tax rules.',
-        'Validated complex Business Manager promotion cartridges, coupon engines, and ERP order webhook synchronizations.',
-        'Maintained 100% on-time milestone delivery record across all assigned enterprise launch sprints.',
-      ],
-      skills: ['SFCC Cartridges', 'Shopify Plus', 'Postman', 'Jira / Xray', 'Cross-Browser Testing'],
-    },
-  ];
+    { scope: root },
+  );
 
   return (
-    <section id="experience" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto relative">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-        <div>
-          <span className="text-xs font-mono text-blue-400 uppercase tracking-widest block mb-3">
-            Career Progression // Astound Digital
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
-            Proven Enterprise <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Leadership.</span>
+    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-tone="light" data-rail="experience" aria-labelledby="exp-h">
+      <div className="inner">
+        <div className="exp__head">
+          <h2 id="exp-h" className="disp h2" data-stretch>
+            <span className="ln">{years} years,</span> <span className="ln">two titles.</span>
           </h2>
+          <p className="exp__since">
+            Joined Astound Digital as a QA Engineer in Sep 2022. Promoted to Consultant QA Engineer in Jul 2025.
+            <b> {t.years} yr {t.months} mo</b> and counting.
+          </p>
         </div>
-        <p className="mt-4 md:mt-0 text-sm text-zinc-400 max-w-md font-normal leading-relaxed">
-          Leading test architecture, mentoring engineers, and safeguarding production releases for Fortune 500 commerce brands.
-        </p>
-      </div>
 
-      {/* Timeline List */}
-      <div className="space-y-8">
-        {experiences.map((exp, idx) => (
-          <div
-            key={idx}
-            className="rounded-3xl bg-dark-900/80 border border-white/10 hover:border-blue-500/30 p-8 backdrop-blur-xl transition-all duration-300 shadow-xl"
-          >
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-white/10">
-              <div>
-                <div className="flex items-center gap-3">
-                  <h3 className="text-2xl font-display font-bold text-white">
-                    {exp.role}
-                  </h3>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                    {exp.company}
-                  </span>
-                </div>
-                <p className="text-xs font-mono text-zinc-400 mt-2 flex items-center gap-2">
-                  <Briefcase className="w-3.5 h-3.5 text-blue-400" />
-                  <span>{exp.location}</span>
-                  <span>•</span>
-                  <span>{exp.type}</span>
-                </p>
-              </div>
+        <div className="board">
+          <section className="col" aria-label="Done">
+            <h3 className="col__h">Done <i>1</i></h3>
+            <Ticket role={done} state="done" />
+          </section>
 
-              <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-dark-950/80 border border-white/5 text-xs font-mono text-zinc-300 shrink-0">
-                <Calendar className="w-3.5 h-3.5 text-blue-400" />
-                <span>{exp.period}</span>
-              </div>
-            </div>
+          <section className="col col--now" aria-label="In progress">
+            <h3 className="col__h">In progress <i>1</i></h3>
+            <Ticket role={now} state="now" />
+          </section>
 
-            <p className="mt-6 text-sm text-zinc-300 leading-relaxed font-normal">
-              {exp.description}
-            </p>
-
-            {/* Key Accomplishments */}
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
-              {exp.highlights.map((item, hIdx) => (
-                <div
-                  key={hIdx}
-                  className="flex items-start gap-2.5 p-3 rounded-xl bg-dark-950/50 border border-white/5 text-xs text-zinc-300"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Skills */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {exp.skills.map((skill, sIdx) => (
-                <span
-                  key={sIdx}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-dark-950 text-zinc-400 border border-white/5"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+          <section className="col col--todo" aria-label="To do">
+            <h3 className="col__h">To do <i>1</i></h3>
+            <article className="ticket ticket--ghost" data-tilt="4">
+              <h4 className="ticket__title">Your next release</h4>
+              <p className="ticket__ghost">
+                Launching something that can’t fail? The cheapest bug is the one that never ships. Let’s talk before it does.
+              </p>
+              <a className="btn" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
+                Book a 30-min call <ArrowUpRight />
+              </a>
+            </article>
+          </section>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,0 @@
-/* TEAM */
-Portfolio: Umangkumar Saija — QA Engineer
-Site: https://umangsaija.in
-Location: Ahmedabad, Gujarat, India
-Contact: saijaumang@gmail.com
-
-/* THANKS */
-Astound Digital, Salesforce, Shopify, open-source tooling
