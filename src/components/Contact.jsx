@@ -71,7 +71,7 @@ export default function Contact() {
         </div>
 
         <aside className="rpt" data-tilt="4" aria-label="Test report and contact links">
-          <div className="rpt__badge" aria-hidden="true">
+          <div className="rpt__badge" aria-hidden="true"><div className="rpt__tag">
             <i className="rpt__lanyard" />
             <div className="rpt__id">
               <span className="rpt__slot" />
@@ -79,7 +79,7 @@ export default function Contact() {
               <b>Umang Saija</b>
               <small>QA · Astound Digital</small>
             </div>
-          </div>
+          </div></div>
 
           <div className="rpt__paper">
           <header className="rpt__head">

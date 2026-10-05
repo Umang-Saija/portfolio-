@@ -225,7 +225,7 @@
 
 .rpt {
   --paper: #f7f4ec;
-  position: relative; justify-self: end; width: min(100%, 460px); margin-top: clamp(70px, 9vw, 120px); rotate: 1.8deg;
+  position: relative; justify-self: end; width: min(100%, 460px); margin-top: clamp(70px, 9vw, 120px); rotate: 1.8deg; color: var(--ink);
   filter: drop-shadow(12px 12px 0 var(--tangerine));
 }
 .rpt__paper {
@@ -234,7 +234,8 @@
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
 }
-.rpt__badge { position: absolute; left: 50%; top: 0; translate: -50% -52%; width: clamp(150px, 15vw, 190px); z-index: 2; display: grid; justify-items: center; }
+.rpt__badge { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: center; }
+.rpt__tag { translate: 0 -52%; width: clamp(150px, 15vw, 190px); flex: none; display: grid; justify-items: center; }
 .rpt__lanyard { width: 26px; height: clamp(46px, 5vw, 66px); background: var(--tangerine); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25); border-radius: 3px 3px 0 0; }
 .rpt__id { position: relative; width: 100%; padding: 22px 10px 12px; text-align: center; background: var(--white); border-radius: 14px; box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 var(--sun); display: grid; gap: 4px; justify-items: center; }
 .rpt__slot { position: absolute; top: 7px; left: 50%; translate: -50% 0; width: 34px; height: 7px; border-radius: 4px; background: var(--ink); opacity: 0.85; }
