@@ -107,3 +107,44 @@
   .bands { --bf: 1.05rem; --gap: 36px; }
   .hero__badge { top: calc(var(--header-h) + 120px + 24vw); right: auto; left: 4vw; width: 29vw; }
 }
+
+/* Hero: ink with a warm glow behind the portrait (blue read as 'shop'; dark + warm reads as studio) */
+.sheet--hero { background: radial-gradient(ellipse 55% 75% at 84% 62%, rgb(255 90 31 / 0.32), transparent 70%), radial-gradient(ellipse 40% 50% at 8% 8%, rgb(255 216 74 / 0.1), transparent 70%), var(--ink); color: var(--white); }
+
+/* ───────── Hero furniture: a live test run and an annotated portrait ───────── */
+.hero__name { font-size: clamp(3.6rem, min(15vw, 21svh), 18rem); }
+.hero__lede { font-size: clamp(1.15rem, min(2.1vw, 3.6svh), 2.4rem); }
+.hero__copy { max-width: min(36rem, 36vw); }
+
+.hero__me .scan { position: absolute; z-index: 3; left: 12%; right: 12%; top: 8%; height: 3px; background: var(--sun); box-shadow: 0 0 18px 4px rgb(255 216 74 / 0.7); border-radius: 2px; animation: scan 4.6s ease-in-out 2.4s infinite; opacity: 0; }
+@keyframes scan { 0% { top: 8%; opacity: 0; } 8% { opacity: 1; } 55% { top: 52%; opacity: 1; } 65% { opacity: 0; } 100% { top: 52%; opacity: 0; } }
+.bbox { position: absolute; z-index: 3; left: 33%; top: 9%; width: 32%; height: 27%; }
+.bbox i { position: absolute; width: 16%; aspect-ratio: 1; border: solid var(--sun); animation: bb 4.6s ease-in-out 2.4s infinite; }
+.bbox i:nth-child(1) { left: 0; top: 0; border-width: 3px 0 0 3px; } .bbox i:nth-child(2) { right: 0; top: 0; border-width: 3px 3px 0 0; }
+.bbox i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; } .bbox i:nth-child(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
+@keyframes bb { 0%, 100% { opacity: 0.35; transform: scale(1.08); } 20%, 60% { opacity: 1; transform: scale(1); } }
+
+.pins { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.pin { position: absolute; right: 78%; display: flex; flex-direction: column; align-items: flex-end; padding: 0.4em 0.9em; border-radius: 10px 10px 0 10px; background: var(--white); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: clamp(0.62rem, 0.95vw, 0.9rem); line-height: 1.15; white-space: nowrap; animation: pinin 0.7s var(--ease-out) both; }
+.pin span { font-family: var(--f-display); font-weight: 900; font-stretch: 118%; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tangerine); font-size: 0.82em; }
+.pin::after { content: ''; position: absolute; left: 100%; top: 100%; width: clamp(24px, 4.4vw, 80px); height: 2px; background: var(--white); transform-origin: 0 0; rotate: -20deg; }
+.pin--a { top: 12%; animation-delay: 2.6s; } .pin--b { top: 46%; animation-delay: 3s; } .pin--c { top: 70%; animation-delay: 3.4s; }
+.pin--a::after { rotate: -4deg; } .pin--b::after { rotate: -28deg; } .pin--c::after { rotate: -50deg; }
+@keyframes pinin { from { opacity: 0; transform: translateX(-16px) scale(0.9); } }
+
+.hero__run {
+  position: absolute; z-index: 4; left: 39vw; bottom: calc(var(--radius-sheet) * 1.15 + clamp(80px, 12svh, 150px)); width: clamp(230px, 22vw, 340px);
+  padding: 14px 16px 16px; border-radius: 14px; background: rgb(244 246 251 / 0.97); color: var(--ink);
+  box-shadow: 8px 8px 0 var(--tangerine); rotate: -2.5deg; font-weight: 600; font-size: clamp(0.64rem, 0.92vw, 0.86rem);
+}
+.run__top { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 900; font-stretch: 116%; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85em; padding-bottom: 8px; border-bottom: 2px dashed rgb(11 12 18 / 0.35); }
+.run__top i { width: 9px; height: 9px; border-radius: 50%; background: var(--fail); animation: pulse 1.4s ease-in-out infinite; }
+.run__top span { margin-left: auto; opacity: 0.55; letter-spacing: 0.04em; }
+.hero__run ul { margin-top: 10px; display: grid; gap: 6px; }
+.hero__run li { display: flex; gap: 8px; align-items: baseline; opacity: 0; animation: runline 12s steps(1, end) infinite; animation-delay: calc(3s + var(--d) * 1.1s); }
+.hero__run li b { flex: none; font-family: var(--f-display); font-weight: 900; font-size: 0.86em; background: var(--pass); color: var(--ink); padding: 0.1em 0.5em; border-radius: 5px; }
+.run__end { margin-top: 4px; padding-top: 8px; border-top: 2px dashed rgb(11 12 18 / 0.35); font-family: var(--f-display); font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: 1.05em; }
+.run__end b { background: var(--ink) !important; color: var(--sun) !important; }
+@keyframes runline { 0% { opacity: 0; } 4%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@media (max-width: 1099px) { .hero__run, .pins { display: none; } .hero__name { font-size: 19.4vw; } }
+@media (prefers-reduced-motion: reduce) { .hero__run li { opacity: 1; animation: none; } .pin { animation: none; } .scan { display: none; } }

@@ -36,7 +36,7 @@ export default function Hero() {
         if (!waiting) gsap.set(q('.ch'), { fontStretch: '42%', yPercent: 108 });
         gsap.set(q('.hero__me'), { y: 160, rotate: 7, scale: 0.9, autoAlpha: 0 });
         gsap.set(q('.hero__tag, .hero__lede, .hero__cta > *'), { y: 26, autoAlpha: 0 });
-        gsap.set(q('.hl'), { backgroundSize: '0% 100%' });
+        gsap.set(q('.hl'), { backgroundSize: '0% 100%', color: '#ffffff' });
         gsap.set(q('.hero__badge'), { scale: 0.2, rotate: -90, autoAlpha: 0 });
         gsap.set(q('.band--a'), { xPercent: -110, rotation: -1.7 });
         gsap.set(q('.band--b'), { xPercent: 110, rotation: 1.3 });
@@ -55,7 +55,7 @@ export default function Hero() {
             .to(q('.hero__me'), { y: 0, rotate: -2, scale: 1, autoAlpha: 1, duration: 1.5 }, 0.45)
             .to(q('.hero__tag'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.2)
             .to(q('.hero__lede'), { y: 0, autoAlpha: 1, duration: 1 }, 0.75)
-            .to(q('.hl'), { backgroundSize: '100% 100%', duration: 0.8, stagger: 0.16, ease: 'power3.inOut' }, 1.15)
+            .to(q('.hl'), { backgroundSize: '100% 100%', color: '#0b0c12', duration: 0.8, stagger: 0.16, ease: 'power3.inOut' }, 1.15)
             .to(q('.hero__badge'), { scale: 1, rotate: 8, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.6)' }, 1.5)
             .to(q('.hero__cta > *'), { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 1.0)
             .to(q('.band--a'), { xPercent: 0, duration: 1.6 }, 0.55)
@@ -80,7 +80,7 @@ export default function Hero() {
   );
 
   return (
-    <section id="top" ref={root} className="hero sheet sheet--cobalt" data-tone="dark" data-rail="top" aria-labelledby="hero-h">
+    <section id="top" ref={root} className="hero sheet sheet--hero" data-tone="dark" data-rail="top" aria-labelledby="hero-h">
       <p className="hero__tag">{profile.role} · {profile.company}</p>
 
       <h1 id="hero-h" className="hero__name" aria-label={profile.short}>
@@ -102,6 +102,24 @@ export default function Hero() {
         // eslint-disable-next-line react/no-unknown-property
         fetchpriority="high"
       />
+      <span className="scan" aria-hidden="true" />
+      <span className="bbox" aria-hidden="true"><i /><i /><i /><i /></span>
+      <ul className="pins" aria-hidden="true">
+        <li className="pin pin--a"><span>QA Lead</span> Data Cloud</li>
+        <li className="pin pin--b"><span>Certified</span> Agentforce</li>
+        <li className="pin pin--c"><span>Legend</span> 2025 · 2026</li>
+      </ul>
+      </div>
+
+      <div className="hero__run" aria-hidden="true">
+        <p className="run__top"><i /> live run <span>build v4</span></p>
+        <ul>
+          <li style={{ '--d': 0 }}><b>PASS</b> cart total = subtotal + tax</li>
+          <li style={{ '--d': 1 }}><b>PASS</b> contract price at the right tier</li>
+          <li style={{ '--d': 2 }}><b>PASS</b> audience = approved segment</li>
+          <li style={{ '--d': 3 }}><b>PASS</b> agent refuses the out-of-policy ask</li>
+          <li style={{ '--d': 4 }} className="run__end"><b>0</b> P1 escapes</li>
+        </ul>
       </div>
 
       <div className="hero__badge" aria-hidden="true">

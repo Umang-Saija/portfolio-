@@ -32,7 +32,7 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 /* ───────── Full-screen menu ───────── */
 .menu {
   position: fixed; inset: 0; z-index: 105; visibility: hidden;
-  background: var(--cobalt); color: var(--white);
+  background: var(--sun); color: var(--ink);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: calc(var(--header-h) + 2svh) var(--gutter) clamp(22px, 4vw, 48px);
   overflow-y: auto;
@@ -46,15 +46,15 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
   font-size: clamp(2.4rem, min(9.4vw, 10.6svh), 8.6rem); line-height: 0.96;
   transition: color 0.2s, transform 0.5s var(--ease-out);
 }
-.menu__item a:hover .menu__word, .menu__item a:focus-visible .menu__word { color: var(--sun); transform: translateX(0.12em) skewX(-4deg); }
+.menu__item a:hover .menu__word, .menu__item a:focus-visible .menu__word { color: var(--tangerine); transform: translateX(0.12em) skewX(-4deg); }
 .menu__tag {
   align-self: flex-start; margin-top: 0.5em; transform: rotate(-6deg);
-  background: var(--sun); color: var(--ink); border-radius: 999px; padding: 0.3em 0.9em;
+  background: var(--ink); color: var(--sun); border-radius: 999px; padding: 0.3em 0.9em;
   font-family: var(--f-display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .menu__meta { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; padding-top: 24px; }
 .menu__meta a { display: inline-flex; align-items: center; gap: 0.4em; }
-.menu__meta a:hover { color: var(--sun); }
+.menu__meta a:hover { color: var(--tangerine); }
 .menu__meta .arrow { width: 1em; height: 1em; }
 
 @media (max-width: 720px) {
@@ -93,7 +93,7 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 .rail button[data-on]:not(:hover) .rail__label { opacity: 0; }
 
 /* Sun pills vanish on sun-coloured sheets, so on light sheets they swap to solid colours */
-.hdr[data-tone='light'] .pill--cta { --pbg: var(--cobalt) !important; --pfg: var(--white) !important; }
+.hdr[data-tone='light'] .pill--cta { --pbg: var(--tangerine) !important; --pfg: var(--ink) !important; }
 .hdr[data-tone='light'] .pill--bug { --pbg: var(--ink) !important; --pfg: var(--sun) !important; }
 
 /* ───────── Dock: a live "you are here" capsule with a scroll-progress track ───────── */
@@ -108,7 +108,7 @@ a.pill:hover, button.pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
 @media (max-width: 720px) { .pill--dock { display: inline-flex; min-width: 0; padding: 0 1em; } .dock__track, .dock__time { display: none; } .dock__here { min-width: 6.5em; } }
 
 /* ───────── First-visit intro: a tester finds three defects in the hero, then stamps it ───────── */
-.intro { position: fixed; inset: 0; z-index: 400; background: var(--cobalt); color: var(--white); overflow: clip; }
+.intro { position: fixed; inset: 0; z-index: 400; background: var(--ink); color: var(--white); overflow: clip; }
 .intro__stage { padding: calc(var(--header-h) + 1.2svh) var(--gutter) 0; }
 .intro .hero__name.is-glitch { text-shadow: 0.035em 0 0 #ff3b5c, -0.035em 0 0 #00e5ff; }
 .intro__lens { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; box-shadow: 0 0 0 9999px rgb(11 12 18 / 0.28); }
