@@ -3,6 +3,7 @@ import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
 import { cases } from '../data/content';
 import { useMedia } from '../lib/hooks';
 import { scrollToId } from '../lib/scroll';
+import CaseFile from './CaseFile';
 import Pipeline from './diagrams/Pipeline';
 import Deck from './diagrams/Deck';
 import Matrix from './diagrams/Matrix';
@@ -14,7 +15,7 @@ const Diagram = ({ c, checks, wide }) => {
   return <Pipeline d={d} checks={checks} dir={c.layout === 'bottom' && wide ? 'h' : 'v'} />;
 };
 
-function Case({ c }) {
+function Case({ c, onOpen }) {
   const root = useRef(null);
   const [checks, setChecks] = useState(false);
   const wide = useMedia(MQ.desktop);
@@ -32,7 +33,7 @@ function Case({ c }) {
           const st = ScrollTrigger.create({
             trigger: root.current,
             start: desk ? 'top top' : 'top 70%',
-            end: desk ? () => `+=${Math.round(window.innerHeight * 0.8)}` : 'bottom 62%',
+            end: desk ? () => `+=${Math.round(window.innerHeight * 1.1)}` : 'bottom 62%',
             scrub: true,
             onUpdate: (self) => {
               const p = Math.round(self.progress * 400) / 400;
@@ -74,6 +75,9 @@ function Case({ c }) {
               <span className="toggle__sw" aria-hidden="true"><i /></span>
               {checks ? 'Showing the checks' : 'Show the checks'}
             </button>
+            <button type="button" className="toggle toggle--file" data-magnet="" onClick={(e) => onOpen(c.id, e.currentTarget.getBoundingClientRect())}>
+              Open case file <span aria-hidden="true">↗</span>
+            </button>
           </div>
         </header>
         <div className="case__fig">
@@ -85,6 +89,8 @@ function Case({ c }) {
 }
 
 export default function Work() {
+  const [file, setFile] = useState(null);
+  const go = (d) => setFile((f) => ({ ...f, id: cases[(cases.findIndex((c) => c.id === f.id) + d + cases.length) % cases.length].id }));
   return (
     <section id="work" className="work" aria-labelledby="work-h">
       <div className="sheet sheet--ink work__intro" data-tone="dark" data-rail="work">
@@ -109,8 +115,9 @@ export default function Work() {
         </div>
       </div>
       <div className="cases">
-        {cases.map((c) => <Case key={c.id} c={c} />)}
+        {cases.map((c) => <Case key={c.id} c={c} onOpen={(id, origin) => setFile({ id, origin })} />)}
       </div>
+      {file && <CaseFile id={file.id} origin={file.origin} onClose={() => setFile(null)} onGo={go} />}
     </section>
   );
 }

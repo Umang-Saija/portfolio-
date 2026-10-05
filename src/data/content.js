@@ -337,3 +337,69 @@ export const nav = [
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
 ];
+
+/**
+ * Case files. `resume` lines are verbatim from the résumé. `risks` and `plan` are how a tester reasons about
+ * that kind of system (method, not claims about the client). No figures: the résumé gives none.
+ */
+export const files = {
+  b2b: {
+    facts: [['Role', 'QA Lead'], ['Platform', 'Salesforce B2B Commerce'], ['Sector', 'Wine and Spirits distribution'], ['Status', 'Live rollout']],
+    risks: ['A buyer is shown list price instead of their contract price', 'A child account loses what its parent is entitled to see', 'A bulk reorder drops lines when the cart recalculates', 'The order reaches the ERP with a different payload than the portal showed'],
+    plan: ['Map the account hierarchy and entitlement rules before touching the UI', 'Partition buyers and tiers, then hit the price boundaries of each tier', 'Replay large reorders through cart recalculation', 'Compare the order at the ERP edge with what the buyer confirmed'],
+    resume: 'Leading end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
+    toolbox: ['Salesforce B2B Commerce', 'Postman API Testing', 'SQL', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Zephyr Scale'],
+  },
+  datacloud: {
+    facts: [['Role', 'QA Lead'], ['Platform', 'Salesforce Data Cloud'], ['Sector', 'Customer data platform'], ['Source', 'Snowflake via BYOL federation']],
+    risks: ['Federated rows drift from the warehouse they came from', 'A mapping holds for one source and breaks for another', 'A Calculated Insight disagrees with an independent recompute', 'An activated audience is not the segment that was approved'],
+    plan: ['Reconcile federated data against the source with SQL', 'Check DMO mappings source by source', 'Recompute insights independently and compare', 'Probe RFM and propensity segment edges, then verify the activated audience'],
+    resume: 'Driving QA strategy for Salesforce Data Cloud and Agentforce implementations: BYOL Snowflake federation, Calculated Insights, RFM and propensity scoring, and Marketing Cloud activation.',
+    toolbox: ['Data Cloud', 'Snowflake (BYOL)', 'Data Cloud DMOs', 'SQL', 'RFM and Propensity Validation', 'Marketing Cloud', 'Black / Gray Box', 'Risk-Based Testing'],
+  },
+  shopify: {
+    facts: [['Role', 'QA Lead'], ['Platform', 'Shopify'], ['Scope', 'Global storefront overhaul'], ['Cadence', 'Sprint-aligned reporting']],
+    risks: ['A broken build wastes a whole test cycle', 'A block works alone and fails beside another', 'Something that worked last sprint quietly regresses', 'The mobile experience, where most customers are, is tested last'],
+    plan: ['Gate every build with a smoke pass and fail fast', 'Test components in isolation across their states', 'Verify the contracts between blocks', 'Run regression, then confirm on small screens with real touch'],
+    resume: 'Led full-spectrum QA for a Shopify platform overhaul: smoke, regression, integration, component, and mobile testing with continuous client communication and sprint-aligned reporting.',
+    toolbox: ['Shopify', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'JIRA', 'Confluence', 'Agile', 'Stakeholder Communication'],
+  },
+  'sfcc-pc': {
+    facts: [['Role', 'QA Engineer'], ['Platform', 'Salesforce Commerce Cloud'], ['Brand', 'Personal care'], ['Reach', 'Multiple international sites']],
+    risks: ['A locale-specific rule only breaks on one site', 'A layout that is fine in Chrome fails in Safari', 'A tablet breakpoint nobody opened', 'Defects found in UAT lack ownership and age'],
+    plan: ['List the locale rules each site adds to the base', 'Build the browser by device grid and tick it site by site', 'Triage UAT defects with owners and severity', 'Automate the repeatable regression, keep exploratory for the new'],
+    resume: 'Delivered comprehensive QA across multiple international SFCC sites for a personal-care brand, adapting test strategies to locale-specific requirements and cross-browser/device coverage.',
+    toolbox: ['Salesforce Commerce Cloud (SFCC)', 'Multi-site / Multi-locale', 'Cross-Browser / Device', 'Exploratory', 'UAT', 'Robot Framework', 'JIRA', 'Zephyr Scale'],
+  },
+  travel: {
+    facts: [['Role', 'QA Engineer'], ['Platform', 'Salesforce Commerce Cloud'], ['Sector', 'Enterprise hospitality'], ['Integration', 'Priohub (third party)']],
+    risks: ['The redesign breaks a journey the old design supported', 'Availability shown differs from the supplier side', 'A request or response contract changes quietly', 'A confirmation says something the booking does not'],
+    plan: ['Walk the key journeys on the new design against the old', 'Compare availability with the supplier’s answer', 'Test the Priohub request and response contracts', 'Check the confirmation against the booking record'],
+    resume: 'Validated SFCC redesign and Priohub third-party integration for an enterprise hospitality platform, contributing to measurable improvements in customer engagement and site traffic post-launch.',
+    toolbox: ['Salesforce Commerce Cloud (SFCC)', 'Postman API Testing', 'SQL / MySQL', 'Integration', 'Regression', 'Cross-Browser / Device', 'JIRA', 'Confluence'],
+  },
+};
+
+/** Toolkit missions: which skills a given kind of job pulls in, and the order I would work. */
+export const missions = [
+  {
+    id: 'money', label: 'Protect the money', area: 'Commerce',
+    skills: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Multi-site / Multi-locale', 'Postman API Testing', 'SQL', 'MySQL', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'Copado Robotic Testing', 'JIRA', 'Zephyr Scale'],
+    plan: ['Rank the flows that touch money by risk', 'Partition the inputs, hit every boundary', 'Prove the order survives the trip to the ERP', 'Automate the regression pack, hand UAT a clean build'],
+  },
+  {
+    id: 'names', label: 'Trust the data', area: 'Data',
+    skills: ['Data Cloud', 'Marketing Cloud', 'Snowflake (BYOL)', 'Data Cloud DMOs', 'RFM and Propensity Validation', 'SQL', 'MySQL', 'Postman API Testing', 'Black / Gray Box', 'Integration', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Confluence'],
+    plan: ['Reconcile source against federated data with SQL', 'Check every mapping, source by source', 'Recompute insights independently', 'Verify the audience that goes live is the one approved'],
+  },
+  {
+    id: 'questions', label: 'Test the agent', area: 'Agents',
+    skills: ['Agentforce', 'Data Cloud', 'Service Cloud', 'Salesforce Platform', 'ChatGPT and AI Tooling', 'Exploratory', 'Risk-Based Testing', 'Black / Gray Box', 'UAT', 'Stakeholder Communication'],
+    plan: ['Test the data the agent stands on first', 'Explore how it answers, and where it should refuse', 'Judge answers against the business rule, not the demo', 'Agree acceptance with the people who own the outcome'],
+  },
+  {
+    id: 'lead', label: 'Lead the team', area: 'Leadership',
+    skills: ['QA Team Leadership', 'Mentoring', 'Hiring', 'Sprint Integration', 'Stakeholder Communication', 'Agile', 'Scrum', 'Kanban', 'Iterative and Lean SDLC', 'JIRA', 'Zephyr Scale', 'Confluence', 'Bitbucket'],
+    plan: ['Fit QA into the sprint, not after it', 'Mentor juniors on the real backlog', 'Interview for curiosity and judgment', 'Report in the language of the project manager'],
+  },
+];

@@ -10,7 +10,7 @@
 .case {
   background: var(--bg); color: var(--fg);
   padding: 0;
-  height: calc(var(--vh) * 2.8);
+  height: calc(var(--vh) * 3.1);
 }
 .case + .case { margin-top: calc(var(--vh) * -1); }
 .sheet--cover { margin-top: calc(max(100svh, 560px) * -1); }
@@ -190,3 +190,53 @@
 .fan span { font-weight: 700; font-size: clamp(0.7rem, 0.9vw, 0.9rem); opacity: 0.85; }
 .fan li:hover, .fan li:focus-within { transform: translateY(-16px) scale(1.06); z-index: 5; }
 @media (max-width: 899px) { .work__introin { grid-template-columns: 1fr; } .fan { grid-column: 1; grid-row: auto; justify-content: flex-start; padding-left: 12px; } }
+
+/* ───────── Case file ───────── */
+.toggle--file { margin-left: 8px; background: var(--fg); color: var(--bg); box-shadow: none; padding: 0.9em 1.4em; transition-property: background-color, color, box-shadow; }
+.toggle--file:hover { transform: none; background: var(--ac); color: var(--acfg); }
+.cf {
+  position: fixed; inset: 0; z-index: 140; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--fg); padding: clamp(18px, 3vw, 48px) var(--gutter) clamp(40px, 6vw, 90px);
+}
+.cf__big { position: fixed; right: -0.02em; bottom: -0.14em; font-family: var(--f-display); font-weight: 900; font-stretch: 150%; font-size: clamp(14rem, 34vw, 48rem); line-height: 0.8; opacity: 0.07; pointer-events: none; white-space: nowrap; }
+.cf__in { position: relative; max-width: 1180px; margin-inline: auto; display: grid; gap: clamp(22px, 3vw, 40px); }
+.cf__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cf__tab { background: var(--fg); color: var(--bg); padding: 0.5em 1.2em; border-radius: 12px 12px 12px 0; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.cf__close { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.7em 1.3em; border-radius: 999px; box-shadow: inset 0 0 0 2px currentColor; font-family: var(--f-display); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.cf__close:hover { background: var(--fg); color: var(--bg); }
+.cf__title { font-size: clamp(2.2rem, min(6vw, 11svh), 6.6rem); font-stretch: 114%; }
+.cf__sub { font-family: var(--f-display); font-weight: 700; font-stretch: 110%; font-size: clamp(1.1rem, 2vw, 2rem); color: var(--ac); margin-top: -0.4em; }
+.cf__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-block: 2px solid currentColor; }
+.cf__facts div { padding: 14px 16px 14px 0; }
+.cf__facts div + div { padding-left: 16px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
+.cf__facts dt { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; }
+.cf__facts dd { margin: 4px 0 0; font-family: var(--f-display); font-weight: 800; font-stretch: 106%; font-size: clamp(0.95rem, 1.3vw, 1.3rem); line-height: 1.1; }
+.cf__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 60px); }
+.cf h4 { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ac); margin-bottom: 14px; }
+.cf__risks, .cf__plan { display: grid; gap: 12px; }
+.cf__risks li, .cf__plan li { position: relative; padding-left: 2.1em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; line-height: 1.35; }
+.cf__risks li::before { content: '✕'; position: absolute; left: 0; top: 0; width: 1.5em; height: 1.5em; display: grid; place-items: center; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 0.7em; font-weight: 900; }
+.cf__plan { counter-reset: p; }
+.cf__plan li { counter-increment: p; }
+.cf__plan li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 1.5em; height: 1.5em; display: grid; place-items: center; border-radius: 50%; background: var(--ac); color: var(--acfg); font-size: 0.75em; font-weight: 900; }
+.cf__scope ul { display: grid; border-top: 2px solid currentColor; }
+.cf__scope li { display: grid; grid-template-columns: 3em minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.3fr); gap: 4px 16px; align-items: baseline; padding: 14px 0; border-bottom: 2px solid color-mix(in srgb, currentColor 25%, transparent); transition: background-color 0.2s; }
+.cf__scope li:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.cf__n { font-family: var(--f-display); font-weight: 900; font-stretch: 130%; opacity: 0.45; }
+.cf__scope b { font-family: var(--f-display); font-weight: 800; font-stretch: 106%; font-size: 1.05rem; }
+.cf__s { font-weight: 500; opacity: 0.85; }
+.cf__scope code { font: inherit; font-weight: 700; font-size: 0.9rem; background: color-mix(in srgb, var(--fg) 16%, transparent); padding: 0.25em 0.7em; border-radius: 8px; width: fit-content; }
+.cf__quote { background: var(--fg); color: var(--bg); border-radius: clamp(18px, 2vw, 28px); padding: clamp(20px, 3vw, 40px); font-size: clamp(1.05rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.4; }
+.cf__quote span { display: block; margin-bottom: 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--bg) 70%, var(--fg)); opacity: 0.75; }
+.cf__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf__tools li { padding: 0.55em 1.1em; border-radius: 999px; box-shadow: inset 0 0 0 2px currentColor; font-family: var(--f-display); font-weight: 700; font-stretch: 108%; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.cf__nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 2px solid currentColor; }
+.cf__nav button { padding: 0.9em 0; font-family: var(--f-display); font-weight: 800; font-stretch: 110%; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(0.85rem, 1.2vw, 1.1rem); text-align: left; }
+.cf__nav button:hover { color: var(--ac); }
+@media (max-width: 899px) {
+  .cf__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf__facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .cf__grid { grid-template-columns: 1fr; }
+  .cf__scope li { grid-template-columns: 2.4em minmax(0, 1fr); }
+  .cf__scope li .cf__s, .cf__scope li code { grid-column: 2; }
+}

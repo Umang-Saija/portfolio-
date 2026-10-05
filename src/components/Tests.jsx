@@ -30,7 +30,7 @@ export default function Tests() {
                 className="row__head"
                 aria-expanded={on}
                 aria-controls={`row-${t.id}`}
-                onClick={() => setOpen(t.id)}
+                onClick={() => setOpen(on ? null : t.id)}
               >
                 <span className="row__word disp">{t.word}</span>
                 <span className="row__plus" aria-hidden="true" />

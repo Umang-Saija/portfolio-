@@ -70,3 +70,32 @@ export function pointerParallax(root, target, amp = 14) {
   root.addEventListener('pointerleave', leave);
   return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); };
 }
+
+/**
+ * Mouse-wheel pacing. Native wheel steps are fast on long, tall pages, and smooth-scroll libraries add input lag.
+ * This is the middle road: each notch travels 70% as far and eases out over half a second, on the real scroll
+ * position (no transform layer). Trackpads, touch, keyboard, zoom, and scrollable panels are left untouched.
+ */
+export function initWheel() {
+  if (!fine()) return () => {};
+  const proxy = { y: 0 };
+  let target = 0;
+  let tween = null;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+
+  const onWheel = (e) => {
+    if (e.ctrlKey || e.deltaMode !== 0 || Math.abs(e.deltaY) < 40 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.documentElement.style.overflow === 'hidden') return;
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+      const o = getComputedStyle(n).overflowY;
+      if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return;
+    }
+    e.preventDefault();
+    if (!tween || !tween.isActive()) target = scrollY;
+    target = Math.max(0, Math.min(max(), target + e.deltaY * 0.7));
+    proxy.y = scrollY;
+    tween = gsap.to(proxy, { y: target, duration: 0.5, ease: 'power3.out', overwrite: true, onUpdate: () => scrollTo(0, proxy.y) });
+  };
+  addEventListener('wheel', onWheel, { passive: false });
+  return () => { removeEventListener('wheel', onWheel); tween?.kill(); };
+}

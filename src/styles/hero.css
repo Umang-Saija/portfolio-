@@ -74,7 +74,7 @@
 
 /* Rotating badge: a spinning ring of résumé facts around a tick */
 .hero__badge {
-  position: absolute; z-index: 4; right: clamp(8px, 1.4vw, 28px); top: 36%;
+  position: absolute; z-index: 4; right: clamp(10px, 2vw, 40px); top: calc(var(--header-h) + 3svh);
   width: clamp(112px, 11vw, 168px); aspect-ratio: 1;
   display: grid; place-items: center; border-radius: 50%;
   background: var(--sun); color: var(--ink);
