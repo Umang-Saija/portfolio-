@@ -332,3 +332,21 @@
 }
 @media (hover: hover) { .clist li:hover { transform: translateY(-4px); } }
 .clist__iss { color: rgb(11 12 18 / 0.7); }
+
+/* ───────── Shine: a soft light sweep across every glass surface (transform only) ───────── */
+.clist li, .gcard__in { position: relative; overflow: hidden; isolation: isolate; }
+.clist li::before, .gcard__in::before {
+  content: ''; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 55%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.0) 30%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0) 70%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg); animation: shine 6.5s ease-in-out infinite;
+}
+.clist li::after, .gcard__in::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.28), transparent 45%);
+}
+.clist li:nth-child(odd)::before { animation-delay: 0s; } .clist li:nth-child(even)::before { animation-delay: 1.4s; }
+.clist li:nth-child(3n)::before { animation-delay: 2.6s; } .clist li:nth-child(5n)::before { animation-delay: 3.8s; }
+.gcard--a .gcard__in::before { animation-delay: 0.8s; } .gcard--b .gcard__in::before { animation-delay: 2.6s; } .gcard--c .gcard__in::before { animation-delay: 4.4s; }
+@keyframes shine { 0%, 62% { transform: translateX(-120%) skewX(-12deg); } 90%, 100% { transform: translateX(300%) skewX(-12deg); } }
+@media (hover: hover) { .clist li:hover::before { animation-duration: 1.6s; animation-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .clist li::before, .gcard__in::before { animation: none; opacity: 0; } }

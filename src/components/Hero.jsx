@@ -3,7 +3,7 @@ import { gsap, useGSAP, MQ } from '../lib/gsap';
 import { pointerParallax } from '../lib/fx';
 import { lede, profile } from '../data/content';
 import { asset } from '../lib/asset';
-import { Play, ArrowUpRight } from './Icons';
+import { Play, ArrowUpRight, Tick } from './Icons';
 import { scrollToId } from '../lib/scroll';
 
 const NAME = [['U', 'M', 'A', 'N', 'G'], ['S', 'A', 'I', 'J', 'A']];
@@ -45,8 +45,11 @@ export default function Hero() {
         const bail = setTimeout(play, waiting ? 6500 : 1400);
 
         const drift = gsap.to(q('.hero__me'), { yPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
-        const unparallax = pointerParallax(root.current, q('.dial')[0], 18);
-        return () => { window.removeEventListener('introdone', ready); unparallax(); clearTimeout(bail); tl?.kill(); drift.scrollTrigger?.kill(); drift.kill(); };
+        const un = [pointerParallax(root.current, q('.dial')[0], 14), ...q('.gcard').map((c) => pointerParallax(root.current, c, Number(c.dataset.amp) || 20))];
+        gsap.set(q('.gcard'), { autoAlpha: 0, y: 40, scale: 0.94 });
+        const cards = () => gsap.to(q('.gcard'), { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, stagger: 0.16, ease: 'expo.out', delay: 0.9 });
+        if (waiting) window.addEventListener('introdone', cards, { once: true }); else cards();
+        return () => { window.removeEventListener('introdone', ready); window.removeEventListener('introdone', cards); un.forEach((f) => f()); clearTimeout(bail); tl?.kill(); drift.scrollTrigger?.kill(); drift.kill(); };
       });
     },
     { scope: root },
@@ -74,6 +77,35 @@ export default function Hero() {
           <img src={asset('assets/v4/umang-cutout.webp')} width="896" height="1200" alt="Portrait of Umang Saija" decoding="async"
             // eslint-disable-next-line react/no-unknown-property
             fetchpriority="high" />
+
+          <div className="gcard gcard--a" data-amp="34" aria-hidden="true">
+            <div className="gcard__in">
+              <b className="g0">0</b>
+              <span><strong>P1 escapes</strong>across 6+ enterprise engagements</span>
+            </div>
+          </div>
+
+          <div className="gcard gcard--b" data-amp="22" aria-hidden="true">
+            <div className="gcard__in">
+              <p className="gc__top"><i /> Live run <em>build v4</em></p>
+              <ul>
+                <li><Tick /> Contract price at the right tier</li>
+                <li><Tick /> Audience equals the segment</li>
+                <li><Tick /> Agent refuses the out-of-policy ask</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="gcard gcard--c" data-amp="46" aria-hidden="true">
+            <div className="gcard__in">
+              <span className="gc__badges">
+                {['claude-architect', 'agentforce-specialist', 'data-cloud-consultant', 'istqb-ctfl'].map((id) => (
+                  <img key={id} src={asset(`assets/v4/stickers/${id}.webp`)} alt="" width="472" height="472" loading="lazy" decoding="async" />
+                ))}
+              </span>
+              <span><strong>11 certifications</strong>Salesforce · Shopify · Anthropic</span>
+            </div>
+          </div>
         </div>
       </div>
 
