@@ -215,31 +215,98 @@
 .voices__faces .quote__ini { width: clamp(56px, 6vw, 84px); height: clamp(56px, 6vw, 84px); box-shadow: 0 0 0 4px var(--blush), 0 0 0 7px var(--ink); }
 .voices__faces > * + * { margin-left: -14px; }
 
-/* Footer: ink sheet, a framed studio portrait in a different outfit (no disc, no cut-out) */
-.ct.sheet--ink { background: var(--ink); }
-.ct__me { aspect-ratio: 760 / 929; height: min(64svh, 38vw); border-radius: clamp(18px, 2vw, 30px); overflow: hidden; background: #d9dbe3; box-shadow: 0 0 0 clamp(5px, 0.5vw, 8px) var(--white), clamp(12px, 1.4vw, 22px) clamp(12px, 1.4vw, 22px) 0 clamp(5px, 0.5vw, 8px) var(--cobalt); rotate: 2.5deg; margin-bottom: clamp(18px, 3vw, 44px); transform-origin: 50% 100%; }
-.ct__me::before { display: none; }
-.ct__me img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.ct__word { color: var(--white); }
-.ct__mail:hover { color: var(--sun); }
-@media (max-width: 899px) { .ct__me { height: auto; width: min(62vw, 300px); margin: 28px 0 28px auto; } }
 
-/* ───────── Ghost words: each sheet gets one oversized word behind its content, like the case studies ───────── */
-.sheet[data-bg] { overflow: clip; }
-.sheet[data-bg]::before {
-  content: attr(data-bg); position: absolute; z-index: -1; right: -0.03em; top: 50%; translate: 0 -50%;
-  font-family: var(--f-display); font-weight: 900; font-stretch: 150%; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.04em;
-  font-size: clamp(9rem, 27vw, 40rem); white-space: nowrap; color: currentColor; opacity: 0.07; pointer-events: none; user-select: none;
+
+/* ───────── Footer: test report receipt with a hanging ID badge ───────── */
+.ct__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+.ct__sub { margin-top: clamp(16px, 2.2vw, 28px); max-width: 24em; font-size: clamp(1.05rem, 1.5vw, 1.4rem); font-weight: 500; color: rgb(244 246 251 / 0.8); }
+.ct__copy { margin-top: clamp(18px, 2.4vw, 30px); min-height: 52px; font-size: 0.82rem; }
+.ct__meta { margin-top: clamp(28px, 4vw, 56px); padding-top: 16px; border-top: 2px solid rgb(255 255 255 / 0.22); }
+
+.rpt {
+  --paper: #f7f4ec;
+  position: relative; justify-self: end; width: min(100%, 460px); margin-top: clamp(70px, 9vw, 120px);
+  padding: clamp(76px, 7vw, 100px) clamp(20px, 2.4vw, 32px) clamp(28px, 3vw, 40px);
+  background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; rotate: 1.8deg;
+  box-shadow: 14px 14px 0 var(--cobalt);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+  filter: drop-shadow(0 0 0 #000);
 }
-.sheet--ink[data-bg]::before { opacity: 0.09; }
-.sheet--cobalt[data-bg]::before, .sheet--tangerine[data-bg]::before { opacity: 0.1; }
-.exp[data-bg]::before, .toolkit[data-bg]::before, .voices[data-bg]::before { right: auto; left: -0.03em; }
-.creds[data-bg]::before { top: 62%; }
-.recog[data-bg]::before { font-size: clamp(7rem, 20vw, 30rem); }
-.ct[data-bg]::before { top: 36%; right: -0.05em; }
-.proof[data-bg]::before { top: 50%; }
-@media (max-width: 899px) { .sheet[data-bg]::before { font-size: 46vw; top: 18%; } }
-.sheet[data-bg]::before { opacity: 0.1; }
-.sheet--ink[data-bg]::before { opacity: 0.11; }
-.sheet--cobalt[data-bg]::before, .sheet--tangerine[data-bg]::before { opacity: 0.13; }
-.creds[data-bg]::before { top: 40%; font-size: clamp(8rem, 24vw, 36rem); }
+.rpt__badge { position: absolute; left: 50%; top: 0; translate: -50% -52%; width: clamp(150px, 15vw, 190px); z-index: 2; display: grid; justify-items: center; }
+.rpt__lanyard { width: 26px; height: clamp(46px, 5vw, 66px); background: var(--cobalt); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25); border-radius: 3px 3px 0 0; }
+.rpt__id { position: relative; width: 100%; padding: 22px 10px 12px; text-align: center; background: var(--white); border-radius: 14px; box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 var(--sun); display: grid; gap: 4px; justify-items: center; }
+.rpt__slot { position: absolute; top: 7px; left: 50%; translate: -50% 0; width: 34px; height: 7px; border-radius: 4px; background: var(--ink); opacity: 0.85; }
+.rpt__id img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 10%; border-radius: 8px; }
+.rpt__id b { font-family: var(--f-display); font-weight: 900; font-stretch: 116%; text-transform: uppercase; font-size: 0.95rem; line-height: 1; margin-top: 6px; }
+.rpt__id small { font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
+
+.rpt__head { margin-top: clamp(80px, 8vw, 110px); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px dashed rgb(11 12 18 / 0.4); }
+.rpt__head h3 { font-family: var(--f-display); font-weight: 900; font-stretch: 130%; text-transform: uppercase; font-size: clamp(1.3rem, 2vw, 1.8rem); }
+.rpt__head p { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.65; font-variant-numeric: tabular-nums; }
+.rpt__meta { display: grid; gap: 6px; padding: 14px 0; border-bottom: 2px dashed rgb(11 12 18 / 0.4); }
+.rpt__meta div { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 0.92rem; }
+.rpt__meta dt { opacity: 0.6; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; font-weight: 800; padding-top: 0.15em; }
+.rpt__meta dd { margin: 0; text-align: right; }
+.rpt__pass { display: inline-flex; align-items: center; gap: 0.4em; color: #0b7a47; font-weight: 800; }
+.rpt__pass svg { width: 16px; height: 16px; }
+.rpt__rows { padding-top: 6px; }
+.rpt__row a { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 8px; margin-inline: -8px; border-bottom: 1px solid rgb(11 12 18 / 0.14); border-radius: 8px; transition: background-color 0.2s, color 0.2s, padding 0.3s var(--ease-out); }
+.rpt__k { font-weight: 800; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.rpt__v { font-family: var(--f-display); font-weight: 800; font-stretch: 106%; font-size: clamp(0.95rem, 1.2vw, 1.12rem); overflow-wrap: anywhere; }
+.rpt__row svg { width: 1.1em; height: 1.1em; }
+.rpt__row a:hover, .rpt__row a:focus-visible { background: var(--ink); color: var(--sun); padding-inline: 16px; }
+.rpt__row a:hover .rpt__k, .rpt__row a:focus-visible .rpt__k { opacity: 0.8; }
+.rpt__bar { margin-top: 20px; height: 38px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 15px); opacity: 0.85; }
+@media (max-width: 1099px) { .ct__grid { grid-template-columns: minmax(0, 1fr); } .rpt { justify-self: center; margin-top: clamp(90px, 18vw, 120px); } }
+@media (max-width: 899px) { .rpt { rotate: 0deg; box-shadow: 10px 10px 0 var(--cobalt); } }
+
+/* ───────── Section atmospheres: one drawn idea per section, all static CSS ───────── */
+.sheet--bgx::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+
+/* Proof: the pass/fail target, concentric rings closing in on "zero" */
+.proof::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: repeating-radial-gradient(circle at 88% 55%, transparent 0 54px, rgb(255 216 74 / 0.16) 54px 56px);
+  -webkit-mask: radial-gradient(circle at 88% 55%, #000 0, #000 28%, transparent 62%); mask: radial-gradient(circle at 88% 55%, #000 0, #000 28%, transparent 62%); }
+
+/* Film: sprocket holes down both edges */
+.film::before, .film::after { content: ''; position: absolute; top: 0; bottom: 0; width: clamp(18px, 2.6vw, 40px); z-index: -1; pointer-events: none;
+  background-color: var(--ink); background-image: repeating-linear-gradient(to bottom, var(--tangerine) 0 clamp(10px, 1.2vw, 18px), transparent clamp(10px, 1.2vw, 18px) clamp(26px, 3vw, 44px));
+  background-size: 38% 100%; background-repeat: no-repeat; background-position: 50% 6px; }
+.film::before { left: 0; border-radius: var(--radius-sheet) 0 0 0; }
+.film::after { right: 0; border-radius: 0 var(--radius-sheet) 0 0; }
+
+/* Experience: a sprint-board grid with column rules */
+.exp::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, rgb(11 12 18 / 0.2) 1.6px, transparent 2px) 0 0 / 30px 30px; -webkit-mask: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); mask: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent); }
+
+/* Bug hunt: a test-lab grid with registration crosses */
+.bench::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(rgb(244 246 251 / 0.06) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgb(244 246 251 / 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(circle at 12% 18%, rgb(255 59 92 / 0.18), transparent 22%), radial-gradient(circle at 90% 80%, rgb(42 59 255 / 0.28), transparent 28%); }
+
+/* Toolkit: blueprint paper, fine and coarse grid */
+.toolkit::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(rgb(42 59 255 / 0.1) 1px, transparent 1px) 0 0 / 160px 160px, linear-gradient(90deg, rgb(42 59 255 / 0.1) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(rgb(42 59 255 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgb(42 59 255 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px; }
+
+/* Credentials: a sunburst, like a sticker sheet's backing */
+.creds::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: repeating-conic-gradient(from 0deg at 50% 78%, rgb(255 255 255 / 0.2) 0 5deg, transparent 5deg 10deg);
+  -webkit-mask: radial-gradient(ellipse at 50% 78%, #000 0, #000 30%, transparent 72%); mask: radial-gradient(ellipse at 50% 78%, #000 0, #000 30%, transparent 72%); }
+
+/* Recognition: halftone dots fading out from the badge */
+.recog::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, rgb(42 59 255 / 0.28) 2.4px, transparent 3px) 0 0 / 22px 22px;
+  -webkit-mask: radial-gradient(circle at 16% 50%, #000 0, transparent 52%); mask: radial-gradient(circle at 16% 50%, #000 0, transparent 52%); }
+
+/* Voices: soft speech-bubble shapes drifting behind the cards */
+.voices::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle at 6% 24%, rgb(255 255 255 / 0.5) 0 9%, transparent 9.2%), radial-gradient(circle at 94% 62%, rgb(42 59 255 / 0.12) 0 14%, transparent 14.2%), radial-gradient(circle at 70% 92%, rgb(255 255 255 / 0.4) 0 7%, transparent 7.2%); }
+
+/* Footer: a slow spotlight on the receipt */
+.ct::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(ellipse 46% 60% at 76% 46%, rgb(42 59 255 / 0.5), transparent 70%), linear-gradient(rgb(244 246 251 / 0.04) 1px, transparent 1px) 0 0 / 56px 56px; }
+.rpt__id img { height: auto; }
+.ct .ct__word { padding-inline: 0; margin-left: -0.03em; }
+@media (max-width: 899px) { .rpt__row a { grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 8px; } .rpt__v { font-size: clamp(0.78rem, 3.5vw, 0.95rem); overflow-wrap: normal; } }

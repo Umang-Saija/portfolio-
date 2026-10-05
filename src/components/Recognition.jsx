@@ -3,7 +3,7 @@ import { asset } from '../lib/asset';
 
 export default function Recognition() {
   return (
-    <section id="recognition" className="sheet sheet--chalk recog" data-bg="LEGEND" data-tone="light" data-rail="credentials" aria-labelledby="rc-h">
+    <section id="recognition" className="sheet sheet--chalk recog" data-tone="light" data-rail="credentials" aria-labelledby="rc-h">
       <div className="inner recog__grid">
         <div className="legend">
           <div className="legend__badge" data-tilt="12" data-glare="" style={{ '--mask': `url(${asset('assets/v4/stickers/agentforce-legend.webp')})` }}>

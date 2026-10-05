@@ -51,7 +51,7 @@ export default function Experience() {
   );
 
   return (
-    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-bg="SHIPPED" data-tone="light" data-rail="experience" aria-labelledby="exp-h">
+    <section id="experience" ref={root} className="sheet sheet--sun sheet--cover exp" data-tone="light" data-rail="experience" aria-labelledby="exp-h">
       <div className="inner">
         <div className="exp__head">
           <h2 id="exp-h" className="disp h2" data-stretch>

@@ -45,7 +45,7 @@ export default function Proof() {
   );
 
   return (
-    <section id="proof" ref={root} className="sheet sheet--ink proof" data-bg="ZERO" data-tone="dark" data-rail="tests" aria-label="Track record">
+    <section id="proof" ref={root} className="sheet sheet--ink proof" data-tone="dark" data-rail="tests" aria-label="Track record">
       <p className="pf">
         {proof.map((p, i) =>
           typeof p === 'string' ? (

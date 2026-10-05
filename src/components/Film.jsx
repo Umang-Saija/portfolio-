@@ -33,7 +33,7 @@ export default function Film() {
   };
 
   return (
-    <section id="film" ref={root} className="sheet sheet--tangerine film" data-bg="PLAY" data-tone="light" data-rail="tests" aria-labelledby="film-h">
+    <section id="film" ref={root} className="sheet sheet--tangerine film" data-tone="light" data-rail="tests" aria-labelledby="film-h">
       <div className="inner">
         <div className="film__head">
         <h2 id="film-h" className="disp h2" data-stretch>
