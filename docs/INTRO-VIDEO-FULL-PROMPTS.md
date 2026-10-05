@@ -8,6 +8,24 @@ If your face drifts in a clip: re-attach the original reference image (not the l
 
 ---
 
+## STEP 0: make the avatar image first (this becomes the first frame of every shot)
+
+Open Gemini (image generation, Nano Banana), attach your reference portrait, paste the prompt below, and generate 3 to 4 options. Pick the one that looks most like you, then use that image as the attached image in every video shot.
+
+```
+Edit the attached portrait. Keep the man exactly the same: identical face, face shape, skin tone, short dark hair, trimmed dark beard and the same friendly smile. Do not change his age or features. Keep the charcoal crew-neck sweater over a white tee.
+
+Change only the setting. Place him in a modern, professional QA engineer's workspace as a medium shot (chest up), 16:9, camera at eye level, sitting slightly left of centre and looking straight into the lens like a confident presenter. A clean wooden desk edge is visible at the bottom of the frame.
+
+Behind him, filling the back wall, a neat gallery wall of eleven framed certificate badges in three tidy rows, slim black frames with white mats, each frame holding a small colourful round or shield-shaped badge emblem with tiny abstract text, evenly spaced, lit by soft warm picture lights. At the far right edge, a hint of a monitor glowing with an abstract dark dashboard with green pass indicators. The wall is deep charcoal grey-blue with a subtle warm orange rim light behind his left shoulder. Background softly out of focus with gentle bokeh.
+
+Lighting: soft key light from front-left, gentle fill, warm back light, natural skin texture, sharp eyes. Photorealistic, 4K, shot on an 85mm lens. No logos, no brand marks, no company names, no readable writing, no subtitles, no other people. Very faithful to the reference photo, do not stylise or beautify the face.
+```
+
+If the face changes, add "keep the face pixel-faithful to the reference" and regenerate.
+
+---
+
 ## SHOT 1 of 6
 
 ```
