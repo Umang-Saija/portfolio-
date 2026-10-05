@@ -123,3 +123,21 @@
 .gcard--b { left: -22%; top: 3%; }
 .gcard--a { left: -50%; top: 50%; }
 .gcard--b { left: -10%; top: 9%; }
+/* Cards hang off the portrait's left edge and never cross the face (face = ~30-70% of width, 8-36% of height) */
+.gcard--b { left: auto; right: 80%; top: 5%; }
+.gcard--a { left: auto; right: 74%; top: 46%; }
+.gcard--c { left: auto; right: 26%; bottom: 7%; }
+@media (max-width: 1199px) { .gcard { display: none; } }
+/* Brighter, warmer left side: layered colour pools instead of flat ink */
+.sheet--hero { background:
+  radial-gradient(ellipse 38% 55% at 78% 38%, rgb(255 90 31 / 0.4), transparent 70%),
+  radial-gradient(ellipse 42% 60% at 6% 82%, rgb(255 90 31 / 0.3), transparent 70%),
+  radial-gradient(ellipse 36% 46% at 30% 18%, rgb(255 216 74 / 0.16), transparent 70%),
+  radial-gradient(ellipse 30% 40% at 58% 96%, rgb(255 216 74 / 0.14), transparent 70%),
+  linear-gradient(115deg, #1b1a26 0%, #12131c 45%, #0b0c12 100%); }
+.hero::before { background:
+  linear-gradient(90deg, transparent calc(25% - 1px), rgb(244 246 251 / 0.1) calc(25% - 1px) 25%, transparent 25% calc(50% - 1px), rgb(244 246 251 / 0.1) calc(50% - 1px) 50%, transparent 50% calc(75% - 1px), rgb(244 246 251 / 0.1) calc(75% - 1px) 75%, transparent 75%); }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero__name { font-size: clamp(2.2rem, min(6.2vw, 11svh), 6.2rem); }
+  .hero__me { height: min(88svh, 54vw); }
+}
