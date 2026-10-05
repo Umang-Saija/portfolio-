@@ -9,10 +9,22 @@ Veo makes short clips (about 8 seconds each) and can speak lines of dialogue. So
 4. If the face drifts, re-attach the original avatar image (not the last frame) and regenerate.
 5. Generate 2 or 3 takes of each shot and keep the best.
 
-## STYLE BLOCK (paste at the start of every shot)
+## STYLE BLOCK (paste at the start of every shot, with the reference image attached)
 ```
-The man in the attached image, same face, same short dark hair and trimmed beard, same clothing, same dark grey-blue softly blurred studio background. Medium close-up, head and shoulders, centred, camera on a tripod, completely locked off, no zoom, no shake. He looks straight into the camera lens like a presenter, calm, friendly and confident, speaking with a natural Indian-English accent at an unhurried pace, warm mid-range voice. Natural lip-sync, small natural head movements and blinks, subtle hand-free posture. Soft key light from front-left, gentle warm rim light. Photorealistic, 4K look, natural skin. No subtitles, no on-screen text, no logos, no music, no background noise, no other people.
+The man in the attached reference image: identical face, short dark hair, trimmed dark beard, charcoal crew-neck sweater over a white tee. Do not change his face or age.
+
+Setting: a modern, professional QA engineer's workspace, shot as a medium shot (chest up), camera at eye level on a locked-off tripod, no zoom, no shake. He sits slightly left of centre, turned to the camera, with a clean wooden desk edge visible in the lower frame.
+
+Background, softly out of focus (shallow depth of field, 50mm look): on the right, two wide monitors at a slight angle showing abstract dark dashboards with green pass indicators, a progress ring and test-run bars in tangerine and yellow accents. The screens are too blurred to read any text or logos. Behind him, a tidy dark shelf with a few framed certificates and a small glass award, all blurred and unreadable, warm lit by a small shelf lamp. A subtle warm orange rim light glows behind the left shoulder. The room palette is charcoal, deep grey-blue, and warm amber. Slight natural bokeh from small lights.
+
+Lighting: soft key light from front-left, gentle fill, warm back light, natural skin texture, sharp eyes. Cinematic, photorealistic, 4K look.
+
+Performance: he looks straight into the lens like a confident presenter, relaxed shoulders, natural blinking, small head movements, friendly, calm, speaks in natural Indian-English at an unhurried pace with a warm mid-range voice, natural lip-sync, no hand gestures. 16:9, 8 seconds, with audio.
+
+Strictly no subtitles, no on-screen text, no captions, no logos, no brand marks, no company names, no readable writing anywhere, no music, no background noise, no other people.
 ```
+
+Note: video models cannot draw real certificates or logos, so achievements appear only as blurred props. Claude adds the real achievements ("6+ enterprise engagements, 0 P1 escapes, 11 certifications") as clean on-screen graphics during editing.
 
 ## SHOT 1 (about 6 s)
 He gives a small friendly nod, smiles slightly, then says: "Hi, I'm Umang Saija. I'm a QA engineer based in Ahmedabad."
