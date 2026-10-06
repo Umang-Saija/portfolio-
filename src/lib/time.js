@@ -25,3 +25,6 @@ export const nextDays = (count, tz) => {
   const [y, m, d] = dayKey(new Date(), tz).split('-').map(Number);
   return Array.from({ length: count }, (_, i) => new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10));
 };
+
+/** Group label for a time of day, used to break a long list of times into chunks. */
+export const partOfDay = (min) => (min < 300 ? 'Late night' : min < 720 ? 'Morning' : min < 1020 ? 'Afternoon' : min < 1260 ? 'Evening' : 'Night');
