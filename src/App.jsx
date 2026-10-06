@@ -5,6 +5,8 @@ import Rail from './components/Rail';
 import Intro from './components/Intro';
 import { initFx } from './lib/fx';
 import Menu from './components/Menu';
+import Booking from './components/Booking';
+import { profile } from './data/content';
 import Hero from './components/Hero';
 import Tests from './components/Tests';
 import Proof from './components/Proof';
@@ -20,6 +22,7 @@ import Contact from './components/Contact';
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  const [book, setBook] = useState(false);
   // The intro plays once per session, never with reduced motion. Hero reads this flag before it animates in.
   const [intro, setIntro] = useState(() => {
     let seen = false;
@@ -46,6 +49,20 @@ export default function App() {
     return () => { clearTimeout(t); window.removeEventListener('load', refresh); ro.disconnect(); };
   }, []);
 
+  // Every link to the Calendly page opens the on-site booking sheet. Modified clicks and the link inside the sheet still go to Calendly.
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.('a[href]');
+      if (!a || a.href !== profile.calendly || a.closest('.book')) return;
+      e.preventDefault();
+      setMenu(false);
+      setBook(true);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   // Pointer effects (tilt, magnet) are delegated from one pair of listeners.
   useEffect(() => initFx(), []);
 
@@ -69,6 +86,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <Header menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
       <Menu open={menu} onClose={() => setMenu(false)} />
+      <Booking open={book} onClose={() => setBook(false)} />
       <Rail />
       <main id="main">
         <Hero />

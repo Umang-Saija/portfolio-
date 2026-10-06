@@ -9,6 +9,7 @@ import './styles/work.css';
 import './styles/exp.css';
 import './styles/bench.css';
 import './styles/more.css';
+import './styles/book.css';
 import App from './App';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
