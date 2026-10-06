@@ -5,6 +5,8 @@ import { useLocalTime } from '../lib/hooks';
 import { stopScroll, startScroll } from '../lib/scroll';
 import { asset } from '../lib/asset';
 import { ArrowUpRight, Close, Tick } from './Icons';
+import Scheduler from './Scheduler';
+import { bookingMode } from '../lib/booking';
 
 const bring = [
   'A Shopify store you want checked before launch',
@@ -48,7 +50,7 @@ export default function Booking({ open, onClose }) {
       returnTo.current = document.activeElement;
       el.removeAttribute('inert');
       stopScroll();
-      setSrc((s) => s || embedSrc()); // load Calendly the first time the sheet opens, not on page load
+      if (bookingMode === 'calendly') setSrc((s) => s || embedSrc()); // load Calendly the first time the sheet opens, not on page load
       if (reducedMotion()) tl.current.progress(1); else tl.current.timeScale(1).play();
       closeBtn.current?.focus({ preventScroll: true });
     } else {
@@ -67,7 +69,7 @@ export default function Booking({ open, onClose }) {
   }, [open, onClose]);
 
   return (
-    <div id="book" ref={root} className="book" role="dialog" aria-modal="true" aria-labelledby="book-h" inert="">
+    <div id="book" ref={root} className={`book${bookingMode === 'calendly' ? '' : ' book--sch'}`} role="dialog" aria-modal="true" aria-labelledby="book-h" inert="">
       <button ref={closeBtn} type="button" className="book__x" onClick={onClose} aria-label="Close booking">
         <Close /> <span>Close</span>
       </button>
@@ -98,15 +100,23 @@ export default function Booking({ open, onClose }) {
 
           <p className="book__alt">
             Prefer email? <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={profile.calendly} target="_blank" rel="noopener noreferrer">Open in Calendly <ArrowUpRight /></a>
+            {bookingMode === 'calendly' && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <a href={profile.calendly} target="_blank" rel="noopener noreferrer">Open in Calendly <ArrowUpRight /></a>
+              </>
+            )}
           </p>
         </div>
 
-        <div className="book__cal">
-          <p className="book__load" aria-hidden="true">Loading calendar…</p>
-          {src && <iframe className="book__frame" src={src} title="Book a 30-minute call with Umang Saija" loading="lazy" allow="payment" />}
-        </div>
+        {bookingMode === 'calendly' ? (
+          <div className="book__cal">
+            <p className="book__load" aria-hidden="true">Loading calendar…</p>
+            {src && <iframe className="book__frame" src={src} title="Book a 30-minute call with Umang Saija" loading="lazy" allow="payment" />}
+          </div>
+        ) : (
+          <div className="book__cal book__cal--sch"><Scheduler /></div>
+        )}
       </div>
     </div>
   );
