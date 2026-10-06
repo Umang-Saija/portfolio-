@@ -9,8 +9,6 @@ const NUM = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const TILT = [-7, 5, -3, 8, -6, 3, -9, 6, -4, 7, -2];
 const SIZE = [1.12, 0.96, 1, 1.04, 1.1, 0.94, 1, 1.08, 0.98, 1.04, 1.16];
 const LIFT = [0, 26, -10, 18, -22, 12, 30, -14, 8, 24, -6];
-// Small screens: a tossed pile instead of a wrapped row, as [left %, top %, width %] of the board.
-const PILE = [[0, 2, 40], [38, 0, 31], [68, 3, 31], [3, 26, 31], [34, 24, 33], [66, 27, 31], [0, 49, 33], [35, 49, 28], [64, 50, 34], [14, 73, 34], [50, 73, 36]];
 
 // The tape runs Jun 2023 to Jun 2026: 36 months from the first certificate to the latest.
 const SPAN = 36;
@@ -67,14 +65,18 @@ export default function Credentials() {
   }, [active]);
 
   // ...and while someone pulls the tape, the pin nearest the middle is the one on the slip
+  const touching = useRef(0);
+  const touch = () => { touching.current = Date.now() + 700; };
   const onScroll = () => {
-    if (Date.now() < lock.current) return;
+    if (Date.now() < lock.current || Date.now() > touching.current) return;
+    touching.current = Date.now() + 250;
     cancelAnimationFrame(raf.current);
     raf.current = requestAnimationFrame(() => {
       const sc = scroller.current; if (!sc || sc.scrollWidth <= sc.clientWidth + 2) return;
       const mid = sc.getBoundingClientRect().left + sc.clientWidth / 2;
       let best = 0; let bd = Infinity;
-      pins.current.forEach((p, i) => { const r = p.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      pins.current.forEach((p, i) => { const r = p.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bd - 3 || (Math.abs(d - bd) <= 3 && i === active)) { bd = d; best = i; } });
+      if (best === active) return;
       source.current = 'scroll'; setActive(best); nudge();
     });
   };
@@ -91,15 +93,21 @@ export default function Credentials() {
     () => {
       const stickers = gsap.utils.toArray('.stk', root.current);
       let dead = false; let drags = [];
+      const settle = (d) => {
+        const dist = Math.hypot(d.x, d.y);
+        if (dist > 0.5 && dist < 78) gsap.to(d.target, { x: 0, y: 0, duration: 0.55, ease: 'back.out(2.4)', overwrite: 'auto' });
+      };
       const make = (inertia) => {
         let z = 10;
         drags = Draggable.create(stickers, {
           type: 'x,y',
-          bounds: board.current,
+          bounds: root.current.querySelector('.inner'),
           inertia,
           zIndexBoost: false,
           onPress() { this.target.style.zIndex = ++z; this.target.classList.add('is-held'); gsap.to(this.target, { scale: 1.1, duration: 0.25, ease: 'power3.out' }); },
           onRelease() { this.target.classList.remove('is-held'); gsap.to(this.target, { scale: 1, duration: 0.6, ease: 'back.out(2.2)' }); },
+          onDragEnd() { if (!this.isThrowing) settle(this); },
+          onThrowComplete() { settle(this); },
           onClick() { choose(stickers.indexOf(this.target)); },
         });
       };
@@ -129,11 +137,9 @@ export default function Credentials() {
           scrollTrigger: { trigger: '.cr-ins', start: 'top 82%', once: true },
         });
       });
-      // On small screens the stickers also drift at different speeds as you scroll, so the pile is never still
-      mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
-        stickers.forEach((el, i) => {
-          gsap.fromTo(el, { '--par': `${(i % 3 - 1) * -26}px` }, { '--par': `${(i % 3 - 1) * 26}px`, ease: 'none', scrollTrigger: { trigger: board.current, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-        });
+      // The sheet itself floats a little as it crosses the screen
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo('.stk-sheet', { rotate: -1.4, y: 24 }, { rotate: 1.2, y: -24, ease: 'none', scrollTrigger: { trigger: '.stk-sheet', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
       });
 
       return () => {
@@ -150,7 +156,7 @@ export default function Credentials() {
   const cur = certifications[active];
 
   return (
-    <section id="credentials" ref={root} className="sheet sheet--tangerine creds" data-tone="light" data-rail="credentials" aria-labelledby="cr-h">
+    <section id="credentials" ref={root} className="sheet sheet--ink creds" data-tone="dark" data-rail="credentials" aria-labelledby="cr-h">
       <div className="inner">
         <div className="creds__head">
           <h2 id="cr-h" className="disp h2" data-stretch>
@@ -170,18 +176,26 @@ export default function Credentials() {
           </div>
         </div>
 
-        <ul className="stk-board" ref={board}>
-          {certifications.map((c, i) => (
-            <li
-              key={c.id}
-              className="stk"
-              data-hot={active === i || undefined}
-              style={{ '--r': `${TILT[i % TILT.length]}deg`, '--s': SIZE[i % SIZE.length], '--y': `${LIFT[i % LIFT.length]}px`, '--i': i, '--px': `${PILE[i][0]}%`, '--py': `${PILE[i][1]}%`, '--pw': `${PILE[i][2]}%` }}
-            >
-              <img src={asset(`assets/v4/stickers/${c.img}.webp`)} alt={`${c.full} certification badge`} width="472" height="472" loading="lazy" decoding="async" draggable="false" />
-            </li>
-          ))}
-        </ul>
+        <div className="stk-sheet">
+          <div className="stk-paper">
+            <i className="stk-bg" aria-hidden="true" />
+            <i className="stk-reg stk-reg--tl" aria-hidden="true" /><i className="stk-reg stk-reg--tr" aria-hidden="true" />
+            <i className="stk-reg stk-reg--bl" aria-hidden="true" /><i className="stk-reg stk-reg--br" aria-hidden="true" />
+            <ul className="stk-board" ref={board}>
+              {certifications.map((c, i) => (
+                <li key={c.id} className="stk-slot" style={{ '--r': `${TILT[i % TILT.length]}deg`, '--s': SIZE[i % SIZE.length], '--y': `${LIFT[i % LIFT.length]}px` }}>
+                  <img className="stk-ghost" src={asset(`assets/v4/stickers/${c.img}.webp`)} alt="" aria-hidden="true" width="472" height="472" loading="lazy" decoding="async" draggable="false" />
+                  <div className="stk" data-hot={active === i || undefined}>
+                    <img src={asset(`assets/v4/stickers/${c.img}.webp`)} alt={`${c.full} certification badge`} width="472" height="472" loading="lazy" decoding="async" draggable="false" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="stk-print" aria-hidden="true"><i className="stk-code" />Sheet 01 · Quality assurance · {count} die-cuts</p>
+            <p className="stk-peel" aria-hidden="true">Peel <span>↗</span></p>
+          </div>
+          <i className="stk-curl" aria-hidden="true" />
+        </div>
         <div className="stk-bar">
           <button type="button" className="stk-reset btn btn--line">Put them back</button>
         </div>
@@ -189,17 +203,19 @@ export default function Credentials() {
         <div className="cr-ins">
           <article className="cr-slip" key={active} data-from={source.current} aria-hidden="true">
             <p className="cr-slip__tag">Test case <b>{String(active + 1).padStart(2, '0')}</b> / {count}</p>
-            <h3 className="cr-slip__name">{cur.full}</h3>
+            <div className="cr-slip__names">
+              {certifications.map((c, i) => <h3 key={c.id} className="cr-slip__name" data-on={i === active || undefined}>{c.full}</h3>)}
+            </div>
             <dl className="cr-slip__rows">
-              <div><dt>Issued by</dt><dd>{cur.issuer}</dd></div>
-              <div><dt>Date</dt><dd>{cur.date}</dd></div>
+              <div><dt>Issued by</dt><dd>{certifications.map((c, i) => <span key={c.id} data-on={i === active || undefined}>{c.issuer}</span>)}</dd></div>
+              <div><dt>Date</dt><dd>{certifications.map((c, i) => <span key={c.id} data-on={i === active || undefined}>{c.date}</span>)}</dd></div>
             </dl>
             <p className="cr-slip__res"><Tick /> PASS</p>
             <img className="cr-slip__img" src={asset(`assets/v4/stickers/${cur.img}.webp`)} alt="" width="472" height="472" decoding="async" />
           </article>
 
           <div className="cr-tape" role="group" aria-label="Certifications on a timeline from June 2023 to June 2026" onKeyDown={onKey}>
-            <div className="cr-tape__scroll" ref={scroller} onScroll={onScroll}>
+            <div className="cr-tape__scroll" ref={scroller} onScroll={onScroll} onTouchStart={touch} onTouchMove={touch} onWheel={touch} onPointerDown={touch}>
               <div className="cr-tape__strip">
                 <div className="cr-rail">
                   <div className="cr-rail__in">

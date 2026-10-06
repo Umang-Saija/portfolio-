@@ -267,11 +267,6 @@
   background: linear-gradient(rgb(42 59 255 / 0.1) 1px, transparent 1px) 0 0 / 160px 160px, linear-gradient(90deg, rgb(42 59 255 / 0.1) 1px, transparent 1px) 0 0 / 160px 160px,
     linear-gradient(rgb(42 59 255 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgb(42 59 255 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px; }
 
-/* Credentials: a sunburst, like a sticker sheet's backing */
-.creds::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-  background: repeating-conic-gradient(from 0deg at 50% 78%, rgb(255 255 255 / 0.2) 0 5deg, transparent 5deg 10deg);
-  -webkit-mask: radial-gradient(ellipse at 50% 78%, #000 0, #000 30%, transparent 72%); mask: radial-gradient(ellipse at 50% 78%, #000 0, #000 30%, transparent 72%); }
-
 /* Recognition: halftone dots fading out from the badge */
 .recog::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
   background: radial-gradient(circle, rgb(42 59 255 / 0.28) 2.4px, transparent 3px) 0 0 / 22px 22px;
