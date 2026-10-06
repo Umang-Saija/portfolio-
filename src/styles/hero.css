@@ -4,11 +4,14 @@
   position: relative; min-height: max(100svh, 560px); overflow: clip;
   padding: calc(var(--header-h) + 2svh) var(--gutter) calc(var(--radius-sheet) + 70px);
   display: flex; flex-direction: column; justify-content: center; color: var(--white);
+  isolation: isolate;
+  /* Lit like a studio portrait: warm key light behind the subject, a cool top wash, and a soft vignette that pulls the eye in. */
   background:
-    radial-gradient(ellipse 38% 55% at 78% 38%, rgb(255 90 31 / 0.4), transparent 70%),
-    radial-gradient(ellipse 42% 60% at 6% 82%, rgb(255 90 31 / 0.28), transparent 70%),
-    radial-gradient(ellipse 36% 46% at 30% 18%, rgb(255 216 74 / 0.14), transparent 70%),
-    linear-gradient(115deg, #1b1a26 0%, #12131c 45%, #0b0c12 100%);
+    radial-gradient(ellipse 85% 85% at 60% 45%, transparent 55%, rgb(5 6 10 / 0.5) 100%),
+    radial-gradient(ellipse 34% 52% at 78% 40%, rgb(255 120 50 / 0.42), transparent 72%),
+    radial-gradient(ellipse 46% 60% at 4% 88%, rgb(255 90 31 / 0.26), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgb(91 107 255 / 0.12), transparent 70%),
+    linear-gradient(115deg, #1c1b28 0%, #12131c 46%, #0a0b11 100%);
 }
 .hero[data-pinned] { height: 300svh; }
 .hero[data-pinned] .hero__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; }
@@ -19,10 +22,11 @@
 .hero__glow--2 { background: radial-gradient(ellipse 50% 60% at 14% 70%, rgb(25 182 166 / 0.3), transparent 70%); }
 .hero[data-act='1'] .hero__glow--1, .hero[data-act='2'] .hero__glow--2 { opacity: 1; }
 
-/* Hairline columns + filmic grain, on the pinned stage */
+/* Hairline columns, plus a whisper of grain BEHIND the content (z-index 0): it keeps the dark gradients smooth without ever
+   touching the face, the headline or the glass card. */
 .hero__pin::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, transparent calc(25% - 1px), rgb(244 246 251 / 0.09) calc(25% - 1px) 25%, transparent 25% calc(50% - 1px), rgb(244 246 251 / 0.09) calc(50% - 1px) 50%, transparent 50% calc(75% - 1px), rgb(244 246 251 / 0.09) calc(75% - 1px) 75%, transparent 75%); }
-.hero__pin::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: url('/assets/v4/noise.png') 0 0 / 200px 200px; opacity: 0.5; }
+.hero__pin::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url('/assets/v4/noise.png') 0 0 / 256px 256px; opacity: 0.1; mix-blend-mode: soft-light; }
 .hero__spot { position: absolute; z-index: 1; left: 0; top: 0; width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; pointer-events: none; border-radius: 50%;
   background: radial-gradient(circle, rgb(255 140 60 / 0.2), rgb(255 140 60 / 0.06) 38%, transparent 66%); transform: translate(60vw, 30vh); }
 @media (hover: none) { .hero__spot { display: none; } }
@@ -53,11 +57,13 @@
 /* Portrait + dial */
 .hero__stage { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .hero__me { position: absolute; right: clamp(0px, 4vw, 80px); bottom: 0; height: min(94svh, 66vw); aspect-ratio: 896 / 1200; }
-.hero__me img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; filter: drop-shadow(-16px 0 34px rgb(255 120 40 / 0.3)) drop-shadow(0 30px 60px rgb(0 0 0 / 0.5)); }
-.dial { position: absolute; z-index: 0; left: 51%; top: 23%; width: 118%; aspect-ratio: 1; translate: -50% -50%; overflow: visible; }
+.hero__me img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; filter: drop-shadow(-14px 0 30px rgb(255 120 40 / 0.28)) drop-shadow(0 30px 60px rgb(0 0 0 / 0.55)); }
+.dial { position: absolute; z-index: 0; left: 51%; top: 23%; width: 118%; aspect-ratio: 1; translate: -50% -50%; overflow: visible;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0%, #000 52%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0%, #000 52%); }
 .dial circle { fill: none; vector-effect: non-scaling-stroke; }
-.dial__a { stroke: rgb(244 246 251 / 0.28); stroke-width: 1; }
-.dial__b { stroke: rgb(255 216 74 / 0.9); stroke-width: 2; stroke-dasharray: 2 13; }
+.dial__a { stroke: rgb(244 246 251 / 0.18); stroke-width: 1; }
+/* A thick stroke cut into hairline dashes reads as radial tick marks: a watch bezel or a gauge, not dots. */
+.dial__b { stroke: rgb(255 216 74 / 0.85); stroke-width: 12px; stroke-dasharray: 1.2 16.5; }
 .dial__c { stroke: rgb(244 246 251 / 0.14); stroke-width: 1; }
 
 /* The scene panel (glass) beside the portrait: content swaps per act */
