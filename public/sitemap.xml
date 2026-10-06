@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://umangsaija.in/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-10-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://umangsaija.in/assets/v3/og-card.png</image:loc>
-      <image:title>Umang Saija, QA Engineer for Commerce, Data Cloud and Agentforce</image:title>
+      <image:loc>https://umangsaija.in/assets/v4/og-card.png</image:loc>
+      <image:title>Umang Saija, QA Analyst at Anatta Design (Shopify and API testing)</image:title>
     </image:image>
   </url>
 </urlset>
