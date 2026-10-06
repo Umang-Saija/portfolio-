@@ -221,7 +221,7 @@
 .poster__sub { max-width: 30em; font-weight: 600; }
 
 @media (max-width: 860px) {
-  .poster__body { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(var(--tray, 0px) + 36px); transition: padding-bottom 0.55s var(--ease-out); }
+  .poster__body { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(var(--tray, 0px) + 150px); transition: padding-bottom 0.55s var(--ease-out); }
   .poster__rays { left: 72%; top: 210px; }
   /* the top of the page is a poster: portrait leaning in from the right, stickers, a speech bubble */
   .poster__art { position: absolute; left: 0; right: 0; top: 0; height: 340px; pointer-events: none; }
@@ -233,9 +233,10 @@
   .poster__main > :first-child, .poster__main > :last-child { margin: 0; }
   .poster__tag { position: absolute; top: calc(var(--header-h) - 4px); left: var(--gutter); flex-direction: column; align-items: flex-start; gap: 4px; max-width: 54%; font-size: 0.7rem; }
   .poster__demo { font-size: 0.62rem; margin-top: 4px; }
-  .poster__act { position: sticky; bottom: 14px; z-index: 5; transition: opacity 0.25s; }
+  .poster__act { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 26px var(--gutter) calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--sun) 64%, rgb(255 216 74 / 0)); transition: opacity 0.25s; }
+  .poster__hint { order: -1; }
   .poster[data-tray] .poster__act { opacity: 0; pointer-events: none; }
-  .poster__go { min-height: 60px; box-shadow: 0 10px 0 rgb(11 12 18 / 0.18); }
+  .poster__go { min-height: 58px; box-shadow: 0 8px 0 rgb(11 12 18 / 0.18); }
   .poster__hint { background: var(--sun); border-radius: 12px; padding: 6px 10px; }
   .poster__hint:empty { padding: 0; }
   .tray { max-height: 56svh; }
@@ -249,6 +250,16 @@
   .times ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .poster__ticket { rotate: -1deg; }
   .poster__done { padding-top: 6px; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .poster__art { height: 440px; }
+  .poster__me { top: 64px; right: 3%; height: 370px; }
+  .poster__st[data-m] { width: calc(var(--mw) * 1.4); translate: 0 78px; }
+  .poster__say { top: 350px; font-size: 0.9rem; }
+  .poster__rays { top: 290px; }
+  .poster__main { margin-top: 478px; }
+  .poster__tag { font-size: 0.8rem; }
+  .poster__s { font-size: clamp(2.2rem, 6.6vw, 3.7rem); }
 }
 @media (max-width: 380px) { .times ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
