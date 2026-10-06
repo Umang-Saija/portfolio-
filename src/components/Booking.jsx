@@ -29,6 +29,7 @@ export default function Booking({ open, onClose }) {
   const returnTo = useRef(null);
   const time = useLocalTime();
   const [src, setSrc] = useState('');
+  const [seen, setSeen] = useState(false); // the poster (and its call to /api/slots) is created the first time the sheet opens
   const poster = bookingMode !== 'calendly';
 
   useGSAP(
@@ -51,6 +52,7 @@ export default function Booking({ open, onClose }) {
     if (!tl.current) return;
     if (open) {
       returnTo.current = document.activeElement;
+      setSeen(true);
       el.removeAttribute('inert');
       stopScroll();
       if (bookingMode === 'calendly') setSrc((s) => s || embedSrc()); // load Calendly the first time the sheet opens, not on page load
@@ -78,7 +80,7 @@ export default function Booking({ open, onClose }) {
       </button>
 
       {poster ? (
-        <Poster open={open} onClose={onClose} />
+        seen && <Poster open={open} onClose={onClose} />
       ) : (
         <div className="book__grid">
           <div className="book__in">

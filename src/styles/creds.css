@@ -1,0 +1,107 @@
+/* ───────── Credentials: loose stickers, and the same eleven stuck on a measuring tape ───────── */
+.creds { padding-bottom: calc(clamp(72px, 11vw, 168px) + var(--radius-sheet)); }
+.creds__head { display: grid; gap: 18px 56px; margin-bottom: clamp(18px, 2.6vw, 40px); }
+.creds .h2 { font-size: clamp(3rem, 9.4vw, 10.4rem); }
+.creds__side { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.creds__note { max-width: 25em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; }
+.creds__drag { font-weight: 800; }
+.creds__drag--touch { display: inline; }
+.creds__drag--fine { display: none; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .creds__drag--fine { display: inline; } .creds__drag--touch { display: none; } }
+
+.cr-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-stats li { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.42em 1em; border: 3px solid var(--ink); border-radius: 999px; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.cr-stats i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgb(23 178 106 / 0.28); }
+
+/* the loose stickers: a wrapped row on wide screens, a tossed pile on small ones */
+.stk-board { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0px, 0.6vw, 10px) 0; padding: clamp(10px, 2vw, 30px) 0; }
+.stk { flex: none; position: relative; width: calc(clamp(132px, 15.4vw, 236px) * var(--s)); margin: 0 clamp(-22px, -1.2vw, -6px); translate: 0 var(--y); rotate: var(--r); user-select: none; -webkit-user-select: none; cursor: grab; transition: scale 0.4s var(--ease-out), filter 0.4s; }
+.stk:active, .stk.is-held { cursor: grabbing; }
+.stk img { width: 100%; height: auto; pointer-events: none; }
+/* the sticker the slip is showing gets a viewfinder frame, like the test-run film */
+.stk::before {
+  content: ''; position: absolute; inset: -6%; z-index: 2; pointer-events: none; opacity: 0; scale: 1.18; transition: opacity 0.25s, scale 0.45s var(--ease-out);
+  --b: var(--ink); --l: 5px; --a: 22%;
+  background:
+    linear-gradient(var(--b), var(--b)) 0 0 / var(--a) var(--l) no-repeat, linear-gradient(var(--b), var(--b)) 0 0 / var(--l) var(--a) no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 0 / var(--a) var(--l) no-repeat, linear-gradient(var(--b), var(--b)) 100% 0 / var(--l) var(--a) no-repeat,
+    linear-gradient(var(--b), var(--b)) 0 100% / var(--a) var(--l) no-repeat, linear-gradient(var(--b), var(--b)) 0 100% / var(--l) var(--a) no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 100% / var(--a) var(--l) no-repeat, linear-gradient(var(--b), var(--b)) 100% 100% / var(--l) var(--a) no-repeat;
+}
+.stk[data-hot]::before { opacity: 1; scale: 1; }
+.stk[data-hot] { filter: drop-shadow(0 14px 0 rgb(11 12 18 / 0.16)); }
+.stk-bar { display: flex; justify-content: flex-end; margin-top: 8px; }
+.stk-reset { min-height: 44px; font-size: 0.82rem; }
+
+/* the slip and the tape */
+.cr-ins { margin-top: clamp(26px, 4vw, 56px); display: grid; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: clamp(8px, 3vw, 48px); align-items: center; }
+.cr-slip {
+  position: relative; align-self: center; padding: 20px 22px 34px; border-radius: 16px; background: var(--chalk); color: var(--ink); rotate: -1.6deg;
+  box-shadow: 0 18px 0 rgb(11 12 18 / 0.16); animation: slipin 0.55s var(--ease-out) both;
+}
+@keyframes slipin { from { opacity: 0; transform: translateY(18px) rotate(3deg); } }
+.cr-slip__tag { padding-bottom: 10px; border-bottom: 2px dashed var(--ink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.cr-slip__tag b { font-family: var(--f-display); font-stretch: 112%; }
+.cr-slip__name { margin-top: 14px; padding-right: 64px; font-family: var(--f-display); font-weight: 900; font-stretch: 108%; font-size: clamp(1.25rem, 1.7vw, 1.65rem); line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+.cr-slip__rows { margin-top: 14px; }
+.cr-slip__rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgb(11 12 18 / 0.28); }
+.cr-slip__rows dt { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; align-self: center; }
+.cr-slip__rows dd { font-weight: 700; text-align: right; }
+.cr-slip__res { position: absolute; right: -10px; bottom: -14px; display: inline-flex; align-items: center; gap: 0.3em; padding: 0.05em 0.4em; border: 4px solid var(--pass); border-radius: 9px; background: var(--chalk); color: var(--pass); font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 1.5rem; letter-spacing: 0.05em; rotate: -9deg; animation: stampin 0.45s var(--ease-out) 0.18s both; }
+.cr-slip__res svg { width: 0.9em; height: 0.9em; stroke-width: 3.4; }
+@keyframes stampin { from { transform: scale(2.1) rotate(-10deg); opacity: 0; } }
+.cr-slip__img { position: absolute; right: 10px; top: -22px; width: 68px; height: 68px; object-fit: contain; rotate: 9deg; filter: drop-shadow(0 6px 0 rgb(11 12 18 / 0.18)); }
+
+.cr-tape { position: relative; min-width: 0; --pad: 40px; --pin: 62px; --stem: 34px; }
+.cr-tape__scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cr-tape__scroll::-webkit-scrollbar { display: none; }
+.cr-tape__strip { position: relative; padding: calc(var(--pin) * 1.5 + var(--stem) + 20px) var(--pad) calc(var(--pin) * 1.5 + var(--stem) + 28px); }
+.cr-rail {
+  position: relative; height: 82px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); border-radius: 12px 4px 4px 12px;
+  background: linear-gradient(180deg, #ffe88f 0%, var(--sun) 38%, #f2c322 100%);
+  box-shadow: 0 10px 0 rgb(11 12 18 / 0.18), inset 0 2px 0 rgb(255 255 255 / 0.6);
+}
+.cr-rail::before { content: ''; position: absolute; left: -16px; top: -7px; bottom: -7px; width: 18px; border-radius: 7px 2px 2px 7px; background: linear-gradient(90deg, #7e848d, #dfe3e8 55%, #8f959e); box-shadow: 0 5px 0 rgb(11 12 18 / 0.2); }
+.cr-rail__in { position: relative; height: 100%; }
+.cr-ticks { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--ink) 3px, transparent 0) 0 100% / calc(100% / 12) 34px repeat-x,
+    linear-gradient(90deg, rgb(11 12 18 / 0.85) 2px, transparent 0) 0 100% / calc(100% / 36) 17px repeat-x; }
+.cr-ticks::after { content: ''; position: absolute; right: -1px; bottom: 0; width: 3px; height: 34px; background: var(--ink); }
+.cr-year { position: absolute; top: 0; left: calc(var(--m) / 36 * 100%); height: 100%; padding: 8px 0 0 9px; border-left: 3px solid var(--ink); font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 1.15rem; letter-spacing: 0.02em; line-height: 1; pointer-events: none; }
+
+.cr-pin { position: absolute; left: calc(var(--m) / 36 * 100%); translate: -50% 0; display: grid; justify-items: center; width: var(--pin); padding: 0; cursor: pointer; transition: translate 0.45s var(--ease-out), scale 0.45s var(--ease-out); }
+.cr-pin img { width: var(--pin); height: var(--pin); object-fit: contain; rotate: var(--r); filter: drop-shadow(0 5px 0 rgb(11 12 18 / 0.2)); transition: rotate 0.45s var(--ease-out); }
+.cr-pin::after { content: ''; width: 3px; height: var(--stem); background: var(--ink); }          /* the stem down to the tape */
+.cr-pin::before { content: ''; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--sun); }  /* the stud in the tape */
+.cr-pin[data-side='up'] { bottom: 100%; grid-template-rows: var(--pin) var(--stem); transform-origin: 50% 100%; }
+.cr-pin[data-side='up']::before { bottom: -6px; }
+.cr-pin[data-side='down'] { top: 100%; grid-template-rows: var(--stem) var(--pin); transform-origin: 50% 0; }
+.cr-pin[data-side='down'] img { grid-row: 2; }
+.cr-pin[data-side='down']::after { grid-row: 1; grid-column: 1; }
+.cr-pin[data-side='down']::before { top: -6px; }
+.cr-pin:hover, .cr-pin[data-on] { scale: 1.42; z-index: 3; }
+.cr-pin[data-on] img { rotate: 0deg; }
+.cr-pin[data-on]::after { width: 5px; }
+.cr-pin:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+.cr-hint { display: none; margin-top: -6px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.cr-hint span { display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { translate: 8px 0; } }
+
+/* small screens: a tossed pile of stickers you can drag, and a tape you pull */
+@media (max-width: 899px) {
+  .creds__head { gap: 12px; }
+  .stk-board { position: relative; display: block; width: min(100%, 560px); margin-inline: auto; aspect-ratio: 1 / 1.3; padding: 0; }
+  .stk { position: absolute; left: var(--px); top: var(--py); width: var(--pw); margin: 0; translate: 0 var(--par, 0px); animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
+  .stk.is-held { animation-play-state: paused; }
+  .stk-bar { justify-content: center; }
+  .cr-ins { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 30px; }
+  .cr-slip { margin-top: 18px; }
+  .cr-tape { --pad: 34px; --pin: 54px; --stem: 26px; margin-inline: calc(var(--gutter) * -1); }
+  .cr-tape__strip { padding-block: calc(var(--pin) * 1.45 + var(--stem) + 14px) calc(var(--pin) * 1.45 + var(--stem) + 14px); }
+  .cr-tape__scroll { padding-inline: var(--gutter); }
+  .cr-tape__strip { width: 1500px; min-width: 1500px; }
+  .cr-hint { display: block; padding-inline: var(--gutter); }
+}
+@keyframes bob { 50% { rotate: calc(var(--r) + 2.4deg); } }
+@media (prefers-reduced-motion: reduce) { .stk { animation: none; } .cr-hint span { animation: none; } .cr-slip, .cr-slip__res { animation: none; } }

@@ -32,27 +32,6 @@
 .tk__chip[data-on='true']:nth-child(even) { transform: translateY(-3px) rotate(1deg); }
 @media (max-width: 899px) { .tk { grid-template-columns: 1fr; } .tk__side { position: static; } .tk__wall { grid-template-columns: 1fr; } .tk__tab[aria-selected='true'], .tk__tab:hover { transform: none; } }
 
-/* ───────── Credentials: a sticker board ───────── */
-.creds { padding-bottom: calc(clamp(72px, 11vw, 168px) + var(--radius-sheet)); }
-.creds__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 56px; margin-bottom: clamp(20px, 3vw, 44px); }
-.creds .h2 { font-size: clamp(3rem, 9.4vw, 10.4rem); }
-.creds__note { max-width: 25em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; padding-bottom: 0.6em; }
-.creds__drag { display: none; font-weight: 800; }
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .creds__drag { display: inline; } }
-
-.stk-board { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0px, 0.6vw, 10px) 0; padding: clamp(10px, 2vw, 30px) 0; }
-.stk { flex: none; width: calc(clamp(132px, 15.4vw, 236px) * var(--s)); margin: 0 clamp(-22px, -1.2vw, -6px); translate: 0 var(--y); rotate: var(--r); user-select: none; }
-.stk img { width: 100%; height: auto; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) { .stk { cursor: grab; } .stk:active { cursor: grabbing; } }
-.stk-reset { display: none; margin: 8px 0 0 auto; min-height: 44px; font-size: 0.82rem; }
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .stk-reset { display: inline-flex; } }
-
-.clist { margin-top: clamp(34px, 5vw, 70px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 90px); border-top: 3px solid var(--ink); }
-.clist li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 2px solid rgb(11 12 18 / 0.35); }
-.clist__date { font-weight: 800; font-variant-numeric: tabular-nums; }
-.clist__name { font-weight: 700; font-size: clamp(1rem, 1.15vw, 1.15rem); }
-.clist__iss { font-weight: 600; opacity: 0.7; font-size: 0.9rem; }
-
 /* ───────── Recognition ───────── */
 .recog { padding-block: clamp(64px, 9vw, 130px); }
 .recog__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 90px); align-items: center; }
@@ -117,13 +96,11 @@
 
 @media (max-width: 899px) {
   .spec { grid-template-columns: 1fr; }
-  .clist { grid-template-columns: 1fr; }
   .recog__grid, .quotes { grid-template-columns: minmax(0, 1fr); }
   .legend { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .legend__badge { width: min(46vw, 220px); }
   .legend__h { font-size: clamp(1.7rem, 8vw, 2.6rem); }
   .creds .h2 { font-stretch: 76%; font-size: 10.4vw; }
-  .stk { width: calc(35vw * var(--s)); margin: 0 -2.4vw; }
   .quote--b { margin-top: 0; }
   .ct__grid { grid-template-columns: minmax(0, 1fr); }
   .ct__me { height: 64vw; margin: 8px -4vw calc(-9vw) 0; }
@@ -318,38 +295,20 @@
 @keyframes aurora { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(5%, 4%, 0) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .ct::after { animation: none; } }
 
-/* Certification list: frosted-glass cards over the sunburst (small, static backdrop, so the blur stays cheap) */
-.clist { border-top: 0; gap: 12px clamp(14px, 2vw, 28px); }
-.clist li {
-  padding: 16px 20px; border-bottom: 0; border-radius: 20px;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.12));
-  border: 1px solid rgb(255 255 255 / 0.55);
-  box-shadow: 0 10px 30px -12px rgb(110 20 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  transition: transform 0.4s var(--ease-out), background-color 0.3s;
-}
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .clist li { -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
-}
-@media (hover: hover) { .clist li:hover { transform: translateY(-4px); } }
-.clist__iss { color: rgb(11 12 18 / 0.7); }
-
 /* ───────── Shine: a soft light sweep across every glass surface (transform only) ───────── */
-.clist li, .gcard__in { position: relative; overflow: hidden; isolation: isolate; }
-.clist li::before, .gcard__in::before {
+.gcard__in { position: relative; overflow: hidden; isolation: isolate; }
+.gcard__in::before {
   content: ''; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 55%; pointer-events: none;
   background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.0) 30%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0) 70%, transparent 100%);
   transform: translateX(-120%) skewX(-12deg); animation: shine 6.5s ease-in-out infinite;
 }
-.clist li::after, .gcard__in::after {
+.gcard__in::after {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
   background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.28), transparent 45%);
 }
-.clist li:nth-child(odd)::before { animation-delay: 0s; } .clist li:nth-child(even)::before { animation-delay: 1.4s; }
-.clist li:nth-child(3n)::before { animation-delay: 2.6s; } .clist li:nth-child(5n)::before { animation-delay: 3.8s; }
 .gcard--a .gcard__in::before { animation-delay: 0.8s; } .gcard--b .gcard__in::before { animation-delay: 2.6s; } .gcard--c .gcard__in::before { animation-delay: 4.4s; }
 @keyframes shine { 0%, 62% { transform: translateX(-120%) skewX(-12deg); } 90%, 100% { transform: translateX(300%) skewX(-12deg); } }
-@media (hover: hover) { .clist li:hover::before { animation-duration: 1.6s; animation-delay: 0s; } }
-@media (prefers-reduced-motion: reduce) { .clist li::before, .gcard__in::before { animation: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gcard__in::before { animation: none; opacity: 0; } }
 
 /* ───────── Liquid glass, used where there is something worth seeing through ───────── */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
