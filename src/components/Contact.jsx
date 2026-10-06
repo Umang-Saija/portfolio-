@@ -77,7 +77,7 @@ export default function Contact() {
               <span className="rpt__slot" />
               <img src={asset('assets/v4/umang-suit.webp')} alt="" width="760" height="929" loading="eager" decoding="sync" />
               <b>Umang Saija</b>
-              <small>QA · Astound Digital</small>
+              <small>QA · {profile.company}</small>
             </div>
           </div></div>
 

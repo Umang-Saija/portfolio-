@@ -14,7 +14,7 @@ function Ticket({ role, state }) {
         <span className="ticket__dates">{role.from} → {role.to}</span>
       </header>
       <h4 className="ticket__title">{role.title}</h4>
-      <p className="ticket__where">{role.company}, {role.place}</p>
+      <p className="ticket__where">{role.place ? `${role.company}, ${role.place}` : role.company}</p>
       {role.badge && <span className="ticket__stamp" aria-label="Promoted">Promoted</span>}
       <ul className="ticket__list">
         {role.points.map((p) => (
@@ -25,11 +25,14 @@ function Ticket({ role, state }) {
   );
 }
 
-/** Experience as a board: the promotion is a card that moved a column to the right. */
+const TITLES = ['', 'one title', 'two titles', 'three titles', 'four titles', 'five titles'];
+
+/** Experience as a board: the current role is in progress, earlier roles (and the promotion stamp) are done. */
 export default function Experience() {
   const root = useRef(null);
   const t = tenure();
-  const [now, done] = [experience[0], experience[1]];
+  const [now, ...done] = experience;
+  const titles = TITLES[experience.length] ?? `${experience.length} titles`;
   const years = t.years >= WORDS.length ? String(t.years) : WORDS[t.years];
 
   useGSAP(
@@ -55,18 +58,19 @@ export default function Experience() {
       <div className="inner">
         <div className="exp__head">
           <h2 id="exp-h" className="disp h2" data-stretch>
-            <span className="ln">{years} years,</span> <span className="ln">two titles.</span>
+            <span className="ln">{years} years,</span> <span className="ln">{titles}.</span>
           </h2>
           <p className="exp__since">
-            Joined Astound Digital as a QA Engineer in Sep 2022. Promoted to Consultant QA Engineer in Jul 2025.
+            Joined Astound Digital as a QA Engineer in Sep 2022 and was promoted to Consultant QA Engineer in Jul 2025.
+            Joined Annata Design as a QA Analyst in Aug 2026.
             <b> {t.years} yr {t.months} mo</b> and counting.
           </p>
         </div>
 
         <div className="board">
           <section className="col" aria-label="Done">
-            <h3 className="col__h">Done <i>1</i></h3>
-            <Ticket role={done} state="done" />
+            <h3 className="col__h">Done <i>{done.length}</i></h3>
+            {done.map((role) => <Ticket key={role.id} role={role} state="done" />)}
           </section>
 
           <section className="col col--now" aria-label="In progress">

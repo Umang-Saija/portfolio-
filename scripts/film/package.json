@@ -1,0 +1,13 @@
+{
+  "name": "intro-film",
+  "private": true,
+  "type": "module",
+  "description": "Renders the portfolio intro film (see README.md).",
+  "scripts": {
+    "preview": "node render.mjs --preview",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

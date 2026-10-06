@@ -7,8 +7,8 @@
 export const profile = {
   name: 'Umangkumar Saija',
   short: 'Umang Saija',
-  role: 'Consultant QA Engineer',
-  company: 'Astound Digital',
+  role: 'QA Analyst',
+  company: 'Annata Design',
   location: 'Ahmedabad, India',
   timeZone: 'Asia/Kolkata',
   email: 'saijaumang@gmail.com',
@@ -94,20 +94,29 @@ export const proof = [
 export const industries = ['E-commerce', 'Consumer goods', 'Hospitality', 'B2B distribution'];
 
 export const experience = [
+  // Annata Design: given by Umang directly (Oct 2026), not yet in the résumé. Add points as the role grows.
+  {
+    id: 'annata',
+    title: 'QA Analyst',
+    company: 'Annata Design',
+    from: 'Aug 2026',
+    to: 'Present',
+    points: ['Mainly testing Shopify-based websites.'],
+  },
   {
     id: 'consultant',
     title: 'Consultant QA Engineer',
     company: 'Astound Digital',
     place: 'Ahmedabad, India',
     from: 'Jul 2025',
-    to: 'Present',
+    to: 'Jul 2026',
     badge: 'Promoted',
     points: [
       'Promoted from QA Engineer in recognition of consistent delivery, measurable client impact, and leadership across the QA team.',
-      'Mentor junior QA engineers and conduct technical hiring interviews to grow and strengthen the QA practice.',
-      'Partner with project managers and tech leads to evolve QA processes and embed a quality-first culture across delivery teams.',
-      'Leading end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
-      'Driving QA strategy for Salesforce Data Cloud and Agentforce implementations: BYOL Snowflake federation, Calculated Insights, RFM and propensity scoring, and Marketing Cloud activation.',
+      'Mentored junior QA engineers and conducted technical hiring interviews to grow and strengthen the QA practice.',
+      'Partnered with project managers and tech leads to evolve QA processes and embed a quality-first culture across delivery teams.',
+      'Led end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
+      'Drove QA strategy for Salesforce Data Cloud and Agentforce implementations: BYOL Snowflake federation, Calculated Insights, RFM and propensity scoring, and Marketing Cloud activation.',
     ],
   },
   {

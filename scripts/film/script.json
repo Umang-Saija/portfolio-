@@ -1,0 +1,48 @@
+{
+  "voice": {
+    "speaker": 6,
+    "name": "am_michael (Kokoro v0.19)",
+    "speed": 1.0
+  },
+  "leadIn": 0.7,
+  "gap": 0.42,
+  "tail": 2.6,
+  "lines": [
+    {
+      "scene": "name",
+      "say": "Hi, I'm Oomung Saija.",
+      "show": "Hi, I'm Umang Saija.",
+      "after": 1.0
+    },
+    {
+      "scene": "role",
+      "say": "I'm a Q A Analyst at Annata Design, testing Shopify websites before real customers ever see them.",
+      "show": "I'm a QA Analyst at Annata Design, testing Shopify websites before real customers ever see them."
+    },
+    {
+      "scene": "history",
+      "say": "Before that, I spent nearly four years at Astound Digital, testing commerce, data, and A I, on Salesforce and Shopify.",
+      "show": "Before that, I spent nearly four years at Astound Digital, testing commerce, data and AI on Salesforce and Shopify."
+    },
+    {
+      "scene": "zero",
+      "say": "Across every enterprise release, not a single P1 bug escaped to production.",
+      "show": "Across every enterprise release, not a single P1 bug escaped to production."
+    },
+    {
+      "scene": "creds",
+      "say": "I'm I S T Q B certified, with eleven certifications, and a two-time Salesforce Agent-blazer Legend.",
+      "show": "I'm ISTQB certified, with eleven certifications, and a two-time Salesforce Agentblazer Legend."
+    },
+    {
+      "scene": "checks",
+      "say": "On a Shopify store, I protect what matters most: the price, the cart, the checkout, and every order after it.",
+      "show": "On a Shopify store, I protect what matters most: the price, the cart, the checkout, and every order after it."
+    },
+    {
+      "scene": "cta",
+      "say": "Launching something that can't afford to break? Let's talk.",
+      "show": "Launching something that can't afford to break? Let's talk."
+    }
+  ]
+}
