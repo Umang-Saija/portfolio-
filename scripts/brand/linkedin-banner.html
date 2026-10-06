@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedIn banner 1584x396</title>
+<!--
+  Source of public/assets/linkedin-banner*.png. Calm, personal: name, role, what I work on, my portrait.
+  Variants: #portrait (default) and #type (typography only). Render with `node scripts/brand/render-banner.mjs`.
+  LinkedIn covers the bottom-left (profile photo) and crops the sides on phones, so every word stays inside x 320-1400.
+-->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted'; src: url('../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+:root { --ink: #0f1119; --cream: #f3efe6; --muted: rgb(243 239 230 / .66); --warm: #e9b872; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1584px; height: 396px; overflow: hidden; background: var(--ink); }
+.banner {
+  position: relative; width: 1584px; height: 396px; overflow: hidden; color: var(--cream);
+  background:
+    radial-gradient(ellipse 30% 95% at 80% 62%, rgb(233 150 90 / .30), transparent 72%),
+    radial-gradient(ellipse 55% 110% at 12% 120%, rgb(233 184 114 / .10), transparent 70%),
+    radial-gradient(ellipse 60% 100% at 44% -20%, rgb(86 110 190 / .20), transparent 72%),
+    linear-gradient(112deg, #1a1d2b 0%, #131522 48%, #0e1018 100%);
+}
+.abs { position: absolute; }
+.tag { left: 330px; top: 74px; font: 500 16px 'Schibsted', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--warm); }
+.name { left: 326px; top: 106px; font-family: 'Anybody', sans-serif; font-weight: 640; font-size: 76px; line-height: 1; letter-spacing: -.01em; font-variation-settings: 'wdth' 104; white-space: nowrap; }
+.line { left: 330px; top: 200px; width: 640px; font: 400 25px/1.4 'Schibsted', sans-serif; color: var(--muted); }
+.rule { left: 330px; top: 290px; width: 72px; height: 2px; background: var(--warm); opacity: .7; }
+.skills { left: 330px; top: 308px; font: 500 17px 'Schibsted', sans-serif; letter-spacing: .04em; color: rgb(243 239 230 / .8); white-space: nowrap; }
+.skills b { color: var(--warm); font-weight: 500; padding: 0 12px; }
+.where { left: 330px; top: 342px; font: 400 15px 'Schibsted', sans-serif; letter-spacing: .08em; color: rgb(243 239 230 / .5); }
+.me { left: 1062px; top: 36px; width: 364px; height: 488px; background: url('../../public/assets/v4/umang-cutout.webp') center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 94%), linear-gradient(to right, transparent 0, #000 16%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  filter: drop-shadow(-12px 0 34px rgb(233 150 90 / .24)); }
+.type .me { display: none; }
+.type .name { font-size: 86px; }
+.type .line { width: 900px; }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">
+  <p class="abs tag">QA Analyst · Anatta Design</p>
+  <h1 class="abs name">Umangkumar Saija</h1>
+  <p class="abs line">I make sure online stores work<br>the way shoppers expect.</p>
+  <i class="abs rule"></i>
+  <p class="abs skills">Shopify<b>·</b>Salesforce Commerce<b>·</b>API testing<b>·</b>ISTQB certified</p>
+  <p class="abs where">Ahmedabad, India &nbsp;·&nbsp; umangsaija.in</p>
+  <div class="abs me"></div>
+</div>
+<script>
+if (location.hash === '#type') document.getElementById('banner').classList.add('type');
+window.ready = async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode?.()));
+  return document.fonts.check("640 40px 'Anybody'") && document.fonts.check("500 17px 'Schibsted'");
+};
+</script>
+</body>
+</html>
