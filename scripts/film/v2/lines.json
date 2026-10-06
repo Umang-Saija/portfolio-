@@ -1,0 +1,10 @@
+[
+  { "scene": "boot", "show": "Hi, I'm Umang Saija." },
+  { "scene": "boot", "show": "I'm a QA Analyst at Anatta Design." },
+  { "scene": "store", "show": "I test Shopify stores, APIs and our in-house AI, before real customers ever see them." },
+  { "scene": "journey", "show": "Before that, I spent nearly four years at Astound Digital, testing commerce, data and AI on Salesforce and Shopify." },
+  { "scene": "zero", "show": "Across every enterprise release, not a single P1 bug reached production." },
+  { "scene": "creds", "show": "I'm ISTQB certified, with eleven certifications, and a two-time Salesforce Agentblazer Legend." },
+  { "scene": "report", "show": "Launching something that can't afford to break?" },
+  { "scene": "report", "show": "Let's talk." }
+]

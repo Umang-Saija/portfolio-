@@ -37,12 +37,12 @@ export default function Film() {
       <div className="inner">
         <div className="film__head">
         <h2 id="film-h" className="disp h2" data-stretch>
-          <span className="ln">47 seconds.</span> <span className="ln">Sound on.</span>
+          <span className="ln">36 seconds.</span> <span className="ln">Sound on.</span>
         </h2>
         <div className="hero__badge film__badge" aria-hidden="true">
           <svg viewBox="0 0 200 200" className="hero__badge-ring">
             <defs><path id="ring2" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
-            <text><textPath href="#ring2" textLength="456" lengthAdjust="spacing">PRESS PLAY • SOUND ON • 0:47 •</textPath></text>
+            <text><textPath href="#ring2" textLength="456" lengthAdjust="spacing">PRESS PLAY • SOUND ON • 0:36 •</textPath></text>
           </svg>
           <Play className="hero__badge-tick" />
         </div>
@@ -56,16 +56,15 @@ export default function Film() {
             preload="none"
             playsInline
             poster={asset('assets/v4/film/poster.webp')}
-            aria-label="Umang Saija introduction film, forty-seven seconds"
+            aria-label="Umang Saija introduction film, thirty-six seconds"
           >
             <source src={asset('assets/v4/film/intro-720.mp4')} type='video/mp4; codecs="avc1.640020, mp4a.40.2"' />
             <source src={asset('assets/v4/film/intro-720.webm')} type='video/webm; codecs="vp9, opus"' />
-            <track kind="captions" src={asset('assets/v4/film/intro.en.vtt')} srcLang="en" label="English" />
           </video>
           {!started && (
-            <button type="button" className="film__play" data-magnet="" onClick={play} aria-label="Play the introduction film, forty-seven seconds">
+            <button type="button" className="film__play" data-magnet="" onClick={play} aria-label="Play the introduction film, thirty-six seconds">
               <span className="film__btn" aria-hidden="true"><Play /></span>
-              <span className="film__cap">Play · 0:47</span>
+              <span className="film__cap">Play · 0:36</span>
             </button>
           )}
         </div>

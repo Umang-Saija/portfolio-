@@ -1,0 +1,11 @@
+{
+  "total": 33.4,
+  "lines": [
+    { "i": 0, "scene": "boot", "show": "Hi, I'm Umang Saija.", "start": 1.6, "end": 3.1 },
+    { "i": 1, "scene": "store", "show": "I'm a QA Analyst at Anatta Design. I test Shopify stores, APIs and our in-house AI, before real customers ever see them.", "start": 3.9, "end": 11.0 },
+    { "i": 2, "scene": "journey", "show": "Before that, I spent nearly four years at Astound Digital, testing commerce, data and AI on Salesforce and Shopify.", "start": 11.7, "end": 18.2 },
+    { "i": 3, "scene": "zero", "show": "Across every enterprise release, not a single P1 bug reached production.", "start": 18.9, "end": 22.9 },
+    { "i": 4, "scene": "creds", "show": "I'm ISTQB certified, with eleven certifications, and a two-time Salesforce Agentblazer Legend.", "start": 23.6, "end": 28.6 },
+    { "i": 5, "scene": "report", "show": "Launching something that can't afford to break? Let's talk.", "start": 29.3, "end": 31.6 }
+  ]
+}

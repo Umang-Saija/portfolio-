@@ -42,7 +42,7 @@ LinkedIn recommendations, and the Anatta Design role (given by Umang directly in
 
 ## Intro film
 
-Generated, not filmed: an Indian-accent English Kokoro voice, synthesised music and a GSAP timeline rendered frame by frame. Sources and the
+Generated, not filmed: an ElevenLabs voiceover, synthesised score and sound design, and a GSAP + canvas timeline rendered frame by frame. Sources and the
 regenerate steps are in [`scripts/film/README.md`](scripts/film/README.md).
 
 ## Images

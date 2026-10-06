@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE TEST RUN — intro film v2</title>
+<!--
+  "THE TEST RUN": the intro plays as a live QA run with Umang as the system under test.
+  render.mjs loads this at 1920x1080, calls build(timing), then seeks frame by frame. Everything that moves is a pure
+  function of time (GSAP timeline for entrances, perFrame(t) for continuous motion, canvas for particles and grain),
+  so every render is identical.
+-->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('../../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+@font-face { font-family: 'JB Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JB Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+:root { --ink: #07080d; --ink2: #10121c; --sun: #ffd84a; --cobalt: #2a3bff; --cob2: #5b6bff; --pass: #1fd17a; --fail: #ff3b5c; --white: #f4f6fb; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+body { font-family: 'Schibsted Grotesk', sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+canvas { position: absolute; inset: 0; }
+#bg { z-index: 1; }
+#fx { z-index: 9; pointer-events: none; }
+.scene { position: absolute; inset: 0; z-index: 2; opacity: 0; visibility: hidden; }
+.abs { position: absolute; }
+.mono { font-family: 'JB Mono', monospace; font-weight: 500; letter-spacing: .02em; }
+.disp { font-family: 'Anybody', sans-serif; font-weight: 900; text-transform: uppercase; line-height: .84; font-variation-settings: 'wdth' var(--w, 118); }
+.sun { color: var(--sun); }
+.pass { color: var(--pass); }
+.dim { color: rgba(244,246,251,.45); }
+.glow-sun { text-shadow: 0 0 18px rgba(255,216,74,.55), 0 0 60px rgba(255,216,74,.25); }
+.ch { display: inline-block; }
+.line { display: block; overflow: hidden; padding-bottom: .05em; }
+
+/* HUD */
+.hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.corner { position: absolute; width: 46px; height: 46px; border: 3px solid rgba(255,216,74,.85); }
+.corner.tl { left: 36px; top: 36px; border-right: 0; border-bottom: 0; }
+.corner.tr { right: 36px; top: 36px; border-left: 0; border-bottom: 0; }
+.corner.bl { left: 36px; bottom: 36px; border-right: 0; border-top: 0; }
+.corner.br { right: 36px; bottom: 36px; border-left: 0; border-top: 0; }
+.hud .id { left: 100px; top: 44px; font-size: 20px; }
+.hud .tc { right: 100px; top: 44px; font-size: 20px; }
+.hud .rec { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--fail); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 12px var(--fail); }
+.suites { left: 100px; bottom: 50px; display: flex; gap: 10px; font-size: 15px; }
+.suite { padding: 7px 12px; border: 1.5px solid rgba(244,246,251,.22); border-radius: 6px; color: rgba(244,246,251,.5); }
+.suite.on { border-color: var(--sun); color: var(--sun); box-shadow: 0 0 14px rgba(255,216,74,.35); }
+.suite.done { border-color: rgba(31,209,122,.6); color: var(--pass); }
+.caption { left: 50%; bottom: 96px; transform: translateX(-50%); max-width: 1240px; text-align: center; font-family: 'Schibsted Grotesk', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0; line-height: 1.3; padding: 10px 24px; background: rgba(7,8,13,.74); border-radius: 12px; color: #fff; }
+
+/* 1. boot */
+.term { left: 112px; top: 150px; font-size: 30px; line-height: 1.6; }
+.term .p { color: var(--sun); }
+.term .cur { display: inline-block; width: 16px; height: 32px; background: var(--sun); vertical-align: -6px; margin-left: 4px; }
+.s-boot .name { left: 100px; top: 330px; font-size: 200px; }
+.s-boot .name .l2 { color: transparent; -webkit-text-stroke: 3px var(--sun); }
+.s-boot .role { left: 116px; top: 760px; font-size: 32px; }
+.target { left: 1318px; top: 150px; width: 330px; height: 380px; }
+.target i { position: absolute; width: 44px; height: 44px; border: 4px solid var(--pass); }
+.target i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.target i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.target i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.target i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.target b { position: absolute; left: 0; top: -50px; font: 500 20px 'JB Mono', monospace; color: var(--pass); white-space: nowrap; background: rgba(7,8,13,.7); padding: 4px 10px; border-radius: 4px; }
+
+/* 2. store under test */
+.s-store .title { left: 112px; top: 120px; }
+.s-store .title .k { font-size: 22px; }
+.s-store .title h2 { font-size: 76px; margin-top: 12px; --w: 112; }
+.persp { position: absolute; left: 70px; top: 190px; width: 1180px; height: 760px; perspective: 1700px; }
+.plane { position: absolute; left: 60px; top: 40px; width: 1060px; height: 640px; transform-style: preserve-3d; transform-origin: 50% 60%; }
+.cmp { position: absolute; border: 2px solid rgba(91,107,255,.9); background: rgba(42,59,255,.10); border-radius: 14px; box-shadow: 0 0 22px rgba(42,59,255,.25) inset; }
+.cmp.ok { border-color: var(--pass); background: rgba(31,209,122,.08); box-shadow: 0 0 26px rgba(31,209,122,.35), 0 0 22px rgba(31,209,122,.2) inset; }
+.cmp .bar { position: absolute; height: 12px; border-radius: 6px; background: rgba(244,246,251,.18); }
+.cmp .lbl { position: absolute; left: 14px; top: 10px; font: 500 15px 'JB Mono', monospace; color: rgba(244,246,251,.65); }
+.cmp .ck { position: absolute; right: -16px; top: -16px; width: 38px; height: 38px; border-radius: 50%; background: var(--pass); display: grid; place-items: center; box-shadow: 0 0 18px rgba(31,209,122,.8); transform: scale(0); }
+.cmp .ck svg { width: 22px; height: 22px; }
+.laser { position: absolute; top: -40px; bottom: -40px; width: 6px; left: 0; background: var(--sun); box-shadow: 0 0 18px var(--sun), 0 0 60px rgba(255,216,74,.6); border-radius: 3px; }
+.bug { position: absolute; width: 54px; height: 54px; filter: drop-shadow(0 0 10px rgba(255,59,92,.9)); }
+.spark { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--pass); opacity: 0; }
+.node { position: absolute; width: 132px; height: 132px; border-radius: 50%; border: 2px solid rgba(91,107,255,.9); display: grid; place-items: center; font: 800 30px 'JB Mono', monospace; color: var(--white); background: rgba(42,59,255,.12); }
+.node.ok { border-color: var(--pass); box-shadow: 0 0 30px rgba(31,209,122,.5); color: var(--pass); }
+.log { left: 1330px; top: 250px; width: 500px; font-size: 21px; line-height: 2.05; }
+.log .row { opacity: 0; white-space: nowrap; }
+.log .ms { color: rgba(244,246,251,.38); }
+
+/* 3. journey tunnel */
+.tunnel { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 46%; }
+.frame { position: absolute; left: 50%; top: 46%; width: 1300px; height: 720px; margin: -360px 0 0 -650px; border: 2px solid rgba(255,216,74,.55); border-radius: 26px; }
+.mile { position: absolute; left: 50%; top: 46%; width: 1000px; margin-left: -500px; text-align: center; }
+.mile .yr { font-family: 'JB Mono', monospace; font-weight: 800; font-size: 46px; color: var(--sun); }
+.mile .t { font-family: 'Anybody'; font-weight: 900; text-transform: uppercase; font-size: 110px; line-height: .9; margin-top: 10px; font-variation-settings: 'wdth' 108; }
+.mile .w { font-size: 34px; font-weight: 600; margin-top: 16px; color: rgba(244,246,251,.75); }
+.mile .stamp { display: inline-block; margin-top: 18px; padding: 6px 18px; background: var(--sun); color: var(--ink); font: 800 26px 'JB Mono', monospace; border-radius: 6px; }
+.word { position: absolute; left: 50%; top: 46%; font-family: 'Anybody'; font-weight: 900; text-transform: uppercase; font-size: 150px; color: transparent; -webkit-text-stroke: 3px var(--sun); white-space: nowrap; filter: drop-shadow(0 0 16px rgba(255,216,74,.45)); }
+.s-journey .head { left: 112px; top: 120px; font-size: 22px; }
+
+/* 4. zero */
+.shield { left: 1010px; top: 140px; width: 14px; height: 800px; border-radius: 7px; background: var(--cob2); box-shadow: 0 0 30px var(--cobalt), 0 0 90px rgba(42,59,255,.7); }
+.s-zero .k { left: 1010px; top: 960px; font-size: 18px; transform: translateX(-50%); }
+.s-zero .left { left: 112px; top: 120px; font-size: 22px; }
+.s-zero .big { left: 1150px; top: 120px; font-size: 760px; line-height: .8; color: var(--sun); --w: 92; }
+.s-zero .lab { left: 1170px; top: 690px; font-size: 64px; --w: 104; }
+.s-zero .sub { left: 1174px; top: 790px; font-size: 26px; }
+
+/* 5. credentials */
+.s-creds .eleven { left: 50%; top: 240px; transform: translateX(-50%); font-size: 520px; color: var(--sun); --w: 96; z-index: 5; }
+.s-creds .cl { left: 50%; top: 168px; transform: translateX(-50%); font-size: 30px; letter-spacing: .3em; z-index: 9; }
+.badge { position: absolute; left: 0; top: 0; width: 190px; }
+.s-creds .tagl { left: 112px; top: 120px; font-size: 22px; }
+.s-creds .tagr { right: 112px; top: 110px; display: flex; align-items: center; gap: 18px; font-size: 26px; }
+.s-creds .tagr img { width: 120px; filter: drop-shadow(0 0 24px rgba(255,216,74,.5)); }
+
+/* 6. report + cta */
+.s-report .ring { left: 170px; top: 230px; width: 520px; height: 520px; }
+.s-report .pct { left: 170px; top: 395px; width: 520px; text-align: center; font-size: 150px; --w: 100; }
+.s-report .pl { left: 170px; top: 545px; width: 520px; text-align: center; font-size: 26px; letter-spacing: .25em; }
+.s-report .list { left: 820px; top: 260px; font-size: 34px; line-height: 2.1; }
+.s-report .list div { opacity: 0; }
+.cta { position: absolute; inset: 0; opacity: 0; }
+.cta .talk { left: 100px; top: 250px; font-size: 270px; color: var(--sun); }
+.cta .url { left: 112px; top: 790px; display: flex; gap: 20px; }
+.cta .url span { padding: 16px 30px; border-radius: 999px; font: 800 34px 'JB Mono', monospace; }
+.cta .url span:first-child { background: var(--sun); color: var(--ink); }
+.cta .url span:last-child { border: 3px solid var(--white); }
+.cta .me { right: 80px; bottom: 0; height: 900px; }
+.cta .halo { right: 120px; top: 120px; width: 700px; height: 700px; border-radius: 50%; border: 3px solid rgba(255,216,74,.7); box-shadow: 0 0 60px rgba(255,216,74,.25); }
+.flash { position: absolute; inset: 0; z-index: 8; background: #fff; opacity: 0; mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="bg" width="1920" height="1080"></canvas>
+
+  <!-- 1. boot: terminal, particle portrait, name -->
+  <section class="scene s-boot" data-s="boot">
+    <div class="abs term mono"><div id="t1"></div><div id="t2" class="dim"></div><div id="t3" class="pass"></div></div>
+    <h1 class="abs disp name"><span class="line l1"><span class="ch">U</span><span class="ch">M</span><span class="ch">A</span><span class="ch">N</span><span class="ch">G</span></span><span class="line l2"><span class="ch">S</span><span class="ch">A</span><span class="ch">I</span><span class="ch">J</span><span class="ch">A</span></span></h1>
+    <p class="abs role mono sun glow-sun">QA ANALYST @ ANATTA DESIGN</p>
+    <div class="abs target"><i></i><i></i><i></i><i></i><b>SUBJECT VERIFIED ✓</b></div>
+  </section>
+
+  <!-- 2. store under test -->
+  <section class="scene s-store" data-s="store">
+    <div class="abs title"><p class="mono k sun">SYSTEM UNDER TEST · SHOPIFY · APIs · IN-HOUSE AI</p><h2 class="disp">Anatta Design</h2></div>
+    <div class="persp"><div class="plane" id="plane">
+      <div class="cmp" id="c-nav" style="left:0;top:0;width:1060px;height:64px"><span class="lbl">header.nav</span><i class="bar" style="left:760px;top:26px;width:70px"></i><i class="bar" style="left:850px;top:26px;width:70px"></i><i class="bar" style="left:940px;top:26px;width:90px"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-hero" style="left:0;top:84px;width:660px;height:250px"><span class="lbl">section.hero</span><i class="bar" style="left:30px;top:90px;width:380px;height:26px"></i><i class="bar" style="left:30px;top:134px;width:280px"></i><i class="bar" style="left:30px;top:186px;width:150px;height:34px;background:rgba(255,216,74,.55)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-p1" style="left:0;top:354px;width:200px;height:286px"><span class="lbl">product</span><i class="bar" style="left:18px;top:44px;width:164px;height:150px;border-radius:10px"></i><i class="bar" style="left:18px;top:212px;width:120px"></i><i class="bar" style="left:18px;top:240px;width:70px;background:rgba(255,216,74,.55)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-p2" style="left:230px;top:354px;width:200px;height:286px"><span class="lbl">product</span><i class="bar" style="left:18px;top:44px;width:164px;height:150px;border-radius:10px"></i><i class="bar" style="left:18px;top:212px;width:120px"></i><i class="bar" style="left:18px;top:240px;width:70px;background:rgba(255,216,74,.55)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-p3" style="left:460px;top:354px;width:200px;height:286px"><span class="lbl">product</span><i class="bar" style="left:18px;top:44px;width:164px;height:150px;border-radius:10px"></i><i class="bar" style="left:18px;top:212px;width:120px"></i><i class="bar" style="left:18px;top:240px;width:70px;background:rgba(255,216,74,.55)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-cart" style="left:690px;top:84px;width:370px;height:330px"><span class="lbl">cart.drawer</span><i class="bar" style="left:20px;top:56px;width:330px;height:54px;border-radius:10px"></i><i class="bar" style="left:20px;top:124px;width:330px;height:54px;border-radius:10px"></i><i class="bar" style="left:20px;top:206px;width:200px"></i><i class="bar" style="left:20px;top:262px;width:330px;height:44px;background:rgba(42,59,255,.75)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="cmp" id="c-pay" style="left:690px;top:434px;width:370px;height:206px"><span class="lbl">checkout.payment</span><i class="bar" style="left:20px;top:50px;width:330px;height:38px;border-radius:8px"></i><i class="bar" style="left:20px;top:100px;width:155px;height:38px;border-radius:8px"></i><i class="bar" style="left:195px;top:100px;width:155px;height:38px;border-radius:8px"></i><i class="bar" style="left:20px;top:152px;width:330px;height:36px;background:rgba(31,209,122,.6)"></i><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#07080d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="laser" id="laser"></div>
+      <svg class="bug" id="b1" style="left:540px;top:120px" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="13" ry="17" fill="#ff3b5c"/><circle cx="32" cy="16" r="8" fill="#ff3b5c"/><path d="M19 30L6 24M19 38L5 40M20 46L9 56M45 30L58 24M45 38L59 40M44 46L55 56M28 9L22 2M36 9L42 2" stroke="#ff3b5c" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <svg class="bug" id="b2" style="left:300px;top:420px" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="13" ry="17" fill="#ff3b5c"/><circle cx="32" cy="16" r="8" fill="#ff3b5c"/><path d="M19 30L6 24M19 38L5 40M20 46L9 56M45 30L58 24M45 38L59 40M44 46L55 56M28 9L22 2M36 9L42 2" stroke="#ff3b5c" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <svg class="bug" id="b3" style="left:900px;top:500px" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="13" ry="17" fill="#ff3b5c"/><circle cx="32" cy="16" r="8" fill="#ff3b5c"/><path d="M19 30L6 24M19 38L5 40M20 46L9 56M45 30L58 24M45 38L59 40M44 46L55 56M28 9L22 2M36 9L42 2" stroke="#ff3b5c" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span class="spark" id="k1" style="left:522px;top:102px"></span><span class="spark" id="k2" style="left:282px;top:402px"></span><span class="spark" id="k3" style="left:882px;top:482px"></span>
+    </div></div>
+    <div class="node" id="n-api" style="left:1140px;top:290px">API</div>
+    <div class="node" id="n-ai" style="left:1140px;top:560px">AI</div>
+    <div class="abs log mono" id="log">
+      <div class="row"><span class="pass">✓</span> theme › sections render <span class="ms">142ms</span></div>
+      <div class="row"><span class="pass">✓</span> cart › discount applies <span class="ms">88ms</span></div>
+      <div class="row"><span class="pass">✓</span> checkout › payment ok <span class="ms">310ms</span></div>
+      <div class="row"><span class="pass">✓</span> api › POST /orders 201 <span class="ms">64ms</span></div>
+      <div class="row"><span class="pass">✓</span> ai › answer grounded <span class="ms">920ms</span></div>
+      <div class="row"><span class="pass">✓</span> a11y › keyboard, contrast <span class="ms">51ms</span></div>
+      <div class="row"><span class="pass">✓</span> mobile › safari, chrome <span class="ms">1.4s</span></div>
+    </div>
+  </section>
+
+  <!-- 3. journey tunnel -->
+  <section class="scene s-journey" data-s="journey">
+    <div class="tunnel" id="tunnel"></div>
+    <p class="abs head mono sun">CAREER.LOG · 2022 → 2026</p>
+  </section>
+
+  <!-- 4. zero P1 escapes -->
+  <section class="scene s-zero" data-s="zero">
+    <p class="abs left mono sun">GATE · PRODUCTION</p>
+    <div class="abs shield"></div>
+    <p class="abs k mono dim">PRODUCTION</p>
+    <div class="abs disp big glow-sun" id="zero">9</div>
+    <p class="abs disp lab">P1 bugs escaped</p>
+    <p class="abs sub mono dim">across every enterprise release</p>
+  </section>
+
+  <!-- 5. credentials orbit -->
+  <section class="scene s-creds" data-s="creds">
+    <p class="abs tagl mono"><span class="pass">✓</span> ISTQB CERTIFIED</p>
+    <div class="abs tagr mono"><img src="../../../public/assets/certifications/Agentforce-Legend.png" alt=""><span>2× SALESFORCE<br><b class="sun">AGENTBLAZER LEGEND</b></span></div>
+    <div class="abs disp eleven glow-sun">11</div>
+    <p class="abs cl mono">CERTIFICATIONS</p>
+    <div id="orbit"></div>
+  </section>
+
+  <!-- 6. report, then CTA -->
+  <section class="scene s-report" data-s="report">
+    <svg class="abs ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(244,246,251,.12)" stroke-width="10"/><circle id="ringfill" cx="100" cy="100" r="84" fill="none" stroke="#1fd17a" stroke-width="10" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528" transform="rotate(-90 100 100)"/></svg>
+    <div class="abs disp pct pass" id="pct">0%</div>
+    <p class="abs pl mono">CHECKS PASSED</p>
+    <div class="abs list mono" id="list">
+      <div><span class="pass">✓</span> boot · subject verified</div>
+      <div><span class="pass">✓</span> store · shopify, apis, ai</div>
+      <div><span class="pass">✓</span> journey · 4 years, 3 titles</div>
+      <div><span class="pass">✓</span> releases · 0 P1 escapes</div>
+      <div><span class="pass">✓</span> certs · 11 + 2× legend</div>
+    </div>
+    <div class="cta" id="cta">
+      <div class="abs halo"></div>
+      <img class="abs me" src="../../../public/assets/v4/umang-cutout.webp" alt="">
+      <p class="abs disp talk glow-sun"><span class="line"><span class="ch">Let’s</span></span><span class="line"><span class="ch">talk.</span></span></p>
+      <div class="abs url"><span>umangsaija.in</span><span>Book a 30-min call</span></div>
+    </div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <div class="hud mono">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <p class="abs id"><span class="rec"></span>RUN · umang.spec</p>
+    <p class="abs tc" id="tc">00:00:00</p>
+    <div class="abs suites" id="suites"><span class="suite">BOOT</span><span class="suite">STORE</span><span class="suite">JOURNEY</span><span class="suite">RELEASES</span><span class="suite">CERTS</span><span class="suite">REPORT</span></div>
+    <p class="abs caption" id="cap"></p>
+  </div>
+</div>
+
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+gsap.config({ force3D: false });
+const W = 1920, H = 1080, FPS = 30;
+const bg = document.getElementById('bg').getContext('2d');
+const fx = document.getElementById('fx').getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (p) => 1 - Math.pow(1 - clamp(p), 4);
+const smooth = (p) => { p = clamp(p); return p * p * (3 - 2 * p); };
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+let T = null;          // timing
+let SC = null;         // scene windows
+let PORTRAIT = [];     // particle targets
+let SWARM = [];
+const SCENES = ['boot', 'store', 'journey', 'zero', 'creds', 'report'];
+
+/* ---------- particle portrait from the cutout photo ---------- */
+async function samplePortrait() {
+  const img = new Image();
+  img.src = '../../../public/assets/v4/umang-cutout.webp';
+  await img.decode();
+  const h = 1000, w = Math.round(img.width * h / img.height);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data;
+  const step = 7, ox = 1110, oy = 80, r = rng(7);
+  for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
+    const i = (y * w + x) * 4;
+    if (d[i + 3] < 140) continue;
+    const L = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+    PORTRAIT.push({ tx: ox + x, ty: oy + y, L, sx: 900 + r() * 1100, sy: -200 + r() * 1480, d: r() * 0.55 + (x / w) * 0.25, ph: r() * 6.28 });
+  }
+}
+
+function makeSwarm() {
+  const r = rng(42);
+  for (let i = 0; i < 260; i++) SWARM.push({ y0: 160 + r() * 760, x0: -80 - r() * 300, at: r(), wob: 10 + r() * 40, ph: r() * 6.28, sp: 0.7 + r() * 0.5 });
+}
+
+/* ---------- canvas layers ---------- */
+function drawBg(t) {
+  bg.fillStyle = '#07080d'; bg.fillRect(0, 0, W, H);
+  // soft cobalt bloom that drifts
+  const gx = 960 + Math.sin(t * 0.21) * 380, gy = 520 + Math.cos(t * 0.17) * 160;
+  const grd = bg.createRadialGradient(gx, gy, 40, gx, gy, 980);
+  grd.addColorStop(0, 'rgba(42,59,255,0.20)'); grd.addColorStop(1, 'rgba(42,59,255,0)');
+  bg.fillStyle = grd; bg.fillRect(0, 0, W, H);
+  // perspective grid floor
+  bg.save(); bg.strokeStyle = 'rgba(91,107,255,0.16)'; bg.lineWidth = 1;
+  const hz = 640, vp = 960;
+  for (let i = -24; i <= 24; i++) { bg.beginPath(); bg.moveTo(vp + i * 30, hz); bg.lineTo(vp + i * 260, H); bg.stroke(); }
+  const off = (t * 0.6) % 1;
+  for (let k = 0; k < 14; k++) { const z = (k + off) / 14; const y = hz + (H - hz) * z * z; bg.globalAlpha = z; bg.beginPath(); bg.moveTo(0, y); bg.lineTo(W, y); bg.stroke(); }
+  bg.restore();
+}
+
+function drawPortrait(t, a) {
+  if (a <= 0) return;
+  const s = SC.boot, t0 = s.in + 0.35, beam = 80 + 1000 * smooth((t - (s.in + 1.7)) / 1.3);
+  bg.save(); bg.globalAlpha = a;
+  for (const p of PORTRAIT) {
+    const q = ease((t - t0 - p.d) / 1.5);
+    if (q <= 0) continue;
+    const wob = (1 - q) * 60;
+    const x = p.sx + (p.tx - p.sx) * q + Math.sin(t * 2 + p.ph) * wob;
+    const y = p.sy + (p.ty - p.sy) * q + Math.cos(t * 2.3 + p.ph) * wob;
+    const near = Math.max(0, 1 - Math.abs(p.ty - beam) / 26);
+    const rad = 0.6 + 2.9 * Math.pow(p.L, 0.85) + near * 1.6;
+    bg.fillStyle = near > 0.05 ? `rgba(255,255,255,${0.6 + near * 0.4})` : (p.L > 0.62 ? '#ffd84a' : p.L > 0.35 ? 'rgba(255,216,74,0.75)' : 'rgba(91,107,255,0.85)');
+    bg.beginPath(); bg.arc(x, y, rad, 0, 6.283); bg.fill();
+  }
+  if (t > s.in + 1.7 && t < s.in + 3.1) {
+    bg.fillStyle = 'rgba(255,216,74,0.9)'; bg.shadowColor = '#ffd84a'; bg.shadowBlur = 30;
+    bg.fillRect(1080, beam - 2, 790, 4);
+  }
+  bg.restore();
+}
+
+function drawSwarm(t, a) {
+  if (a <= 0) return;
+  const s = SC.zero, span = s.out - s.in, gate = 1010;
+  bg.save(); bg.globalAlpha = a;
+  for (const b of SWARM) {
+    const born = s.in + 0.2 + b.at * span * 0.62;
+    const p = (t - born) * b.sp;
+    if (p < 0) continue;
+    const x = b.x0 + p * 900, y = b.y0 + Math.sin(p * 6 + b.ph) * b.wob;
+    if (x < gate - 8) {
+      bg.fillStyle = '#ff3b5c'; bg.shadowColor = '#ff3b5c'; bg.shadowBlur = 12;
+      bg.beginPath(); bg.arc(x, y, 6, 0, 6.283); bg.fill();
+    } else {
+      const k = (x - gate) / 220;                      // burst after impact
+      if (k > 1) continue;
+      bg.shadowBlur = 0;
+      for (let j = 0; j < 6; j++) {
+        const ang = b.ph + j * 1.047, d = 10 + k * 70;
+        bg.fillStyle = `rgba(255,${120 + 100 * k | 0},92,${1 - k})`;
+        bg.fillRect(gate - 4 - Math.abs(Math.cos(ang)) * d, y + Math.sin(ang) * d, 4, 4);
+      }
+    }
+  }
+  bg.restore();
+}
+
+function drawFx(t, frame) {
+  fx.clearRect(0, 0, W, H);
+  // vignette
+  const v = fx.createRadialGradient(960, 540, 420, 960, 540, 1150);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)');
+  fx.fillStyle = v; fx.fillRect(0, 0, W, H);
+  // scanlines
+  fx.fillStyle = 'rgba(0,0,0,0.12)';
+  for (let y = 0; y < H; y += 4) fx.fillRect(0, y, W, 1);
+  // grain, different every frame but deterministic
+  const r = rng(frame * 7919 + 13);
+  fx.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let i = 0; i < 2600; i++) fx.fillRect(r() * W, r() * H, 1.4, 1.4);
+  // glitch bars around scene cuts
+  for (const id of SCENES.slice(1)) {
+    const dt = t - SC[id].in;
+    if (dt > -0.12 && dt < 0.18) {
+      const g = rng(frame * 31 + 7);
+      for (let i = 0; i < 9; i++) {
+        fx.fillStyle = i % 3 ? 'rgba(255,216,74,0.35)' : 'rgba(42,59,255,0.45)';
+        fx.fillRect(g() * 200 - 100, g() * H, W, 4 + g() * 26);
+      }
+    }
+  }
+}
+
+/* ---------- continuous DOM motion ---------- */
+function typed(str, t, t0, cps) { return str.slice(0, Math.max(0, Math.floor((t - t0) * cps))); }
+
+function perFrame(t) {
+  const s = SC;
+  // timecode and captions
+  const f = Math.round(t * FPS);
+  document.getElementById('tc').textContent = `${String(Math.floor(f / 1800)).padStart(2, '0')}:${String(Math.floor(f / 30) % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
+  const line = T.lines.find((l) => t >= l.start - 0.05 && t <= l.end + 0.35);
+  const cap = document.getElementById('cap');
+  cap.textContent = line ? line.show : '';
+  cap.style.opacity = line ? 1 : 0;
+  // suite chips
+  [...document.querySelectorAll('.suite')].forEach((el, i) => {
+    const w = s[SCENES[i]];
+    el.className = 'suite' + (t >= w.in && t < w.out ? ' on' : t >= w.out ? ' done' : '');
+  });
+  // boot terminal
+  const b = s.boot.in;
+  document.getElementById('t1').innerHTML = `<span class="p">$</span> ${typed('run umang.spec --env production', t, b + 0.1, 34)}<span class="cur" style="opacity:${Math.floor(t * 2.5) % 2 ? 0 : 1}"></span>`;
+  document.getElementById('t2').textContent = t > b + 1.2 ? '› loading subject… ok' : '';
+  document.getElementById('t3').textContent = t > b + 2.9 ? '› identity verified ✓' : '';
+  // tunnel
+  const tn = document.getElementById('tunnel');
+  const jt = t - s.journey.in, speed = 1400;
+  for (const el of tn.children) {
+    // frames stream continuously; milestones and words reach z = -120 (big, readable) at their peak time
+    const z = el.dataset.tp ? (t - Number(el.dataset.tp)) * speed - 120 : Number(el.dataset.z) + jt * speed;
+    // frames stay visible deep into the tunnel; text only appears when it is close enough to read
+    const fade = el.dataset.tp ? clamp((z + 2300) / 1100) * clamp((420 - z) / 360) : clamp((z + 5200) / 2600) * clamp((420 - z) / 360);
+    el.style.transform = `translate3d(${el.dataset.x || 0}px, ${el.dataset.y || 0}px, ${z}px)`;
+    el.style.opacity = fade;
+  }
+  // zero counter
+  const zp = clamp((t - s.zero.in - 0.2) / ((s.zero.out - s.zero.in) * 0.7));
+  document.getElementById('zero').textContent = String(Math.max(0, 9 - Math.floor(zp * 10)));
+  // badge orbit
+  const ct = t - s.creds.in;
+  document.querySelectorAll('.badge').forEach((im, i) => {
+    const ang = i / 11 * 6.283 + ct * 0.55;
+    const depth = (Math.sin(ang) + 1) / 2;               // 0 back, 1 front
+    const x = 960 + Math.cos(ang) * 760 - 95, y = 470 + Math.sin(ang) * 230 - 95;
+    const sc = 0.55 + depth * 0.65;
+    im.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+    im.style.zIndex = depth > 0.5 ? 8 : 1;
+    im.style.filter = `brightness(${0.45 + depth * 0.6}) drop-shadow(0 0 ${depth * 22}px rgba(255,216,74,.45))`;
+  });
+  // report ring and percentage
+  const rp = smooth((t - s.report.in - 0.15) / 1.3);
+  document.getElementById('ringfill').style.strokeDashoffset = String(528 * (1 - rp));
+  document.getElementById('pct').textContent = `${Math.round(rp * 100)}%`;
+}
+
+/* ---------- build ---------- */
+function buildTunnel() {
+  const tn = document.getElementById('tunnel');
+  const jl = SC.journey.line, at = (f) => jl.start + (jl.end - jl.start) * f;
+  const add = (html, cls, { z = 0, tp = null, x = 0, y = 0 }) => {
+    const d = document.createElement('div'); d.className = cls; d.innerHTML = html;
+    d.dataset.z = z; d.dataset.x = x; d.dataset.y = y; if (tp !== null) d.dataset.tp = tp; tn.appendChild(d);
+  };
+  for (let k = 0; k < 14; k++) add('', 'frame', { z: -k * 1000 });
+  add('<div class="yr">2022</div><div class="t">QA Engineer</div><div class="w">Astound Digital</div>', 'mile', { tp: at(0.2) });
+  add('<div class="yr">2025</div><div class="t">Consultant QA</div><div class="w">Astound Digital</div><div class="stamp">PROMOTED</div>', 'mile', { tp: at(0.44) });
+  add('COMMERCE', 'word', { tp: at(0.58), x: -640, y: -250 });
+  add('DATA', 'word', { tp: at(0.66), x: 420, y: 170 });
+  add('AI', 'word', { tp: at(0.74), x: -560, y: 210 });
+  add('SALESFORCE · SHOPIFY', 'word', { tp: at(0.88), x: -420, y: -300 });
+  add('<div class="yr">2026</div><div class="t">QA Analyst</div><div class="w sun">Anatta Design</div>', 'mile', { tp: at(1.0) - 0.2 });
+  [0.2, 0.44, 0.58, 0.66, 0.74, 0.88].forEach((f) => window.__events.push({ t: Math.round((at(f) - 0.35) * 1000) / 1000, type: 'whoosh' }));
+}
+
+function buildOrbit() {
+  const o = document.getElementById('orbit');
+  ['istqb-ctfl', 'salesforce-associate', 'salesforce-administrator', 'salesforce-business-analyst', 'copado-robotic-testing',
+    'salesforce-ai-associate', 'data-cloud-consultant', 'shopify-solution-planning', 'agentforce-specialist', 'b2b-commerce-admin', 'claude-architect']
+    .forEach((n) => { const im = document.createElement('img'); im.className = 'badge'; im.src = `../../../public/assets/v4/stickers/${n}.webp`; o.appendChild(im); });
+}
+
+window.build = async function build(timing) {
+  T = timing;
+  // Scene windows: each scene opens 0.5 s before its line and closes when the next one opens.
+  SC = {};
+  timing.lines.forEach((l) => { (SC[l.scene] = SC[l.scene] || { lines: [] }).lines.push(l); });
+  SCENES.forEach((id, i) => { const w = SC[id]; w.line = w.lines[0]; w.last = w.lines[w.lines.length - 1]; w.in = i === 0 ? 0 : w.line.start - 0.5; });
+  SCENES.forEach((id, i) => { SC[id].out = i < SCENES.length - 1 ? SC[SCENES[i + 1]].in : timing.total; });
+  const EV = (window.__events = []);
+  const ev = (t, type) => EV.push({ t: Math.round(t * 1000) / 1000, type });
+
+  await samplePortrait();
+  makeSwarm(); buildTunnel(); buildOrbit();
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  // scene visibility with a quick glitch cut
+  SCENES.forEach((id) => {
+    const w = SC[id];
+    tl.set(`.s-${id}`, { autoAlpha: 1 }, w.in);
+    if (w.out < timing.total) tl.set(`.s-${id}`, { autoAlpha: 0 }, w.out);
+    if (id !== 'boot') tl.fromTo('#flash', { opacity: 0.32 }, { opacity: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, w.in);
+    tl.fromTo(`.s-${id}`, { scale: 1.06 }, { scale: 1, duration: 1.1, ease: 'expo.out' }, w.in);
+  });
+
+  SCENES.slice(1).forEach((id) => ev(SC[id].in, 'cut'));
+
+  // 1. boot
+  const b = SC.boot.in, bl = SC.boot.line;
+  tl.from('.s-boot .l1 .ch', { yPercent: 120, duration: 1.0, stagger: 0.05 }, bl.start - 0.2)
+    .from('.s-boot .l2 .ch', { yPercent: 120, duration: 1.0, stagger: 0.05 }, bl.start)
+    .fromTo('.s-boot .name', { '--w': 60 }, { '--w': 118, duration: 1.8 }, bl.start - 0.2)
+    .from('.s-boot .role', { autoAlpha: 0, x: -30, duration: 0.8 }, SC.boot.last.start)
+    .from('.target', { autoAlpha: 0, scale: 1.6, duration: 0.6, ease: 'power3.out' }, b + 2.8);
+  ev(b + 0.1, 'type'); ev(b + 1.7, 'beam'); ev(b + 2.8, 'lock'); ev(bl.start - 0.2, 'hit'); ev(SC.boot.last.start, 'tick');
+
+  // 2. store under test
+  const st = SC.store, sd = st.out - st.in;
+  tl.from('.s-store .title', { autoAlpha: 0, y: 30, duration: 0.8 }, st.in + 0.1)
+    .fromTo('#plane', { rotationX: 60, rotationZ: -28, y: 60, scale: 0.86 }, { rotationX: 34, rotationZ: -12, y: -10, scale: 0.86, duration: sd, ease: 'power1.inOut' }, st.in)
+    .from('.cmp', { autoAlpha: 0, z: -200, duration: 0.7, stagger: 0.07 }, st.in + 0.1)
+    .from('.bug', { scale: 0, duration: 0.4, stagger: 0.18, ease: 'back.out(3)' }, st.in + 0.6)
+    .fromTo('#laser', { x: -30 }, { x: 1090, duration: sd * 0.62, ease: 'none' }, st.in + sd * 0.18)
+    .from('.node', { autoAlpha: 0, scale: 0.4, duration: 0.6, stagger: 0.2 }, st.in + 0.4);
+  // Class switches use the attr plugin: callbacks do not fire when the paused timeline is seeked frame by frame.
+  const passAt = (sel, at) => tl.set(sel, { attr: { class: 'cmp ok' } }, at)
+    .to(`${sel} .ck`, { scale: 1, duration: 0.35, ease: 'back.out(2.6)' }, at);
+  const lx = (x) => st.in + sd * 0.18 + (x + 30) / 1120 * sd * 0.62;   // when the laser reaches x
+  passAt('#c-nav', lx(500)); passAt('#c-p1', lx(100)); passAt('#c-hero', lx(560)); passAt('#c-p2', lx(330));
+  passAt('#c-p3', lx(560)); passAt('#c-cart', lx(870)); passAt('#c-pay', lx(930));
+  ev(st.in + sd * 0.18, 'laser');
+  [['#b1', '#k1', 560], ['#b2', '#k2', 330], ['#b3', '#k3', 920]].forEach(([bug, k, x]) => {
+    ev(lx(x), 'zap');
+    tl.to(bug, { scale: 0, rotate: 90, duration: 0.25, ease: 'power3.in' }, lx(x))
+      .fromTo(k, { opacity: 1, scale: 0.2 }, { opacity: 0, scale: 2.4, duration: 0.6, ease: 'power2.out' }, lx(x));
+  });
+  tl.set('#n-api', { attr: { class: 'node ok' } }, st.in + sd * 0.62).set('#n-ai', { attr: { class: 'node ok' } }, st.in + sd * 0.74);
+  gsap.utils.toArray('#log .row').forEach((row, i) => { tl.fromTo(row, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35 }, st.in + 0.5 + i * sd * 0.115); ev(st.in + 0.5 + i * sd * 0.115, 'tick'); });
+
+  // 3. journey: continuous, in perFrame
+  tl.from('.s-journey .head', { autoAlpha: 0, duration: 0.6 }, SC.journey.in + 0.2);
+
+  // 4. zero
+  const z = SC.zero;
+  tl.from('.shield', { scaleY: 0, duration: 0.8 }, z.in + 0.05)
+    .from('.s-zero .lab', { autoAlpha: 0, y: 30, duration: 0.8 }, z.in + 0.3)
+    .from('.s-zero .sub', { autoAlpha: 0, duration: 0.8 }, z.in + 0.8)
+    .fromTo('.s-zero .big', { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, z.in + (z.out - z.in) * 0.72 + 0.2);
+
+  for (let k = 1; k <= 9; k++) ev(z.in + 0.2 + (k / 10) * (z.out - z.in) * 0.7, k === 9 ? 'lock' : 'digit');
+
+  // 5. creds
+  const c = SC.creds;
+  tl.from('.s-creds .eleven', { scale: 0.4, autoAlpha: 0, duration: 1.0 }, c.in + 0.1)
+    .from('.s-creds .cl', { autoAlpha: 0, letterSpacing: '1.2em', duration: 1.2 }, c.in + 0.3)
+    .from('.s-creds .tagl', { autoAlpha: 0, x: -30, duration: 0.7 }, c.in + (c.out - c.in) * 0.08)
+    .from('.s-creds .tagr', { autoAlpha: 0, x: 30, duration: 0.7 }, c.in + (c.out - c.in) * 0.55);
+
+  // 6. report then CTA
+  const r = SC.report, rl = r.line, cue = r.last.start - 0.12;
+  gsap.utils.toArray('#list div').forEach((row, i) => tl.fromTo(row, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3 }, r.in + 0.2 + i * 0.14));
+  tl.to('.s-report .ring, .s-report .pct, .s-report .pl, #list', { autoAlpha: 0, duration: 0.3 }, cue - 0.1)
+    .to('#cta', { opacity: 1, duration: 0.01 }, cue)
+    .from('#cta .talk .ch', { yPercent: 120, duration: 0.8, stagger: 0.1 }, cue)
+    .from('#cta .me', { y: 300, autoAlpha: 0, duration: 1.0 }, cue)
+    .from('#cta .halo', { scale: 0.6, autoAlpha: 0, duration: 1.2 }, cue + 0.05)
+    .from('#cta .url span', { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.12 }, cue + 0.6)
+    .fromTo('#flash', { opacity: 0.4 }, { opacity: 0, duration: 0.5, immediateRender: false }, cue);
+  ev(cue, 'impact'); gsap.utils.toArray('#list div').forEach((_, i) => ev(r.in + 0.2 + i * 0.14, 'tick'));
+  tl.set({}, {}, timing.total);
+
+  window.__seek = (t) => {
+    tl.time(Math.min(t, timing.total));
+    perFrame(t);
+    drawBg(t);
+    drawPortrait(t, t < SC.boot.out ? 1 : clamp(1 - (t - SC.boot.out) / 0.3));
+    drawSwarm(t, t >= SC.zero.in && t < SC.zero.out ? 1 : 0);
+    drawFx(t, Math.round(t * FPS));
+  };
+  return { duration: tl.duration() };
+};
+
+window.ready = async function ready() {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => (im.complete ? im.decode().catch(() => {}) : new Promise((res) => { im.onload = im.onerror = res; }))));
+  return document.fonts.check("900 100px 'Anybody'") && document.fonts.check("500 20px 'JB Mono'");
+};
+</script>
+</body>
+</html>

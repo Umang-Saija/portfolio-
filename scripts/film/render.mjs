@@ -1,14 +1,17 @@
 // Renders film.html to video. The GSAP timeline is paused and seeked frame by frame, so output is deterministic.
 //
+//   node render.mjs --work <dir> --events                 cue list for the sound design, into <dir>/events.json
 //   node render.mjs --work <dir> [--preview 1.5,5,12]   stills only, into <dir>/preview-<t>.png
 //   node render.mjs --work <dir>                          full render into <dir>/master.mp4 and web derivatives
 //
-// <dir> must hold timing.json and mix.wav from voice.py and music.py.
+// <dir> must hold timing.json (and, for a full render, mix.wav) from v2/prepare.py and v2/music.py. --page picks the
+// film page (default v2/film.html).
 import { chromium } from 'playwright-core';
 import { spawn, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join, dirname, extname, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (name) => {
@@ -22,6 +25,19 @@ const FPS = 30;
 
 const timing = JSON.parse(readFileSync(join(work, 'timing.json'), 'utf8'));
 
+// Serve the repo over http so the page can read image pixels (canvas refuses file:// images as cross-origin).
+const root = join(here, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const server = createServer((req, res) => {
+  const p = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  if (!p.startsWith(root) || !existsSync(p) || !statSync(p).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' });
+  res.end(readFileSync(p));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const pageUrl = `http://127.0.0.1:${server.address().port}/scripts/film/${arg('page') || 'v2/film.html'}`;
+
 // The headless browser occasionally dies mid-render. The timeline is deterministic, so on any failure we start a
 // fresh browser, rebuild the page and re-render the same frame.
 let browser;
@@ -31,7 +47,7 @@ async function open() {
   browser = await chromium.launch({ args: ['--disable-gpu', '--disable-dev-shm-usage'] });
   page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => console.error('page error:', e.message));
-  await page.goto(pathToFileURL(join(here, 'film.html')).href);
+  await page.goto(pageUrl);
   const built = await page.evaluate((t) => window.build(t), timing);
   if (!(await page.evaluate(() => window.ready()))) throw new Error('fonts did not load');
   return built;
@@ -55,12 +71,22 @@ async function shot(t) {
   }
 }
 
+if (process.argv.includes('--events')) {
+  const events = await page.evaluate(() => window.__events || []);
+  writeFileSync(join(work, 'events.json'), JSON.stringify(events.sort((a, b) => a.t - b.t), null, 1));
+  console.log(`events: ${events.length}`);
+  await browser.close();
+  server.close();
+  process.exit(0);
+}
+
 if (preview !== undefined) {
   for (const t of preview.split(',').map(Number)) {
     writeFileSync(join(work, `preview-${t.toFixed(2)}.png`), await shot(t));
     console.log(`preview ${t}s`);
   }
   await browser.close();
+  server.close();
   process.exit(0);
 }
 
@@ -87,6 +113,7 @@ for (let f = 0; f < frames; f += 1) {
 ff.stdin.end();
 await done;
 await browser.close();
+server.close();
 console.log(`master written: ${master}`);
 
 // Web derivatives, the shapes the Film section already expects.
