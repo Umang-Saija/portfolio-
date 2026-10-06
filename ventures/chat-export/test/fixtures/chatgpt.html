@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorting in Python | ChatGPT</title>
+<style>.whitespace-pre-wrap{white-space:pre-wrap}body{font-family:sans-serif}</style>
+</head>
+<body>
+<main>
+  <article data-testid="conversation-turn-1">
+    <div data-message-author-role="user"><div class="whitespace-pre-wrap">How do I sort a list in Python?
+Also show me a table.</div></div>
+  </article>
+  <article>
+    <div data-message-author-role="system"><div>hidden system note that must not be exported</div></div>
+  </article>
+  <article data-testid="conversation-turn-2">
+    <div data-message-author-role="assistant">
+      <div class="markdown prose">
+        <h2>Sorting</h2>
+        <p>Use <code>sorted()</code> for a <strong>new</strong> list or <em>list.sort()</em> in place. See the <a href="https://docs.python.org/3/howto/sorting.html">HowTo</a>.</p>
+        <ol>
+          <li>Pick a key
+            <ul><li>optional <code>key=len</code></li></ul>
+          </li>
+          <li>Pass <code>reverse=True</code> if needed</li>
+        </ol>
+        <pre><div class="flex"><span>python</span><button>Copy code</button></div><code class="hljs language-python">print(sorted([3, 1, 2]))
+
+print("done")
+</code></pre>
+        <table>
+          <thead><tr><th>Method</th><th>In place</th></tr></thead>
+          <tbody><tr><td>sorted</td><td>no</td></tr><tr><td>list.sort</td><td>yes</td></tr></tbody>
+        </table>
+        <blockquote><p>Sorting is stable.</p></blockquote>
+        <p>Cost: <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">O(nlogn)</span></span></p>
+      </div>
+    </div>
+  </article>
+</main>
+</body>
+</html>

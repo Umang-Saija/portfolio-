@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ThreadPort</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ThreadPort</h1>
+      <p id="status" role="status">Looking at this tab…</p>
+    </header>
+
+    <section id="actions" hidden>
+      <p id="summary" class="summary"></p>
+
+      <button id="copy-md" class="primary" type="button">Copy as Markdown</button>
+      <button id="pdf" type="button">Save as PDF</button>
+
+      <div class="row">
+        <button id="dl-md" type="button">.md</button>
+        <button id="dl-json" type="button">.json</button>
+        <button id="dl-txt" type="button">.txt</button>
+        <button id="dl-html" type="button">.html</button>
+      </div>
+
+      <button id="handoff" type="button">Copy handoff prompt</button>
+      <p id="handoff-info" class="hint"></p>
+      <p id="hint" class="hint" hidden></p>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer>Everything stays on your device. No account, no upload.</footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
