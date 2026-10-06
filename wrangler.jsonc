@@ -1,10 +1,19 @@
 {
   "$schema": "https://json.schemastore.org/wrangler.json",
   "name": "umang-saija",
+  "main": "worker/index.js",
   "compatibility_date": "2025-05-22",
   "assets": {
     "directory": "dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Only /api/* wakes the Worker; every other request is served straight from dist
+    "run_worker_first": ["/api/*"]
+  },
+  // Not secret. The API key is the CAL_API_KEY secret, set in the Cloudflare dashboard.
+  "vars": {
+    "CAL_USERNAME": "umang-saija-tazqba",
+    "CAL_EVENT_SLUG": "30min"
   }
 }

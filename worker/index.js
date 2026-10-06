@@ -1,0 +1,118 @@
+/**
+ * Booking API for umangsaija.in, running on the same Cloudflare Worker that serves the site.
+ *
+ *   GET  /api/slots?from=<ISO>&to=<ISO>   open 30-minute starts as UTC ISO strings
+ *   POST /api/book  { start, name, email, notes, tz }
+ *
+ * Cal.com holds the calendar, sends the invite and makes the video link. This file only asks it for times
+ * and books one, so the Cal.com API key (the CAL_API_KEY secret) never reaches the browser.
+ * Everything else is passed to the static site (ASSETS).
+ */
+const CAL_DEFAULT = 'https://api.cal.com/v2';
+const calBase = (env) => env.CAL_BASE || CAL_DEFAULT; // CAL_BASE is only ever set in local tests
+const SLOTS_VERSION = '2024-09-04';
+const BOOKINGS_VERSION = '2024-08-13';
+const DAY = 86400000;
+const MAX_DAYS = 62;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const json = (body, status = 200, headers = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
+
+// Browsers still report a few old names for the same zone (Chrome says Asia/Calcutta); use the current ones
+const ZONE_ALIAS = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires' };
+const validZone = (tz) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true; } catch { return false; } };
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+/** Same-site requests only: stops other websites from using this endpoint through a visitor's browser. */
+const sameSite = (request) => {
+  const site = request.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin' && site !== 'none') return false;
+  const origin = request.headers.get('origin');
+  return !origin || origin === new URL(request.url).origin;
+};
+
+const calHeaders = (env, version) => ({ authorization: `Bearer ${env.CAL_API_KEY}`, 'cal-api-version': version, 'content-type': 'application/json' });
+
+/** Cal.com answers per day: { "2026-10-08": [{ start: "2026-10-08T10:00:00.000+05:30" }] }. Flatten to UTC ISO starts. */
+const flatten = (data) => Object.values(data || {}).flat().map((s) => (typeof s === 'string' ? s : s.start)).filter(Boolean).map((s) => new Date(s).toISOString());
+
+async function slots(url, env, ctx) {
+  const from = Date.parse(url.searchParams.get('from') || '');
+  const to = Date.parse(url.searchParams.get('to') || '');
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) return json({ error: 'bad_range' }, 400);
+  const start = Math.max(from, Date.now()); // never ask about the past
+  const end = Math.min(to, Date.now() + MAX_DAYS * DAY);
+  if (end <= start) return json({ slots: [] });
+
+  // Ask Cal.com in two-week pieces and keep each answer for a minute, so a busy page cannot use up the API limit
+  const out = new Set();
+  for (let a = Math.floor(start / DAY) * DAY; a < end; a += 14 * DAY) {
+    const b = Math.min(a + 14 * DAY, Math.ceil(end / DAY) * DAY);
+    const q = new URLSearchParams({ username: env.CAL_USERNAME, eventTypeSlug: env.CAL_EVENT_SLUG, start: isoDay(a), end: isoDay(b), timeZone: 'UTC' });
+    const key = new Request(`https://cache.internal/cal-slots?${q}`);
+    let res = typeof caches !== 'undefined' ? await caches.default.match(key) : undefined;
+    if (!res) {
+      const r = await fetch(`${calBase(env)}/slots?${q}`, { headers: calHeaders(env, SLOTS_VERSION) });
+      if (!r.ok) return json({ error: 'upstream', status: r.status }, 502);
+      res = new Response(await r.text(), { headers: { 'cache-control': 'max-age=60', 'content-type': 'application/json' } });
+      if (typeof caches !== 'undefined') ctx?.waitUntil(caches.default.put(key, res.clone()));
+    }
+    flatten((await res.json()).data).forEach((s) => out.add(s));
+  }
+  const now = Date.now();
+  return json({ slots: [...out].filter((s) => Date.parse(s) >= now && Date.parse(s) <= end).sort() });
+}
+
+// Slow down bots: a few bookings per visitor in ten minutes. Per Worker instance, so it is a speed bump, not a wall.
+const seen = new Map();
+const throttled = (ip) => {
+  const now = Date.now(); const hits = (seen.get(ip) || []).filter((t) => now - t < 600000);
+  hits.push(now); seen.set(ip, hits);
+  if (seen.size > 500) seen.clear();
+  return hits.length > 4;
+};
+
+async function book(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
+  const name = String(b.name || '').trim(); const email = String(b.email || '').trim(); const notes = String(b.notes || '').trim();
+  const start = Date.parse(b.start || ''); const tz0 = String(b.tz || ''); const tz = ZONE_ALIAS[tz0] || tz0;
+  if (!name || name.length > 80) return json({ error: 'bad_name' }, 400);
+  if (!EMAIL.test(email) || email.length > 120) return json({ error: 'bad_email' }, 400);
+  if (notes.length > 500) return json({ error: 'bad_notes' }, 400);
+  if (!Number.isFinite(start) || start < Date.now() || start > Date.now() + MAX_DAYS * DAY) return json({ error: 'bad_start' }, 400);
+  if (!validZone(tz)) return json({ error: 'bad_tz' }, 400);
+  if (throttled(request.headers.get('cf-connecting-ip') || 'unknown')) return json({ error: 'slow_down' }, 429);
+
+  const body = {
+    start: new Date(start).toISOString(),
+    attendee: { name, email, timeZone: tz, language: 'en' },
+    eventTypeSlug: env.CAL_EVENT_SLUG,
+    username: env.CAL_USERNAME,
+    ...(notes ? { bookingFieldsResponses: { notes } } : {}),
+    metadata: { source: 'umangsaija.in' },
+  };
+  const r = await fetch(`${calBase(env)}/bookings`, { method: 'POST', headers: calHeaders(env, BOOKINGS_VERSION), body: JSON.stringify(body) });
+  const text = await r.text();
+  if (r.ok) return json({ ok: true });
+  // Someone else got the time first (Cal.com words this a few ways)
+  if (r.status === 409 || /already|not available|no_available|unavailable|booked/i.test(text)) return json({ error: 'taken' }, 409);
+  return json({ error: 'upstream', status: r.status }, 502);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!env.CAL_API_KEY) return json({ error: 'not_configured' }, 503);
+    if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
+    try {
+      if (pathname === '/api/slots' && request.method === 'GET') return await slots(new URL(request.url), env, ctx);
+      if (pathname === '/api/book' && request.method === 'POST') return await book(request, env);
+      return json({ error: 'not_found' }, 404);
+    } catch {
+      return json({ error: 'server' }, 500);
+    }
+  },
+};

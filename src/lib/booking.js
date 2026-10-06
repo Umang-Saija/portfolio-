@@ -50,6 +50,7 @@ export async function createBooking(details) {
   if (bookingMode === 'mock') { await wait(900); return { ok: true }; }
   const res = await fetch('/api/book', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(details) });
   if (res.status === 409) { const e = new Error('taken'); e.code = 'taken'; throw e; }
+  if (res.status === 429) { const e = new Error('slow'); e.code = 'slow'; throw e; }
   if (!res.ok) throw new Error(`book ${res.status}`);
   return res.json();
 }

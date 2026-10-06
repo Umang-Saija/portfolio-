@@ -131,7 +131,7 @@ export default function Poster({ open, onClose }) {
       rootEl.current?.querySelector('.poster__body')?.scrollTo({ top: 0 });
     } catch (x) {
       setStep('fill');
-      if (x.code === 'taken') { setHint('That time was just taken. Please pick another.'); setSlot(''); setLoad((n) => n + 1); setActive('time'); } else setHint(`Could not book that. Try again, or email ${profile.email}.`);
+      if (x.code === 'taken') { setHint('That time was just taken. Please pick another.'); setSlot(''); setLoad((n) => n + 1); setActive('time'); } else if (x.code === 'slow') setHint(`That’s a lot of tries. Please wait a few minutes, or email ${profile.email}.`); else setHint(`Could not book that. Try again, or email ${profile.email}.`);
     }
   };
 
@@ -192,7 +192,7 @@ export default function Poster({ open, onClose }) {
             <h2 id="book-h" className="sr-only">Book a 30-minute video call with {profile.short}</h2>
             <p className="poster__s">{SENTENCE.map(render)}</p>
 
-            {state === 'error' && <p className="poster__hint" role="alert">Couldn’t load open times. Refresh, or email {profile.email}.</p>}
+            {state === 'error' && <p className="poster__hint" role="alert">Couldn’t load open times. <a href={profile.calendly} target="_blank" rel="noopener noreferrer">Book on Calendly instead</a>, or email {profile.email}.</p>}
             {state === 'ready' && !slots.length && <p className="poster__hint">No open times right now. Please email {profile.email}.</p>}
 
             <div className="poster__act">
