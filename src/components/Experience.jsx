@@ -21,6 +21,14 @@ function Ticket({ role, state }) {
           <li key={p}><span className="ticket__tick" aria-hidden="true"><Tick /></span><span>{p}</span></li>
         ))}
       </ul>
+      {role.gate && (
+        <div className="gate" aria-label="Checks that must pass before launch">
+          <p className="gate__h">Checked before every launch</p>
+          <ul className="gate__list">
+            {role.gate.map((g) => <li key={g}><i aria-hidden="true"><Tick /></i>{g}</li>)}
+          </ul>
+        </div>
+      )}
     </article>
   );
 }
@@ -43,6 +51,10 @@ export default function Experience() {
           scale: 2.6, rotate: -28, autoAlpha: 0, duration: 0.7, ease: 'power4.in',
           scrollTrigger: { trigger: '.board', start: 'top 55%', once: true },
           delay: 0.9,
+        });
+        gsap.from('.gate__list li', {
+          scale: 0.6, autoAlpha: 0, duration: 0.5, stagger: 0.07, ease: 'back.out(2.2)',
+          scrollTrigger: { trigger: '.gate', start: 'top 88%', once: true },
         });
         gsap.from('.col', {
           y: 70, rotate: (i) => [-2.2, 1.4, -1.2][i] ?? 0, autoAlpha: 0, duration: 1.2, stagger: 0.14, ease: 'expo.out',

@@ -94,24 +94,26 @@ export const proof = [
 export const industries = ['E-commerce', 'Consumer goods', 'Hospitality', 'B2B distribution'];
 
 export const experience = [
-  // Anatta Design: scope given by Umang directly (Oct 2026), not yet in the résumé. No figures until he supplies them.
+  // Anatta Design: scope and first-project details given by Umang directly (Oct 2026), not yet in the résumé. No results or figures beyond what he stated (100+ stores).
   {
     id: 'annata',
     title: 'QA Analyst',
     company: 'Anatta Design',
     from: 'Aug 2026',
     to: 'Present',
+    // Eight launch checks, shown as a strip of ticks on the ticket.
+    gate: ['Price', 'Cart', 'Checkout', 'Apps', 'APIs', 'Store finder', 'AI', 'Speed', 'SEO', 'A11y', 'Devices'],
     points: [
-      'Own quality for Shopify storefronts end to end: themes, templates and sections, cart and checkout (discounts, shipping, taxes and payments), and the third-party apps each store depends on.',
-      'Test Anatta Design’s in-house AI initiatives, judging how they behave, where they fail and whether their output can be trusted before anyone relies on it.',
-      'API testing across the integrations behind each store, validating request and response contracts so data arrives intact.',
-      'Lead QA for store migrations onto Shopify: products, content, URL redirects and SEO checked for parity before launch.',
-      'Go beyond functional checks before every launch: page speed and Lighthouse, SEO, and accessibility (keyboard, screen reader, contrast).',
-      'Cover every browser and device that matters: Chrome, Safari, Firefox and Edge on desktop, tablet and mobile.',
-      'Automate the repeatable regression so every release is checked the same way, and keep exploratory time for what is new.',
+      'Test the invisible layer. On my first project I run heavy API testing: checking every response is correct, measuring how long it takes, and recommending improvements wherever a call is too slow, so data arrives right and fast.',
+      'Validate the store finder for a retailer with 100+ stores: a shopper enters a ZIP code and must get their current store, both on the product page and in the store-selector modal.',
+      'Shopper’s-eye testing. Before writing a single test case, walk each Shopify store the way a first-time buyer would, from first scroll to order confirmation, and log every moment of doubt, not just every defect.',
+      'Break the AI on purpose. Probe Anatta Design’s in-house AI initiatives with vague, tricky and out-of-scope questions, to catch answers that drift, contradict the store’s own data or refuse badly, so we find the weakness before a customer does.',
+      'Own quality across themes, templates and sections, cart and checkout (discounts, shipping, taxes, payments), and the third-party apps each store depends on.',
+      'Launch gate. Nothing ships until speed, SEO and accessibility pass alongside the features, on every browser and device that matters: Chrome, Safari, Firefox and Edge, on desktop, tablet and mobile.',
       'Turn requirements and designs into test plans and cases, track defects in JIRA, and take clients through UAT to sign-off.',
     ],
   },
+
   {
     id: 'consultant',
     title: 'Consultant QA Engineer',
@@ -153,7 +155,7 @@ export const skillGroups = [
   { name: 'Automation', items: ['Robot Framework', 'Copado Robotic Testing', 'Postman API Testing', 'ChatGPT and AI Tooling'] },
   { name: 'Test Management', items: ['JIRA', 'Zephyr Scale', 'Confluence', 'Bitbucket'] },
   { name: 'Database', items: ['SQL', 'MySQL', 'Snowflake (BYOL)', 'Data Cloud DMOs', 'RFM and Propensity Validation'] },
-  { name: 'QA Techniques', items: ['Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Black / Gray Box', 'Integration', 'UAT', 'Regression', 'Exploratory', 'Cross-Browser / Device', 'Accessibility', 'Performance and SEO', 'AI Feature Testing'] },
+  { name: 'QA Techniques', items: ['Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Black / Gray Box', 'Integration', 'UAT', 'Regression', 'Exploratory', 'Cross-Browser / Device', 'Accessibility', 'Performance and SEO', 'API Response-Time Testing', 'Store Finder (ZIP) Testing', 'AI Feature Testing'] },
   { name: 'Methodologies', items: ['Agile', 'Scrum', 'Kanban', 'Iterative and Lean SDLC'] },
   { name: 'Leadership', items: ['QA Team Leadership', 'Mentoring', 'Hiring', 'Sprint Integration', 'Stakeholder Communication'] },
 ];
@@ -412,7 +414,7 @@ export const files = {
 export const missions = [
   {
     id: 'money', label: 'Protect the money', area: 'Commerce',
-    skills: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Shopify Themes and Apps', 'Store Migrations', 'Multi-site / Multi-locale', 'Accessibility', 'Performance and SEO', 'Postman API Testing', 'SQL', 'MySQL', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'Copado Robotic Testing', 'JIRA', 'Zephyr Scale'],
+    skills: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Shopify Themes and Apps', 'Store Migrations', 'Multi-site / Multi-locale', 'Accessibility', 'Performance and SEO', 'API Response-Time Testing', 'Store Finder (ZIP) Testing', 'Postman API Testing', 'SQL', 'MySQL', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'Copado Robotic Testing', 'JIRA', 'Zephyr Scale'],
     plan: ['Rank the flows that touch money by risk', 'Partition the inputs, hit every boundary', 'Prove the order survives the trip to the ERP', 'Automate the regression pack, hand UAT a clean build'],
   },
   {

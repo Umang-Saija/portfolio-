@@ -39,6 +39,14 @@
 .ticket__tick { width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; display: grid; place-items: center; background: var(--sun); box-shadow: inset 0 0 0 2px var(--ink); }
 .ticket__tick svg { width: 14px; height: 14px; }
 
+/* Launch gate: the checks that must all pass, as a strip of ticks. */
+.gate { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--ink); }
+.gate__h { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.gate__list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.gate__list li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 7px; border: 2px solid var(--ink); border-radius: 999px; background: var(--chalk); font-size: 0.84rem; font-weight: 700; }
+.gate__list i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--pass); }
+.gate__list i svg { width: 11px; height: 11px; color: var(--white); stroke-width: 3; }
+
 .ticket--ghost { background: transparent; border-style: dashed; box-shadow: none; display: grid; gap: 18px; justify-items: start; }
 .ticket--ghost .ticket__title { margin-top: 0; }
 .ticket__ghost { font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.4; max-width: 24em; }
