@@ -103,7 +103,7 @@ export default function BoundaryLab() {
   return (
     <div className="lab">
       <div className="lab__intro">
-        <h3 className="lab__title disp">Or break<br />a boundary.</h3>
+        <h3 className="lab__title disp">Or break<br /><span className="hl">a boundary.</span></h3>
         <p className="lab__lead">
           A bulk-reorder quantity field accepts <b>1–100</b> (an example rule). Drag the probe, or run the six cases a tester reaches for first.
           Three partitions, six tests, instead of 111 inputs.
