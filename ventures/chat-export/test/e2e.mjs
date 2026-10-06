@@ -127,13 +127,15 @@ await step('ChatGPT (Oct 2026 live layout): units keyed :user/:assistant, reason
   assert.equal(c.title, 'Python sorting overview');
   assert.deepEqual(c.messages.map((m) => m.role), ['user', 'assistant']);
   assert.equal(c.messages[0].markdown, 'Give a short answer about sorting in Python. Include a heading and a table.');
-  assert.ok(!c.messages[1].markdown.includes('Thought for'), 'reasoning summary leaked into the export');
+  for (const leaked of ['Thought for', 'SR-ONLY-TEXT', 'SUGGESTION-CHIP-TEXT', 'Available next action', 'utm_source']) {
+    assert.ok(!c.messages[1].markdown.includes(leaked), `page chrome leaked into the export: ${leaked}`);
+  }
   assert.equal(
     c.messages[1].markdown,
     [
       '## Python Sorting',
       '',
-      'Python provides built-in sorting. `sorted()` returns a new list, while `.sort()` modifies the original. [Python sorting documentation](https://docs.python.org/3/howto/sorting.html)',
+      'Python provides built-in sorting. **`sorted()`** returns a new list, while `.sort()` modifies the original. [Python sorting documentation](https://docs.python.org/3/howto/sorting.html)',
       '',
       '1. Use `sorted()` when you want a new list.',
       '   - The original list remains unchanged.',

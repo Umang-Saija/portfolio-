@@ -15,6 +15,8 @@ export function extractConversation() {
       hosts: ['chatgpt.com', 'chat.openai.com'],
       titleStrip: /\s*[|\-–—]\s*ChatGPT\s*$/i,
       genericTitle: /^ChatGPT$/i,
+      // The live page puts a suggested next action ("Available next action: ...") inside the reply text.
+      clean: (md) => md.replace(/(?:^|\n+)Available next action:[^\n]*\s*$/i, '').trim(),
       turns() {
         // Layout seen on the live site in Oct 2026 (from a structure-only diagnostic report): one unit per message,
         // keyed "<turn>:<index>:user|assistant". Assistant text lives in data-markdown-text-style="assistant-message";
@@ -124,6 +126,28 @@ export function extractConversation() {
       return `\n\n\`\`\`${label ? label.toLowerCase() : ''}\n${lines.join('\n')}\n\`\`\`\n\n`;
     }
 
+    // Page chrome and screen-reader-only text are not part of the message (e.g. suggested-action chips).
+    if (
+      node.hasAttribute('hidden') ||
+      node.getAttribute('aria-hidden') === 'true' ||
+      node.classList.contains('sr-only') ||
+      /^(button|menu|toolbar)$/.test(node.getAttribute('role') || '')
+    ) {
+      return '';
+    }
+
+    // Inline code that is a styled monospace <span> rather than a <code> element (seen on the live ChatGPT page).
+    const MONO = /mono|courier|consolas|menlo/i;
+    if (
+      tag === 'SPAN' &&
+      node.textContent.trim() &&
+      node.parentElement &&
+      MONO.test(getComputedStyle(node).fontFamily) &&
+      !MONO.test(getComputedStyle(node.parentElement).fontFamily)
+    ) {
+      return `\`${node.textContent.replace(/`/g, '').trim()}\``;
+    }
+
     switch (tag) {
       case 'BR':
         return '\n';
@@ -150,7 +174,17 @@ export function extractConversation() {
       }
       case 'A': {
         const t = kids().trim();
-        const href = node.getAttribute('href') || '';
+        let href = node.getAttribute('href') || '';
+        try {
+          // ChatGPT tags outbound links with ?utm_source=chatgpt.com; drop only that parameter.
+          const u = new URL(href);
+          if (u.searchParams.get('utm_source') === 'chatgpt.com') {
+            u.searchParams.delete('utm_source');
+            href = u.toString();
+          }
+        } catch {
+          /* relative or malformed link: leave as is */
+        }
         return t && /^https?:\/\//i.test(href) ? `[${t}](${href})` : t;
       }
       case 'IMG': {
@@ -223,7 +257,7 @@ export function extractConversation() {
       role: t.role,
       markdown: t.plain
         ? (t.node.innerText || t.node.textContent || '').replace(/\r\n/g, '\n').trim()
-        : tidy((t.nodes || [t.node]).map(conv).join('\n\n')),
+        : (site.clean || ((md) => md))(tidy((t.nodes || [t.node]).map(conv).join('\n\n'))),
     }))
     .filter((m) => m.markdown.length > 0);
 
