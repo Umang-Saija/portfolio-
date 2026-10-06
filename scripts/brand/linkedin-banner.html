@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>LinkedIn banner 1584x396</title>
 <!--
-  Source of public/assets/linkedin-banner*.png. Calm, personal: name, role, what I work on, my portrait.
-  Variants: #portrait (default) and #type (typography only). Render with `node scripts/brand/render-banner.mjs`.
+  Source of public/assets/linkedin-banner*.png. Calm and personal: name, role, what I work on.
+  Variants: default is typography only; #portrait adds my photo on the right. Render with `node scripts/brand/render-banner.mjs`.
   LinkedIn covers the bottom-left (profile photo) and crops the sides on phones, so every word stays inside x 320-1400.
 -->
 <style>
@@ -34,9 +34,12 @@ html, body { width: 1584px; height: 396px; overflow: hidden; background: var(--i
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 94%), linear-gradient(to right, transparent 0, #000 16%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
   filter: drop-shadow(-12px 0 34px rgb(233 150 90 / .24)); }
-.type .me { display: none; }
-.type .name { font-size: 86px; }
-.type .line { width: 900px; }
+.me { display: none; }
+.name { font-size: 86px; }
+.line { width: 900px; }
+.portrait .me { display: block; }
+.portrait .name { font-size: 76px; }
+.portrait .line { width: 640px; }
 </style>
 </head>
 <body>
@@ -50,7 +53,7 @@ html, body { width: 1584px; height: 396px; overflow: hidden; background: var(--i
   <div class="abs me"></div>
 </div>
 <script>
-if (location.hash === '#type') document.getElementById('banner').classList.add('type');
+if (location.hash === '#portrait') document.getElementById('banner').classList.add('portrait');
 window.ready = async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => i.decode?.()));

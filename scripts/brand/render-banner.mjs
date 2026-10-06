@@ -1,7 +1,7 @@
 // Renders linkedin-banner.html to PNG at 1584x396 (LinkedIn's size) and 3168x792 (retina), plus a check image that
 // overlays where LinkedIn draws the profile photo, so nothing important hides under it.
-//   node scripts/brand/render-banner.mjs [out-dir] [check-dir] [portrait|type]
-//   (out default: public/assets; check image only if check-dir is given; variant default: portrait)
+//   node scripts/brand/render-banner.mjs [out-dir] [check-dir] [type|portrait]
+//   (out default: public/assets; check image only if check-dir is given; variant default: type = name only)
 import { chromium } from '../film/node_modules/playwright-core/index.mjs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -9,13 +9,13 @@ import { join, dirname } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2] || join(here, '..', '..', 'public', 'assets');
 const check = process.argv[3];
-const variant = process.argv[4] || 'portrait';
-const suffix = variant === 'portrait' ? '' : `-${variant}`;
+const variant = process.argv[4] || 'type';
+const suffix = variant === 'type' ? '' : `-${variant}`;
 
 const browser = await chromium.launch();
 for (const [scale, name] of [[1, `linkedin-banner${suffix}.png`], [2, `linkedin-banner${suffix}@2x.png`]]) {
   const page = await browser.newPage({ viewport: { width: 1584, height: 396 }, deviceScaleFactor: scale });
-  await page.goto(pathToFileURL(join(here, 'linkedin-banner.html')).href + (variant === 'type' ? '#type' : ''));
+  await page.goto(pathToFileURL(join(here, 'linkedin-banner.html')).href + (variant === 'portrait' ? '#portrait' : ''));
   if (!(await page.evaluate(() => window.ready()))) throw new Error('fonts did not load');
   await page.screenshot({ path: join(out, name), clip: { x: 0, y: 0, width: 1584, height: 396 } });
   if (scale === 1) {
