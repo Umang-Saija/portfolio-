@@ -14,6 +14,7 @@ import soundfile as sf
 
 SR = 48000
 BPM = 92
+BED_LEVEL = 2.4  # music sits about 11-12 dB under the (room-treated) voice: present enough to soften it, never in the way
 BEAT = 60 / BPM
 rng = np.random.default_rng(7)
 
@@ -61,6 +62,16 @@ def whoosh(dur=0.7):
     return x / (np.max(np.abs(x)) + 1e-9)
 
 
+def shaker(dur=0.09):
+    """Short high band of noise with a fast decay."""
+    n = int(dur * SR)
+    spec = np.fft.rfft(rng.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    spec *= np.exp(-((f - 7500) / 2500) ** 2)
+    x = np.fft.irfft(spec, n) * np.exp(-np.arange(n) / SR * 45)
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
 def place(buf, x, start, gain=1.0, pan=0.0):
     a = int(start * SR)
     if a >= buf.shape[0]:
@@ -95,8 +106,8 @@ def main():
         m = int(dur * SR)
         e = env_adsr(m, 1.4, 1.6)
         tone = sum(pad_voice(hz(note), m) * (0.55 if j == 0 else 0.32) for j, note in enumerate(ch))
-        place(bed, tone * e, t, gain=0.032, pan=0.0)
-        place(bed, np.sin(2 * np.pi * hz(ch[0] - 12) * np.arange(m) / SR) * e, t, gain=0.038)  # soft sub
+        place(bed, tone * e, t, gain=0.044, pan=0.0)
+        place(bed, np.sin(2 * np.pi * hz(ch[0] - 12) * np.arange(m) / SR) * e, t, gain=0.05)  # soft sub
         # Arpeggio from the second chord on: eighth notes, gently panned.
         if t >= 2 * bar - 0.01:
             pattern = [ch[1] + 12, ch[2] + 12, ch[3] + 12, ch[4] + 12, ch[3] + 12, ch[2] + 12, ch[4] + 12, ch[1] + 24]
@@ -104,12 +115,15 @@ def main():
                 st = t + s * BEAT / 2
                 if st > total - 1.5:
                     break
-                place(bed, pluck(hz(pattern[s % 8]), 0.6), st, gain=0.022, pan=0.45 if s % 2 else -0.45)
+                place(bed, pluck(hz(pattern[s % 8]), 0.6), st, gain=0.03, pan=0.45 if s % 2 else -0.45)
+                # Soft shaker on the off-beats gives the bed a light pulse.
+                if s % 2:
+                    place(bed, shaker(), st, gain=0.016, pan=0.25)
         t += 2 * bar
         k += 1
 
     for line in timing["lines"][1:]:
-        place(bed, whoosh(), max(0, line["start"] - 0.45), gain=0.02)
+        place(bed, whoosh(), max(0, line["start"] - 0.45), gain=0.024)
 
     # Duck the bed under speech: follow the voice envelope with a fast attack and slow release.
     win = int(0.05 * SR)
@@ -122,14 +136,17 @@ def main():
         g = att * g + (1 - att) * v if v > g else rel * g + (1 - rel) * v
         duck[i] = g
     duck = np.pad(duck, (0, max(0, n - len(duck))))[:n]
-    bed *= (1 - 0.6 * duck)[:, None]
+    bed *= (1 - 0.5 * duck)[:, None]
 
     # Fade in over 0.6 s and out over the last 2.2 s.
     tt = np.arange(n) / SR
     bed *= (np.minimum(1, tt / 0.6) * np.clip((total - tt) / 2.2, 0, 1))[:, None]
 
-    v = np.pad(voice, (0, max(0, n - len(voice))))[:n]
-    mix = bed + np.stack([v, v], axis=1) * 0.9
+    # Room tone: a very quiet, dark noise floor so the gaps between lines are never digital silence.
+    room = np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) / np.sqrt(1 + np.fft.rfftfreq(n, 1 / SR) / 300), n)
+    room *= 10 ** (-62 / 20) / (np.sqrt(np.mean(room ** 2)) + 1e-12)
+    v = np.pad(voice, (0, max(0, n - len(voice))))[:n] + room
+    mix = bed * BED_LEVEL + np.stack([v, v], axis=1) * 0.9
     mix *= 0.95 / max(1e-9, np.max(np.abs(mix)))
     sf.write(f"{out}/music.wav", (bed / max(1e-9, np.max(np.abs(bed))) * 0.7).astype(np.float32), SR, subtype="PCM_16")
     sf.write(f"{out}/mix.wav", mix.astype(np.float32), SR, subtype="PCM_16")

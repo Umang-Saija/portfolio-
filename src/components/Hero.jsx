@@ -183,7 +183,7 @@ export default function Hero() {
           </p>
           <div className="hero__cta">
             <a className="btn btn--white" data-magnet="" href="#film" onClick={(e) => { e.preventDefault(); scrollToId('film'); }}>
-              <Play /> Meet me <span className="hero__dur">0:44</span>
+              <Play /> Meet me <span className="hero__dur">0:47</span>
             </a>
             <a className="btn btn--line" data-magnet="" href={profile.calendly} target="_blank" rel="noopener noreferrer">
               Book a call <ArrowUpRight />

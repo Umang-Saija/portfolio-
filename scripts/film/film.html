@@ -45,7 +45,8 @@ body { font-family: 'Schibsted Grotesk', Arial, sans-serif; -webkit-font-smoothi
 .s-role .title { left: 108px; top: 270px; font-size: 200px; }
 .s-role .at { left: 122px; top: 732px; font-size: 64px; font-weight: 700; }
 .s-role .at b { color: var(--cobalt); }
-.s-role .note { left: 122px; top: 838px; font-size: 38px; font-weight: 600; opacity: .8; }
+.s-role .areas { left: 122px; top: 836px; display: flex; gap: 16px; }
+.s-role .area { padding: 12px 28px; border: 4px solid var(--ink); border-radius: 999px; background: var(--white); font-size: 34px; font-weight: 800; }
 .browser { right: 80px; top: 170px; width: 700px; height: 700px; background: var(--white); border: 5px solid var(--ink); border-radius: 30px; overflow: hidden; }
 .browser .bar { height: 70px; border-bottom: 4px solid var(--ink); display: flex; align-items: center; gap: 12px; padding: 0 24px; }
 .browser .bar i { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); opacity: .25; }
@@ -123,17 +124,17 @@ body { font-family: 'Schibsted Grotesk', Arial, sans-serif; -webkit-font-smoothi
 
   <section class="sheet s-name" data-scene="name">
     <svg class="abs ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".5"/><circle class="ring-a" cx="50" cy="50" r="41" fill="none" stroke="#ffd84a" stroke-width="1.2" stroke-dasharray="258" stroke-dashoffset="258"/></svg>
-    <p class="abs tag">QA Analyst, Annata Design</p>
+    <p class="abs tag">QA Analyst, Anatta Design</p>
     <h1 class="abs disp name"><span class="line"><span class="ch">U</span><span class="ch">M</span><span class="ch">A</span><span class="ch">N</span><span class="ch">G</span></span><span class="line"><span class="ch">S</span><span class="ch">A</span><span class="ch">I</span><span class="ch">J</span><span class="ch">A</span></span></h1>
     <img class="abs me" src="../../public/assets/v4/umang-sticker.webp" alt="">
-    <div class="tape"><span class="tape-in">Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp; Annata Design &nbsp;•&nbsp; ISTQB certified &nbsp;•&nbsp; Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp; Annata Design &nbsp;•&nbsp; ISTQB certified &nbsp;•&nbsp; Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp;</span></div>
+    <div class="tape"><span class="tape-in">Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp; Anatta Design &nbsp;•&nbsp; ISTQB certified &nbsp;•&nbsp; Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp; Anatta Design &nbsp;•&nbsp; ISTQB certified &nbsp;•&nbsp; Shopify QA &nbsp;•&nbsp; QA Analyst &nbsp;•&nbsp;</span></div>
   </section>
 
   <section class="sheet s-role" data-scene="role">
     <span class="abs chip since">Since Aug 2026</span>
     <h2 class="abs disp title"><span class="line"><span class="ch">QA</span></span><span class="line"><span class="ch">Analyst</span></span></h2>
-    <p class="abs at">at <b>Annata Design</b></p>
-    <p class="abs note">Testing Shopify websites before customers do.</p>
+    <p class="abs at">at <b>Anatta Design</b></p>
+    <div class="abs areas"><span class="area a1">Shopify websites</span><span class="area a2">APIs</span><span class="area a3">In-house AI</span></div>
     <div class="abs browser">
       <div class="bar"><i></i><i></i><i></i><em>your-store.myshopify.com</em></div>
       <div class="shot"></div>
@@ -267,8 +268,10 @@ window.build = function build(timing) {
   tl.from('.s-role .since', { y: 26, autoAlpha: 0, duration: 0.7 }, r)
     .from('.s-role .title .ch', { yPercent: 115, duration: 1.0, stagger: 0.1 }, r + 0.05);
   W('.s-role .title', 60, 96, r + 0.05, 1.6);
-  tl.from('.s-role .at', { y: 30, autoAlpha: 0, duration: 0.8 }, r + rd * 0.28)
-    .from('.s-role .note', { y: 30, autoAlpha: 0, duration: 0.8 }, r + rd * 0.5)
+  tl.from('.s-role .at', { y: 30, autoAlpha: 0, duration: 0.8 }, r + rd * 0.14)
+    .from('.s-role .a1', { y: 40, rotate: -4, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, r + rd * 0.33)
+    .from('.s-role .a2', { y: 40, rotate: 4, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, r + rd * 0.46)
+    .from('.s-role .a3', { y: 40, rotate: -4, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, r + rd * 0.56)
     .from('.browser', { x: 140, rotate: 4, autoAlpha: 0, duration: 1.1 }, r + 0.15)
     .fromTo('.browser .scan', { y: 0 }, { y: 600, duration: rd * 0.62, ease: 'power1.inOut' }, r + rd * 0.3)
     .to('.browser .ok1', { scale: 1, duration: 0.5, ease: 'back.out(2.4)' }, r + rd * 0.42)

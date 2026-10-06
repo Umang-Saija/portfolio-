@@ -8,7 +8,7 @@ export const profile = {
   name: 'Umangkumar Saija',
   short: 'Umang Saija',
   role: 'QA Analyst',
-  company: 'Annata Design',
+  company: 'Anatta Design',
   location: 'Ahmedabad, India',
   timeZone: 'Asia/Kolkata',
   email: 'saijaumang@gmail.com',
@@ -94,14 +94,23 @@ export const proof = [
 export const industries = ['E-commerce', 'Consumer goods', 'Hospitality', 'B2B distribution'];
 
 export const experience = [
-  // Annata Design: given by Umang directly (Oct 2026), not yet in the résumé. Add points as the role grows.
+  // Anatta Design: scope given by Umang directly (Oct 2026), not yet in the résumé. No figures until he supplies them.
   {
     id: 'annata',
     title: 'QA Analyst',
-    company: 'Annata Design',
+    company: 'Anatta Design',
     from: 'Aug 2026',
     to: 'Present',
-    points: ['Mainly testing Shopify-based websites.'],
+    points: [
+      'Own quality for Shopify storefronts end to end: themes, templates and sections, cart and checkout (discounts, shipping, taxes and payments), and the third-party apps each store depends on.',
+      'Test Anatta Design’s in-house AI initiatives, judging how they behave, where they fail and whether their output can be trusted before anyone relies on it.',
+      'API testing across the integrations behind each store, validating request and response contracts so data arrives intact.',
+      'Lead QA for store migrations onto Shopify: products, content, URL redirects and SEO checked for parity before launch.',
+      'Go beyond functional checks before every launch: page speed and Lighthouse, SEO, and accessibility (keyboard, screen reader, contrast).',
+      'Cover every browser and device that matters: Chrome, Safari, Firefox and Edge on desktop, tablet and mobile.',
+      'Automate the repeatable regression so every release is checked the same way, and keep exploratory time for what is new.',
+      'Turn requirements and designs into test plans and cases, track defects in JIRA, and take clients through UAT to sign-off.',
+    ],
   },
   {
     id: 'consultant',
@@ -139,12 +148,12 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { name: 'E-Commerce', items: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Multi-site / Multi-locale'] },
+  { name: 'E-Commerce', items: ['Shopify', 'Shopify Themes and Apps', 'Store Migrations', 'Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Multi-site / Multi-locale'] },
   { name: 'Salesforce', items: ['Data Cloud', 'Service Cloud', 'Marketing Cloud', 'Agentforce', 'Salesforce Platform'] },
   { name: 'Automation', items: ['Robot Framework', 'Copado Robotic Testing', 'Postman API Testing', 'ChatGPT and AI Tooling'] },
   { name: 'Test Management', items: ['JIRA', 'Zephyr Scale', 'Confluence', 'Bitbucket'] },
   { name: 'Database', items: ['SQL', 'MySQL', 'Snowflake (BYOL)', 'Data Cloud DMOs', 'RFM and Propensity Validation'] },
-  { name: 'QA Techniques', items: ['Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Black / Gray Box', 'Integration', 'UAT', 'Regression', 'Exploratory', 'Cross-Browser / Device'] },
+  { name: 'QA Techniques', items: ['Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Black / Gray Box', 'Integration', 'UAT', 'Regression', 'Exploratory', 'Cross-Browser / Device', 'Accessibility', 'Performance and SEO', 'AI Feature Testing'] },
   { name: 'Methodologies', items: ['Agile', 'Scrum', 'Kanban', 'Iterative and Lean SDLC'] },
   { name: 'Leadership', items: ['QA Team Leadership', 'Mentoring', 'Hiring', 'Sprint Integration', 'Stakeholder Communication'] },
 ];
@@ -403,7 +412,7 @@ export const files = {
 export const missions = [
   {
     id: 'money', label: 'Protect the money', area: 'Commerce',
-    skills: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Multi-site / Multi-locale', 'Postman API Testing', 'SQL', 'MySQL', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'Copado Robotic Testing', 'JIRA', 'Zephyr Scale'],
+    skills: ['Salesforce Commerce Cloud (SFCC)', 'Salesforce B2B Commerce', 'Shopify', 'Shopify Themes and Apps', 'Store Migrations', 'Multi-site / Multi-locale', 'Accessibility', 'Performance and SEO', 'Postman API Testing', 'SQL', 'MySQL', 'Risk-Based Testing', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Regression', 'Cross-Browser / Device', 'Robot Framework', 'Copado Robotic Testing', 'JIRA', 'Zephyr Scale'],
     plan: ['Rank the flows that touch money by risk', 'Partition the inputs, hit every boundary', 'Prove the order survives the trip to the ERP', 'Automate the regression pack, hand UAT a clean build'],
   },
   {
@@ -413,7 +422,7 @@ export const missions = [
   },
   {
     id: 'questions', label: 'Test the agent', area: 'Agents',
-    skills: ['Agentforce', 'Data Cloud', 'Service Cloud', 'Salesforce Platform', 'ChatGPT and AI Tooling', 'Exploratory', 'Risk-Based Testing', 'Black / Gray Box', 'UAT', 'Stakeholder Communication'],
+    skills: ['Agentforce', 'Data Cloud', 'Service Cloud', 'Salesforce Platform', 'ChatGPT and AI Tooling', 'AI Feature Testing', 'Exploratory', 'Risk-Based Testing', 'Black / Gray Box', 'UAT', 'Stakeholder Communication'],
     plan: ['Test the data the agent stands on first', 'Explore how it answers, and where it should refuse', 'Judge answers against the business rule, not the demo', 'Agree acceptance with the people who own the outcome'],
   },
   {

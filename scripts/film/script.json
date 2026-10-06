@@ -1,8 +1,15 @@
 {
   "voice": {
-    "speaker": 6,
-    "name": "am_michael (Kokoro v0.19)",
-    "speed": 1.0
+    "engine": "kokoro-v1.0",
+    "blend": {
+      "hm_psi": 0.6,
+      "am_michael": 0.4
+    },
+    "speed": 1.1,
+    "lang": "en-gb",
+    "sentencePause": 0.28,
+    "clausePause": 0.12,
+    "note": "Indian-accent English: Kokoro Hindi male voice blended with an English male voice, British phonemes"
   },
   "leadIn": 0.7,
   "gap": 0.42,
@@ -16,12 +23,12 @@
     },
     {
       "scene": "role",
-      "say": "I'm a Q A Analyst at Annata Design, testing Shopify websites before real customers ever see them.",
-      "show": "I'm a QA Analyst at Annata Design, testing Shopify websites before real customers ever see them."
+      "say": "I'm a Q A Analyst at Unutta Design, where I test Shopify websites, APIs, and our in-house AI initiatives, before real customers ever see them.",
+      "show": "I'm a QA Analyst at Anatta Design, where I test Shopify websites, APIs and our in-house AI initiatives before real customers ever see them."
     },
     {
       "scene": "history",
-      "say": "Before that, I spent nearly four years at Astound Digital, testing commerce, data, and A I, on Salesforce and Shopify.",
+      "say": "Before that, I spent nearly four years at Astound Digital, testing commerce, data, and AI, on Salesforce and Shopify.",
       "show": "Before that, I spent nearly four years at Astound Digital, testing commerce, data and AI on Salesforce and Shopify."
     },
     {

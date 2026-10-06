@@ -62,7 +62,7 @@ export default function Experience() {
           </h2>
           <p className="exp__since">
             Joined Astound Digital as a QA Engineer in Sep 2022 and was promoted to Consultant QA Engineer in Jul 2025.
-            Joined Annata Design as a QA Analyst in Aug 2026.
+            Joined Anatta Design as a QA Analyst in Aug 2026.
             <b> {t.years} yr {t.months} mo</b> and counting.
           </p>
         </div>

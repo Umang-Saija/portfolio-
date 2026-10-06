@@ -1,6 +1,6 @@
 # Umang Saija — Portfolio
 
-Personal portfolio of **Umangkumar Saija**, ISTQB-certified QA Analyst at Annata Design (Shopify websites), previously Consultant QA Engineer at Astound Digital (Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Agentforce, Shopify).
+Personal portfolio of **Umangkumar Saija**, ISTQB-certified QA Analyst at Anatta Design (Shopify websites), previously Consultant QA Engineer at Astound Digital (Salesforce Commerce Cloud, B2B Commerce, Data Cloud, Agentforce, Shopify).
 
 **Live:** [umangsaija.in](https://umangsaija.in/)
 
@@ -38,11 +38,11 @@ scripts/               image pipeline (see below)
 ```
 
 Content rule: if it is not in the résumé, it does not go in `content.js`. The exceptions are labelled in the file: the
-LinkedIn recommendations, and the Annata Design role (given by Umang directly in Oct 2026, ahead of a résumé update).
+LinkedIn recommendations, and the Anatta Design role (given by Umang directly in Oct 2026, ahead of a résumé update).
 
 ## Intro film
 
-Generated, not filmed: Kokoro voice, synthesised music and a GSAP timeline rendered frame by frame. Sources and the
+Generated, not filmed: an Indian-accent English Kokoro voice, synthesised music and a GSAP timeline rendered frame by frame. Sources and the
 regenerate steps are in [`scripts/film/README.md`](scripts/film/README.md).
 
 ## Images
