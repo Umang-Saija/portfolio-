@@ -1,28 +1,43 @@
 /* ───────── Credentials: a die-cut sticker sheet on a dark desk, a measuring tape and a test-case slip ───────── */
 .creds {
+  /* cobalt, the one brand colour the rest of the page has not used: lit from the top left, deeper at the bottom right */
   background:
-    radial-gradient(ellipse 58% 34% at 50% 33%, rgb(255 140 70 / 0.3), transparent 72%),
-    radial-gradient(ellipse 34% 28% at 96% 2%, rgb(91 107 255 / 0.22), transparent 70%),
-    radial-gradient(ellipse 42% 26% at 2% 78%, rgb(42 59 255 / 0.14), transparent 72%),
-    linear-gradient(115deg, #1c1b28 0%, #12131c 48%, #0a0b11 100%);
+    radial-gradient(ellipse 60% 42% at 14% 8%, rgb(120 140 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 96%, rgb(12 20 150 / 0.7), transparent 72%),
+    radial-gradient(ellipse 36% 26% at 80% 30%, rgb(255 216 74 / 0.12), transparent 70%),
+    linear-gradient(160deg, #3446ff 0%, var(--cobalt) 46%, var(--cobalt-deep) 100%);
 }
-.creds::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; background: url('/assets/v4/noise.png') 0 0 / 256px 256px; mix-blend-mode: soft-light; opacity: 0.85; }
+.creds::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.2) 2px, transparent 2.6px) 0 0 / 24px 24px;
+  -webkit-mask: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 30%, #000 100%); mask: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 30%, #000 100%); }
+/* the section's one drawn idea: two giant outlined words sliding past each other, like the industries belt */
+.cr-belts { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; border-radius: inherit; }
+.cr-belt { position: absolute; left: -6%; right: -6%; overflow: clip; }
+.cr-belt--a { top: 21%; rotate: -4deg; }
+.cr-belt--b { top: 66%; rotate: 3deg; }
+.cr-belt__track { display: flex; width: max-content; animation: crbelt 70s linear infinite; }
+.cr-belt--b .cr-belt__track { animation-direction: reverse; animation-duration: 90s; }
+.cr-belt__set { display: flex; flex: none; }
+.cr-belt__set li { display: inline-flex; align-items: center; gap: 0.35em; padding-right: 0.5em; white-space: nowrap; font-family: var(--f-display); font-weight: 900; font-stretch: 130%; text-transform: uppercase; font-size: clamp(4.4rem, 12vw, 13rem); line-height: 1; color: transparent; -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgb(255 255 255 / 0.3); }
+.cr-belt__set li svg { width: 0.5em; height: 0.5em; color: rgb(255 255 255 / 0.3); stroke-width: 2.4; flex: none; }
+@keyframes crbelt { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .cr-belt__track { animation: none; } }
 
 .creds__head { display: grid; gap: 18px 56px; margin-bottom: clamp(18px, 2.6vw, 40px); }
 .creds .h2 { font-size: clamp(3rem, 9.4vw, 10.4rem); }
 .creds__side { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.creds__note { max-width: 25em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; color: rgb(244 246 251 / 0.78); }
-.creds__drag { font-weight: 800; color: var(--sun); }
+.creds__note { max-width: 25em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; }
+.creds__drag { font-weight: 800; }
 .creds__drag--touch { display: inline; }
 .creds__drag--fine { display: none; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) { .creds__drag--fine { display: inline; } .creds__drag--touch { display: none; } }
 
 .cr-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.cr-stats li { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.42em 1em; border: 2px solid rgb(244 246 251 / 0.4); background: rgb(244 246 251 / 0.05); border-radius: 999px; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.cr-stats i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgb(31 209 122 / 0.28), 0 0 12px rgb(31 209 122 / 0.8); }
+.cr-stats li { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.42em 1em; border: 3px solid var(--white); background: rgb(11 12 18 / 0.12); border-radius: 999px; font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.cr-stats i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgb(31 209 122 / 0.35); }
 
 /* the sticker sheet: pale backing paper with a printed pattern, kiss-cut slots, registration marks and a peeling corner */
-.stk-sheet { position: relative; z-index: 5; margin-top: clamp(4px, 1vw, 16px); filter: drop-shadow(0 34px 40px rgb(0 0 0 / 0.5)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.3)); }
+.stk-sheet { position: relative; z-index: 5; margin-top: clamp(4px, 1vw, 16px); filter: drop-shadow(11px 13px 0 var(--ink)); }
 .stk-paper { position: relative; padding: clamp(26px, 3.4vw, 54px) clamp(14px, 2.6vw, 44px) clamp(48px, 4.4vw, 70px); isolation: isolate; --curl: clamp(56px, 7vw, 96px); }
 /* the paper itself is its own layer, so its cut corner never clips a sticker that has been peeled off the sheet */
 .stk-bg {
@@ -46,7 +61,7 @@
 .stk-peel { position: absolute; right: calc(var(--curl) + 12px); bottom: clamp(15px, 1.8vw, 26px); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(30 42 90 / 0.55); }
 .stk-peel span { display: inline-block; }
 /* the lifted corner: the underside of the sheet, lit from the lamp, with a shadow cast on the paper */
-.stk-curl { position: absolute; right: 0; bottom: 0; width: var(--curl); height: var(--curl); pointer-events: none; z-index: 2;
+.stk-curl { position: absolute; right: 0; bottom: 0; width: var(--curl); height: var(--curl); pointer-events: none; z-index: 6;
   --curl: clamp(56px, 7vw, 96px);
   background: linear-gradient(315deg, #fbfbfd 0%, #d9dde7 46%, #c4cad8 50%, transparent 50.5%);
   border-bottom-right-radius: 4px; filter: drop-shadow(-6px -6px 8px rgb(30 42 90 / 0.28)); }
@@ -56,8 +71,8 @@
 .stk-slot { position: relative; flex: none; width: calc(clamp(112px, 12.2vw, 188px) * var(--s)); margin: 0 clamp(2px, 0.5vw, 8px); translate: 0 var(--y); }
 .stk-ghost { display: block; width: 100%; height: auto; rotate: var(--r); pointer-events: none; user-select: none;
   filter: brightness(0) drop-shadow(0 1.5px 0 rgb(255 255 255 / 0.95)); opacity: 0.13; mix-blend-mode: multiply; }
-.stk { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; touch-action: none; cursor: grab; filter: drop-shadow(0 10px 12px rgb(30 42 90 / 0.3)); transition: filter 0.35s; }
-.stk.is-held { cursor: grabbing; filter: drop-shadow(0 28px 22px rgb(11 12 18 / 0.38)); }
+.stk { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; touch-action: none; cursor: grab; filter: drop-shadow(2px 5px 0 rgb(30 42 90 / 0.3)); transition: filter 0.35s; }
+.stk.is-held { cursor: grabbing; filter: drop-shadow(8px 14px 0 rgb(11 12 18 / 0.45)); }
 .stk img { width: 100%; height: auto; rotate: var(--r); pointer-events: none; }
 /* the sticker the slip is showing gets a viewfinder frame, like the test-run film */
 .stk::before {
@@ -70,15 +85,15 @@
     linear-gradient(var(--b), var(--b)) 100% 100% / var(--a) var(--l) no-repeat, linear-gradient(var(--b), var(--b)) 100% 100% / var(--l) var(--a) no-repeat;
 }
 .stk[data-hot]::before { opacity: 1; scale: 1; }
-.stk-bar { display: flex; justify-content: flex-end; margin-top: 14px; }
-.stk-reset { min-height: 44px; font-size: 0.82rem; color: var(--chalk); }
+.stk-bar { display: flex; justify-content: flex-end; margin-top: 30px; }
+.stk-reset { min-height: 44px; font-size: 0.82rem; color: var(--white); }
 .stk-reset:hover { background: var(--sun); color: var(--ink); box-shadow: inset 0 0 0 2px var(--sun); }
 
 /* the slip and the tape */
 .cr-ins { margin-top: clamp(26px, 4vw, 56px); display: grid; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: clamp(8px, 3vw, 48px); align-items: center; }
 .cr-slip {
   position: relative; align-self: center; padding: 20px 22px 34px; border-radius: 16px; background: var(--chalk); color: var(--ink); rotate: -1.6deg;
-  box-shadow: 0 30px 60px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08); animation: slipin 0.55s var(--ease-out) both;
+  border: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); animation: slipin 0.55s var(--ease-out) both;
 }
 @keyframes slipin { from { opacity: 0; transform: translateY(18px) rotate(3deg); } }
 .cr-slip__tag { padding-bottom: 10px; border-bottom: 2px dashed var(--ink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -97,16 +112,17 @@
 @keyframes stampin { from { transform: scale(2.1) rotate(-10deg); opacity: 0; } }
 .cr-slip__img { position: absolute; right: 10px; top: -22px; width: 68px; height: 68px; object-fit: contain; rotate: 9deg; filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.35)); }
 
-.cr-tape { position: relative; min-width: 0; --pad: 40px; --pin: 62px; --stem: 34px; }
-.cr-tape__scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cr-tape { position: relative; min-width: 0; --pad: 44px; --pin: 74px; --stem: 32px; }
+.cr-tape::before { content: ''; position: absolute; inset: 0 calc(var(--pad) * -0.2); z-index: 0; border-radius: 30px; pointer-events: none; background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07)); border: 2px dashed rgb(255 255 255 / 0.4); }
+.cr-tape__scroll { position: relative; z-index: 1; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 .cr-tape__scroll::-webkit-scrollbar { display: none; }
 .cr-tape__strip { position: relative; padding: calc(var(--pin) * 1.5 + var(--stem) + 20px) var(--pad) calc(var(--pin) * 1.5 + var(--stem) + 28px); }
 .cr-rail {
   position: relative; height: 82px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); border-radius: 12px 4px 4px 12px;
   background: linear-gradient(180deg, #ffe88f 0%, var(--sun) 38%, #f2c322 100%);
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5), 0 0 60px rgb(255 200 60 / 0.16), inset 0 2px 0 rgb(255 255 255 / 0.6);
+  border: 3px solid var(--ink); box-shadow: 8px 9px 0 var(--ink), inset 0 2px 0 rgb(255 255 255 / 0.6);
 }
-.cr-rail::before { content: ''; position: absolute; left: -16px; top: -7px; bottom: -7px; width: 18px; border-radius: 7px 2px 2px 7px; background: linear-gradient(90deg, #7e848d, #dfe3e8 55%, #8f959e); box-shadow: 0 5px 0 rgb(11 12 18 / 0.2); }
+.cr-rail::before { content: ''; position: absolute; left: -19px; top: -9px; bottom: -9px; width: 20px; border-radius: 7px 2px 2px 7px; background: linear-gradient(90deg, #7e848d, #dfe3e8 55%, #8f959e); border: 3px solid var(--ink); }
 .cr-rail__in { position: relative; height: 100%; }
 .cr-ticks { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -116,8 +132,8 @@
 .cr-year { color: var(--ink); position: absolute; top: 0; left: calc(var(--m) / 36 * 100%); height: 100%; padding: 8px 0 0 9px; border-left: 3px solid var(--ink); font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 1.15rem; letter-spacing: 0.02em; line-height: 1; pointer-events: none; }
 
 .cr-pin { position: absolute; left: calc(var(--m) / 36 * 100%); translate: -50% 0; display: grid; justify-items: center; width: var(--pin); padding: 0; cursor: pointer; transition: translate 0.45s var(--ease-out), scale 0.45s var(--ease-out); }
-.cr-pin img { width: var(--pin); height: var(--pin); object-fit: contain; rotate: var(--r); filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5)); transition: rotate 0.45s var(--ease-out); }
-.cr-pin::after { content: ''; width: 2px; height: var(--stem); background: rgb(244 246 251 / 0.75); }          /* the stem down to the tape */
+.cr-pin img { width: var(--pin); height: var(--pin); object-fit: contain; rotate: var(--r); filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 5px 0 var(--ink)); transition: rotate 0.45s var(--ease-out); }
+.cr-pin::after { content: ''; width: 2px; height: var(--stem); background: var(--ink); }          /* the stem down to the tape */
 .cr-pin::before { content: ''; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--sun); }  /* the stud in the tape */
 .cr-pin[data-side='up'] { bottom: 100%; grid-template-rows: var(--pin) var(--stem); transform-origin: 50% 100%; }
 .cr-pin[data-side='up']::before { bottom: -6px; }
@@ -129,13 +145,19 @@
 .cr-pin[data-on] img { rotate: 0deg; }
 .cr-pin[data-on]::after { width: 4px; background: var(--sun); }
 .cr-pin:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
-.cr-hint { display: none; margin-top: -6px; color: var(--sun); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.cr-hint { display: none; margin-top: -6px; color: var(--white); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .cr-hint span { display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 50% { translate: 8px 0; } }
 
 /* small screens: the same sheet, stickers in rows of three (four on tablets) */
 @media (max-width: 899px) {
   .creds__head { gap: 12px; }
+  .cr-belt__set li { font-size: clamp(5.4rem, 24vw, 9rem); }
+  .cr-belt--a { top: 24%; }
+  .cr-belt--b { top: 61%; }
+  .cr-belt__set li { font-size: clamp(5.4rem, 24vw, 9rem); }
+  .cr-belt--a { top: 24%; }
+  .cr-belt--b { top: 61%; }
   .stk-sheet { width: min(100%, 640px); margin-inline: auto; }
   .stk-paper { padding: 34px 10px 52px; }
   .stk-board { gap: 6px 0; }
@@ -146,7 +168,8 @@
   .stk-bar { justify-content: center; }
   .cr-ins { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 30px; }
   .cr-slip { margin-top: 18px; }
-  .cr-tape { --pad: 34px; --pin: 54px; --stem: 26px; margin-inline: calc(var(--gutter) * -1); }
+  .cr-tape { --pad: 34px; --pin: 62px; --stem: 26px; margin-inline: calc(var(--gutter) * -1); }
+  .cr-tape::before { inset: 0 var(--gutter); }
   .cr-tape__strip { padding-block: calc(var(--pin) * 1.45 + var(--stem) + 14px) calc(var(--pin) * 1.45 + var(--stem) + 14px); width: 1500px; min-width: 1500px; }
   .cr-tape__scroll { padding-inline: var(--gutter); }
   .cr-hint { display: block; padding-inline: var(--gutter); }

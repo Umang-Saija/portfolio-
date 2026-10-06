@@ -156,7 +156,20 @@ export default function Credentials() {
   const cur = certifications[active];
 
   return (
-    <section id="credentials" ref={root} className="sheet sheet--ink creds" data-tone="dark" data-rail="credentials" aria-labelledby="cr-h">
+    <section id="credentials" ref={root} className="sheet sheet--cobalt creds" data-tone="dark" data-rail="credentials" aria-labelledby="cr-h">
+      <div className="cr-belts" aria-hidden="true">
+        {[['a', 'Passed'], ['b', 'Certified']].map(([k, word]) => (
+          <div key={k} className={`cr-belt cr-belt--${k}`}>
+            <div className="cr-belt__track">
+              {[0, 1].map((n) => (
+                <ul key={n} className="cr-belt__set">
+                  {Array.from({ length: 5 }, (_, i) => <li key={i}>{word}<Tick /></li>)}
+                </ul>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
       <div className="inner">
         <div className="creds__head">
           <h2 id="cr-h" className="disp h2" data-stretch>
