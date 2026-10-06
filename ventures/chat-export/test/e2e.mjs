@@ -246,6 +246,31 @@ await step('hostile chat content is shown as text and never executes', async () 
   await bad.close();
 });
 
+await step('diagnostic snippet reports page structure only, never chat text', async () => {
+  const p = await context.newPage();
+  await p.addInitScript(() => {
+    window.copy = (t) => {
+      window.__copied = t;
+    };
+  });
+  await p.goto('https://chatgpt.com/c/demo');
+  await p.evaluate(() => {
+    document.querySelector('.whitespace-pre-wrap').textContent = 'Give a short answer about sorting in Python. SECRET-USER-TEXT';
+  });
+  const returned = await p.evaluate(readFileSync(join(root, 'scripts', 'diagnose.js'), 'utf8'));
+  assert.match(returned, /copied to your clipboard/);
+  const report = await p.evaluate(() => window.__copied);
+  assert.match(report, /host: chatgpt\.com/);
+  assert.match(report, /\[data-message-author-role\]: 3/);
+  assert.match(report, /your test prompt:[\s\S]*data-message-author-role="user"/);
+  assert.match(report, /first code block \(pre\):[\s\S]*<pre>/);
+  assert.match(report, /first table:[\s\S]*<table>/);
+  for (const secret of ['SECRET-USER-TEXT', 'HowTo', 'hidden system note', 'print(sorted', 'list.sort']) {
+    assert.ok(!report.includes(secret), `report leaked message text: ${secret}`);
+  }
+  await p.close();
+});
+
 await chat.close();
 await other.close();
 await helper.close();
