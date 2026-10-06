@@ -2,14 +2,17 @@
  * Booking data layer for the "Book a call" sheet.
  *
  * VITE_BOOKING picks where open times come from:
- *   calendly (default)  the sheet embeds Calendly's own page; this file is not used
+ *   calendly (default)  the sheet embeds Calendly's own page; this file is not used (unless the address ends in ?booking=api)
  *   mock                made-up weekday times, for design previews only. Nothing is booked, nothing is sent.
  *   api                 a real backend on this site's own origin:
  *                         GET  /api/slots?from=<ISO>&to=<ISO>   ->  { slots: ["2026-10-08T04:30:00.000Z", ...] }   (UTC, 30-minute starts)
  *                         POST /api/book  { start, name, email, notes, tz }  ->  { ok: true }
  *                                         409 { error: "taken" } when the time was just booked by someone else
  */
-export const bookingMode = import.meta.env.VITE_BOOKING || 'calendly';
+// Adding ?booking=api to the address previews the real booking on the live site without changing it for visitors.
+// Only 'api' can be asked for this way; made-up times (mock) can never reach a real visitor.
+const asked = () => { try { return new URLSearchParams(window.location.search).get('booking'); } catch { return null; } };
+export const bookingMode = asked() === 'api' ? 'api' : import.meta.env.VITE_BOOKING || 'calendly';
 
 const IST_MS = 5.5 * 3600 * 1000; // India has no daylight saving, so a fixed offset is exact
 

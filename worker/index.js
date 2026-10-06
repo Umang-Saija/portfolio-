@@ -45,7 +45,7 @@ async function slots(url, env, ctx) {
   const end = Math.min(to, Date.now() + MAX_DAYS * DAY);
   if (end <= start) return json({ slots: [] });
 
-  // Ask Cal.com in two-week pieces and keep each answer for a minute, so a busy page cannot use up the API limit
+  // Ask Cal.com in two-week pieces and keep each answer for 15 seconds, so a busy page cannot use up the API limit
   const out = new Set();
   for (let a = Math.floor(start / DAY) * DAY; a < end; a += 14 * DAY) {
     const b = Math.min(a + 14 * DAY, Math.ceil(end / DAY) * DAY);
@@ -55,7 +55,7 @@ async function slots(url, env, ctx) {
     if (!res) {
       const r = await fetch(`${calBase(env)}/slots?${q}`, { headers: calHeaders(env, SLOTS_VERSION) });
       if (!r.ok) return json({ error: 'upstream', status: r.status }, 502);
-      res = new Response(await r.text(), { headers: { 'cache-control': 'max-age=60', 'content-type': 'application/json' } });
+      res = new Response(await r.text(), { headers: { 'cache-control': 'max-age=15', 'content-type': 'application/json' } });
       if (typeof caches !== 'undefined') ctx?.waitUntil(caches.default.put(key, res.clone()));
     }
     flatten((await res.json()).data).forEach((s) => out.add(s));

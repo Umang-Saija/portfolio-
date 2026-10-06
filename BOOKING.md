@@ -33,8 +33,9 @@ The Worker only asks it for times and books one, so the Cal.com key never reache
 
 1. Ship the Worker with `VITE_BOOKING=calendly`. The site looks the same.
 2. Open `https://umangsaija.in/api/slots?from=<today>&to=<in two weeks>` in a browser. You should see open times from your real Cal.com calendar.
-3. Set `VITE_BOOKING=api`, rebuild, push. Book a test call to yourself.
-4. If anything is wrong, set it back to `calendly`. If the API is down the poster shows a "Book on Calendly instead" link.
+3. Try it privately: open `https://umangsaija.in/?booking=api` (visitors without that ending still get Calendly). Book a test call to yourself.
+4. Happy? Set `VITE_BOOKING=api` in `.env.production`, rebuild, push.
+5. If anything is wrong, set it back to `calendly`. If the API is down the poster shows a "Book on Calendly instead" link.
 
 ## Keeping spam out
 
