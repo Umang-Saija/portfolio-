@@ -4,11 +4,13 @@ Every link to Calendly on the site opens the **Book a call** sheet. What is insi
 
 | Value | Sheet | Needs |
 |-------|-------|-------|
+| `api` (live) | The one-sentence poster (`src/components/Poster.jsx`) | the Worker below and the `CAL_API_KEY` secret |
 | `calendly` | Calendly's own page in an iframe, beside a short intro | nothing |
-| `api` | The one-sentence poster (`src/components/Poster.jsx`) | the Worker below and the `CAL_API_KEY` secret |
 | `mock` | The poster with made-up times, for design previews only | never ship this |
 
-After changing it: `npm run build`, commit `dist/`, push to `main`.
+The address can override it for one visit: `?booking=calendly` or `?booking=api`.
+
+After changing the file: `npm run build`, commit `dist/`, push to `main`.
 
 ## How `api` works
 

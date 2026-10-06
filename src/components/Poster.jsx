@@ -210,6 +210,7 @@ export default function Poster({ open, onClose }) {
             )}
             <input ref={trapEl} className="poster__trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <p className="poster__meta">30 min · video call · {tzLong(tz)}</p>
+            <p className="poster__priv">I only use your name and email to book this call.</p>
           </>
         )}
       </div>

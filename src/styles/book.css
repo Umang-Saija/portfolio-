@@ -147,6 +147,7 @@
 .poster__note textarea { width: min(560px, 100%); min-height: 88px; padding: 12px 14px; border-radius: 16px; border: 3px solid var(--ink); background: rgb(255 255 255 / 0.6); color: var(--ink); font: inherit; resize: vertical; }
 .poster__note textarea::placeholder { color: rgb(11 12 18 / 0.55); }
 .poster__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.poster__priv { font-size: 0.8rem; font-weight: 600; opacity: 0.6; }
 .poster__meta { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
 
 /* the portrait, stickers and a speech bubble that reacts to what you have filled in */
