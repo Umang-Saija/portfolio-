@@ -92,7 +92,7 @@
 }
 @keyframes raysspin { to { transform: rotate(360deg); } }
 
-.poster__main { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 2vh, 26px); min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: var(--tray, 0px); transition: padding-bottom 0.55s var(--ease-out); }
+.poster__main { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 2vh, 26px); min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; padding-bottom: var(--tray, 0px); transition: padding-bottom 0.55s var(--ease-out); }
 .poster__main::-webkit-scrollbar { display: none; }
 .poster__main > :first-child { margin-top: auto; }
 .poster__main > :last-child { margin-bottom: auto; }
@@ -112,8 +112,8 @@
 @keyframes rise { from { transform: translateY(115%) rotate(4deg); } }
 
 .slot {
-  position: relative; display: inline-block; max-width: 100%; margin: 0 0.04em; padding: 0 0.2em; vertical-align: baseline;
-  font: inherit; letter-spacing: inherit; text-transform: inherit; line-height: 1.04; text-align: left;
+  position: relative; display: inline-block; margin: 0 0.04em; padding: 0 0.2em; vertical-align: baseline;
+  font: inherit; font-size: calc(1em * var(--fit, 1)); letter-spacing: inherit; text-transform: inherit; line-height: 1.04; text-align: left;
   border: 0.07em dashed rgb(11 12 18 / 0.55); border-radius: 0.2em; color: rgb(11 12 18 / 0.62); background: rgb(255 255 255 / 0.34);
   cursor: pointer; rotate: var(--tilt, 0deg); transition: rotate 0.4s var(--ease-out), translate 0.4s var(--ease-out), background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
@@ -125,7 +125,7 @@
 @keyframes shake { 20%, 60% { translate: -0.06em 0; } 40%, 80% { translate: 0.06em 0; } }
 .slot--in { display: inline-grid; cursor: text; }
 .slot__m { grid-area: 1 / 1; visibility: hidden; white-space: pre; min-width: 2ch; }
-.slot--in input { grid-area: 1 / 1; width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; caret-color: var(--cobalt); }
+.slot--in input { grid-area: 1 / 1; width: 0; min-width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; caret-color: var(--cobalt); }
 .slot--in[data-filled] input { caret-color: var(--sun); }
 .slot--in input::placeholder { color: inherit; opacity: 1; }
 .slot--in[data-kind='email'] { text-transform: none; letter-spacing: -0.01em; }
@@ -156,7 +156,7 @@
 @keyframes mein { from { transform: translateY(40%) rotate(-5deg); opacity: 0; } }
 .poster__st { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 0 rgb(11 12 18 / 0.12)); animation: floaty 6.5s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes floaty { 50% { translate: 0 -12px; rotate: calc(var(--r) + 3deg); } }
-.poster__say { position: absolute; left: 2%; top: 30%; z-index: 2; max-width: 14ch; padding: 0.8em 1em; border: 3px solid var(--ink); border-radius: 22px 22px 22px 4px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); font-family: var(--f-display); font-weight: 800; font-stretch: 108%; font-size: 0.92rem; line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase; rotate: -4deg; animation: pop 0.5s var(--ease-out); }
+.poster__say { position: absolute; left: 2%; top: 30%; z-index: 2; max-width: 14ch; overflow-wrap: anywhere; padding: 0.8em 1em; border: 3px solid var(--ink); border-radius: 22px 22px 22px 4px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); font-family: var(--f-display); font-weight: 800; font-stretch: 108%; font-size: 0.92rem; line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase; rotate: -4deg; animation: pop 0.5s var(--ease-out); }
 @keyframes pop { from { transform: scale(0.7) rotate(-8deg); opacity: 0; } }
 
 /* the tray: a paper sheet that slides up with the day or time choices */
@@ -222,10 +222,10 @@
 .poster__sub { max-width: 30em; font-weight: 600; }
 
 @media (max-width: 860px) {
-  .poster__body { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(var(--tray, 0px) + 150px); transition: padding-bottom 0.55s var(--ease-out); }
+  .poster__body { display: block; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(var(--tray, 0px) + 150px); transition: padding-bottom 0.55s var(--ease-out); }
   .poster__rays { left: 72%; top: 210px; }
   /* the top of the page is a poster: portrait leaning in from the right, stickers, a speech bubble */
-  .poster__art { position: absolute; left: 0; right: 0; top: 0; height: 340px; pointer-events: none; }
+  .poster__art { position: absolute; left: 0; right: 0; top: 0; height: 340px; overflow: hidden; pointer-events: none; }
   .poster__me { right: -9%; bottom: auto; top: 54px; height: 280px; max-width: none; rotate: 3deg; }
   .poster__st { display: none; }
   .poster__st[data-m] { display: block; left: var(--mx); top: var(--my); width: var(--mw); }

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getSlots, createBooking, bookingMode } from '../lib/booking';
 import { profile } from '../data/content';
 import { asset } from '../lib/asset';
@@ -101,6 +101,23 @@ export default function Poster({ open, onClose }) {
     : firstName.length > 1 && !day ? `Nice to meet you, ${firstName}.`
     : 'Pick a time. I’ll bring the questions.';
 
+  // A fill-in wider than the sentence (a long name or email) shrinks to fit instead of pushing the page sideways
+  const fitAll = useCallback(() => {
+    const box = rootEl.current?.querySelector('.poster__s'); if (!box) return;
+    const have = box.clientWidth - 6;
+    box.querySelectorAll('.slot').forEach((el) => {
+      el.style.setProperty('--fit', '1');
+      // the chip itself is capped at the line width, so measure the text inside it
+      const m = el.querySelector('.slot__m');
+      const natural = m ? m.scrollWidth + (el.offsetWidth - m.offsetWidth) : Math.max(el.scrollWidth, el.offsetWidth);
+      const group = el.closest('.nb'); // the fill-in plus the full stop that must stay on its line
+      const room = have - (group ? group.offsetWidth - el.offsetWidth : 0);
+      if (natural > room) el.style.setProperty('--fit', Math.max(0.3, room / natural).toFixed(3));
+    });
+  }, []);
+  useLayoutEffect(fitAll, [fitAll, name, email, day, slot, step, state]);
+  useEffect(() => { window.addEventListener('resize', fitAll); return () => window.removeEventListener('resize', fitAll); }, [fitAll]);
+
   const nextBlank = () => {
     window.setTimeout(() => {
       if (!name.trim()) nameEl.current?.focus({ preventScroll: true });
@@ -144,7 +161,7 @@ export default function Poster({ open, onClose }) {
   const field = (kind, value, set, ph, ref, extra = {}) => (
     <span className="slot slot--in" data-kind={kind} style={{ '--tilt': TILT[kind] }} data-filled={value ? '' : undefined} data-bad={bad === kind || undefined}>
       <span className="slot__m" aria-hidden="true">{value || ph}</span>
-      <input ref={ref} value={value} onChange={(e) => { set(e.target.value); setBad(''); setHint(''); }} placeholder={ph} aria-label={kind === 'name' ? 'Your name' : 'Your email'}
+      <input ref={ref} value={value} onChange={(e) => { set(kind === 'email' ? e.target.value.replace(/\s/g, '') : e.target.value.replace(/^\s+/, '').replace(/\s{2,}/g, ' ')); setBad(''); setHint(''); }} placeholder={ph} size={1} aria-label={kind === 'name' ? 'Your name' : 'Your email'}
         spellCheck="false" maxLength={kind === 'name' ? 60 : 120} onFocus={() => setActive('')}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (kind === 'name') (day ? nextBlank() : setActive('day')); else go(); } }} {...extra} />
     </span>
