@@ -20,10 +20,10 @@ const TILT = { name: '-1.6deg', day: '1.3deg', time: '-1.1deg', email: '1.5deg' 
 
 // Real certifications from the résumé, stuck around the portrait
 const STICKERS = [
-  { n: 'istqb-ctfl', w: 170, r: -9, x: '2%', y: '5%', d: '0s', m: { w: 112, x: '4%', y: '176px' } },
-  { n: 'agentforce-legend', w: 120, r: 11, x: '66%', y: '1%', d: '-1.6s', },
-  { n: 'data-cloud-consultant', w: 112, r: -7, x: '80%', y: '40%', d: '-3.1s', m: { w: 74, x: '73%', y: '238px' } },
-  { n: 'salesforce-ai-associate', w: 100, r: 9, x: '-4%', y: '58%', d: '-4.4s' },
+  { n: 'istqb-ctfl', w: 170, r: -9, x: '2%', y: '5%', d: '0s', m: { w: 104, x: '3%', y: '172px' } },
+  { n: 'agentforce-legend', w: 120, r: 11, x: '66%', y: '1%', d: '-1.6s', m: { w: 60, x: '53%', y: '14px' } },
+  { n: 'data-cloud-consultant', w: 112, r: -7, x: '80%', y: '40%', d: '-3.1s', m: { w: 70, x: '76%', y: '236px' } },
+  { n: 'salesforce-ai-associate', w: 100, r: 9, x: '-4%', y: '58%', d: '-4.4s', m: { w: 62, x: '40%', y: '262px' } },
 ];
 
 const W = ({ i, children }) => <span className="w" style={{ '--i': i }}><span>{children}</span></span>;

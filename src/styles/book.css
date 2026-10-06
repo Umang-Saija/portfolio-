@@ -154,7 +154,7 @@
 .poster__art { position: relative; z-index: 1; min-height: 0; }
 .poster__me { position: absolute; right: -2%; bottom: 0; height: min(88%, 780px); max-width: 108%; width: auto; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; rotate: 2.5deg; filter: drop-shadow(0 20px 0 rgb(11 12 18 / 0.1)); animation: mein 1s var(--ease-out) 0.55s both; }
 @keyframes mein { from { transform: translateY(40%) rotate(-5deg); opacity: 0; } }
-.poster__st { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 0 rgb(11 12 18 / 0.12)); animation: floaty 6.5s ease-in-out infinite; animation-delay: var(--d); }
+.poster__st { position: absolute; z-index: 3; left: var(--x); top: var(--y); width: var(--w); height: auto; rotate: var(--r); filter: drop-shadow(0 8px 0 rgb(11 12 18 / 0.12)); animation: floaty 6.5s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes floaty { 50% { translate: 0 -12px; rotate: calc(var(--r) + 3deg); } }
 .poster__say { position: absolute; left: 2%; top: 30%; z-index: 2; max-width: 14ch; overflow-wrap: anywhere; padding: 0.8em 1em; border: 3px solid var(--ink); border-radius: 22px 22px 22px 4px; background: var(--white); box-shadow: 6px 6px 0 var(--ink); font-family: var(--f-display); font-weight: 800; font-stretch: 108%; font-size: 0.92rem; line-height: 1.12; letter-spacing: 0.01em; text-transform: uppercase; rotate: -4deg; animation: pop 0.5s var(--ease-out); }
 @keyframes pop { from { transform: scale(0.7) rotate(-8deg); opacity: 0; } }
@@ -229,7 +229,7 @@
   .poster__me { right: -9%; bottom: auto; top: 54px; height: 280px; max-width: none; rotate: 3deg; }
   .poster__st { display: none; }
   .poster__st[data-m] { display: block; left: var(--mx); top: var(--my); width: var(--mw); }
-  .poster__say { left: 5%; top: 262px; max-width: 12ch; padding: 0.65em 0.85em; font-size: 0.74rem; }
+  .poster__say { left: 5%; top: 262px; max-width: 14ch; overflow-wrap: break-word; padding: 0.65em 0.85em; font-size: 0.72rem; }
   .poster__main { position: static; overflow: visible; margin-top: 372px; padding-bottom: 0; gap: 18px; transition: none; }
   .poster__main > :first-child, .poster__main > :last-child { margin: 0; }
   .poster__tag { position: absolute; top: calc(var(--header-h) - 4px); left: var(--gutter); flex-direction: column; align-items: flex-start; gap: 4px; max-width: 54%; font-size: 0.7rem; }
@@ -255,7 +255,7 @@
 @media (min-width: 561px) and (max-width: 860px) {
   .poster__art { height: 440px; }
   .poster__me { top: 64px; right: 3%; height: 370px; }
-  .poster__st[data-m] { width: calc(var(--mw) * 1.4); translate: 0 78px; }
+  .poster__st[data-m] { width: calc(var(--mw) * 1.45); top: calc(var(--my) * 1.3 + 8px); }
   .poster__say { top: 350px; font-size: 0.9rem; }
   .poster__rays { top: 290px; }
   .poster__main { margin-top: 478px; }
