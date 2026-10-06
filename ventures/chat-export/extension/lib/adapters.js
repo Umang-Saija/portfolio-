@@ -16,6 +16,26 @@ export function extractConversation() {
       titleStrip: /\s*[|\-–—]\s*ChatGPT\s*$/i,
       genericTitle: /^ChatGPT$/i,
       turns() {
+        // Layout seen on the live site in Oct 2026 (from a structure-only diagnostic report): one unit per message,
+        // keyed "<turn>:<index>:user|assistant". Assistant text lives in data-markdown-text-style="assistant-message";
+        // anything else in the unit (reasoning summaries, buttons) is deliberately left out.
+        const units = [
+          ...document.querySelectorAll('[data-content-search-unit-key$=":user"], [data-content-search-unit-key$=":assistant"]'),
+        ];
+        if (units.length) {
+          return units.map((el) => {
+            if (el.getAttribute('data-content-search-unit-key').endsWith(':user')) {
+              return {
+                role: 'user',
+                plain: true,
+                node: el.querySelector('.whitespace-pre-wrap') || el.querySelector('[data-user-message-bubble]') || el,
+              };
+            }
+            const roots = [...el.querySelectorAll('[data-markdown-text-style="assistant-message"]')];
+            return { role: 'assistant', plain: false, nodes: roots.length ? roots : [el] };
+          });
+        }
+        // Older layout, kept as a fallback.
         return [...document.querySelectorAll('[data-message-author-role]')]
           .map((el) => {
             const role = el.getAttribute('data-message-author-role');
@@ -85,6 +105,24 @@ export function extractConversation() {
       const a = node.querySelector('annotation');
       return a ? `$${a.textContent.trim()}$` : kids();
     }
+    // Code viewers built on CodeMirror render lines as .cm-line instead of <pre>. Not yet confirmed on the live site.
+    // A wrapper holding exactly one editor and no prose is treated as the code block; its short leaf label is the language.
+    const editor = node.classList.contains('cm-editor') ? node : null;
+    const wrapped =
+      !editor && tag === 'DIV' && node.querySelectorAll('.cm-editor').length === 1 && !node.querySelector('p, li, table, h1, h2, h3, h4, h5, h6')
+        ? node.querySelector('.cm-editor')
+        : null;
+    if (editor || wrapped) {
+      const ed = editor || wrapped;
+      const lines = [...ed.querySelectorAll('.cm-line')].map((l) => l.textContent);
+      const label = wrapped
+        ? [...node.querySelectorAll('span, div')]
+            .filter((e) => !ed.contains(e) && !e.closest('button') && e.children.length === 0)
+            .map((e) => e.textContent.trim())
+            .find((t) => /^[A-Za-z][\w+#.-]{0,19}$/.test(t))
+        : '';
+      return `\n\n\`\`\`${label ? label.toLowerCase() : ''}\n${lines.join('\n')}\n\`\`\`\n\n`;
+    }
 
     switch (tag) {
       case 'BR':
@@ -99,8 +137,11 @@ export function extractConversation() {
         const t = kids().trim();
         return t ? `*${t}*` : '';
       }
-      case 'CODE':
-        return `\`${node.textContent.replace(/`/g, '')}\``;
+      case 'CODE': {
+        const t = node.textContent;
+        // A multi-line <code> that is not inside <pre> is a code block, not inline code.
+        return t.includes('\n') ? `\n\n\`\`\`\n${t.replace(/\n$/, '')}\n\`\`\`\n\n` : `\`${t.replace(/`/g, '')}\``;
+      }
       case 'PRE': {
         const code = node.querySelector('code');
         const lang = ((code && code.className) || '').match(/language-([\w+#.-]+)/);
@@ -180,7 +221,9 @@ export function extractConversation() {
     .turns()
     .map((t) => ({
       role: t.role,
-      markdown: t.plain ? (t.node.innerText || t.node.textContent || '').replace(/\r\n/g, '\n').trim() : tidy(conv(t.node)),
+      markdown: t.plain
+        ? (t.node.innerText || t.node.textContent || '').replace(/\r\n/g, '\n').trim()
+        : tidy((t.nodes || [t.node]).map(conv).join('\n\n')),
     }))
     .filter((m) => m.markdown.length > 0);
 

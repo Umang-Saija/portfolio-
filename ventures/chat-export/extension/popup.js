@@ -110,4 +110,5 @@ async function load() {
   wire();
 }
 
+$('ver').textContent = `v${chrome.runtime.getManifest().version}`;
 load();

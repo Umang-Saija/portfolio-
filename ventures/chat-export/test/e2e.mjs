@@ -55,6 +55,7 @@ const context = await chromium.launchPersistentContext(join(work, 'profile'), {
 
 const pages = {
   'https://chatgpt.com/c/demo': fixture('chatgpt.html'),
+  'https://chatgpt.com/c/2026': fixture('chatgpt-2026.html'),
   'https://chatgpt.com/c/empty': '<!doctype html><title>ChatGPT</title><main></main>',
   'https://chatgpt.com/c/hostile': fixture('chatgpt-hostile.html'),
   'https://claude.ai/chat/demo': fixture('claude.html'),
@@ -114,6 +115,42 @@ await step('ChatGPT: roles, title, hidden roles skipped, rich Markdown', async (
   assert.equal(c.messages[0].markdown, 'How do I sort a list in Python?\nAlso show me a table.');
   assert.equal(c.messages[1].markdown, EXPECTED_CHATGPT_ASSISTANT);
   assert.equal(c.url, 'https://chatgpt.com/c/demo');
+  await p.close();
+});
+
+await step('ChatGPT (Oct 2026 live layout): units keyed :user/:assistant, reasoning text left out, code label kept', async () => {
+  const p = await open('https://chatgpt.com/c/2026');
+  const r = await p.evaluate(extractConversation);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  const c = r.conversation;
+  assert.equal(c.source, 'chatgpt');
+  assert.equal(c.title, 'Python sorting overview');
+  assert.deepEqual(c.messages.map((m) => m.role), ['user', 'assistant']);
+  assert.equal(c.messages[0].markdown, 'Give a short answer about sorting in Python. Include a heading and a table.');
+  assert.ok(!c.messages[1].markdown.includes('Thought for'), 'reasoning summary leaked into the export');
+  assert.equal(
+    c.messages[1].markdown,
+    [
+      '## Python Sorting',
+      '',
+      'Python provides built-in sorting. `sorted()` returns a new list, while `.sort()` modifies the original. [Python sorting documentation](https://docs.python.org/3/howto/sorting.html)',
+      '',
+      '1. Use `sorted()` when you want a new list.',
+      '   - The original list remains unchanged.',
+      '2. Use `.sort()` when modifying the existing list is acceptable.',
+      '',
+      '```python',
+      'print(sorted([3, 1, 2]))',
+      '',
+      'print("done")',
+      '```',
+      '',
+      '| Method | In place |',
+      '| --- | --- |',
+      '| sorted() | No |',
+      '| .sort() | Yes |',
+    ].join('\n'),
+  );
   await p.close();
 });
 
@@ -266,6 +303,29 @@ await step('diagnostic snippet reports page structure only, never chat text', as
   assert.match(report, /first code block \(pre\):[\s\S]*<pre>/);
   assert.match(report, /first table:[\s\S]*<table>/);
   for (const secret of ['SECRET-USER-TEXT', 'HowTo', 'hidden system note', 'print(sorted', 'list.sort']) {
+    assert.ok(!report.includes(secret), `report leaked message text: ${secret}`);
+  }
+  await p.close();
+});
+
+await step('code-block diagnostic reports structure only, never chat text', async () => {
+  const p = await context.newPage();
+  await p.addInitScript(() => {
+    window.copy = (t) => {
+      window.__copied = t;
+    };
+  });
+  await p.goto('https://chatgpt.com/c/2026');
+  await p.evaluate(() => {
+    document.querySelector('.cm-line').textContent = 'print(sorted([3, 1, 2]))  # SECRET-CODE-TEXT';
+  });
+  const returned = await p.evaluate(readFileSync(join(root, 'scripts', 'diagnose-code.js'), 'utf8'));
+  assert.match(returned, /copied to your clipboard/);
+  const report = await p.evaluate(() => window.__copied);
+  assert.match(report, /\.cm-line: 3/);
+  assert.match(report, /element 1 containing the code text:[\s\S]*class="cm-line"/);
+  assert.match(report, /first numbered list:[\s\S]*<ol>/);
+  for (const secret of ['SECRET-CODE-TEXT', 'Python provides', 'Thought for', 'original list remains']) {
     assert.ok(!report.includes(secret), `report leaked message text: ${secret}`);
   }
   await p.close();

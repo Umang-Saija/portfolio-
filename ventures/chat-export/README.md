@@ -15,9 +15,11 @@ Status: **v0.1, not published.** Working name only; run a trademark and store-na
 | HTML export cannot run injected script, create tags or javascript: links from chat content | Unit test plus a browser test with a hostile page; I broke the escaping on purpose and the test failed, so it is not vacuous |
 | No network calls, no remote code, no inline scripts, minimal permissions | `test/policy.test.js` enforces it on every run |
 | Popup, downloads, PDF viewer work in a real Chromium with the real extension loaded | `npm run test:e2e` (10 steps) |
-| **Selectors match the live ChatGPT, Claude and Gemini pages** | **NOT VERIFIED.** Those sites are unreachable from the build sandbox. The adapters are written from knowledge of each site's markup and tested only against hand-written fixtures. |
+| ChatGPT adapter matches the live site | **Partly.** v0.1.0 found no messages on the live page. v0.1.1 was rewritten from a structure-only diagnostic report of the live page (Oct 2026): messages are units keyed `:user` / `:assistant`, assistant text is in `data-markdown-text-style="assistant-message"`. The code-block shape is a hedge (the live page had no `<pre>`), not yet confirmed. |
+| Claude and Gemini adapters match the live sites | **NOT VERIFIED.** Written from knowledge of each site's markup and tested only against hand-written fixtures. Expect the same kind of drift ChatGPT had. |
 
-The last row is the main risk. Until you run the check below, treat the adapters as a draft.
+These sites are unreachable from the build sandbox, so the live check below is the only real proof. `scripts/diagnose.js` and
+`scripts/diagnose-code.js` print a page's structure (never its text) so selectors can be fixed from real data.
 
 ## Verify on the live sites (10 minutes, you)
 
