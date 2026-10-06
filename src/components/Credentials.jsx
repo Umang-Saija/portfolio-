@@ -173,7 +173,7 @@ export default function Credentials() {
       <div className="inner">
         <div className="creds__head">
           <h2 id="cr-h" className="disp h2" data-stretch>
-            <span className="ln">{NUM[count] || count}</span> <span className="ln">certifications.</span>
+            <span className="ln ln--hot">{NUM[count] || count}</span> <span className="ln">certifications<span className="cr-dot">.</span></span>
           </h2>
           <div className="creds__side">
             <p className="creds__note">
@@ -215,7 +215,7 @@ export default function Credentials() {
 
         <div className="cr-ins">
           <article className="cr-slip" key={active} data-from={source.current} aria-hidden="true">
-            <p className="cr-slip__tag">Test case <b>{String(active + 1).padStart(2, '0')}</b> / {count}</p>
+            <p className="cr-slip__tag">Certificate <b>{String(active + 1).padStart(2, '0')}</b> / {count}</p>
             <div className="cr-slip__names">
               {certifications.map((c, i) => <h3 key={c.id} className="cr-slip__name" data-on={i === active || undefined}>{c.full}</h3>)}
             </div>

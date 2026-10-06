@@ -24,10 +24,12 @@
 @media (prefers-reduced-motion: reduce) { .cr-belt__track { animation: none; } }
 
 .creds__head { display: grid; gap: 18px 56px; margin-bottom: clamp(18px, 2.6vw, 40px); }
-.creds .h2 { font-size: clamp(3rem, 9.4vw, 10.4rem); }
+.creds .h2 { font-size: clamp(3rem, 9.4vw, 10.4rem); text-shadow: 0.032em 0.04em 0 rgb(11 12 18 / 0.5); }
+/* colour play: the number in sun yellow, the word in white, the full stop back in yellow */
+.creds .h2 .ln--hot, .cr-dot { color: var(--sun); }
 .creds__side { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .creds__note { max-width: 25em; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 500; }
-.creds__drag { font-weight: 800; }
+.creds__drag { font-weight: 800; color: var(--sun); }
 .creds__drag--touch { display: inline; }
 .creds__drag--fine { display: none; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) { .creds__drag--fine { display: inline; } .creds__drag--touch { display: none; } }
