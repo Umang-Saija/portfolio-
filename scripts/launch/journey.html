@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>THE JOURNEY OF AN ORDER</title>
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+canvas#gl { position: absolute; inset: 0; width: 1280px; height: 720px; }
+#cap { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); white-space: nowrap; font: 900 30px/1 'Anybody', sans-serif; font-stretch: 118%; text-transform: uppercase; color: #f4f6fb; background: #0b0c12; padding: 10px 18px 9px; border-radius: 6px; }
+</style></head><body><canvas id="gl"></canvas><p id="cap"></p>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./src/journey.js"></script></body></html>

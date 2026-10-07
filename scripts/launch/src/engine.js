@@ -9,8 +9,10 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ?res=0.5 renders the 3D at half size (fast previews); the page and captions stay 1080x1350.
 export const RES = Number(new URLSearchParams(location.search).get('res')) || 1;
-export const W = Math.round(1080 * RES);
-export const H = Math.round(1350 * RES);
+// ?wide=1: a 16:9 film (rendered at 1600x900, shown at 1280x720) instead of the 4:5 LinkedIn frame.
+export const WIDE = new URLSearchParams(location.search).get('wide') === '1';
+export const W = Math.round((WIDE ? 1600 : 1080) * RES);
+export const H = Math.round((WIDE ? 900 : 1350) * RES);
 export const FPS = 30;
 
 export const PAL = {
