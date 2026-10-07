@@ -22,7 +22,7 @@ const FPS = 30;
 if (has('encode')) {
   const out = join(work, arg('out', 'the-bug.mp4'));
   execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(work, 'frames', `%05d.${arg('format', 'png')}`), '-i', join(arg('audio', work), 'mix.wav'),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '5.2M', '-bufsize', '10M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
   console.log(`encoded ${out} (${(statSync(out).size / 1048576).toFixed(1)} MB)`);
   process.exit(0);
