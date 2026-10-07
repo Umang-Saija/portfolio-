@@ -19,3 +19,4 @@ playwright-report/
 test-results/
 .cursor/
 scripts/.cache/
+__pycache__/
