@@ -4,6 +4,7 @@
 //   node render.mjs --work <dir> --events                   sound cues + bug motion into <dir>/events.json
 //   node render.mjs --work <dir> [--from 0 --to 39]         frames into <dir>/frames/00001.png ... (resumable)
 //   node render.mjs --work <dir> --encode                   frames + <dir>/mix.wav -> <dir>/the-bug.mp4
+//   add --page journey-film.html for the 16:9 site film (THE JOURNEY OF AN ORDER)
 import { chromium } from '../film/node_modules/playwright-core/index.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
@@ -37,13 +38,16 @@ const server = createServer((req, res) => {
   res.end(readFileSync(p));
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/scripts/launch/film.html?res=${arg('res', 1)}`;
+// --page journey-film.html renders the 16:9 site film; the default is the 4:5 LinkedIn film
+const pageName = arg('page', 'film.html');
+const wide = pageName !== 'film.html';
+const url = `http://127.0.0.1:${server.address().port}/scripts/launch/${pageName}?res=${arg('res', 1)}${wide ? '&wide=1' : ''}${arg('query', '')}`;
 
 let browser; let page;
 async function open() {
   await browser?.close().catch(() => {});
   browser = await chromium.launch({ args: ['--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  page = await browser.newPage({ viewport: wide ? { width: 1280, height: 720 } : { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => console.error('page error:', e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('console:', m.text().slice(0, 300)); });
   await page.goto(url);

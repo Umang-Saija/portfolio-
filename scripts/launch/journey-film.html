@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE JOURNEY OF AN ORDER: site intro film</title>
+<!--
+  A pop-up book on a dark desk: a parcel travels the pages, the book turns to the person who tests that journey first.
+  render.mjs loads this page at 1280x720 (?wide=1, the 3D renders at 1600x900), awaits build(), then calls renderAt(t) for
+  every frame and screenshots it. Captions light each word as the voice says it (voice/journey-words.json).
+-->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+canvas#gl { position: absolute; inset: 0; width: 1280px; height: 720px; }
+.cap { position: absolute; left: 50%; bottom: 30px; width: 1120px; text-align: center; opacity: 0; transform: translate(-50%, 0); }
+.cap span { display: inline; font: 900 27px/1.32 'Anybody', sans-serif; font-stretch: 112%; text-transform: uppercase; letter-spacing: .01em; color: #f4f6fb; background: rgba(11,12,18,.88); padding: 5px 16px 4px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cap i { font-style: normal; transition: none; }
+.cap i.on { color: #ffd84a; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="caps"></div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import { createRenderer, loadFont, FPS } from './src/engine.js';
+import { buildWorld, DURATION } from './src/journey-film.js';
+
+window.build = async () => {
+  await Promise.all(['900 64px Anybody', '700 40px "Schibsted Grotesk"', '800 40px "JB Mono"', '500 40px "JB Mono"'].map((f) => document.fonts.load(f)));
+  await loadFont('./assets/anybody-900-125.typeface.json');
+  const words = await (await fetch('./voice/journey-words.json')).json();
+  const { renderer, frame } = createRenderer(document.getElementById('gl'));
+  const world = await buildWorld(words);
+  window.renderAt = (t) => { frame(world.scene, world.camera, world.update(t)); renderer.getContext().finish(); return true; };
+  window.__events = world.events.sort((a, b) => a.t - b.t);
+  window.__motion = () => world.trace();
+  return { duration: DURATION, fps: FPS };
+};
+window.ready = () => true;
+</script>
+</body>
+</html>
