@@ -72,7 +72,18 @@ class Track {
 
 /* ------------------------------------------------------------------ printed textures */
 const PX = 90; // canvas pixels per world unit for printed things
-function printTex(w, d, draw) { return canvasTex(Math.round(w * PX), Math.round(d * PX), draw); }
+// Printed textures never clip: any line wider than the room it has is scaled down to fit (and reported, so it can be fixed).
+function fitting(g, w, name) {
+  const fill = g.fillText.bind(g);
+  g.fillText = (str, x, y) => {
+    const m = g.measureText(str).width;
+    const room = g.textAlign === 'center' ? w - 2 * 40 : g.textAlign === 'right' ? x - 40 : w - x - 40;
+    if (m <= room) return fill(str, x, y);
+    console.warn(`fit: "${str}" in ${name} scaled to ${(room / m).toFixed(2)}`);
+    g.save(); g.translate(x, y); g.scale(room / m, room / m); fill(str, 0, 0); g.restore();
+  };
+}
+function printTex(w, d, draw, name = '?') { return canvasTex(Math.round(w * PX), Math.round(d * PX), (g, cw, ch) => { fitting(g, cw, name); draw(g, cw, ch); }); }
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function dashed(g, x0, x1, y, col = 'rgba(11,12,18,.35)') { g.strokeStyle = col; g.lineWidth = 4; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.setLineDash([]); }
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -143,11 +154,11 @@ export async function buildWorld(base) {
   hero.add(umang.group, saija.group);
   const heroLetters = [...umang.letters.map((l, i) => ({ ...l, d: 0.5 + i * 0.09 })), ...saija.letters.map((l, i) => ({ ...l, d: 0.9 + i * 0.09 }))];
   heroLetters.forEach((l) => ev(l.d + 0.14, 'pop'));
-  const tag = slab(15.5, 2.6, { color: PAL.sun, edge: '#f4e7a8', thick: 0.06, radius: 1.3, print: printTex(15.5, 2.6, (g, w, h) => {
-    g.fillStyle = PAL.ink; g.font = '800 104px "JB Mono"'; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const tag = slab(17, 2.6, { color: PAL.sun, edge: '#f4e7a8', thick: 0.06, radius: 1.3, print: printTex(17, 2.6, (g, w, h) => {
+    g.fillStyle = PAL.ink; g.font = '800 84px "JB Mono"'; g.textBaseline = 'middle'; g.textAlign = 'center';
     g.fillText('QA ANALYST · ANATTA DESIGN', w / 2, h / 2 + 6);
-  }) });
-  tag.position.set(4.5, S.hero.top, S.hero.zc + 13.5); tag.rotation.y = -0.06;
+  }, 'tag') });
+  tag.position.set(1.5, S.hero.top, S.hero.zc + 13.5); tag.rotation.y = -0.04;
   hero.add(tag);
   const heroTrack = new Track([
     { t: 0.9, x: -17, z: S.hero.zc + 8.5, v: [4.6, -0.4] },
@@ -734,12 +745,12 @@ export async function buildWorld(base) {
         setCam(bp.clone().add(lerpV(v3(-1.6, 3.0, 4.6), v3(-0.8, 2.7, 4.3), p)).add(hand(t, 1)), bp.clone().add(v3(1.9, 0.1, -0.7)), 30, bp.clone().add(v3(0.9, 0, 0)), 1.2, 16);
       } else if (t < 10.5) {
         const p = E.io(seg(t, 9.6, 10.45));
-        const pos = bp.clone().add(lerpV(v3(-0.8, 2.7, 4.3), v3(-1.2, 3.6, 7.2), p)).add(hand(t, 1));
-        const tg = lerpV(bp.clone().add(v3(1.9, 0.1, -0.7)), bp.clone().add(v3(1.6, 0.8, -1.6)), p);
+        const pos = bp.clone().add(lerpV(v3(-0.8, 2.7, 4.3), v3(0.2, 4.8, 10.2), p)).add(hand(t, 1));
+        const tg = lerpV(bp.clone().add(v3(1.9, 0.1, -0.7)), bp.clone().add(v3(2.3, 0.9, -1.8)), p);
         const fp = t > 9.75 && t < 10.35 ? lerpV(bp, TKC, Math.sin(seg(t, 9.75, 10.35) * Math.PI)) : bp;
-        setCam(pos, tg, 32, fp, 1.3, 16);
+        setCam(pos, tg, lerp(32, 36, p), fp, 1.1, 16);
       } else {
-        const pos = v3(lerp(bugOnTotal.x - 1.6, bp.x - 2.4, E.io(seg(t, 10.5, 11.9))), s.top + lerp(3.4, 2.6, E.io(seg(t, 10.5, 11.9))), bp.z + lerp(6.8, 4.6, E.io(seg(t, 10.5, 11.9)))).add(hand(t, 1.4));
+        const pos = v3(lerp(bugOnTotal.x + 0.2, bp.x - 2.4, E.io(seg(t, 10.5, 11.9))), s.top + lerp(4.8, 2.6, E.io(seg(t, 10.5, 11.9))), bp.z + lerp(10.2, 4.6, E.io(seg(t, 10.5, 11.9)))).add(hand(t, 1.4));
         const w = whip(t, 11.95, 1);
         setCam(pos, bp.clone().add(v3(1.0 + w * 6, 0.2, -0.6)), 32, bp, 1.6, 16);
         look.smear = [w * 0.09, 0];
