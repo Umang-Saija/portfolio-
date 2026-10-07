@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE BUG: launch film</title>
+<!--
+  "THE BUG": a bug sneaks through the portfolio, rebuilt as a pop-up paper world and shot like macro photography. The tester
+  catches it. render.mjs loads this page at 1080x1350, awaits build(), then calls renderAt(t) for every frame and screenshots
+  it. Everything is a pure function of t, so every render is identical.
+-->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JB Mono'; src: url('../film/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+:root { --ink: #0b0c12; --sun: #ffd84a; --cobalt: #2a3bff; --tangerine: #ff5a1f; --teal: #0a8396; --chalk: #f4f6fb; --blush: #ffb7cb; --pass: #17b26a; --red: #ff3b5c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--ink); }
+body { font-family: 'Schibsted Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+.cap { position: absolute; left: 64px; right: 64px; bottom: 150px; opacity: 0; }
+.cap .k { display: inline-block; font: 800 22px/1 'JB Mono', monospace; letter-spacing: .16em; color: var(--ink); background: var(--sun); padding: 9px 14px 8px; border: 3px solid var(--ink); border-radius: 8px; margin-bottom: 14px; transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--ink); }
+.cap .l { display: block; }
+.cap .l span { display: inline; font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 118%; font-size: 64px; line-height: 1.12; text-transform: uppercase; letter-spacing: -.01em; color: var(--chalk); background: var(--ink); padding: 2px 16px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 6px; }
+.cap .l span b { color: var(--sun); font-weight: 900; }
+.cap .w { display: inline-block; }
+#found { position: absolute; left: 0; right: 0; top: 760px; text-align: center; opacity: 0; }
+#found span { display: inline-block; font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 190px; line-height: 1; color: var(--red); border: 12px solid var(--red); border-radius: 22px; padding: 8px 40px 0; letter-spacing: .02em; text-shadow: 0 0 40px rgba(255,59,92,.35); background: rgba(11,12,18,.25); }
+#end { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(11,12,18,.82) 0, rgba(11,12,18,.5) 290px, rgba(11,12,18,0) 380px, rgba(11,12,18,0) 960px, rgba(11,12,18,.62) 1070px, rgba(11,12,18,.9) 1350px); }
+#end .q { position: absolute; left: 64px; right: 64px; top: 92px; }
+#end .q .l span { font-size: 66px; }
+#end .url { position: absolute; left: 64px; bottom: 214px; display: flex; align-items: center; gap: 18px; }
+#end .url b { font: 900 54px/1 'Anybody', sans-serif; font-stretch: 118%; color: var(--ink); background: var(--sun); padding: 18px 30px 16px; border: 4px solid var(--ink); border-radius: 999px; box-shadow: 6px 6px 0 var(--ink); }
+#end .url i { font: 800 26px/1 'JB Mono', monospace; color: var(--chalk); font-style: normal; letter-spacing: .1em; }
+#end .me { position: absolute; left: 64px; right: 64px; bottom: 120px; font: 800 24px/1.2 'JB Mono', monospace; letter-spacing: .12em; color: var(--chalk); text-transform: uppercase; }
+#end .me em { font-style: normal; color: var(--sun); }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1350"></canvas>
+<div id="ui">
+  <div id="caps"></div>
+  <div id="found"><span>FOUND.</span></div>
+  <div id="end">
+    <div class="q cap" style="opacity:1;position:absolute;left:64px;right:64px;top:92px;bottom:auto">
+      <span class="k">BUG-06 · CLOSED</span>
+      <span class="l"><span>5 more bugs are hiding <b>on my site.</b></span></span>
+    </div>
+    <div class="url"><b>umangsaija.in</b><i>FIND THEM →</i></div>
+    <p class="me">Umang Saija · <em>QA Analyst</em>, Anatta Design</p>
+  </div>
+  <div id="black"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./src/film.js"></script>
+</body>
+</html>
