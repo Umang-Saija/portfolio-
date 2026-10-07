@@ -151,10 +151,6 @@
 .spec:hover .spec__it, .spec:focus-visible .spec__it { color: var(--sun); transform: translateY(-4px); }
 .spec:hover .spec__it::after, .spec:focus-visible .spec__it::after { color: var(--chalk); }
 
-/* Sticker hover pop */
-.stk { transition: filter 0.3s; }
-@media (hover: hover) and (pointer: fine) { .stk:hover { z-index: 5; filter: brightness(1.05) saturate(1.1); } }
-
 /* Magnetic buttons: GSAP owns the transform, so CSS must not transition or hover-move it */
 [data-magnet] { transition-property: background-color, color, box-shadow, opacity; }
 [data-magnet]:hover { transform: none; }
