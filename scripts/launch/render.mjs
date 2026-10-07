@@ -20,8 +20,8 @@ mkdirSync(work, { recursive: true });
 const FPS = 30;
 
 if (has('encode')) {
-  const out = join(work, 'the-bug.mp4');
-  execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(work, 'frames', '%05d.png'), '-i', join(work, 'mix.wav'),
+  const out = join(work, arg('out', 'the-bug.mp4'));
+  execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(work, 'frames', `%05d.${arg('format', 'png')}`), '-i', join(arg('audio', work), 'mix.wav'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
   console.log(`encoded ${out} (${(statSync(out).size / 1048576).toFixed(1)} MB)`);
@@ -51,10 +51,11 @@ async function open() {
 }
 const within = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`${what} timed out`)), ms))]);
 async function shot(t, type = 'png') {
+  const opts = type === 'jpeg' ? { type, quality: 92 } : { type };
   for (let attempt = 1; ; attempt += 1) {
     try {
       await within(page.evaluate((s) => window.renderAt(s), t), 60000, 'render');
-      return await within(page.screenshot({ type }), 30000, 'screenshot');
+      return await within(page.screenshot(opts), 30000, 'screenshot');
     } catch (e) {
       if (attempt >= 4) throw e;
       console.error(`frame at ${t.toFixed(3)}s failed (${e.message}); restarting, attempt ${attempt + 1}`);
@@ -80,12 +81,13 @@ if (has('events')) {
   }
 } else {
   const dir = join(work, 'frames'); mkdirSync(dir, { recursive: true });
+  const ext = arg('format', 'png');
   const from = Math.round(Number(arg('from', 0)) * FPS); const to = Math.min(Math.ceil(built.duration * FPS), Math.round(Number(arg('to', built.duration)) * FPS));
   const step = Number(arg('step', 1)); const offset = Number(arg('offset', 0));
   for (let f = from + offset; f < to; f += step) {
-    const file = join(dir, `${String(f + 1).padStart(5, '0')}.png`);
+    const file = join(dir, `${String(f + 1).padStart(5, '0')}.${ext}`);
     if (existsSync(file) && statSync(file).size > 1000) continue;
-    writeFileSync(file, await shot(f / FPS));
+    writeFileSync(file, await shot(f / FPS, ext === 'jpg' ? 'jpeg' : 'png'));
     if (f % 30 === 0) console.log(`frame ${f}/${to} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   }
   console.log('frames done');
