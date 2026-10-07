@@ -119,7 +119,7 @@ export function particles(n, { size = 0.06, color = '#ffd28a', opacity = 1 } = {
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { size: { value: size }, color: { value: new THREE.Color(color) }, opacity: { value: opacity }, map: { value: glowTex }, scale: { value: 600 } },
-    vertexShader: 'attribute float a; attribute vec3 col; uniform float size; uniform float scale; varying float vA; varying vec3 vC; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_PointSize = size*scale/max(0.1,-mv.z); vA = a; vC = col; gl_Position = projectionMatrix*mv; }',
+    vertexShader: 'attribute float a; attribute vec3 col; uniform float size; uniform float scale; varying float vA; varying vec3 vC; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); float d = -mv.z; gl_PointSize = clamp(size*scale/max(0.1,d), 0.0, 10.0 * scale / 720.0); vA = a * smoothstep(0.4, 1.6, d); vC = col; gl_Position = projectionMatrix*mv; }',
     fragmentShader: 'uniform vec3 color; uniform float opacity; uniform sampler2D map; varying float vA; varying vec3 vC; void main(){ vec4 t = texture2D(map, gl_PointCoord); gl_FragColor = vec4(color*vC*t.rgb*vA*opacity, 1.0); }',
   });
   const p = new THREE.Points(geo, mat); p.frustumCulled = false;

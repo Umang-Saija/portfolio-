@@ -59,7 +59,13 @@ uniform sampler2D tColor; uniform sampler2D tStreak; uniform float exposure; uni
 uniform float ca; uniform vec2 smear; uniform float lift; uniform float sat; uniform vec3 tint; uniform float fade; uniform float streak;
 uniform vec3 streakTint; uniform float bars; uniform float flash; uniform float aspect;
 varying vec2 vUv;
-vec3 aces(vec3 x) { const float a = 2.51; const float b = 0.03; const float c = 2.43; const float d = 0.59; const float e = 0.14; return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0); }
+vec3 aces(vec3 c) { // Khronos PBR Neutral: keeps brand colours true
+  const float start = 0.76; const float desat = 0.15;
+  float x = min(c.r, min(c.g, c.b)); float off = x < 0.08 ? x - 6.25 * x * x : 0.04; c -= off;
+  float peak = max(c.r, max(c.g, c.b)); if (peak < start) return c;
+  float d = 1.0 - start; float np = 1.0 - d * d / (peak + d - start); c *= np / peak;
+  float g = 1.0 - 1.0 / (desat * (peak - np) + 1.0); return mix(c, vec3(np), g);
+}
 vec3 srgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 float hash(vec2 p) { p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
 vec3 fetch(vec2 uv) { vec2 d = uv - 0.5; return vec3(texture2D(tColor, uv - d * ca).r, texture2D(tColor, uv).g, texture2D(tColor, uv + d * ca).b); }
