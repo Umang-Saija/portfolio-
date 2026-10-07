@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NOBODY NOTICES: intro film</title>
+<!--
+  "NOBODY NOTICES": the night before a launch. render.mjs loads this at 1280x720 with ?film=nobody, calls build(timing)
+  and renderAt(t) per frame. Everything is a pure function of t.
+-->
+<style>
+@font-face { font-family: 'Anybody'; src: url('../../../src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('../../../src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+@font-face { font-family: 'JB Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JB Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+canvas#gl { position: absolute; inset: 0; width: 1280px; height: 720px; }
+#cap { position: absolute; left: 0; right: 0; bottom: 17px; text-align: center; font: 500 20px/1.2 'Schibsted Grotesk', sans-serif; color: rgba(244,246,251,.92); opacity: 0; }
+#clock { position: absolute; left: 32px; top: 17px; font: 800 17px/1 'JB Mono', monospace; letter-spacing: .18em; color: rgba(255,216,74,.8); opacity: 0; }
+#tag { position: absolute; right: 32px; top: 19px; font: 500 12px/1 'JB Mono', monospace; letter-spacing: .3em; color: rgba(244,246,251,.38); }
+#proof { position: absolute; left: 92px; bottom: 112px; opacity: 0; color: #f4f6fb; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+#proof b { display: block; font: 900 150px/0.86 'Anybody', sans-serif; font-stretch: 125%; letter-spacing: -.01em; color: #ffd84a; }
+#proof i { display: block; margin-top: 14px; font: 800 18px/1 'JB Mono', monospace; font-style: normal; letter-spacing: .26em; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<p id="clock">08:59:12</p>
+<p id="tag">NOBODY NOTICES</p>
+<div id="proof"><b>4</b><i>YEARS</i></div>
+<p id="cap"></p>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import { createRenderer, W, H } from './src/post.js';
+import { loadFont } from './src/kit.js';
+import { buildNobody } from './src/nobody.js';
+window.build = async (timing) => {
+  await Promise.all([document.fonts.load('900 64px Anybody'), document.fonts.load('500 20px "Schibsted Grotesk"'), document.fonts.load('800 40px "JB Mono"'), document.fonts.load('500 40px "JB Mono"')]);
+  await loadFont('./assets/anybody-900-125.typeface.json');
+  const { renderer, frame } = createRenderer(document.getElementById('gl'));
+  const film = await buildNobody(renderer, timing, W, H);
+  window.renderAt = (t) => { const look = film.update(t); frame(film.scene, film.camera, look); renderer.getContext().finish(); return true; };
+  window.__events = film.events.sort((a, b) => a.t - b.t); window.__T = film.T;
+  return { duration: timing.total };
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "source": "voice-nobody.mp3",
+  "leadIn": 2.2,
+  "tail": 3.4,
+  "lines": [
+    { "key": "buy",      "src": [0.00, 3.10],  "gap": 0,   "show": "Tomorrow at nine, a million people will press Buy." },
+    { "key": "work",     "src": [3.50, 5.48],  "gap": 0.6, "show": "Their orders will just… work." },
+    { "key": "nobody",   "src": [6.02, 7.40],  "gap": 0.7, "show": "None of them will know I was here." },
+    { "key": "point",    "src": [7.86, 8.76],  "gap": 0.6, "show": "That’s the point." },
+    { "key": "name",     "src": [9.32, 12.33], "gap": 1.6, "show": "I’m Umang Saija. QA Analyst at Anatta Design." },
+    { "key": "break",    "src": [12.76, 16.21],"gap": 0.5, "show": "I break things for a living… so your customers never have to." },
+    { "key": "walk",     "src": [16.54, 23.89],"gap": 0.7, "show": "Before anyone sees a store, I walk it like a first-time buyer. Every scroll. Every doubt. All the way to checkout." },
+    { "key": "edge",     "src": [24.14, 27.74],"gap": 0.6, "show": "I push every field to its edge, because that’s where bugs live." },
+    { "key": "ai",       "src": [28.08, 31.00],"gap": 0.6, "show": "And I ask your AI the questions your customers shouldn’t." },
+    { "key": "systems",  "src": [31.28, 35.46],"gap": 0.6, "show": "The systems that take their money. Remember their names. Answer their questions." },
+    { "key": "proof",    "src": [35.80, 41.84],"gap": 0.9, "show": "Four years on Salesforce and Shopify. Eleven certifications. Not one P1 bug in production." },
+    { "key": "notices",  "src": [42.17, 44.48],"gap": 1.4, "split": [43.2, 43.54, 0.75], "show": "Because when it works… nobody notices." },
+    { "key": "dawn",     "src": [44.82, 49.59],"gap": 1.5, "show": "No refunds. No angry reviews. Just a million orders, quietly arriving." },
+    { "key": "there",    "src": [50.05, 51.34],"gap": 0.7, "show": "That’s how you know I was there." },
+    { "key": "launch",   "src": [51.66, 53.55],"gap": 0.8, "show": "Launching something that can’t afford to break?" },
+    { "key": "talk",     "src": [53.94, 54.67],"gap": 0.6, "show": "Let’s talk." }
+  ]
+}

@@ -39,7 +39,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(readFileSync(p));
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/scripts/film/v3/film.html?res=${arg('res', 1)}`;
+const url = `http://127.0.0.1:${server.address().port}/scripts/film/v3/${arg('page', 'nobody.html')}?res=${arg('res', 1)}`;
 
 let browser; let page;
 async function open() {
