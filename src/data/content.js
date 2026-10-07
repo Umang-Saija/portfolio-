@@ -126,7 +126,7 @@ export const experience = [
       'Promoted from QA Engineer in recognition of consistent delivery, measurable client impact, and leadership across the QA team.',
       'Mentored junior QA engineers and conducted technical hiring interviews to grow and strengthen the QA practice.',
       'Partnered with project managers and tech leads to evolve QA processes and embed a quality-first culture across delivery teams.',
-      'Led end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
+      'Delivered end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
       'Drove QA strategy for Salesforce Data Cloud and Agentforce implementations: BYOL Snowflake federation, Calculated Insights, RFM and propensity scoring, and Marketing Cloud activation.',
     ],
   },
@@ -176,11 +176,11 @@ export const cases = [
     title: 'B2B Commerce',
     sub: 'Wine and Spirits',
     big: 'B2B',
-    role: 'QA Lead',
+    role: 'QA Engineer',
     status: 'Live',
     platform: 'Salesforce B2B Commerce',
     summary:
-      'Leading QA for a Salesforce B2B Commerce rollout covering account hierarchies, entitlements, contract pricing, bulk reorder, and storefront-to-ERP integration across distributor portals.',
+      'QA for a Salesforce B2B Commerce rollout covering account hierarchies, entitlements, contract pricing, bulk reorder, and storefront-to-ERP integration across distributor portals.',
     diagram: {
       kind: 'pipeline',
       title: 'What a distributor order touches',
@@ -374,10 +374,10 @@ export const nav = [
  */
 export const files = {
   b2b: {
-    facts: [['Role', 'QA Lead'], ['Platform', 'Salesforce B2B Commerce'], ['Sector', 'Wine and Spirits distribution'], ['Status', 'Live rollout']],
+    facts: [['Role', 'QA Engineer'], ['Platform', 'Salesforce B2B Commerce'], ['Sector', 'Wine and Spirits distribution'], ['Status', 'Live rollout']],
     risks: ['A buyer is shown list price instead of their contract price', 'A child account loses what its parent is entitled to see', 'A bulk reorder drops lines when the cart recalculates', 'The order reaches the ERP with a different payload than the portal showed'],
     plan: ['Map the account hierarchy and entitlement rules before touching the UI', 'Partition buyers and tiers, then hit the price boundaries of each tier', 'Replay large reorders through cart recalculation', 'Compare the order at the ERP edge with what the buyer confirmed'],
-    resume: 'Leading end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
+    resume: 'Delivered end-to-end QA for a live Salesforce B2B Commerce rollout for a Wine and Spirits client, covering account hierarchies, contract and tier pricing, bulk reorder flows, and storefront-to-ERP integration validation.',
     toolbox: ['Salesforce B2B Commerce', 'Postman API Testing', 'SQL', 'Equivalence Partitioning', 'BVA', 'Integration', 'UAT', 'Zephyr Scale'],
   },
   datacloud: {
