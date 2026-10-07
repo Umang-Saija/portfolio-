@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}canvas{width:1280px;height:720px;display:block}</style></head>
+<body><canvas id="gl"></canvas>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { createRenderer } from './src/post.js';
+import { studioEnv, chrome, gold, glass, blackGloss, loadFont, word, beam, particles, v3, rng } from './src/kit.js';
+const { renderer, frame } = createRenderer(document.getElementById('gl'));
+await loadFont('./assets/anybody-900-125.typeface.json');
+const env = studioEnv(renderer);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#020206');
+scene.environment = env;
+const cam = new THREE.PerspectiveCamera(28, 16 / 9, 0.1, 400);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), blackGloss(env)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const nm = word('UMANG SAIJA', { cap: 1.6, depth: 0.5, bevel: 0.06, face: chrome(env, '#d8dde6', 0.12), side: gold(env, 0.2) });
+nm.group.position.set(0, 0.02, 0); scene.add(nm.group);
+const sph = new THREE.Mesh(new THREE.SphereGeometry(0.9, 96, 64), glass(env, { dispersion: 5, thickness: 1.8, att: '#ffe9c2', attDist: 6 }));
+sph.position.set(3.4, 0.9, 2.2); sph.castShadow = true; scene.add(sph);
+const key = new THREE.SpotLight('#ffe2b0', 60, 0, 0.35, 0.6, 1.4); key.position.set(-2, 12, 6); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); scene.add(key, key.target);
+const rim = new THREE.SpotLight('#8fb2ff', 40, 0, 0.5, 0.7, 1.4); rim.position.set(6, 6, -8); rim.target.position.set(0, 0, 0); scene.add(rim, rim.target);
+const b = beam(14, 3.2, '#ffd9a0', 0.35); b.position.set(-2, 12, 6); b.lookAt(0, 0, 0); b.rotateX(-Math.PI / 2); scene.add(b);
+const P = particles(1500, { size: 0.03, color: '#ffd9a0', opacity: 0.6 }); const r = rng(3); const pa = P.geometry.attributes.position;
+for (let i = 0; i < 1500; i++) pa.setXYZ(i, (r() - 0.5) * 14, r() * 7, (r() - 0.5) * 10); scene.add(P);
+const laser = new THREE.Mesh(new THREE.BoxGeometry(9, 0.012, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffcf7a').multiplyScalar(14) })); laser.position.set(0, 0.95, 0.35); scene.add(laser);
+const ll = new THREE.PointLight('#ffcf7a', 6, 4, 2); ll.position.set(0, 0.95, 0.6); scene.add(ll);
+cam.position.set(-1.2, 1.6, 9.5); cam.lookAt(0.6, 0.8, 0); cam.updateMatrixWorld();
+window.go = () => { const t0 = performance.now(); frame(scene, cam, { focus: 9.3, scale: 9.3 * 0.6, maxBlur: 12, bloom: 0.6, bloomThreshold: 1.0, streak: 0.9, bars: 0.06, grain: 0.035 }); renderer.getContext().finish(); return performance.now() - t0; };
+window.ok = true;
+</script></body></html>
