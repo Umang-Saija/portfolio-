@@ -22,12 +22,13 @@ import Contact from './components/Contact';
 
 export default function App() {
   const [menu, setMenu] = useState(false);
-  const [book, setBook] = useState(false);
-  // The intro plays once per session, never with reduced motion. Hero reads this flag before it animates in.
+  // /#book (used by the blog's "Book a call" links) opens the booking sheet straight away.
+  const [book, setBook] = useState(() => window.location.hash === '#book');
+  // The intro plays once per session, never with reduced motion or when arriving to book. Hero reads this flag before it animates in.
   const [intro, setIntro] = useState(() => {
     let seen = false;
     try { seen = sessionStorage.getItem('intro') === '1'; } catch { /* private mode */ }
-    const on = !seen && !reducedMotion();
+    const on = !seen && !reducedMotion() && window.location.hash !== '#book';
     if (on) document.documentElement.dataset.intro = 'on';
     return on;
   });
@@ -63,6 +64,17 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // Arriving at /#book opens the sheet; closing it drops the #book so a reload shows the page.
+  useEffect(() => {
+    const onHash = () => { if (window.location.hash === '#book') { setMenu(false); setBook(true); } };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const closeBook = () => {
+    setBook(false);
+    if (window.location.hash === '#book') window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  };
+
   // Pointer effects (tilt, magnet) are delegated from one pair of listeners.
   useEffect(() => initFx(), []);
 
@@ -86,7 +98,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <Header menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
       <Menu open={menu} onClose={() => setMenu(false)} />
-      <Booking open={book} onClose={() => setBook(false)} />
+      <Booking open={book} onClose={closeBook} />
       <Rail />
       <main id="main">
         <Hero />
