@@ -159,3 +159,16 @@ test('love: works without the booking key, refuses unknown notes, other sites an
   assert.equal((await worker.fetch(req('/api/love?note=testing-ai-agents', { headers: { 'sec-fetch-site': 'cross-site' } }), e)).status, 403);
   assert.equal((await worker.fetch(loveGet('testing-ai-agents'), { ...env, LOVES: undefined })).status, 503);
 });
+
+test('love: the browser id keeps one heart per reader even when their IP changes', async () => {
+  const e = loveEnv();
+  const v = 'reader_0123456789abcdef';
+  const post = (on, ip) => req('/api/love', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify({ note: 'where-did-the-cent-go', on, v }) });
+  assert.deepEqual(await (await worker.fetch(post(true, '10.0.0.1'), e)).json(), { count: 1, loved: true });
+  assert.deepEqual(await (await worker.fetch(post(true, '10.0.0.2'), e)).json(), { count: 1, loved: true }, 'same reader on a new network');
+  assert.deepEqual(await (await worker.fetch(req(`/api/love?note=where-did-the-cent-go&v=${v}`, { headers: { 'cf-connecting-ip': '10.0.0.3' } }), e)).json(), { count: 1, loved: true });
+  assert.deepEqual(await (await worker.fetch(post(false, '10.0.0.4'), e)).json(), { count: 0, loved: false });
+  // a malformed id falls back to IP + user agent instead of being trusted
+  const bad = req('/api/love', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.0.0.9' }, body: JSON.stringify({ note: 'where-did-the-cent-go', on: true, v: 'x' }) });
+  assert.deepEqual(await (await worker.fetch(bad, e)).json(), { count: 1, loved: true });
+});

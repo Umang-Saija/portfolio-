@@ -3,8 +3,8 @@
  *
  *   GET  /api/slots?from=<ISO>&to=<ISO>   open 30-minute starts as UTC ISO strings
  *   POST /api/book  { start, name, email, notes, tz }
- *   GET  /api/love?note=<slug>            { count, loved } for a field note
- *   POST /api/love  { note, on }          love or un-love it; one heart per visitor per note
+ *   GET  /api/love?note=<slug>&v=<id>     { count, loved } for a field note
+ *   POST /api/love  { note, on, v }       love or un-love it; one heart per visitor per note
  *
  * Cal.com holds the calendar, sends the invite and makes the video link. This file only asks it for times
  * and books one, so the Cal.com API key (the CAL_API_KEY secret) never reaches the browser.
@@ -104,8 +104,10 @@ async function book(request, env) {
 }
 
 // ───────── Love reacts on the field notes ─────────
-// One Durable Object per note holds its count and the hashed visitors who loved it. A visitor is a SHA-256 of the
-// note, their IP and their browser's user agent with a salt, so the store never holds an IP or anything readable.
+// One Durable Object per note holds its count and the hashed visitors who loved it. A visitor is the random id their
+// browser keeps for this site (v), or, without one, their IP and user agent; either way it is stored only as a salted
+// SHA-256 with the note, so the store never holds an IP or anything readable. The browser id matters: phones change IP
+// as they move between networks, and an IP alone would count them twice.
 export const NOTES = ['where-did-the-cent-go', 'testing-ai-agents'];
 const loveHits = new Map();
 const loveThrottled = (ip) => {
@@ -114,28 +116,33 @@ const loveThrottled = (ip) => {
   if (loveHits.size > 2000) loveHits.clear();
   return hits.length > 40;
 };
-async function visitorId(request, note, env) {
+const VISITOR = /^[A-Za-z0-9_-]{16,64}$/;
+async function visitorId(request, note, env, v) {
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const ua = request.headers.get('user-agent') || '';
-  const bytes = new TextEncoder().encode(`${env.LOVE_SALT || 'umangsaija.in field notes'}|${note}|${ip}|${ua}`);
+  const who = VISITOR.test(v || '') ? `v:${v}` : `ip:${ip}|${ua}`;
+  const bytes = new TextEncoder().encode(`${env.LOVE_SALT || 'umangsaija.in field notes'}|${note}|${who}`);
   const hash = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 async function love(request, env, url) {
   if (!env.LOVES) return json({ error: 'not_configured' }, 503);
   let note = url.searchParams.get('note');
+  let v = url.searchParams.get('v');
   let on;
   if (request.method === 'POST') {
     let b;
     try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
     note = b.note;
     on = b.on;
+    v = b.v;
     if (typeof on !== 'boolean') return json({ error: 'bad_on' }, 400);
     if (loveThrottled(request.headers.get('cf-connecting-ip') || 'unknown')) return json({ error: 'slow_down' }, 429);
   }
   if (!NOTES.includes(note)) return json({ error: 'bad_note' }, 400);
-  const who = await visitorId(request, note, env);
-  const stub = env.LOVES.get(env.LOVES.idFromName(note));
+  const who = await visitorId(request, note, env, v);
+  // "v2:" names a fresh object per note: the first ones only ever held two launch-day test hearts, counted by IP
+  const stub = env.LOVES.get(env.LOVES.idFromName(`v2:${note}`));
   const r = await stub.fetch('https://love.internal/', { method: 'POST', body: JSON.stringify({ op: on === undefined ? 'read' : 'set', who, on }) });
   return json(await r.json());
 }
