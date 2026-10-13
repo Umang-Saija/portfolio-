@@ -63,7 +63,7 @@ const duration = await film.evaluate(() => window.__duration);
 
 if (process.argv.includes('--events')) {
   // the film's sound cues, for music.py
-  writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, cues: await film.evaluate(() => window.__cues || []) }, null, 1));
+  writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, scenes: await film.evaluate(() => window.__scenes || null), cues: await film.evaluate(() => window.__cues || []) }, null, 1));
   console.log('cues written');
 } else if (preview) {
   for (const t of preview.split(',').map(Number)) {

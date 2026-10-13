@@ -223,11 +223,29 @@ def place(bus, start, sig, gain=1.0, pan=0.0):
     bus[1, i:j] += sig[: j - i] * gain * r * 1.414
 
 
-def build(duration, cues):
+def warp(scenes):
+    """Film time to output time, the same mapping papercut.html uses when a voice take stretches its scenes."""
+    if not scenes:
+        return lambda f: f
+
+    def f2o(f):
+        k = next((i for i, sc in enumerate(scenes) if f < sc['film'] + sc['filmLen']), len(scenes) - 1)
+        sc = scenes[k]
+        l = f - sc['film']
+        if sc['len'] < sc['filmLen']:
+            return sc['start'] + l * sc['len'] / sc['filmLen']
+        hold = sc['filmLen'] if k == len(scenes) - 1 else sc['filmLen'] - 0.4
+        return sc['start'] + (l if l <= hold else l + sc['len'] - sc['filmLen'])
+    return f2o
+
+
+def build(duration, cues, scenes=None):
     n = int((duration + 0.5) * SR)
+    w = warp(scenes)
+    plan = [(w(a), w(b) if b < 37.4 else duration, name, sec) for (a, b, name, sec) in PLAN]
     music = np.zeros((2, n))
     fx = np.zeros((2, n))
-    for (a, b, name, sec) in PLAN:
+    for (a, b, name, sec) in plan:
         root, tones = CHORDS[name]
         arp = tones + [tones[0] + 12, tones[1] + 12, tones[2]]
         k = 0
@@ -310,7 +328,7 @@ def main():
     voice_path = sys.argv[3] if len(sys.argv) > 3 else None
     spec = json.load(open(cues_path))
     duration = spec['duration']
-    music, fx = build(duration, spec['cues'])
+    music, fx = build(duration, spec['cues'], spec.get('scenes'))
     music = reverb(music, wet=0.22)
     fx = reverb(fx, wet=0.12)
     mix = 0.8 * music + fx
@@ -320,7 +338,13 @@ def main():
         # duck the music by up to 9 dB wherever the voice is speaking, with a 120 ms release
         lvl = np.convolve(np.abs(v[0]), np.ones(int(0.12 * SR)) / int(0.12 * SR), mode='same')
         duck = 1 - 0.65 * np.clip(lvl / (np.max(lvl) * 0.25 + 1e-9), 0, 1)
-        mix = 0.8 * music * duck + fx * (0.6 + 0.4 * duck) + 1.0 * v / (np.max(np.abs(v)) + 1e-9) * 0.8
+        voice = v / (np.max(np.abs(v)) + 1e-9) * 0.8
+        bed = 0.8 * music * duck + fx * (0.6 + 0.4 * duck)
+        # keep the words on top: while Raj speaks, the bed sits about 11 dB under the voice
+        talk = lvl > 0.1 * np.max(lvl)
+        rms = lambda a: np.sqrt(np.mean(a[:, talk] ** 2)) + 1e-9
+        bed *= min(1.0, rms(voice) / rms(bed) / 10 ** (11 / 20))
+        mix = bed + voice
     fade = np.ones(mix.shape[1])
     tail = int(0.6 * SR)
     end = int(duration * SR)

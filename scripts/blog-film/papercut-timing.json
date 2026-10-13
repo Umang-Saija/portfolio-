@@ -1,0 +1,125 @@
+{
+ "source": "raj.mp3",
+ "duration": 41.81,
+ "scenes": [
+  {
+   "film": 0.0,
+   "filmLen": 5.5,
+   "start": 0.0,
+   "len": 5.5
+  },
+  {
+   "film": 5.5,
+   "filmLen": 5.5,
+   "start": 5.5,
+   "len": 6.93
+  },
+  {
+   "film": 11.0,
+   "filmLen": 6.0,
+   "start": 12.43,
+   "len": 6.0
+  },
+  {
+   "film": 17.0,
+   "filmLen": 6.0,
+   "start": 18.43,
+   "len": 5.6
+  },
+  {
+   "film": 23.0,
+   "filmLen": 5.5,
+   "start": 24.03,
+   "len": 5.5
+  },
+  {
+   "film": 28.5,
+   "filmLen": 4.5,
+   "start": 29.53,
+   "len": 5.9
+  },
+  {
+   "film": 33.0,
+   "filmLen": 4.5,
+   "start": 35.43,
+   "len": 6.38
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.4,
+   "to": 2.76,
+   "html": "Every checkout ends with a receipt."
+  },
+  {
+   "from": 2.75,
+   "to": 4.88,
+   "html": "This one is wrong by <b>one cent</b>."
+  },
+  {
+   "from": 5.95,
+   "to": 8.35,
+   "html": "Split $10 across three lines."
+  },
+  {
+   "from": 8.34,
+   "to": 9.62,
+   "html": "Round each one…"
+  },
+  {
+   "from": 9.61,
+   "to": 11.07,
+   "html": "…and a cent falls out."
+  },
+  {
+   "from": 11.06,
+   "to": 12.29,
+   "html": "Nine ninety-nine: <b>$9.99</b>."
+  },
+  {
+   "from": 12.88,
+   "to": 15.77,
+   "html": "The cart and the ERP both do the maths right."
+  },
+  {
+   "from": 15.76,
+   "to": 17.42,
+   "html": "Just not in the <b>same place</b>."
+  },
+  {
+   "from": 18.88,
+   "to": 22.57,
+   "html": "Across 10,000 orders, about <b>one in three</b> disagree."
+  },
+  {
+   "from": 24.48,
+   "to": 26.78,
+   "html": "A tester doesn’t round the problem away."
+  },
+  {
+   "from": 26.77,
+   "to": 28.51,
+   "html": "We go and <b>find the cent</b>."
+  },
+  {
+   "from": 29.98,
+   "to": 32.94,
+   "html": "Give the leftover cent to one line, <b>on purpose</b>."
+  },
+  {
+   "from": 32.93,
+   "to": 35.29,
+   "html": "Then test that <b>every system agrees</b>."
+  },
+  {
+   "from": 35.88,
+   "to": 37.22,
+   "html": "Where did the cent go?"
+  },
+  {
+   "from": 37.21,
+   "to": 40.72,
+   "html": "Read the field note at <b>umangsaija.in/blog</b>"
+  }
+ ]
+}
