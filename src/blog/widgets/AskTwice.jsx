@@ -11,6 +11,7 @@ const SEED = 47;
 export default function AskTwice() {
   const [seed, setSeed] = useState(SEED);
   const [open, setOpen] = useState(null);
+  const [table, setTable] = useState(false);
   const runs = useMemo(() => gradeAll(runMany(5, seed)), [seed]);
   const big = useMemo(() => gradeAll(runMany(1000, 2026)), []);
 
@@ -59,7 +60,13 @@ export default function AskTwice() {
           </li>
         ))}
       </ol>
-      <div className="ask__tally">
+      <p className="ask__sum">
+        In these five: the exact-sentence test failed <b>{runs.filter((r) => r.good && !r.grades.exact.pass).length}</b> good {runs.filter((r) => r.good).length === 1 ? 'answer' : 'answers'};
+        the keyword test let <b>{runs.filter((r) => !r.good && r.grades.contains.pass).length}</b> wrong {runs.filter((r) => !r.good && r.grades.contains.pass).length === 1 ? 'one' : 'ones'} through;
+        the checklist plus the action check got <b>all five</b> right.
+      </p>
+      <button type="button" className="ask__toggle" onClick={() => setTable(!table)} aria-expanded={table}>{table ? 'Hide the numbers' : 'See the numbers for 1,000 runs'}</button>
+      {table && <div className="ask__tally">
         <table>
           <thead><tr><th scope="col">Grader</th><th scope="col" className="num">These 5: pass</th><th scope="col" className="num">wrong calls</th><th scope="col" className="num">1,000 runs: pass</th><th scope="col" className="num">bad answers let through</th></tr></thead>
           <tbody>
@@ -78,7 +85,7 @@ export default function AskTwice() {
               );
             })}
             <tr className="is-total">
-              <th scope="row">Rubric and actions, together</th>
+              <th scope="row">Checklist and action check, together</th>
               <td className="num">{runs.filter((r) => r.grades.rubric.pass && r.grades.actions.pass).length}/5</td>
               <td className="num">{runs.filter((r) => (r.grades.rubric.pass && r.grades.actions.pass) !== r.good).length}</td>
               <td className="num">{big.filter((r) => r.grades.rubric.pass && r.grades.actions.pass).length.toLocaleString('en-US')}</td>
@@ -86,8 +93,8 @@ export default function AskTwice() {
             </tr>
           </tbody>
         </table>
-        <p className="ask__fine">Of the 1,000 simulated runs, {big.filter((r) => r.good).length.toLocaleString('en-US')} are good answers. The exact-match test was written against this reply: “{GOLDEN}” Rubric: {RUBRIC.map((c) => c.label.toLowerCase()).join('; ')}.</p>
-      </div>
+        <p className="ask__fine">Of the 1,000 practice runs, {big.filter((r) => r.good).length.toLocaleString('en-US')} are good answers. The exact-match test was written against this reply: “{GOLDEN}” Rubric: {RUBRIC.map((c) => c.label.toLowerCase()).join('; ')}.</p>
+      </div>}
       <div className="ask__actions">
         <button type="button" className="btn btn--sun" onClick={() => { setOpen(null); setSeed((Math.random() * 2 ** 31) >>> 0); }}>Ask five more times</button>
         {seed !== SEED && <button type="button" className="btn btn--line" onClick={() => { setOpen(null); setSeed(SEED); }}>Back to the first five</button>}

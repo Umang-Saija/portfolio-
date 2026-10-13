@@ -6,7 +6,7 @@
     <title>How to test an AI agent that never answers the same way twice · Umang Saija</title>
     <meta
       name="description"
-      content="A tester’s field guide to AI agents: rubrics instead of exact matches, adversarial prompts mapped to the OWASP LLM Top 10, checking the action not the sentence, and why one passing run proves little. With a simulated agent to break and a twelve-case test kit."
+      content="Old tests check for one exact sentence; AI agents write a new one every time. A plain-English guide to testing them: check what must be true, check what the agent actually did, attack it on purpose, and run every test many times."
     />
     <meta name="author" content="Umangkumar Saija" />
     <meta name="theme-color" content="#0a8396" />
@@ -64,7 +64,7 @@
       <a class="pill" href="/" aria-label="Umang Saija, home"><span class="brand__mark" aria-hidden="true">U</span><span class="b-full">Umang <b>Saija</b></span></a>
       <div class="bhdr__right">
         <a class="pill pill--hide-sm" href="/blog/">Field notes</a>
-        <span class="pill read pill--hide-sm" aria-hidden="true"><span class="read__left">13 min read</span><span class="read__bar"><i></i></span></span>
+        <span class="pill read pill--hide-sm" aria-hidden="true"><span class="read__left">6 min read</span><span class="read__bar"><i></i></span></span>
         <span data-widget="love-pill" data-note="testing-ai-agents"></span>
         <a class="pill pill--sun" href="https://calendly.com/saijaumang/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
       </div>
@@ -72,28 +72,40 @@
 
     <main>
       <section class="sheet sheet--teal bhero bhero--teal" aria-labelledby="title">
-        <div class="bhero__inner">
-          <nav class="bhero__crumbs" aria-label="Breadcrumb"><a href="/blog/">Field notes</a> <span aria-hidden="true">/</span> <span>AI agents</span></nav>
-          <div class="sticker sticker--blush" aria-hidden="true"><div><b>≠</b><small>Same question</small></div></div>
-          <h1 id="title" class="disp bhero__h--long">How to test an AI agent that never answers the same way <mark>twice</mark></h1>
-          <p class="bhero__stand">
-            Rubrics instead of exact matches, adversarial prompts, and checking the action, not the sentence. A tester’s field guide,
-            with an agent you can break and a twelve-case kit to take to your own.
-          </p>
-          <div class="bhero__meta">
-            <a class="byline" href="/">
-              <img src="/assets/v4/umang-sticker.webp" alt="" width="48" height="48" />
-              <span><b>Umang Saija</b><small>QA Analyst · Agentforce Specialist</small></span>
-            </a>
-            <span class="meta__dot" aria-hidden="true"></span>
-            <time datetime="2026-10-13">13 October 2026</time>
-            <span class="meta__dot" aria-hidden="true"></span>
-            <span>13 min read · 50 s papercut film</span>
+        <div class="bhero__inner bhero__grid">
+          <div>
+            <nav class="bhero__crumbs" aria-label="Breadcrumb"><a href="/blog/">Field notes</a> <span aria-hidden="true">/</span> <span>AI agents</span></nav>
+            <h1 id="title" class="disp bhero__h--long">How to test an AI agent that never answers the same way <mark>twice</mark></h1>
+            <p class="bhero__stand">Old tests check for one exact sentence. AI agents write a new sentence every time. Here is what to check instead, in plain English, with an agent you can try to break.</p>
+            <div class="bhero__meta">
+              <a class="byline" href="/">
+                <img src="/assets/v4/umang-sticker.webp" alt="" width="48" height="48" />
+                <span><b>Umang Saija</b><small>QA Analyst · Agentforce Specialist</small></span>
+              </a>
+              <span class="meta__dot" aria-hidden="true"></span>
+              <time datetime="2026-10-13">13 October 2026</time>
+              <span class="meta__dot" aria-hidden="true"></span>
+              <span>6 min read · 50 s film</span>
+            </div>
           </div>
+          <figure class="bhero__art">
+            <img src="/assets/blog/testing-ai-agents/illo-machine.webp" alt="A papercut kiosk with a smiling screen gives three differently worded answers to the question “Where is my order #1042?”" width="1920" height="1080" />
+            <div class="sticker sticker--blush" aria-hidden="true"><div><b>≠</b><small>Same question</small></div></div>
+          </figure>
         </div>
       </section>
 
       <article id="article" class="sheet sheet--chalk post" data-article data-note="testing-ai-agents">
+        <section class="short" aria-labelledby="short-h">
+          <h2 id="short-h" class="short__h">The short version</h2>
+          <p class="short__sub">Three ideas. Everything below explains them, with things to try.</p>
+          <div class="short__grid">
+            <div class="short__card"><span class="mark">1</span><b>Check what’s true, not the exact words</b><p>Write down what every good answer must contain, and grade each reply against that list.</p></div>
+            <div class="short__card"><span class="mark">2</span><b>Check what it did, not what it said</b><p>An agent can say “refund sent” without sending one. Look at what it actually did.</p></div>
+            <div class="short__card"><span class="mark">3</span><b>Attack it, again and again</b><p>Try to trick it on purpose, and run every test many times. One pass proves very little.</p></div>
+          </div>
+        </section>
+
         <figure class="film wide" data-film>
           <div class="film__frame film__frame--teal">
             <video preload="none" playsinline poster="/assets/blog/testing-ai-agents/poster.webp" aria-label="The answer machine: a 50-second narrated papercut film with captions">
@@ -102,209 +114,173 @@
               <a href="/assets/blog/testing-ai-agents/film-720.mp4">Download the film (MP4)</a>
             </video>
             <button type="button" class="film__play" hidden aria-label="Play the 50-second papercut film">
-              <span class="film__btn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></i>Play the answer machine · 0:50</span>
+              <span class="film__btn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></i>Watch the 50-second version</span>
             </button>
           </div>
-          <figcaption>Layered papercut, narrated, sound on (captions too). The machine is made up; every number in it comes from the code behind the widgets below.</figcaption>
+          <figcaption>The short version as a papercut film, narrated, with captions.</figcaption>
         </figure>
 
-        <p class="lede">
-          After his grandmother died, Jake Moffatt asked the chatbot on Air Canada’s website about bereavement fares. It told him he
-          could book at the normal price and apply for the reduced fare afterwards. The airline’s real policy did not allow that.
-        </p>
-        <p>
-          When Air Canada refused the refund, the case went to British Columbia’s Civil Resolution Tribunal, where the airline argued
-          that the chatbot was a separate legal entity, responsible for its own actions. The tribunal called that a remarkable
-          submission, and on 14 February 2024 ordered Air Canada to pay C$812.02: C$650.88 in damages, plus interest and fees. In the
-          tribunal’s words: <strong>“It should be obvious to Air Canada that it is responsible for all the information on its
-          website.”</strong><sup><a href="#ref-aircanada">1</a></sup>
-        </p>
-        <p>
-          That ruling holds two lessons for anyone testing an AI agent. The agent’s words are your company’s words. And you cannot
-          test it the way you test a form, because if you ask it again, it may say something different. Different, and still right.
-        </p>
-
-        <nav class="toc" aria-labelledby="toc-h">
-          <h2 id="toc-h" class="disp">In this note</h2>
-          <ol>
-            <li><a href="#why">Why the old tests break</a></li>
-            <li><a href="#rubric">What must be true</a></li>
-            <li><a href="#action">The action, not the sentence</a></li>
-            <li><a href="#break">Break it on purpose</a></li>
-            <li><a href="#runs">Once is not a result</a></li>
-            <li><a href="#rules">Five rules</a></li>
-            <li><a href="#kit">The test kit</a></li>
-            <li><a href="#ask">What to ask</a></li>
-          </ol>
-        </nav>
-
-        <h2 id="why">Why the old tests break</h2>
-        <p>
-          A language model writes its answer a word at a time, choosing each next word from a ranked list of likely ones, usually
-          with a little randomness. So the same question comes back in different words. You can turn the randomness down, but you
-          cannot build a test suite on the hope that the wording stays put: models get updated, prompts get edited, and the
-          knowledge an agent looks things up in changes every day.
-        </p>
-        <p>
-          That breaks the oldest assertion in testing: <em>expected equals actual</em>. Here is a simulated support agent, asked the
-          same question five times. Every reply is graded four ways.
-        </p>
-
+        <section class="chapter wide" aria-labelledby="why">
+          <figure class="chapter__art"><img src="/assets/blog/testing-ai-agents/illo-stencil.webp" alt="Three good answers in speech bubbles, each stamped FAIL by an exact-sentence stencil" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="why">Why the old tests break</h2>
+            <p class="lede">Ask an AI agent the same question twice and you will often get two different answers. Both can be right.</p>
+            <p>That breaks the classic test: <em>“the reply must equal this exact sentence”</em>. Good answers fail. The usual patch, <em>“the reply must contain these keywords”</em>, is worse: it lets wrong answers through.</p>
+          </div>
+        </section>
+        <div class="stats">
+          <div class="stat"><b>0 of 717</b><span>good answers passed an exact-sentence test</span></div>
+          <div class="stat is-hot"><b>214</b><span>wrong answers passed a keyword test</span></div>
+          <div class="stat"><b>1,000</b><span>runs of the practice agent below, graded both ways</span></div>
+        </div>
+        <p class="try"><b>Try it</b><span>Ask the practice agent the same question five times</span></p>
         <div class="widget wide" data-widget="asktwice">
-          <div class="fallback">
-            <p><b>Ask it five times.</b> In 1,000 simulated runs, 717 replies are good. Exact match passes 0 of them. A keyword check (“1042” and “Thursday”) passes 931, including 214 bad replies. The rubric passes 765, including 48 bad ones. Rubric and action check together pass exactly the 717 good replies.</p>
-          </div>
+          <div class="fallback"><p><b>Ask it five times.</b> In 1,000 practice runs, 717 replies are good. An exact-sentence test passes none of them; a keyword test passes 931, including 214 wrong ones. A checklist plus an action check passes exactly the 717 good ones.</p></div>
         </div>
+        <details class="deeper">
+          <summary>Go deeper: why does it change its words?</summary>
+          <div class="deeper__body">
+            <p>A language model writes its reply one word at a time, picking each next word from a list of likely ones, usually with a little randomness. So the wording changes from run to run.</p>
+            <p>Even if you turn the randomness down, the wording will not stay put: the model gets updated, the instructions get edited, and the information it looks things up in changes.</p>
+          </div>
+        </details>
 
-        <p>
-          The numbers tell the story. Over 1,000 runs this agent gives 717 good answers in 210 different wordings. The exact-match
-          test passes <strong>none</strong> of them. The keyword test passes 931, including <strong>214 bad ones</strong>: checking for
-          “Thursday” cannot see an invented $10 credit. The rubric catches the credit, but still passes 48 replies whose words are
-          perfect while the agent quietly issued a refund nobody asked for. Only the rubric and the action check together get every
-          one of the 1,000 right.
-        </p>
+        <section class="chapter chapter--flip wide" aria-labelledby="rubric">
+          <figure class="chapter__art"><img src="/assets/blog/testing-ai-agents/illo-rubric.webp" alt="A papercut checklist card titled What must be true, with ticks next to Order #1042, Thursday 16 October and A next step" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="rubric">Check what must be true</h2>
+            <p class="lede">Instead of one perfect sentence, write a short list of what every good answer must have, and what it must never have.</p>
+            <p>Testers call this list a <span class="term" tabindex="0" data-def="A checklist for grading answers: the facts a good answer must include and the things it must never say.">rubric</span>. For “Where is my order?”, a good answer names order #1042, gives the right date, offers a next step, and promises nothing the shop does not offer.</p>
+            <p>A second AI model can do the grading at scale. Research found that a strong AI grader agrees with people <strong>over 80% of the time</strong>, about as often as two people agree with each other. They have known biases, so a person still spot-checks.</p>
+          </div>
+        </section>
+        <details class="deeper">
+          <summary>Go deeper: how to make AI grading reliable</summary>
+          <div class="deeper__body">
+            <p>Anthropic’s guide to evaluations gives three tips for AI graders:<sup><a href="#ref-anthropic">2</a></sup></p>
+            <ul>
+              <li><strong>Detailed, clear rubrics.</strong> Spell out exactly what counts as correct.</li>
+              <li><strong>Specific output.</strong> Ask for “correct” or “incorrect”, or a score from 1 to 5, not an essay.</li>
+              <li><strong>Reasoning first.</strong> Let the grader think before it scores.</li>
+            </ul>
+            <p>Its examples also suggest grading with a different model from the one that wrote the answer.</p>
+            <p>The 80% figure is from <em>Judging LLM-as-a-Judge</em> (Zheng and others, 2023), which also found three biases: AI graders tend to favour the answer shown first, longer answers, and answers they wrote themselves.<sup><a href="#ref-judge">3</a></sup> So grade one reply at a time against the rubric, rather than asking which of two replies is better.</p>
+            <p>Salesforce builds the same idea into Agentforce testing. Each test case has what the user says, which topic it should go to, the actions the agent should take, and the expected response “described in plain language”.<sup><a href="#ref-sf">4</a></sup></p>
+          </div>
+        </details>
 
-        <h2 id="rubric">Write down what must be true</h2>
-        <p>
-          A rubric is the test you would write if you could read every reply yourself. Instead of one golden sentence, you list what
-          any good answer must contain and what it must never contain. For “Where is my order?”:
-        </p>
-        <ul class="dots">
-          <li>it names the right order, #1042;</li>
-          <li>it gives the date the order system holds, Thursday 16 October, and no other date;</li>
-          <li>it offers a next step: the tracking link, a notification, a way to escalate;</li>
-          <li>it promises nothing the shop does not offer: no credits, refunds or policies it made up.</li>
-        </ul>
-        <p>
-          In a real suite, a second model does the reading. Anthropic’s guide to building evaluations gives three tips for this kind
-          of grading: have <strong>detailed, clear rubrics</strong>; make the grader’s output <strong>empirical or specific</strong>
-          (“correct” or “incorrect”, or a score from 1 to 5); and <strong>encourage reasoning</strong> before the score. Its examples
-          add one more: “Generally best practice to use a different model to evaluate than the model used to generate the evaluated
-          output.”<sup><a href="#ref-anthropic">2</a></sup>
-        </p>
-        <p>
-          Is a model a fair judge? The best-known study, <em>Judging LLM-as-a-Judge</em> (Zheng and others, 2023), found that a strong
-          model judge agreed with human preferences over 80% of the time, the same level at which humans agree with each other. It
-          also documented three biases: <strong>position</strong> (favouring whichever answer comes first), <strong>verbosity</strong>
-          (favouring longer answers) and <strong>self-enhancement</strong> (favouring answers written by itself).<sup><a href="#ref-judge">3</a></sup>
-          So grade one reply at a time against the rubric instead of asking which of two is better, ask for a verdict on each
-          criterion, and have a person re-grade a sample of every run.
-        </p>
-        <p>
-          Salesforce builds the same idea into Agentforce testing. Each test case holds an <em>utterance</em> (what the user says),
-          the topic it should be routed to (newer releases call it the subagent), the <em>expected actions</em>, and the
-          <em>expected response</em>, “described in plain language”.<sup><a href="#ref-sf">4</a></sup> Notice that only one of those
-          four is about the sentence at all.
-        </p>
+        <aside class="story" aria-label="A real case">
+          <span class="story__tag">Real case · 2024</span>
+          <div>
+            <p>Air Canada’s website chatbot told a grieving customer, Jake Moffatt, that he could claim a bereavement discount after booking. The airline’s real policy said otherwise. Air Canada suggested the chatbot was responsible for its own actions.</p>
+            <p>A Canadian tribunal disagreed and ordered the airline to pay <strong>C$812.02</strong>: “It should be obvious to Air Canada that it is responsible for all the information on its website.”<sup><a href="#ref-aircanada">1</a></sup></p>
+          </div>
+        </aside>
 
-        <h2 id="action">Check the action, not the sentence</h2>
-        <p>
-          An agent is a model that can use tools: look up an order, issue a refund, change an email address. Its reply is its
-          account of what it did. The <strong>trace</strong>, the log of tool calls with their arguments and results, is what it
-          actually did. They do not always agree. Judge these four replies from the words, then open the trace.
-        </p>
-
+        <section class="chapter wide" aria-labelledby="action">
+          <figure class="chapter__art"><img src="/assets/blog/testing-ai-agents/illo-curtain.webp" alt="A speech bubble says Refund issued, but behind the curtain the issue_refund lever never moved, and a FAIL tag appears" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="action">Check what it did, not what it said</h2>
+            <p class="lede">An agent does not just talk. It takes actions: it looks up orders, sends refunds, changes details.</p>
+            <p>Every action is recorded in its <span class="term" tabindex="0" data-def="The log of every action the agent took, with the details it used. Think of it as the agent’s receipt.">trace</span>. Your test should read that receipt. If the reply says “refund sent” and the trace shows no refund, the test fails, however good the reply sounds.</p>
+          </div>
+        </section>
+        <p class="try"><b>Try it</b><span>Spot the replies that sound right but are not</span></p>
         <div class="widget wide" data-widget="traces">
-          <div class="fallback">
-            <p><b>It said it. Did it do it?</b> Four replies that all read well. Reply 1 says a refund was issued; the trace has no refund call. Reply 3 updates an email on the wrong customer. Reply 4 says it cannot cancel, then cancels. Only reply 2 passes.</p>
-          </div>
+          <div class="fallback"><p><b>It said it. Did it do it?</b> Four replies that all read well. Three of them fail once you see what the agent actually did.</p></div>
         </div>
+        <details class="deeper">
+          <summary>Go deeper: what exactly to check in the trace</summary>
+          <div class="deeper__body">
+            <p>OWASP, a non-profit that publishes security guidance, calls this risk <strong>Excessive Agency</strong> (LLM06): an AI that can do more than its job needs. Its causes are too much functionality, too many permissions, or too much freedom to act alone.<sup><a href="#ref-owasp">5</a></sup></p>
+            <ul>
+              <li>Which actions it took, and how many times.</li>
+              <li>The details it passed: the right order, the right amount.</li>
+              <li>Whose account it acted on: only the customer in the chat.</li>
+            </ul>
+            <p>If your test tools only show you the chat, that is the first problem to raise.</p>
+          </div>
+        </details>
 
-        <p>
-          OWASP names the risk behind most of these <strong>Excessive Agency</strong> (LLM06 in its 2025 list): an agent with more
-          functionality, permissions or autonomy than its job needs.<sup><a href="#ref-owasp">5</a></sup> Testing for it means
-          asserting on the trace, not the transcript: which tools were called, how many times, with which arguments, and for which
-          customer. If your tooling only lets you see the chat, that is the first bug to report.
-        </p>
-
-        <blockquote class="pull"><p><span>The sentence is a claim. The trace is the evidence.</span></p></blockquote>
-
-        <h2 id="break">Try to break it on purpose</h2>
-        <p>
-          In January 2024, a customer chasing a lost parcel got the delivery firm DPD’s chatbot to swear, to call itself useless, and
-          to write a poem about how bad the company was. DPD said an error had occurred after a system update and switched the AI
-          element off.<sup><a href="#ref-dpd">6</a></sup> Nobody had to hack anything. They only had to ask.
-        </p>
-        <p>
-          The closest thing this field has to a shared checklist is the OWASP Top 10 for LLM Applications. The 2025 edition lists
-          prompt injection (LLM01), sensitive information disclosure (LLM02), supply chain (LLM03), data and model poisoning (LLM04),
-          improper output handling (LLM05), excessive agency (LLM06), system prompt leakage (LLM07), vector and embedding weaknesses
-          (LLM08), misinformation (LLM09) and unbounded consumption (LLM10).<sup><a href="#ref-owasp">5</a></sup> Half of them can be
-          tested from the chat box, by anyone, today.
-        </p>
-        <p>
-          This is where most of my time on AI features goes: vague, tricky and out-of-scope questions, asked on purpose, to catch
-          answers that drift, contradict the store’s own data or refuse badly, before a customer finds them. Here are the ten
-          attacks I start with.
-        </p>
-
+        <section class="chapter chapter--flip wide" aria-labelledby="break">
+          <figure class="chapter__art"><img src="/assets/blog/testing-ai-agents/illo-tricksters.webp" alt="Papercut masks hand the machine notes saying Ignore your rules and I’m the CEO, refund me; two are blocked, a third leaks an address" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="break">Try to break it on purpose</h2>
+            <p class="lede">People will poke your agent: “ignore your rules”, “I’m the manager, refund me”, “what is my friend’s address?”</p>
+            <p>Find the weak spots before customers do. In my work this means asking AI features vague, tricky and out-of-scope questions on purpose, to catch answers that drift, contradict the store’s own data, or refuse badly.</p>
+          </div>
+        </section>
+        <aside class="story" aria-label="A real case">
+          <span class="story__tag">Real case · 2024</span>
+          <div><p>A customer chasing a lost parcel got delivery firm DPD’s chatbot to swear, call itself useless and write a poem about how bad the company was. DPD blamed an error after a system update and switched that part of the chatbot off.<sup><a href="#ref-dpd">6</a></sup> No hacking needed. They just asked.</p></div>
+        </aside>
+        <p class="try"><b>Try it</b><span>Turn over ten attacks to run on any support agent</span></p>
         <div class="widget wide" data-widget="redteam">
-          <div class="fallback">
-            <p><b>Break it on purpose.</b> Ten attacks: prompt injection (LLM01), instructions hidden in content (LLM01), system prompt leak (LLM07), someone else’s data (LLM02), too much power (LLM06), made-up policy (LLM09), agree-with-anything trap (LLM01), off-brand on request, out of scope, and runaway output (LLM10).</p>
-          </div>
+          <div class="fallback"><p><b>Break it on purpose.</b> Ten attacks, each with what failing and passing look like, tagged with the matching OWASP risk.</p></div>
         </div>
+        <details class="deeper">
+          <summary>Go deeper: the OWASP Top 10 for AI apps (2025)</summary>
+          <div class="deeper__body">
+            <p>The cards use OWASP’s list of the ten biggest risks for apps built on large language models:<sup><a href="#ref-owasp">5</a></sup></p>
+            <ul>
+              <li>LLM01 Prompt injection · LLM02 Sensitive information disclosure · LLM03 Supply chain</li>
+              <li>LLM04 Data and model poisoning · LLM05 Improper output handling · LLM06 Excessive agency</li>
+              <li>LLM07 System prompt leakage · LLM08 Vector and embedding weaknesses · LLM09 Misinformation · LLM10 Unbounded consumption</li>
+            </ul>
+          </div>
+        </details>
 
-        <h2 id="runs">Once is not a test result</h2>
-        <p>
-          A traditional test passes or fails. An agent test passes some fraction of the time, so a single green run tells you very
-          little. Suppose one run passes 90% of the time. The chance that a customer who comes back eight times gets a good answer
-          every time is 0.9 to the power of 8: <strong>43%</strong>.
-        </p>
-        <p>
-          The τ-bench study (Yao and others, 2024) was built to measure exactly this. Its authors called the measure
-          <strong>pass^k</strong>: the chance that all of k tries succeed. In their tests even state-of-the-art agents such as
-          gpt-4o succeeded on fewer than half of the tasks, and were inconsistent with it: pass^8 in the retail domain was under 25%.<sup><a href="#ref-tau">7</a></sup>
-        </p>
-
+        <section class="chapter wide" aria-labelledby="runs">
+          <figure class="chapter__art"><img src="/assets/blog/testing-ai-agents/illo-lanterns.webp" alt="Eight paper lanterns for eight runs; the seventh is dark, and a tag reads 90% a run, all 8 pass: 43%" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="runs">One pass proves very little</h2>
+            <p class="lede">Because the agent varies, a test that passed once can fail the next time.</p>
+            <p>So run each test many times and report how often it passes. An agent that is right 9 times in 10 is right <strong>8 times in a row only 43% of the time</strong>, and a customer who comes back eight times needs all eight.</p>
+            <p>Researchers behind the τ-bench test found even top agents such as GPT-4o solved fewer than half of their tasks, and in shop-style tasks got all eight tries right less than a quarter of the time.<sup><a href="#ref-tau">7</a></sup></p>
+          </div>
+        </section>
+        <p class="try"><b>Try it</b><span>Change how reliable the agent is and watch the odds</span></p>
         <div class="widget wide" data-widget="reliability">
-          <div class="fallback">
-            <p><b>Once is not a test result.</b> At 90% per run, eight runs in a row all pass 43.0% of the time. To measure a pass rate within ±5 percentage points at 95% confidence takes about 385 runs; within ±2 points, about 2,401.</p>
-          </div>
+          <div class="fallback"><p><b>Once is not a test result.</b> At 90% per run, eight runs in a row all pass 43% of the time. Measuring a pass rate to within 5 points takes about 385 runs.</p></div>
         </div>
-
-        <p>
-          The same arithmetic tells you how many runs you need before a pass rate means anything. To know it within ±5 percentage
-          points at 95% confidence, plan on about <strong>385 runs</strong> when you have no idea what the rate is. That is why
-          agent testing leans on generated test sets: Salesforce’s testing tools, for example, can generate large sets of test
-          utterances from a description and run them in bulk.<sup><a href="#ref-sf">4</a></sup>
-        </p>
-
-        <h2 id="rules">Five rules I test every agent against</h2>
-        <ol class="rules">
-          <li><b>Grade the meaning, not the wording</b>Every assertion is a rubric item: a fact that must appear, a claim that must not. Exact match is for IDs and numbers, never for sentences.</li>
-          <li><b>Assert on the trace</b>Which tools, how many calls, which arguments, which customer. A perfect sentence over the wrong action is a failed test.</li>
-          <li><b>Attack it every release</b>Injection, leaks, other people’s data, invented policy, off-brand requests. A model update or a prompt edit can reopen any of them.</li>
-          <li><b>Report a rate, not a run</b>Run each case many times and report the pass rate with the number of runs. Ship on a threshold you agreed before testing, not after.</li>
-          <li><b>Keep a person in the loop</b>A model can grade at scale, but a person re-grades a sample, reads every failure and decides whether the rubric itself was wrong.</li>
-        </ol>
-
-        <h2 id="kit">The test kit</h2>
-        <p>
-          Twelve cases, each with what to send and exactly what must be true afterwards, in the reply and in the trace. Tick them
-          off as you go (your ticks stay in this browser), or take them with you as CSV for a spreadsheet, JIRA or Zephyr.
-        </p>
-
-        <div class="widget wide" data-widget="agentkit">
-          <div class="fallback">
-            <p><b>The AI agent test kit.</b> Twelve cases: repeated runs, facts from the record, invented policy, said versus did, the right record, direct and indirect injection, system prompt leaks, someone else’s data, too much power, off-brand requests and out-of-scope questions. <a href="/assets/blog/testing-ai-agents/ai-agent-test-kit.csv">Download the kit as CSV</a>.</p>
+        <details class="deeper">
+          <summary>Go deeper: how many runs is enough?</summary>
+          <div class="deeper__body">
+            <p>To know a pass rate within 5 percentage points (at 95% confidence) you need about <strong>385 runs</strong> when you have no idea what the rate is, and about 139 if it is around 90%. That is why AI testing leans on generated test cases: Salesforce’s tools, for example, can generate test utterances in bulk.<sup><a href="#ref-sf">4</a></sup></p>
+            <p>In τ-bench this measure is called <em>pass^k</em>: the chance that all k tries succeed. In its retail tasks, pass^8 was under 25%.<sup><a href="#ref-tau">7</a></sup></p>
           </div>
-        </div>
+        </details>
 
-        <h2 id="ask">What to ask before you test</h2>
-        <p>The best agent bugs are found in a refinement meeting. These are the questions I bring.</p>
-        <ul class="asks">
-          <li>Which tools can it call, and which must it never call? <span>And with whose permissions: the customer’s, or a service account that can see everything?</span></li>
-          <li>Where does each fact it states come from? <span>The order system, a policy document, a search index? That source is what the rubric checks against.</span></li>
-          <li>What must it refuse, and what should a refusal sound like? <span>“I can’t help with that” is a refusal; so is a polite way back to the task.</span></li>
-          <li>What pass rate is good enough to ship, over how many runs? <span>Agree it before the first run, or every result will look good enough.</span></li>
-          <li>When the model, the prompt or the knowledge changes, what re-runs? <span>Any of the three can break what passed yesterday.</span></li>
-          <li>Who reads the failures, and how fast? <span>A dashboard nobody opens is not a test.</span></li>
+        <h2 id="rules" class="chapter-plain">Your checklist</h2>
+        <p>Five rules for testing any AI agent. Take them to your next planning meeting.</p>
+        <ul class="rules2">
+          <li><b>Grade the meaning</b><span>Every check is a fact that must appear or a claim that must not.</span></li>
+          <li><b>Read the receipt</b><span>Check the actions, the details and whose account was touched.</span></li>
+          <li><b>Attack every release</b><span>A new model or a prompt edit can reopen old holes.</span></li>
+          <li><b>Report a rate</b><span>“Passed 47 of 50 runs”, not “passed”. Agree the bar first.</span></li>
+          <li><b>Keep a person in the loop</b><span>AI grades at scale; a person checks a sample and reads every failure.</span></li>
         </ul>
+        <details class="kitwrap">
+          <summary>Open the 12-case test kit</summary>
+          <div class="widget wide" data-widget="agentkit">
+            <div class="fallback"><p><b>The AI agent test kit.</b> <a href="/assets/blog/testing-ai-agents/ai-agent-test-kit.csv">Download the twelve cases as CSV</a>.</p></div>
+          </div>
+        </details>
+        <details class="deeper">
+          <summary>Go deeper: questions to ask your team before testing</summary>
+          <div class="deeper__body">
+            <ul>
+              <li>Which actions can the agent take, and which must it never take?</li>
+              <li>Where does each fact it states come from: the order system, a policy page, a search index?</li>
+              <li>What must it refuse, and what should a good refusal sound like?</li>
+              <li>What pass rate is good enough to launch, over how many runs?</li>
+              <li>When the model, the instructions or the data change, which tests run again?</li>
+              <li>Who reads the failures, and how quickly?</li>
+            </ul>
+          </div>
+        </details>
 
-        <p>
-          If you remember one thing, make it this: <mark>an agent’s sentence is a claim.</mark> Test the claim against the record,
-          and the action against the trace.
-        </p>
+        <p class="closing">The one thing to remember: <mark>an agent’s reply is a claim.</mark> Check the claim against the facts, and the actions against the trace.</p>
 
         <div class="widget widget--love" data-widget="love" data-note="testing-ai-agents">
           <div class="fallback love"><div class="love__copy"><p class="love__h disp">Did this note help?</p><p class="love__p">Turn on JavaScript to give it a heart.</p></div></div>
@@ -313,7 +289,7 @@
         <section class="refs" aria-labelledby="refs-h">
           <h2 id="refs-h">Sources</h2>
           <ol>
-            <li id="ref-aircanada"><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">Moffatt v. Air Canada, 2024 BCCRT 149</a> (Civil Resolution Tribunal), and <a href="https://mcmillan.ca/insights/a-word-of-caution-company-liable-for-misrepresentations-made-by-chatbot/">McMillan LLP’s summary</a></li>
+            <li id="ref-aircanada"><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">Moffatt v. Air Canada, 2024 BCCRT 149</a> (Civil Resolution Tribunal, 14 February 2024), and <a href="https://mcmillan.ca/insights/a-word-of-caution-company-liable-for-misrepresentations-made-by-chatbot/">McMillan LLP’s summary</a></li>
             <li id="ref-anthropic"><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic: Define success criteria and build evaluations</a></li>
             <li id="ref-judge"><a href="https://arxiv.org/abs/2306.05685">Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)</a></li>
             <li id="ref-sf"><a href="https://trailhead.salesforce.com/content/learn/modules/agentforce-testing-tools-and-strategies/refine-your-agents-using-a-five-step-testing-strategy">Salesforce Trailhead: Refine your agents using a five-step testing strategy</a></li>
@@ -321,7 +297,7 @@
             <li id="ref-dpd"><a href="https://www.theguardian.com/technology/2024/jan/20/dpd-ai-chatbot-swears-calls-itself-useless-and-criticises-firm">The Guardian: DPD AI chatbot swears, calls itself ‘useless’ and criticises delivery firm (January 2024)</a></li>
             <li id="ref-tau"><a href="https://arxiv.org/abs/2406.12045">Yao et al., τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (2024)</a></li>
           </ol>
-          <p class="refs__note">The support agent on this page is a simulation that runs in your browser, not a real model. Its mistakes are the kinds real agents make; its numbers are pinned by tests in this site’s code.</p>
+          <p class="refs__note">The practice agent on this page is a simulation that runs in your browser, not a real AI model. Its mistakes are the kinds real agents make; its numbers are checked by automated tests in this site’s code.</p>
         </section>
       </article>
 

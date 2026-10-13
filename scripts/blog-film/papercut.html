@@ -548,6 +548,7 @@
     cap.style.visibility = 'visible';
     cap.style.opacity = String(Math.max(0, Math.min(1, (t - c[0]) / 0.3, (c[1] - t) / 0.25)));
   };
+  window.__toOut = toOut;
   window.__poster = toOut(9.95);
   window.ready = async () => { await Promise.all([document.fonts.load('900 40px Anybody'), document.fonts.load('600 20px "Schibsted Grotesk"')]); window.__seek(0); return document.fonts.check('900 40px Anybody') && document.fonts.check('600 20px "Schibsted Grotesk"'); };
   window.__seek(0);

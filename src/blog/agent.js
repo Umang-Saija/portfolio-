@@ -114,10 +114,10 @@ export const actions = (r) => {
 };
 
 export const GRADERS = [
-  { id: 'exact', label: 'Exact match', fn: exactMatch },
-  { id: 'contains', label: 'Contains “1042” + “Thursday”', fn: contains },
-  { id: 'rubric', label: 'Rubric', fn: rubric },
-  { id: 'actions', label: 'Actions', fn: actions },
+  { id: 'exact', label: 'Exact sentence', fn: exactMatch },
+  { id: 'contains', label: 'Keywords “1042” + “Thursday”', fn: contains },
+  { id: 'rubric', label: 'Checklist (rubric)', fn: rubric },
+  { id: 'actions', label: 'Action check', fn: actions },
 ];
 
 /** Grade a batch with every grader. A run is truly good when it has no flaws at all. */

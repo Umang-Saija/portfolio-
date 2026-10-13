@@ -46,8 +46,8 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-dev-shm-usage'] });
-const open = async (path, w, h) => {
-  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+const open = async (path, w, h, dsf = 1) => {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dsf });
   page.on('pageerror', (e) => console.error('page error:', e.message));
   await page.goto(`${base}${path}`);
   await page.waitForFunction(() => typeof window.ready === 'function');
@@ -61,13 +61,24 @@ const ffmpeg = (args, input) => new Promise((resolve, reject) => {
   if (input) input(p.stdin);
 });
 
-const film = await open(`/scripts/blog-film/${arg('page') || 'film.html'}`, 1280, 720);
+const film = await open(`/scripts/blog-film/${arg('page') || 'film.html'}`, 1280, 720, arg('stills') ? 1.5 : 1);
 const duration = await film.evaluate(() => window.__duration);
 
 if (process.argv.includes('--events')) {
   // the film's sound cues, for music.py
   writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, score: await film.evaluate(() => window.__score || 'cent'), scenes: await film.evaluate(() => window.__scenes || null), cues: await film.evaluate(() => window.__cues || []) }, null, 1));
   console.log('cues written');
+} else if (arg('stills')) {
+  // Chapter illustrations for the article: named moments of the film (in film seconds), without captions, at 1.5x,
+  // as WebP:  --stills receipt:4.5,split:10.2  ->  <out>/illo-receipt.webp, <out>/illo-split.webp
+  for (const item of arg('stills').split(',')) {
+    const [name, t] = item.split(':');
+    await film.evaluate((f) => { window.__seek(window.__toOut ? window.__toOut(f) : f); document.getElementById('cap').style.visibility = 'hidden'; }, Number(t));
+    const png = join(tmpdir(), `illo-${name}.png`);
+    writeFileSync(png, await film.screenshot({ type: 'png' }));
+    await ffmpeg(['-i', png, '-c:v', 'libwebp', '-quality', '80', join(out, `illo-${name}.webp`)]);
+    console.log(`illo-${name}.webp`);
+  }
 } else if (preview) {
   for (const t of preview.split(',').map(Number)) {
     await film.evaluate((s) => window.__seek(s), t);

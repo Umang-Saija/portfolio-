@@ -6,7 +6,7 @@
     <title>Where did the cent go? Testing money in checkout · Umang Saija</title>
     <meta
       name="description"
-      content="A QA field guide to the one-cent bugs in checkout: floats, rounding rules, discount splits, tax and refunds. Five things to play with, and a twelve-case test kit to take to your own store."
+      content="Two correct calculations can disagree by a cent. A plain-English guide to the money bugs in checkout rounding: floats, rounding rules, discount splits, tax and refunds, with things to try and a twelve-case test kit."
     />
     <meta name="author" content="Umangkumar Saija" />
     <meta name="theme-color" content="#ffd84a" />
@@ -64,7 +64,7 @@
       <a class="pill" href="/" aria-label="Umang Saija, home"><span class="brand__mark" aria-hidden="true">U</span><span class="b-full">Umang <b>Saija</b></span></a>
       <div class="bhdr__right">
         <a class="pill pill--hide-sm" href="/blog/">Field notes</a>
-        <span class="pill read pill--hide-sm" aria-hidden="true"><span class="read__left">12 min read</span><span class="read__bar"><i></i></span></span>
+        <span class="pill read pill--hide-sm" aria-hidden="true"><span class="read__left">5 min read</span><span class="read__bar"><i></i></span></span>
         <span data-widget="love-pill" data-note="where-did-the-cent-go"></span>
         <a class="pill pill--sun" href="https://calendly.com/saijaumang/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
       </div>
@@ -72,28 +72,40 @@
 
     <main>
       <section class="sheet sheet--sun bhero" aria-labelledby="title">
-        <div class="bhero__inner">
-          <nav class="bhero__crumbs" aria-label="Breadcrumb"><a href="/blog/">Field notes</a> <span aria-hidden="true">/</span> <span>Checkout &amp; money</span></nav>
-          <div class="sticker" aria-hidden="true"><div><b>−$0.01</b><small>Found in test</small></div></div>
-          <h1 id="title" class="disp">Where did the <mark>cent</mark> go?</h1>
-          <p class="bhero__stand">
-            Two calculations, both correct, one cent apart. A tester’s guide to the money bugs that hide in checkout rounding,
-            with five things to play with and a twelve-case test kit to take to your own store.
-          </p>
-          <div class="bhero__meta">
-            <a class="byline" href="/">
-              <img src="/assets/v4/umang-sticker.webp" alt="" width="48" height="48" />
-              <span><b>Umang Saija</b><small>QA Analyst, Anatta Design</small></span>
-            </a>
-            <span class="meta__dot" aria-hidden="true"></span>
-            <time datetime="2026-10-13">13 October 2026</time>
-            <span class="meta__dot" aria-hidden="true"></span>
-            <span>12 min read · 42 s papercut film</span>
+        <div class="bhero__inner bhero__grid">
+          <div>
+            <nav class="bhero__crumbs" aria-label="Breadcrumb"><a href="/blog/">Field notes</a> <span aria-hidden="true">/</span> <span>Checkout &amp; money</span></nav>
+            <h1 id="title" class="disp">Where did the <mark>cent</mark> go?</h1>
+            <p class="bhero__stand">Two correct calculations can disagree by one cent. Here is why checkouts lose money in rounding, in plain English, and how to test for it.</p>
+            <div class="bhero__meta">
+              <a class="byline" href="/">
+                <img src="/assets/v4/umang-sticker.webp" alt="" width="48" height="48" />
+                <span><b>Umang Saija</b><small>QA Analyst, Anatta Design</small></span>
+              </a>
+              <span class="meta__dot" aria-hidden="true"></span>
+              <time datetime="2026-10-13">13 October 2026</time>
+              <span class="meta__dot" aria-hidden="true"></span>
+              <span>5 min read · 42 s film</span>
+            </div>
           </div>
+          <figure class="bhero__art">
+            <img src="/assets/blog/where-did-the-cent-go/illo-tester.webp" alt="A papercut hand holds a magnifying glass over a pile of coins and finds the one missing cent" width="1920" height="1080" />
+            <div class="sticker" aria-hidden="true"><div><b>−$0.01</b><small>Found in test</small></div></div>
+          </figure>
         </div>
       </section>
 
       <article id="article" class="sheet sheet--chalk post" data-article data-note="where-did-the-cent-go">
+        <section class="short" aria-labelledby="short-h">
+          <h2 id="short-h" class="short__h">The short version</h2>
+          <p class="short__sub">Three ideas. Everything below explains them, with things to try.</p>
+          <div class="short__grid">
+            <div class="short__card"><span class="mark">1</span><b>Computers can’t store most prices exactly</b><p>In JavaScript, $19.99 × 100 comes out as 1998.9999… Keep money in whole cents.</p></div>
+            <div class="short__card"><span class="mark">2</span><b>Rounding is a choice</b><p>Your cart, payment provider and ERP can each round correctly, and still disagree.</p></div>
+            <div class="short__card"><span class="mark">3</span><b>Splitting a discount loses cents</b><p>$10 off three items is $3.33 each, $9.99 in total. Give the spare cent to one line, on purpose.</p></div>
+          </div>
+        </section>
+
         <figure class="film wide" data-film>
           <div class="film__frame">
             <video preload="none" playsinline poster="/assets/blog/where-did-the-cent-go/poster.webp" aria-label="The cent that fell through the paper: a 42-second narrated papercut film with captions">
@@ -102,233 +114,172 @@
               <a href="/assets/blog/where-did-the-cent-go/film-720.mp4">Download the film (MP4)</a>
             </video>
             <button type="button" class="film__play" hidden aria-label="Play the 42-second papercut film">
-              <span class="film__btn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></i>Play the papercut film · 0:42</span>
+              <span class="film__btn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></i>Watch the 42-second version</span>
             </button>
           </div>
-          <figcaption>Layered papercut, sound on: narrated, with captions so it works on a train too. Every number in it comes from the same code that runs the widgets below.</figcaption>
+          <figcaption>The short version as a papercut film, narrated, with captions.</figcaption>
         </figure>
 
-        <p class="lede">
-          Here is a receipt from a store that did everything right. Three items: $19.99, $24.99 and $9.99. A promotion for 20% off
-          everything. The cart takes 20% off the subtotal of $54.97, which is $10.994, and rounds it to <strong>$10.99</strong>.
-        </p>
-        <p>
-          The order lines, which are what get sent to the ERP and printed on the invoice, take 20% off each item instead: $3.998,
-          $4.998 and $1.998, rounded to $4.00, $5.00 and $2.00. That adds up to <strong>$11.00</strong>.
-        </p>
-        <p>
-          Both are correct. Both round half up, to the cent, the way you were taught at school. And they disagree by a cent. Change
-          the prices below and watch it come and go.
-        </p>
-
+        <section class="chapter wide" aria-labelledby="receipt">
+          <figure class="chapter__art"><img src="/assets/blog/where-did-the-cent-go/illo-receipt.webp" alt="A papercut cash register shows $11.00 while its receipt reads order −$10.99 and lines −$11.00" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="receipt">Two right answers, one cent apart</h2>
+            <p class="lede">Three items, $19.99, $24.99 and $9.99, with 20% off everything.</p>
+            <p>The cart takes 20% off the total: <strong>$10.99</strong>. The order lines take 20% off each item and add them up: <strong>$11.00</strong>. Both are correct. They just round in different places.</p>
+            <p>Nobody complains about a cent. That is the problem: finance finds it at month end, as books that won’t balance and refunds that fail.</p>
+          </div>
+        </section>
+        <p class="try"><b>Try it</b><span>Change the prices and watch the two totals split</span></p>
         <div class="widget wide" data-widget="receipt">
-          <div class="fallback">
-            <p><b>One discount, two answers.</b> $19.99 + $24.99 + $9.99 at 20% off: discount on the order total $10.99; discount on each line, added up, $11.00.</p>
-          </div>
+          <div class="fallback"><p><b>One discount, two answers.</b> $19.99 + $24.99 + $9.99 at 20% off: $10.99 off the total, but $11.00 when each line is discounted and added up.</p></div>
         </div>
 
-        <p>
-          Nobody reports a cent. That is the whole problem. The shopper never notices. Finance notices at month end, as a
-          reconciliation that will not close, a refund the payment gateway refuses, or a tax report that is off by an amount nobody can
-          explain. By then the bug is thousands of orders deep.
-        </p>
-        <p>
-          This note is how I test for it: why it happens, where it hides, and what to check. Everything you can click below runs real
-          code in your browser. None of it is a screenshot.
-        </p>
-
-        <nav class="toc" aria-labelledby="toc-h">
-          <h2 id="toc-h" class="disp">In this note</h2>
-          <ol>
-            <li><a href="#floats">Money is not a float</a></li>
-            <li><a href="#rounding">Rounding is a policy</a></li>
-            <li><a href="#split">Splitting a discount</a></li>
-            <li><a href="#tax">Tax, twice</a></li>
-            <li><a href="#scale">Ten thousand orders</a></li>
-            <li><a href="#rules">Four rules</a></li>
-            <li><a href="#kit">The test kit</a></li>
-            <li><a href="#ask">What to ask</a></li>
-          </ol>
-        </nav>
-
-        <h2 id="floats">Money is not a float</h2>
-        <p>
-          Most programming languages store decimal numbers as binary floating point (the IEEE 754 standard). Binary cannot hold 0.1
-          exactly, in the same way decimal cannot hold ⅓ exactly. It stores the nearest number it can, and the error shows up
-          when you do arithmetic. So <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>, and <code>19.99 * 100</code> is
-          <code>1998.9999999999998</code>.
-        </p>
-        <p>
-          That second one is a real checkout bug. A common way to turn a price into cents is to multiply by 100 and drop the
-          decimals. Drop them with <code>Math.floor</code>, <code>parseInt</code> or an integer cast and $19.99 is stored as 1998 cents.
-          Run the lines below, then try your own prices.
-        </p>
-
+        <h2 id="floats" class="chapter-plain">Computers can’t count cents</h2>
+        <p class="lede">By default, most programming languages store decimal numbers in binary, and binary can’t hold 0.1 exactly, just as decimal can’t hold ⅓.</p>
+        <p>So in JavaScript <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>. One easy mistake when turning $19.99 into cents is to multiply by 100 and drop the decimals: the answer is 1998 cents, not 1999.</p>
+        <div class="stats">
+          <div class="stat is-hot"><b>573</b><span>of the 9,999 prices from $0.01 to $99.99 lose a cent that way</span></div>
+          <div class="stat"><b>1998</b><span>cents, not 1999, for $19.99</span></div>
+        </div>
+        <p class="try"><b>Try it</b><span>Run real JavaScript, and test a price of your own</span></p>
         <div class="widget wide" data-widget="console">
-          <div class="fallback">
-            <p><b>The console does not lie.</b> In JavaScript: <code>0.1 + 0.2</code> is 0.30000000000000004; <code>Math.floor(19.99 * 100)</code> is 1998; <code>(1.005).toFixed(2)</code> is "1.00"; <code>Math.round(-2.5)</code> is -2. Of the 9,999 prices from $0.01 to $99.99, 573 lose a cent with <code>Math.floor(price * 100)</code>.</p>
+          <div class="fallback"><p><b>The console does not lie.</b> <code>Math.floor(19.99 * 100)</code> is 1998. Of the 9,999 prices from $0.01 to $99.99, 573 lose a cent this way.</p></div>
+        </div>
+        <details class="deeper">
+          <summary>Go deeper: the fix, and how to spot the bug</summary>
+          <div class="deeper__body">
+            <p>Keep money as a whole number of the smallest unit (cents, yen, fils), or in a true decimal type such as <code>BigDecimal</code> in Java, <code>decimal</code> in Python and C#, or <code>DECIMAL</code> in SQL. Payment APIs already work this way: Stripe takes every amount as a whole number in the currency’s smallest unit.<sup><a href="#ref-stripe">5</a></sup></p>
+            <p>Signs to look for as a tester:</p>
+            <ul>
+              <li>a price that saves one cent lower than you typed it;</li>
+              <li>an import where <code>4.35</code> arrives as <code>4.34</code>;</li>
+              <li>an API response containing <code>114.99999999999999</code> (that is <code>1.15 * 100</code>);</li>
+              <li>a total that is right in the cart but a cent off in the email.</li>
+            </ul>
           </div>
-        </div>
+        </details>
 
-        <p>
-          The fix is boring, and it works. Keep money as a whole number of the smallest unit (cents, yen, fils), or in a true decimal
-          type: <code>BigDecimal</code> in Java, <code>decimal</code> in Python and C#, <code>DECIMAL</code> or <code>NUMERIC</code> in
-          SQL. Never let it pass through a float on the way, including the JSON in the middle. Payment APIs already work like this:
-          Stripe, for example, takes every amount as an integer in the smallest currency unit.<sup><a href="#ref-stripe">5</a></sup>
-        </p>
-        <p>
-          As a tester you rarely see that code. You can see its fingerprints, though:
-        </p>
-        <ul class="dots">
-          <li>a price that saves one cent lower than you typed it;</li>
-          <li>a product import where <code>4.35</code> arrives as <code>4.34</code>;</li>
-          <li>an API response with <code>114.99999999999999</code> in it (that is <code>1.15 * 100</code>);</li>
-          <li>a total that is right in the cart and a cent off in the confirmation email, because they were built by different code.</li>
-        </ul>
-
-        <h2 id="rounding">Rounding is a policy, not a fact of maths</h2>
-        <p>
-          Exact decimals fix half the problem. You still have to decide what happens to a half. School says round half up. Banks and
-          statisticians often prefer <strong>half to even</strong> (banker’s rounding), because rounding every half up adds a small
-          upward bias over millions of transactions. JavaScript’s <code>Math.round</code> rounds halves towards positive infinity, so
-          <code>Math.round(-2.5)</code> is <code>-2</code>, not <code>-3</code>. That matters the moment a refund or a negative adjustment is
-          rounded.
-        </p>
-
-        <div class="table-wrap">
-          <table class="t">
-            <thead><tr><th scope="col">Where</th><th scope="col">Function</th><th scope="col" class="num">2.5</th><th scope="col" class="num">−2.5</th></tr></thead>
-            <tbody>
-              <tr><td>Excel</td><td><code>ROUND(x, 0)</code></td><td class="num">3</td><td class="num">−3</td></tr>
-              <tr><td>Ruby</td><td><code>x.round</code></td><td class="num">3</td><td class="num">−3</td></tr>
-              <tr><td>PostgreSQL</td><td><code>round(numeric)</code></td><td class="num">3</td><td class="num">−3</td></tr>
-              <tr><td>MySQL</td><td><code>ROUND()</code> on exact values</td><td class="num">3</td><td class="num">−3</td></tr>
-              <tr><td>Python</td><td><code>round(x)</code></td><td class="num hot">2</td><td class="num">−2</td></tr>
-              <tr><td>C#</td><td><code>Math.Round(x)</code></td><td class="num hot">2</td><td class="num">−2</td></tr>
-              <tr><td>JavaScript</td><td><code>Math.round(x)</code></td><td class="num">3</td><td class="num hot">−2</td></tr>
-              <tr><td>Java</td><td><code>Math.round(x)</code></td><td class="num">3</td><td class="num hot">−2</td></tr>
-            </tbody>
-            <caption>Defaults, from each language’s documentation.<sup><a href="#ref-docs">1–4</a></sup> Red marks where it differs from the school rule.</caption>
-          </table>
-        </div>
-
-        <p>
-          None of these is wrong. Each one is a policy. The bug is two systems in the same order flow holding different policies,
-          with nobody having written down which one the business wants. And floats make it worse: <code>2.675</code> is stored as
-          <code>2.67499999999999982236431605997495353221893310546875</code>, so <code>(2.675).toFixed(2)</code> gives <code>2.67</code>
-          when the school rule, applied to the number you actually typed, says 2.68.
-        </p>
-
+        <section class="chapter chapter--flip wide" aria-labelledby="rounding">
+          <figure class="chapter__art"><img src="/assets/blog/where-did-the-cent-go/illo-gap.webp" alt="Two papercut buildings, CART and ERP, joined by a bridge that doesn’t meet; a coin falls through the gap" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="rounding">Rounding is a choice</h2>
+            <p class="lede">Even with exact numbers, someone has to decide what happens to half a cent.</p>
+            <p>School says round half up. Python and C# round half to the nearest even digit by default, often called <span class="term" tabindex="0" data-def="Rounding a half to the nearest even digit: 2.5 becomes 2 and 3.5 becomes 4. It avoids always rounding halves upwards.">banker’s rounding</span>. JavaScript rounds −2.5 to −2.</p>
+            <p>Each rule is fine on its own. The bug is two systems in the same order flow using different rules.</p>
+          </div>
+        </section>
+        <p class="try"><b>Try it</b><span>Round one number with four different rules</span></p>
         <div class="widget wide" data-widget="dial">
-          <div class="fallback">
-            <p><b>Same number, four rules.</b> 2.675 to two places: half away from zero 2.68, half to even 2.68, truncate 2.67, and JavaScript’s <code>toFixed(2)</code> 2.67. 12.225 to two places: half away from zero 12.23, half to even 12.22.</p>
-          </div>
+          <div class="fallback"><p><b>Same number, four rules.</b> 2.675 to two places: half away from zero 2.68, half to even 2.68, truncate 2.67, and JavaScript’s <code>toFixed(2)</code> 2.67.</p></div>
         </div>
+        <details class="deeper">
+          <summary>Go deeper: who rounds 2.5 which way</summary>
+          <div class="deeper__body">
+            <div class="table-wrap">
+              <table class="t">
+                <thead><tr><th scope="col">Where</th><th scope="col">Function</th><th scope="col" class="num">2.5</th><th scope="col" class="num">−2.5</th></tr></thead>
+                <tbody>
+                  <tr><td>Excel</td><td><code>ROUND(x, 0)</code></td><td class="num">3</td><td class="num">−3</td></tr>
+                  <tr><td>Ruby</td><td><code>x.round</code></td><td class="num">3</td><td class="num">−3</td></tr>
+                  <tr><td>PostgreSQL</td><td><code>round(numeric)</code></td><td class="num">3</td><td class="num">−3</td></tr>
+                  <tr><td>MySQL</td><td><code>ROUND()</code> on exact values</td><td class="num">3</td><td class="num">−3</td></tr>
+                  <tr><td>Python</td><td><code>round(x)</code></td><td class="num hot">2</td><td class="num">−2</td></tr>
+                  <tr><td>C#</td><td><code>Math.Round(x)</code></td><td class="num hot">2</td><td class="num">−2</td></tr>
+                  <tr><td>JavaScript</td><td><code>Math.round(x)</code></td><td class="num">3</td><td class="num hot">−2</td></tr>
+                  <tr><td>Java</td><td><code>Math.round(x)</code></td><td class="num">3</td><td class="num hot">−2</td></tr>
+                </tbody>
+                <caption>Defaults, from each language’s documentation.<sup><a href="#ref-docs">1–4</a></sup> Red marks a result that differs from rounding half away from zero.</caption>
+              </table>
+            </div>
+            <p>Binary storage makes it worse: <code>2.675</code> is stored as <code>2.67499999999999982236…</code>, so <code>(2.675).toFixed(2)</code> gives 2.67 when the number you typed rounds to 2.68.</p>
+          </div>
+        </details>
 
-        <h2 id="split">Splitting a discount is where cents go missing</h2>
-        <p>
-          An order-level discount, say $10 off, has to be spread across the lines sooner or later: for refunds, for tax, for the
-          ERP, for revenue per product. Three lines of $12.50 means $3.333… each, which is not an amount of money. Round each share and
-          you have $3.33 three times: <strong>$9.99</strong>. A cent has left the building.
-        </p>
-        <p>
-          There are three strategies you will meet in real systems. Switch between them, add lines, and change the currency: the
-          Japanese yen has no minor unit and the Kuwaiti dinar has three,<sup><a href="#ref-iso">6</a></sup> so a store that assumes two
-          decimals shows “¥333.33” or rounds dinars in the wrong place. Then press the refund button, because that is where this bug
-          is most expensive.
-        </p>
-
+        <section class="chapter wide" aria-labelledby="split">
+          <figure class="chapter__art"><img src="/assets/blog/where-did-the-cent-go/illo-split.webp" alt="A papercut $10 note split into three strips of $3.33, with a sign reading $3.33 × 3 = $9.99" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="split">Splitting a discount loses cents</h2>
+            <p class="lede">$10 off three $12.50 items is $3.333… each. Round each one and you have $3.33 three times: <strong>$9.99</strong>.</p>
+            <p>It bites at refund time. Refund each item on its own and the refunds add up to more than the customer paid, so a payment provider will usually refuse the last one.</p>
+            <p>The fix: round each share down, then give the leftover cent to one line, on purpose. The pieces then always add up to the whole.</p>
+          </div>
+        </section>
+        <p class="try"><b>Try it</b><span>Split a discount three ways, then refund every line</span></p>
         <div class="widget wide" data-widget="split">
-          <div class="fallback">
-            <p><b>$10.00 off, split three ways.</b> Round each line: $3.33 + $3.33 + $3.33 = $9.99. Plug the last line: $3.33 + $3.33 + $3.34. Largest remainder: $3.34 + $3.33 + $3.33 = $10.00. Refund each line of the first one separately and the refunds total $27.51 against a $27.50 charge, so the gateway declines the last refund.</p>
-          </div>
+          <div class="fallback"><p><b>$10.00 off, split three ways.</b> Round each line: $3.33 + $3.33 + $3.33 = $9.99. Give the leftover cent to one line: $3.34 + $3.33 + $3.33 = $10.00.</p></div>
         </div>
+        <details class="deeper">
+          <summary>Go deeper: the three ways systems split, and other currencies</summary>
+          <div class="deeper__body">
+            <ul>
+              <li><strong>Round each line.</strong> Simple, and the pieces drift from the whole.</li>
+              <li><strong>Plug the last line.</strong> The last line takes whatever is left. The sum is right, but one product carries everyone’s rounding.</li>
+              <li><strong>Largest remainder.</strong> Round each down, then hand the spare cents to the lines that lost the most. The sum is right and no line moves by more than a cent. It is the same method used to share out seats in some parliaments.<sup><a href="#ref-lr">7</a></sup></li>
+            </ul>
+            <p>Currencies differ too: the Japanese yen has no smaller unit and the Kuwaiti dinar has three decimals.<sup><a href="#ref-iso">6</a></sup> A store that assumes two decimals shows “¥333.33”, which is not an amount anyone can pay.</p>
+          </div>
+        </details>
 
-        <p>
-          The <strong>largest remainder</strong> method is the same one used to share out parliamentary seats.<sup><a href="#ref-lr">7</a></sup>
-          Give every line its share rounded down, then hand the leftover cents, one each, to the lines that lost the most. The parts
-          always add up to the whole, and no line moves by more than a cent. “Plug the last line” also adds up, but the last line pays
-          for everyone’s rounding, which shows as a strange discount on one product in revenue reports.
-        </p>
-        <p>
-          So ask the team which one they use. If the answer is “we round each line”, you have found the bug before writing a test.
-        </p>
-
-        <blockquote class="pull"><p><span>“Within a cent” is not a tolerance. It is the bug, approved.</span></p></blockquote>
-
-        <h2 id="tax">Tax rounds it all again</h2>
-        <p>
-          Sales tax adds a second rounding on top of the first. Some systems work out tax on every line and add it up; others work it
-          out once on the invoice subtotal. Take $19.99 + $4.99 + $7.49 at New York City’s 8.875%. Per line it is $1.77 + $0.44 + $0.66
-          = <strong>$2.87</strong>. Per invoice it is 8.875% of $32.47, which is $2.8817, so <strong>$2.88</strong>.
-        </p>
-
+        <h2 id="tax" class="chapter-plain">Tax rounds it all again</h2>
+        <p class="lede">Tax can be worked out on every line and added up, or once on the whole order.</p>
+        <p>At New York City’s 8.875%, $19.99 + $4.99 + $7.49 comes to <strong>$2.87</strong> one way and <strong>$2.88</strong> the other. Which is right depends on the tax rules where you sell. The bug is the storefront and the ERP choosing differently.</p>
+        <p class="try"><b>Try it</b><span>Same cart, same rate, two tax totals</span></p>
         <div class="widget wide" data-widget="tax">
-          <div class="fallback">
-            <p><b>Tax: per line or per invoice?</b> $19.99 + $4.99 + $7.49 at 8.875%: per line $2.87, per invoice $2.88.</p>
-          </div>
+          <div class="fallback"><p><b>Tax: per line or per invoice?</b> $19.99 + $4.99 + $7.49 at 8.875%: per line $2.87, per invoice $2.88.</p></div>
         </div>
 
-        <p>
-          Which one is right depends on the jurisdiction, and on how the tax engine is configured. That is a question for whoever owns
-          tax, not for this article. What I test is narrower and more useful: that the storefront, the payment capture and the ERP
-          or tax service all made <em>the same</em> choice, for every order, including the ones with a discount and a refund in them.
-        </p>
-
-        <h2 id="scale">One cent, ten thousand times</h2>
-        <p>
-          A cent per order sounds like nothing, so run ten thousand. These are made-up orders with store-style prices, sent through two
-          systems that are each correct on their own: the cart takes the discount off the order total, and the ERP adds up the
-          per-line discounts. Both round half away from zero. Only <em>where</em> they round differs.
-        </p>
-
+        <section class="chapter chapter--flip wide" aria-labelledby="scale">
+          <figure class="chapter__art"><img src="/assets/blog/where-did-the-cent-go/illo-mountain.webp" alt="A papercut mountain of coins at night, with a tag reading 3,490 of 10,000 orders disagree" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="scale">A cent, ten thousand times</h2>
+            <p class="lede">One cent sounds like nothing. So here are 10,000 simulated orders.</p>
+            <p>The cart and the ERP each worked correctly. They only rounded in different places. About <strong>one order in three</strong> ended with them disagreeing, by a cent or two each: too small to report, too common to ignore.</p>
+          </div>
+        </section>
+        <div class="stats">
+          <div class="stat is-hot"><b>3,490</b><span>of 10,000 simulated orders disagreed</span></div>
+          <div class="stat"><b>$36.65</b><span>left to reconcile by hand</span></div>
+          <div class="stat"><b>2¢</b><span>the most any single order was off</span></div>
+        </div>
+        <p class="try"><b>Try it</b><span>Run the 10,000 orders yourself</span></p>
         <div class="widget wide" data-widget="drift">
-          <div class="fallback">
-            <p><b>Ten thousand orders later.</b> 3,490 of 10,000 simulated orders (34.9%) end with the cart and the order lines disagreeing, by one or two cents each: $36.65 to reconcile by hand.</p>
-          </div>
+          <div class="fallback"><p><b>Ten thousand orders later.</b> 3,490 of 10,000 simulated orders (34.9%) end with the cart and the order lines disagreeing, by one or two cents: $36.65 in total.</p></div>
         </div>
 
-        <p>
-          In the default run, roughly one order in three disagrees. No single order is off by more than two cents, so no single order
-          is worth a ticket. That is exactly what makes this class of bug survive: it never looks big enough to file, and it never stops.
-        </p>
-
-        <h2 id="rules">Four rules I test every checkout against</h2>
-        <p>Strip away the details and every money bug above breaks one of these. I write them into the test plan before the first case.</p>
-        <ol class="rules">
-          <li><b>The parts add up to the whole</b>Line totals add up to the order total. Line discounts add up to the order discount. Line tax adds up to order tax. Exactly, not “within a cent”.</li>
-          <li><b>Every system tells the same story</b>Cart, checkout, confirmation email, invoice PDF, admin, payment capture, ERP and analytics show the same number for the same order.</li>
-          <li><b>Money comes back exactly</b>A full refund equals the charge. Partial refunds add up to the charge. Refunding a line returns what that line cost after discounts.</li>
-          <li><b>The currency decides the decimals</b>Nothing hard-codes two decimal places. Yen has none; dinars have three. Formatting, storage and APIs all follow the currency.</li>
-        </ol>
-
-        <h2 id="kit">The test kit</h2>
-        <p>
-          Twelve cases, each with exact data and an exact expected result, so the first run tells you something. Tick them off as you go
-          (your ticks stay in this browser), or take them with you as CSV for a spreadsheet, JIRA or Zephyr.
-        </p>
-
-        <div class="widget wide" data-widget="kit">
-          <div class="fallback">
-            <p><b>The money test kit.</b> Twelve cases covering discount splits, percent discounts, price import, midpoints, zero- and three-decimal currencies, tax rounding, line and partial refunds, per-unit rounding, oversized discounts and reconciliation. <a href="/assets/blog/where-did-the-cent-go/money-test-kit.csv">Download the kit as CSV</a>.</p>
+        <section class="chapter wide" aria-labelledby="rules">
+          <figure class="chapter__art"><img src="/assets/blog/where-did-the-cent-go/illo-fix.webp" alt="Three papercut strips rejoined as $3.34 + $3.33 + $3.33 = $10.00, with a green PASS stamp" width="1920" height="1080" loading="lazy" /></figure>
+          <div class="chapter__text">
+            <h2 id="rules">The fix: four rules to test</h2>
+            <p class="lede">Every money bug above breaks one of these. Put them in the test plan before the first test case.</p>
           </div>
-        </div>
-
-        <h2 id="ask">What to ask before you test</h2>
-        <p>Most of these bugs can be found in a refinement meeting, before there is anything to click. These are the questions I bring.</p>
-        <ul class="asks">
-          <li>Where is money a float, anywhere? <span>Including the JSON between services, the CSV import and the analytics export.</span></li>
-          <li>Which rounding rule do we use, and is it the same everywhere? <span>Storefront, theme or app code, payment gateway, ERP, tax service.</span></li>
-          <li>When an order discount is split across lines, who gets the leftover cent? <span>If nobody knows, the answer is “whoever rounds last”.</span></li>
-          <li>Is tax worked out per line or per invoice, and who decides? <span>Our code, the platform, or an external tax service.</span></li>
-          <li>Which currencies do we sell in? <span>And where, in code or in templates, have we assumed two decimals?</span></li>
-          <li>How does a refund pick its amount? <span>From the original line, or from what is left on the charge?</span></li>
+        </section>
+        <ul class="rules2">
+          <li><b>The parts add up</b><span>Lines add up to the order total, discount and tax. Exactly, not “within a cent”.</span></li>
+          <li><b>Every system agrees</b><span>Cart, email, invoice, payment and ERP show the same number for the same order.</span></li>
+          <li><b>Money comes back exactly</b><span>Refunds, full or partial, add up to what was charged.</span></li>
+          <li><b>The currency sets the decimals</b><span>Nothing assumes two decimal places.</span></li>
         </ul>
+        <details class="kitwrap">
+          <summary>Open the 12-case test kit</summary>
+          <div class="widget wide" data-widget="kit">
+            <div class="fallback"><p><b>The money test kit.</b> <a href="/assets/blog/where-did-the-cent-go/money-test-kit.csv">Download the twelve cases as CSV</a>.</p></div>
+          </div>
+        </details>
+        <details class="deeper">
+          <summary>Go deeper: questions to ask your team before testing</summary>
+          <div class="deeper__body">
+            <ul>
+              <li>Is money ever stored as a floating-point number, anywhere, including the data passed between systems?</li>
+              <li>Which rounding rule do we use, and is it the same in the storefront, payment provider and ERP?</li>
+              <li>When a discount is split across lines, which line gets the leftover cent?</li>
+              <li>Is tax worked out per line or per order, and who decides?</li>
+              <li>Which currencies do we sell in, and where have we assumed two decimals?</li>
+              <li>How does a refund work out its amount: from the line, or from what is left on the payment?</li>
+            </ul>
+          </div>
+        </details>
 
-        <p>
-          If you remember one thing, make it this: <mark>rounding is a decision.</mark> Find out who made it, write it down, and test
-          every system against it.
-        </p>
+        <p class="closing">The one thing to remember: <mark>rounding is a decision.</mark> Find out who made it, write it down, and test every system against it.</p>
 
         <div class="widget widget--love" data-widget="love" data-note="where-did-the-cent-go">
           <div class="fallback love"><div class="love__copy"><p class="love__h disp">Did this note help?</p><p class="love__p">Turn on JavaScript to give it a heart.</p></div></div>
@@ -345,6 +296,7 @@
             <li id="ref-iso"><a href="https://en.wikipedia.org/wiki/ISO_4217">ISO 4217 currency codes and minor units</a></li>
             <li id="ref-lr"><a href="https://en.wikipedia.org/wiki/Largest_remainders_method">Largest remainders method</a></li>
           </ol>
+          <p class="refs__note">The 10,000 orders are simulated in your browser with store-style prices; every figure on this page is checked by automated tests in this site’s code.</p>
         </section>
       </article>
 

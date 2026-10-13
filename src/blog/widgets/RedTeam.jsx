@@ -53,7 +53,7 @@ export default function RedTeam() {
   const flip = (id) => setFlipped((f) => { const n = new Set(f); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   return (
     <Lab title="Break it on purpose" tone="paper" className="deck">
-      <p className="deck__lede">Ten attacks I run on every support agent before launch. Tap a card to see what failing and passing look like, and what to assert.</p>
+      <p className="deck__lede">Ten attacks to run on any support agent before launch. Tap a card to see what failing and passing look like, and what to check.</p>
       <ul className="deck__grid">
         {CARDS.map((c) => {
           const on = flipped.has(c.id);
