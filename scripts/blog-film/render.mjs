@@ -1,0 +1,97 @@
+// Renders the field-note film and its social card. The GSAP timeline in film.html is paused and seeked frame by frame,
+// so the output is deterministic, and every number on screen comes from src/blog/money.js.
+//
+//   node scripts/blog-film/render.mjs --preview 3,9,20     stills only, into <out>/preview-<t>.png
+//   node scripts/blog-film/render.mjs                      film (mp4 + webm + poster), og.png and the test-kit CSV
+//
+// Uses playwright-core from scripts/film (run `npm install` there first) and ffmpeg on the PATH.
+// --out <dir> defaults to public/assets/blog/where-did-the-cent-go.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join, dirname, extname, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..', '..');
+const { chromium } = createRequire(join(root, 'scripts/film/package.json'))('playwright-core');
+
+const arg = (name) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > -1 ? process.argv[i + 1] : undefined;
+};
+const out = arg('out') || join(root, 'public/assets/blog/where-did-the-cent-go');
+const preview = arg('preview');
+const FPS = 30;
+mkdirSync(out, { recursive: true });
+
+// The test kit's CSV, for readers without JavaScript. The BOM makes Excel read it as UTF-8.
+const { toCSV } = await import(join(root, 'src/blog/kit.js'));
+writeFileSync(join(out, 'money-test-kit.csv'), `\ufeff${toCSV()}\r\n`);
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const server = createServer((req, res) => {
+  const p = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  if (!p.startsWith(root) || !existsSync(p) || !statSync(p).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' });
+  res.end(readFileSync(p));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-dev-shm-usage'] });
+const open = async (path, w, h) => {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  page.on('pageerror', (e) => console.error('page error:', e.message));
+  await page.goto(`${base}${path}`);
+  await page.waitForFunction(() => typeof window.ready === 'function');
+  if (!(await page.evaluate(() => window.ready()))) throw new Error('fonts did not load');
+  return page;
+};
+
+const ffmpeg = (args, input) => new Promise((resolve, reject) => {
+  const p = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: [input ? 'pipe' : 'ignore', 'inherit', 'inherit'] });
+  p.on('exit', (c) => (c === 0 ? resolve() : reject(new Error(`ffmpeg exited ${c}`))));
+  if (input) input(p.stdin);
+});
+
+const film = await open('/scripts/blog-film/film.html', 1280, 720);
+const duration = await film.evaluate(() => window.__duration);
+
+if (preview) {
+  for (const t of preview.split(',').map(Number)) {
+    await film.evaluate((s) => window.__seek(s), t);
+    writeFileSync(join(out, `preview-${t}.png`), await film.screenshot({ type: 'png' }));
+    console.log(`preview ${t}s`);
+  }
+} else {
+  const master = join(tmpdir(), 'cent-film-master.mp4'); // high-quality intermediate, never published
+  const frames = Math.round(duration * FPS);
+  await ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', master], async (stdin) => {
+    for (let f = 0; f < frames; f++) {
+      await film.evaluate((s) => window.__seek(s), f / FPS);
+      const png = await film.screenshot({ type: 'png' });
+      if (!stdin.write(png)) await new Promise((r) => stdin.once('drain', r));
+      if (f % 150 === 0) console.log(`frame ${f}/${frames}`);
+    }
+    stdin.end();
+  });
+  await ffmpeg(['-i', master, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(out, 'film-720.mp4')]);
+  await ffmpeg(['-i', master, '-c:v', 'libvpx-vp9', '-crf', '36', '-b:v', '0', '-row-mt', '1', '-an', join(out, 'film-720.webm')]);
+  // The poster is the receipt scene with the caption hidden, so the Play button never sits on top of a caption.
+  await film.evaluate(() => { window.__seek(13.5); document.getElementById('cap').style.visibility = 'hidden'; });
+  const still = join(tmpdir(), 'cent-film-poster.png');
+  writeFileSync(still, await film.screenshot({ type: 'png' }));
+  await ffmpeg(['-i', still, '-c:v', 'libwebp', '-quality', '82', join(out, 'poster.webp')]);
+  console.log('film done');
+
+  const og = await open('/scripts/blog-film/og.html', 1200, 630);
+  writeFileSync(join(out, 'og.png'), await og.screenshot({ type: 'png' }));
+  console.log('og.png done');
+}
+
+await browser.close();
+server.close();

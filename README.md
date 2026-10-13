@@ -29,6 +29,7 @@ Design brief and the reasoning behind the look: [`docs/DESIGN-DIRECTION.md`](doc
 | Certifications | Eleven peel-off stickers on a sheet, the same eleven along a measuring tape (Jun 2023 to Jun 2026), and a slip for the one you point at |
 | Recognition · Recommendations | Salesforce Agentblazer Legend (2025 and 2026), and LinkedIn recommendations |
 | Contact | "Launching something that can't fail?" and the **Book a call** sheet |
+| Field notes | The blog at `/blog/`, linked from the menu and the contact report (see below) |
 
 A live "you are here" dock in the header, a section rail, and light pointer effects (mouse only) sit on top.
 
@@ -73,6 +74,22 @@ Every Calendly link on the site opens the **Book a call** sheet. `VITE_BOOKING` 
 
 The Cal.com key is the `CAL_API_KEY` secret, set in the Cloudflare dashboard (Worker > Settings > Variables and secrets).
 Full contract, rollout steps and troubleshooting: [`BOOKING.md`](BOOKING.md).
+
+## Field notes (blog)
+
+`/blog/` and one folder per note under `blog/`. Each note is **static HTML** (readable without JavaScript, and by crawlers and
+link previews); `src/blog/main.jsx` only mounts the interactive widgets into `[data-widget]` placeholders, whose children are
+the no-JavaScript fallback. The blog loads React but not GSAP, and has its own stylesheet (`src/blog/blog.css`).
+
+| Note | What is in it |
+|------|---------------|
+| [Where did the cent go?](https://umangsaija.in/blog/where-did-the-cent-go/) | Money bugs in checkout: floats, rounding rules, discount splits, tax, refunds. Seven widgets, a 48-second film and a 12-case test kit. |
+
+- `src/blog/money.js` does every calculation in integer minor units; `src/blog/money.test.mjs` pins every figure the article
+  states, so `npm test` fails if a change would make the prose wrong.
+- The film and social card are rendered from `scripts/blog-film/` (`node scripts/blog-film/render.mjs`, about 2 minutes;
+  needs `npm install` in `scripts/film` and ffmpeg). Its numbers come from the same `money.js`.
+- New note: copy a folder under `blog/`, add it to `pages` in `vite.config.js`, list it in `blog/index.html` and `public/sitemap.xml`.
 
 ## Intro film
 

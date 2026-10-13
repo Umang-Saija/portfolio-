@@ -57,7 +57,7 @@ export default function Menu({ open, onClose }) {
         <ol>
           {nav.map((n, i) => (
             <li key={n.id} className="menu__item">
-              <a ref={i === 0 ? first : null} href={`#${n.id}`} onClick={(e) => go(e, n.id)}>
+              <a ref={i === 0 ? first : null} href={n.href ? asset(n.href) : `#${n.id}`} onClick={n.href ? undefined : (e) => go(e, n.id)}>
                 <span className="menu__mask"><span className="menu__word">{n.label}</span></span>
                 {n.tag && <span className="menu__tag">{n.tag}</span>}
               </a>

@@ -365,6 +365,8 @@ export const nav = [
   { id: 'bench', label: 'Bug hunt', tag: 'Play' },
   { id: 'toolkit', label: 'Toolkit' },
   { id: 'credentials', label: 'Credentials' },
+  // A page, not a section: the menu links to it instead of scrolling.
+  { id: 'blog', label: 'Field notes', tag: 'New', href: '/blog/' },
   { id: 'contact', label: 'Contact' },
 ];
 

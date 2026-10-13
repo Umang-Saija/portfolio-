@@ -46,6 +46,7 @@ export default function Contact() {
     { k: 'Email', v: profile.email, href: `mailto:${profile.email}` },
     { k: 'LinkedIn', v: 'in/umang-saija', href: profile.linkedin, ext: true },
     { k: 'Résumé', v: 'PDF, 2 pages', href: asset(profile.resume), ext: true },
+    { k: 'Notes', v: 'Field notes on testing', href: asset('/blog/') },
     { k: 'Phone', v: profile.phone, href: `tel:${profile.phoneHref}` },
   ];
 

@@ -11,4 +11,20 @@
       <image:title>Umang Saija, QA Analyst at Anatta Design (Shopify and API testing)</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://umangsaija.in/blog/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://umangsaija.in/blog/where-did-the-cent-go/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://umangsaija.in/assets/blog/where-did-the-cent-go/og.png</image:loc>
+      <image:title>Where did the cent go? Testing money in checkout</image:title>
+    </image:image>
+  </url>
 </urlset>
