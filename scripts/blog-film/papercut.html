@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The Cent That Fell Through the Paper (papercut film)</title>
+<style>
+  @font-face { font-family: 'Anybody'; src: url('/src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+  @font-face { font-family: 'Schibsted Grotesk'; src: url('/src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #0b0c12; }
+  body { position: relative; font-family: 'Schibsted Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+  svg#stage { position: absolute; inset: 0; width: 1280px; height: 720px; }
+  .scene { visibility: hidden; }
+  text { font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 116%; }
+  /* paper grain over everything, multiplied, plus a soft lens vignette */
+  #grain { position: absolute; inset: 0; width: 1280px; height: 720px; mix-blend-mode: multiply; opacity: 0.55; pointer-events: none; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(11, 12, 18, 0.28)); pointer-events: none; }
+  .cap { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; z-index: 10; padding: 11px 24px 12px; border-radius: 14px;
+         background: #0b0c12; color: #fff; font-size: 29px; font-weight: 600; line-height: 1.2; white-space: nowrap; visibility: hidden;
+         box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.25); }
+  .cap b { color: #ffd84a; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- depth shadows: the further a layer sits from the one behind it, the softer and longer its shadow -->
+    <filter id="d1" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.32" /></filter>
+    <filter id="d2" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.34" /></filter>
+    <filter id="d3" x="-15%" y="-15%" width="135%" height="140%"><feDropShadow dx="7" dy="11" stdDeviation="7" flood-color="#000" flood-opacity="0.36" /></filter>
+    <radialGradient id="coinG" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#f0b27a" /><stop offset="0.55" stop-color="#c8743a" /><stop offset="1" stop-color="#9a5226" /></radialGradient>
+  </defs>
+  <g id="world"></g>
+</svg>
+<canvas id="grain" width="1280" height="720"></canvas>
+<div id="vig"></div>
+<p class="cap" id="cap"></p>
+
+<script type="module">
+  import { gsap } from '/node_modules/gsap/index.js';
+  import { allocate, simulate, money } from '/src/blog/money.js';
+
+  const C = { cobalt: '#2a3bff', deep: '#1a27c9', navy: '#121a8f', tang: '#ff5a1f', tangD: '#d9431a', sun: '#ffd84a', sunD: '#e8b923',
+    ink: '#0b0c12', ink2: '#1a1c28', chalk: '#f4f6fb', white: '#ffffff', blush: '#ffb7cb', moss: '#0f6b47', mossL: '#2f9a68', pass: '#17b26a' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const world = document.getElementById('world');
+
+  // ── numbers, from the article's own engine ──
+  const naive = allocate(1000, [1250, 1250, 1250], 'round-each');
+  const fair = allocate(1000, [1250, 1250, 1250], 'largest-remainder');
+  const sim = simulate(10000);
+  const sumNaive = naive.parts.reduce((a, b) => a + b);
+
+  // ── seeded randomness, so every render tears the paper the same way ──
+  const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  let seedN = 11;
+  const nextSeed = () => (seedN += 7919);
+
+  // A torn polygon through the given corner points: every edge is cut into short steps that wander a little.
+  function tornPath(pts, amp = 2.2, step = 9, seed = nextSeed()) {
+    const r = rng(seed);
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[(i + 1) % pts.length];
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const n = Math.max(1, Math.round(len / step));
+      const nx = -(y2 - y1) / (len || 1), ny = (x2 - x1) / (len || 1);
+      for (let k = 0; k < n; k++) {
+        const f = k / n;
+        const o = k === 0 ? 0 : (r() - 0.5) * 2 * amp;
+        out.push([x1 + (x2 - x1) * f + nx * o, y1 + (y2 - y1) * f + ny * o]);
+      }
+    }
+    return `M${out.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L')}Z`;
+  }
+  const rectPts = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  function circlePts(cx, cy, rx, ry = rx, n = 40) {
+    return Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+  }
+  // A rolling hill: a wavy top edge from x0 to x1, closed down to the bottom of the frame.
+  function hillPts(x0, x1, base, peaks, bottom = 760) {
+    const pts = [];
+    const n = 24;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + ((x1 - x0) * i) / n;
+      let y = base;
+      peaks.forEach(([px, h, w]) => { y -= h * Math.exp(-(((x - px) / w) ** 2)); });
+      pts.push([x, y]);
+    }
+    return [...pts, [x1, bottom], [x0, bottom]];
+  }
+
+  function el(tag, attrs = {}, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (parent) parent.append(e);
+    return e;
+  }
+  // One piece of cut paper: torn fill, a lighter cut-edge line (the paper's core shows where it was torn), a depth shadow.
+  function paper(parent, pts, fill, depth = 1, opts = {}) {
+    const g = el('g', { filter: depth ? `url(#d${depth})` : '' }, parent);
+    const d = tornPath(pts, opts.amp ?? 2.2, opts.step ?? 9);
+    el('path', { d, fill }, g);
+    if (opts.edge !== false) el('path', { d, fill: 'none', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1.6 }, g);
+    return g;
+  }
+  function label(parent, x, y, str, size, fill, anchor = 'middle', extra = {}) {
+    const t = el('text', { x, y, 'font-size': size, fill, 'text-anchor': anchor, ...extra }, parent);
+    t.textContent = str;
+    return t;
+  }
+  // A group that wobbles a hair on every stop-motion step, like a hand-placed paper piece.
+  const jits = [];
+  function jit(parent, amount = 1) { const g = el('g', {}, parent); jits.push({ g, amount, seed: nextSeed() }); return g; }
+  function coin(parent, cx, cy, r = 22, depth = 1) {
+    const g = el('g', { filter: depth ? `url(#d${depth})` : '' }, parent);
+    el('path', { d: tornPath(circlePts(cx, cy, r, r, 36), 0.9, 5), fill: 'url(#coinG)' }, g);
+    el('path', { d: tornPath(circlePts(cx, cy, r * 0.68, r * 0.68, 28), 0.6, 5), fill: 'none', stroke: '#f6c79a', 'stroke-width': 1.8 }, g);
+    label(g, cx, cy + r * 0.3, '¢', r * 0.9, '#7a3d18', 'middle', { 'font-weight': 800 });
+    return g;
+  }
+  const scene = (id) => el('g', { id, class: 'scene' }, world);
+
+  // ═════ 1 · THE RECEIPT ═════
+  const s1 = scene('s1');
+  const s1cam = el('g', {}, s1);
+  paper(s1cam, rectPts(-40, -40, 1360, 800), C.deep, 0, { edge: false });
+  paper(s1cam, hillPts(-40, 1320, 520, [[200, 120, 260], [900, 160, 300], [1200, 90, 160]]), C.cobalt, 2);
+  [[120, 150], [1010, 120]].forEach(([x, y]) => {           // cut-paper shelves with little parcels
+    const sh = jit(s1cam, 0.6);
+    paper(sh, rectPts(x, y + 70, 170, 14), C.chalk, 2);
+    paper(sh, rectPts(x + 14, y + 18, 46, 52), C.tang, 1);
+    paper(sh, rectPts(x + 72, y, 38, 70), C.sun, 1);
+    paper(sh, rectPts(x + 120, y + 30, 36, 40), C.blush, 1);
+  });
+  const plant = jit(s1cam, 1.2);                              // a paper plant on the counter
+  paper(plant, rectPts(938, 402, 60, 70), C.tang, 2);
+  [[-30, -64, 18, 52], [0, -86, 16, 64], [28, -60, 18, 50]].forEach(([dx, dy, w, h], i) => {
+    const leaf = paper(plant, circlePts(968 + dx, 402 + dy + h / 2, w, h / 2, 24), i === 1 ? C.mossL : C.moss, 1);
+    leaf.setAttribute('class', `leaf${i}`);
+  });
+  paper(s1cam, rectPts(200, 470, 880, 300), C.sun, 3);        // counter
+  paper(s1cam, rectPts(200, 470, 880, 22), C.sunD, 1, { edge: false });
+  const reg = jit(s1cam, 0.8);
+  paper(reg, rectPts(420, 250, 440, 230), C.ink, 3);         // register body
+  paper(reg, rectPts(450, 280, 220, 80), C.moss, 1);         // display
+  const disp = label(reg, 560, 334, '$10.99', 40, '#9ff0c8');
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) paper(reg, rectPts(452 + j * 54, 380 + i * 30, 42, 22), j === 3 ? C.tang : C.chalk, 1, { amp: 1.2, step: 7 });
+  paper(reg, rectPts(700, 290, 130, 160), C.ink2, 1);
+  paper(reg, rectPts(715, 250, 100, 14), '#000', 0, { edge: false }); // slot
+  // the receipt grows up out of the slot; a clip rect reveals it
+  const clip = el('clipPath', { id: 'rclip' }, document.querySelector('defs'));
+  const clipRect = el('rect', { x: 600, y: 256, width: 330, height: 0 }, clip);
+  const rc = el('g', { 'clip-path': 'url(#rclip)' }, s1cam);
+  const receipt = jit(rc, 0.5);
+  paper(receipt, rectPts(700, 20, 130, 236), C.white, 2, { amp: 1.4 });
+  const lines = [['ORDER 1042', C.ink], ['TEE   19.99', C.ink], ['TOTE  24.99', C.ink], ['MUG    9.99', C.ink], ['−20%', C.ink], ['ORDER −10.99', C.cobalt], ['LINES −11.00', C.tang]];
+  lines.forEach(([s, f], i) => label(receipt, 765, 48 + i * 29, s, 14, f, 'middle', { 'font-stretch': '90%', 'font-weight': 700 }));
+  const c1 = jit(s1cam, 1.4);
+  const coin1 = coin(c1, 765, 24, 20, 2);
+
+  // ═════ 2 · THE SNIP ═════
+  const s2 = scene('s2');
+  paper(s2, rectPts(-40, -40, 1360, 800), C.tang, 0, { edge: false });
+  paper(s2, circlePts(1080, 120, 210, 210, 60), C.blush, 2, { amp: 3 });
+  paper(s2, hillPts(-40, 1320, 640, [[300, 70, 260], [1000, 90, 260]]), C.tangD, 2);
+  const strips = [0, 1, 2].map((i) => {
+    const g = jit(el('g', {}, s2), 0.7);
+    paper(g, rectPts(340 + i * 200, 220, 200, 280), C.sun, 3, { amp: 1.6 });
+    paper(g, rectPts(356 + i * 200, 236, 168, 248), 'none', 0, { edge: false });
+    el('rect', { x: 356 + i * 200, y: 236, width: 168, height: 248, fill: 'none', stroke: C.ink, 'stroke-width': 3, opacity: 0.18 }, g);
+    return g.parentNode;
+  });
+  const ten = jit(s2, 0.5);
+  label(ten, 640, 405, '$10', 170, C.ink);
+  const thirds = [0, 1, 2].map((i) => { const t = label(strips[i], 440 + i * 200, 388, money(naive.parts[i]), 46, C.ink); t.setAttribute('opacity', 0); return t; });
+  const cutLines = [540, 740].map((x) => el('line', { x1: x, y1: 222, x2: x, y2: 498, stroke: C.ink, 'stroke-width': 3, 'stroke-dasharray': '10 9', opacity: 0.55 }, s2));
+  // scissors: two blades pivoting on a rivet, handles in cobalt
+  const sc = el('g', {}, s2);
+  const bladeA = el('g', {}, sc), bladeB = el('g', {}, sc);
+  paper(bladeA, [[0, 0], [-14, 150], [8, 150]], C.chalk, 2, { amp: 0.8, step: 6 });
+  paper(bladeA, circlePts(-22, -58, 30, 40, 30), C.cobalt, 2);
+  paper(bladeA, circlePts(-22, -58, 15, 23, 24), C.tang, 0, { edge: false });
+  paper(bladeB, [[0, 0], [14, 150], [-8, 150]], C.white, 2, { amp: 0.8, step: 6 });
+  paper(bladeB, circlePts(22, -58, 30, 40, 30), C.cobalt, 2);
+  paper(bladeB, circlePts(22, -58, 15, 23, 24), C.tang, 0, { edge: false });
+  el('circle', { cx: 0, cy: 0, r: 7, fill: C.ink }, sc);
+  const c2 = el('g', {}, s2);
+  coin(c2, 640, 470, 20, 2);
+  const eq2 = jit(el('g', {}, s2), 0.6);
+  paper(eq2, rectPts(380, 560, 520, 66), C.chalk, 2);
+  label(eq2, 640, 605, `${money(naive.parts[0])} × 3 = ${money(sumNaive)}`, 36, C.ink);
+
+  // ═════ 3 · THE GAP ═════
+  const s3 = scene('s3');
+  paper(s3, rectPts(-40, -40, 1360, 800), C.sun, 0, { edge: false });
+  const clouds = [[180, 110, 110, 34], [560, 70, 80, 26], [980, 130, 130, 36]].map(([x, y, rx, ry]) => { const g = jit(s3, 0.8); paper(g, circlePts(x, y, rx, ry, 36), C.white, 2, { amp: 3 }); paper(g, circlePts(x + rx * 0.4, y - ry * 0.6, rx * 0.5, ry * 0.8, 28), C.white, 1, { amp: 2.6 }); return g; });
+  paper(s3, rectPts(560, 470, 160, 300), C.ink, 1);           // ravine
+  paper(s3, [[-40, 470], [578, 470], [560, 560], [590, 640], [560, 760], [-40, 760]], C.moss, 3);
+  paper(s3, [[702, 470], [1320, 470], [1320, 760], [715, 760], [690, 650], [720, 560]], C.mossL, 3);
+  const bL = jit(s3, 0.6), bR = jit(s3, 0.6);
+  function building(g, x, colour, sign, signFill) {
+    paper(g, rectPts(x, 190, 300, 290), colour, 3);
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) paper(g, rectPts(x + 28 + k * 66, 240 + r * 62, 40, 40), r === 1 && k === 2 ? C.sun : C.chalk, 1, { amp: 1, step: 7 });
+    paper(g, rectPts(x + 110, 400, 80, 80), C.ink, 1);
+    paper(g, rectPts(x + 60, 118, 180, 64), signFill, 2);
+    label(g, x + 150, 166, sign, 46, C.ink);
+  }
+  building(bL, 110, C.cobalt, 'CART', C.chalk);
+  building(bR, 870, C.tang, 'ERP', C.chalk);
+  paper(s3, rectPts(410, 466, 222, 16), C.white, 2, { amp: 1.4 });   // two halves of a bridge that never meet
+  paper(s3, rectPts(648, 466, 222, 16), C.white, 2, { amp: 1.4 });
+  const c3 = el('g', {}, s3);
+  const coin3 = coin(c3, 0, 0, 21, 2);
+  coin3.setAttribute('transform', 'translate(0,0)');
+
+  // ═════ 4 · THE MOUNTAIN ═════
+  const s4 = scene('s4');
+  const s4cam = el('g', {}, s4);
+  paper(s4cam, rectPts(-200, -200, 1680, 1120), C.ink, 0, { edge: false });
+  const rs = rng(404);
+  for (let i = 0; i < 46; i++) el('circle', { cx: rs() * 1280, cy: rs() * 360, r: 1 + rs() * 2.2, fill: C.chalk, opacity: 0.5 + rs() * 0.5 }, s4cam);
+  paper(s4cam, circlePts(1040, 140, 70, 70, 44), C.sun, 2, { amp: 2.4 });
+  paper(s4cam, hillPts(-200, 1480, 520, [[100, 160, 300], [700, 110, 260], [1250, 170, 280]]), C.navy, 2);
+  paper(s4cam, hillPts(-200, 1480, 610, [[300, 90, 240], [1050, 120, 260]]), C.deep, 2);
+  const pile = el('g', {}, s4cam);
+  const pileCoins = [];
+  const rp = rng(2026);
+  for (let row = 0; row < 14; row++) {
+    const y = 660 - row * 24;
+    const half = 330 - row * 23;
+    const n = Math.max(1, Math.round((half * 2) / 30));
+    for (let k = 0; k < n; k++) {
+      const x = 640 - half + (k + 0.5) * ((half * 2) / n) + (rp() - 0.5) * 8;
+      const g = coin(pile, x, y + (rp() - 0.5) * 6, 15 + rp() * 3, 1);
+      g.setAttribute('opacity', 0);
+      pileCoins.push({ g, row });
+    }
+  }
+  paper(s4cam, hillPts(-200, 1480, 690, [[640, 20, 500]]), C.cobalt, 3);
+  const fallers = Array.from({ length: 14 }, (_, i) => { const g = el('g', {}, s4cam); coin(g, 0, 0, 15, 1); return { g, x: 360 + ((i * 97) % 560), d: (i * 0.29) % 3.6 }; });
+  const tag4 = jit(el('g', {}, s4), 0.7);
+  paper(tag4, rectPts(70, 70, 480, 150), C.chalk, 3);
+  paper(tag4, rectPts(240, 56, 80, 26), C.tang, 1, { amp: 1.2 });   // a strip of tape
+  const tagN = label(tag4, 92, 150, '0', 70, C.ink, 'start');
+  label(tag4, 92, 196, 'of 10,000 orders disagree', 23, C.ink, 'start', { 'font-weight': 800, 'font-stretch': '100%' });
+
+  // ═════ 5 · THE TESTER ═════
+  const s5 = scene('s5');
+  paper(s5, rectPts(-40, -40, 1360, 800), C.tang, 0, { edge: false });
+  paper(s5, circlePts(220, 150, 160, 160, 50), C.sun, 2, { amp: 3 });
+  paper(s5, hillPts(-40, 1320, 600, [[640, 70, 420]]), C.tangD, 2);
+  const mound = el('g', {}, s5);
+  const rm = rng(55);
+  for (let row = 0; row < 9; row++) {
+    const half = 300 - row * 32;
+    const n = Math.max(1, Math.round((half * 2) / 32));
+    for (let k = 0; k < n; k++) coin(mound, 480 - half + (k + 0.5) * ((half * 2) / n) + (rm() - 0.5) * 6, 700 - row * 30 + (rm() - 0.5) * 5, 17, 1);
+  }
+  const burst = el('g', {}, s5);
+  const bpts = Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2, r = i % 2 ? 46 : 96; return [Math.cos(a) * r, Math.sin(a) * r]; });
+  paper(burst, bpts, C.sun, 2, { amp: 1.2, step: 12 });
+  const hero = el('g', {}, s5);
+  coin(hero, 0, 0, 24, 2);
+  const hand = el('g', {}, s5);                               // a paper hand holding a magnifier, entering from the right
+  const handJ = jit(hand, 0.9);
+  paper(handJ, rectPts(118, -26, 520, 92), C.cobalt, 3);       // sleeve
+  paper(handJ, rectPts(104, -34, 34, 108), C.chalk, 2);        // cuff
+  paper(handJ, [[-30, -14], [110, -40], [118, 70], [-10, 64], [-48, 40]], '#f3d2b4', 3);   // hand
+  [[-40, -40], [-58, -14], [-60, 12], [-50, 36]].forEach(([x, y]) => paper(handJ, rectPts(x - 40, y, 58, 22), '#f3d2b4', 1, { amp: 1.1, step: 7 }));
+  paper(handJ, [[-70, -10], [-150, -118], [-128, -132], [-48, -26]], C.ink, 2);             // handle
+  const lensG = el('g', { filter: 'url(#d3)' }, handJ);
+  el('path', { d: tornPath(circlePts(-190, -190, 92, 92, 48), 1.2, 7), fill: 'rgba(244,246,251,0.28)' }, lensG);
+  el('path', { d: tornPath(circlePts(-190, -190, 92, 92, 48), 1.2, 7), fill: 'none', stroke: C.ink, 'stroke-width': 18 }, lensG);
+  el('path', { d: 'M-240,-232 q22,-22 52,-24', fill: 'none', stroke: '#fff', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.8 }, lensG);
+
+  // ═════ 6 · THE FIX ═════
+  const s6 = scene('s6');
+  paper(s6, rectPts(-40, -40, 1360, 800), C.cobalt, 0, { edge: false });
+  paper(s6, hillPts(-40, 1320, 620, [[400, 50, 300], [1100, 70, 260]]), C.deep, 2);
+  const fixStrips = [0, 1, 2].map((i) => {
+    const g = jit(el('g', {}, s6), 0.6);
+    paper(g, rectPts(340 + i * 200, 200, 200, 280), C.sun, 3, { amp: 1.6 });
+    label(g, 440 + i * 200, 360, money(fair.parts[i]), 54, C.ink);
+    return g.parentNode;
+  });
+  const notch = el('g', {}, fixStrips[0]);
+  el('circle', { cx: 440, cy: 430, r: 26, fill: C.sunD, opacity: 0.9 }, notch);
+  const c6 = el('g', {}, s6);
+  coin(c6, 440, 430, 22, 2);
+  const tot6 = jit(el('g', {}, s6), 0.6);
+  paper(tot6, rectPts(470, 520, 340, 70), C.chalk, 2);
+  label(tot6, 640, 568, `= ${money(fair.parts.reduce((a, b) => a + b))}`, 42, C.ink);
+  const stamp = el('g', {}, s6);
+  paper(stamp, circlePts(0, 0, 110, 110, 48), C.pass, 3, { amp: 2.6 });
+  el('path', { d: tornPath(circlePts(0, 0, 88, 88, 40), 1.4, 7), fill: 'none', stroke: C.white, 'stroke-width': 5 }, stamp);
+  label(stamp, 0, 18, 'PASS', 48, C.white);
+  const confetti = Array.from({ length: 22 }, (_, i) => { const g = el('g', {}, s6); const w = 10 + (i % 3) * 5; paper(g, rectPts(-w / 2, -w / 3, w, (w * 2) / 3), [C.sun, C.tang, C.chalk, C.blush][i % 4], 1, { amp: 1, step: 5 }); return g; });
+
+  // ═════ 7 · END CARD ═════
+  const s7 = scene('s7');
+  paper(s7, rectPts(-40, -40, 1360, 800), C.sun, 0, { edge: false });
+  paper(s7, [[-40, 540], [1320, 470], [1320, 760], [-40, 760]], C.tang, 2);
+  paper(s7, [[-40, 610], [1320, 570], [1320, 760], [-40, 760]], C.cobalt, 3);
+  const words = ['WHERE DID', 'THE CENT', 'GO?'].map((w, i) => {
+    const g = jit(el('g', {}, s7), 0.8);
+    const wd = [690, 610, 250][i];
+    paper(g, rectPts(80, 90 + i * 128, wd, 112), C.ink, 3);
+    label(g, 104, 182 + i * 128, w, 92, i === 1 ? C.sun : C.white, 'start');
+    return g.parentNode;
+  });
+  const sticker = el('g', {}, s7);
+  paper(sticker, circlePts(0, 0, 120, 120, 50), C.white, 3, { amp: 2 });
+  paper(sticker, circlePts(0, 0, 106, 106, 46), C.tang, 0, { amp: 2 });
+  coin(sticker, 0, -18, 46, 2);
+  label(sticker, 0, 66, 'FIELD NOTE', 22, C.ink);
+  const url = jit(el('g', {}, s7), 0.6);
+  paper(url, rectPts(96, 520, 470, 66), C.chalk, 2);
+  label(url, 331, 566, 'umangsaija.in/blog', 36, C.ink);
+
+  // ═════ the wipe between scenes: a torn sheet of paper pulled across the lens ═════
+  const wipe = el('g', {}, document.getElementById('stage'));
+  const wipeSheet = paper(wipe, [[0, -40], [1500, -40], [1500, 760], [0, 760]], C.chalk, 3, { amp: 9, step: 22 });
+  paper(wipe, [[40, -40], [1460, -40], [1460, 760], [40, 760]], C.white, 0, { amp: 6, step: 26, edge: false });
+  gsap.set(wipe, { x: -1700 });
+
+  // ───────── timeline ─────────
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+  const cues = [];
+  const cue = (t, kind, extra = {}) => cues.push({ t: +t.toFixed(3), kind, ...extra });
+  const show = (s, from, to) => tl.set(s, { visibility: 'visible' }, from).set(s, { visibility: 'hidden' }, to);
+  const CUTS = [5.5, 11, 17, 23, 28.5, 33];
+  const END = 37.5;
+  CUTS.forEach((T) => {
+    tl.fromTo(wipe, { x: -1700 }, { x: 1300, duration: 0.7, ease: 'none', immediateRender: false }, T - 0.36);
+    cue(T - 0.36, 'wipe');
+  });
+  const bounds = [0, ...CUTS, END + 0.01];
+  [s1, s2, s3, s4, s5, s6, s7].forEach((s, i) => show(s, bounds[i], bounds[i + 1]));
+
+  // 1 · receipt prints, coin pops onto the top of it, camera creeps in
+  tl.fromTo(s1cam, { scale: 1, svgOrigin: '640 360' }, { scale: 1.07, svgOrigin: '640 360', duration: 5.5, ease: 'none' }, 0);
+  tl.fromTo(clipRect, { attr: { y: 256, height: 0 } }, { attr: { y: 0, height: 256 }, duration: 1.8, ease: 'steps(9)' }, 0.7);
+  cue(0.7, 'print', { dur: 1.8 });
+  tl.fromTo(coin1, { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'bounce.out' }, 2.9);
+  cue(3.05, 'tink');
+  tl.fromTo('.leaf0, .leaf2', { rotation: -3, transformOrigin: '50% 100%' }, { rotation: 3, duration: 1.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0);
+  tl.to(disp, { fill: '#ffb3bf', duration: 0.1 }, 4.0);
+  tl.set(disp, { textContent: money(1100) }, 4.0);
+  cue(4.0, 'blip');
+
+  // 2 · two snips down the dashed lines, strips part, coin escapes
+  gsap.set(sc, { x: 540, y: 120, scale: 1.45 });
+  gsap.set([bladeA, bladeB], { svgOrigin: '0 0' });
+  tl.fromTo(sc, { x: 540, y: 40, rotation: 0, scale: 1.45 }, { x: 540, y: 120, duration: 0.4 }, 5.6);
+  const snip = (at) => {
+    tl.to(bladeA, { rotation: -14, duration: 0.15, ease: 'steps(2)' }, at).to(bladeB, { rotation: 14, duration: 0.15, ease: 'steps(2)' }, at)
+      .to(bladeA, { rotation: 0, duration: 0.12, ease: 'steps(2)' }, at + 0.2).to(bladeB, { rotation: 0, duration: 0.12, ease: 'steps(2)' }, at + 0.2);
+    cue(at + 0.2, 'snip');
+  };
+  [6.1, 6.6, 7.1].forEach(snip);
+  tl.to(sc, { y: 300, duration: 1.4, ease: 'steps(7)' }, 6.1);
+  tl.to(sc, { x: 740, y: 120, duration: 0.4 }, 7.6);
+  [8.0, 8.5, 9.0].forEach(snip);
+  tl.to(sc, { y: 300, duration: 1.4, ease: 'steps(7)' }, 8.0);
+  tl.to(sc, { x: 1400, y: -100, rotation: 40, duration: 0.6, ease: 'power2.in' }, 9.5);
+  tl.to(cutLines, { opacity: 0, duration: 0.2 }, 9.5);
+  tl.to(ten, { opacity: 0, duration: 0.2, ease: 'steps(2)' }, 9.4);
+  tl.to(strips[0], { x: -36, rotation: -4, svgOrigin: '440 360', duration: 0.5, ease: 'back.out(2)' }, 9.5);
+  tl.to(strips[2], { x: 36, rotation: 4, svgOrigin: '840 360', duration: 0.5, ease: 'back.out(2)' }, 9.5);
+  tl.to(thirds, { opacity: 1, duration: 0.2, stagger: 0.12 }, 9.6);
+  tl.fromTo(c2, { x: 0, y: 0, rotation: 0, opacity: 0 }, { opacity: 1, duration: 0.05 }, 9.55);
+  tl.to(c2, { keyframes: [{ x: 120, y: -150, duration: 0.45, ease: 'power2.out' }, { x: 470, y: 330, duration: 0.8, ease: 'power2.in' }], rotation: 720, svgOrigin: '640 470' }, 9.6);
+  cue(9.6, 'tink'); cue(10.85, 'bounce');
+  tl.fromTo(eq2.parentNode, { y: 160 }, { y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 9.9);
+
+  // 3 · clouds drift, the coin rolls out of CART and falls through the gap
+  clouds.forEach((g, i) => tl.fromTo(g, { x: -30 }, { x: 40 + i * 10, duration: 6, ease: 'none' }, 11));
+  const roll = { p: 0 };
+  tl.to(roll, { p: 1, duration: 2.2, ease: 'steps(13)', onUpdate: () => { const x = 390 + roll.p * 246; coin3.setAttribute('transform', `translate(${x},${445}) rotate(${roll.p * 540})`); } }, 12.1);
+  cue(12.1, 'roll', { dur: 2.2 });
+  const fall = { p: 0 };
+  tl.to(fall, { p: 1, duration: 1.1, ease: 'power2.in', onUpdate: () => { const x = 636 + fall.p * 6; const y = 445 + fall.p * 330; coin3.setAttribute('transform', `translate(${x},${y}) rotate(${540 + fall.p * 400})`); } }, 14.4);
+  cue(14.4, 'fall'); cue(15.6, 'tinkFar');
+  tl.set(coin3, { attr: { transform: 'translate(390,449)' } }, 11);
+
+  // 4 · the pile builds from the bottom row up while the camera pulls back, the counter climbs
+  tl.fromTo(s4cam, { scale: 1.3, svgOrigin: '640 520' }, { scale: 1, svgOrigin: '640 520', duration: 5.6, ease: 'power1.inOut' }, 17);
+  pileCoins.forEach(({ g, row }, i) => tl.to(g, { opacity: 1, duration: 0.01 }, 17.3 + row * 0.27 + (i % 7) * 0.03));
+  fallers.forEach((f, i) => tl.fromTo(f.g, { x: f.x, y: -40, rotation: 0 }, { y: 360 + (i % 4) * 40, rotation: 360, duration: 1.1, ease: 'power2.in' }, 17.4 + f.d));
+  cue(17.3, 'pile', { dur: 4.4 });
+  const cnt = { v: 0 };
+  tl.to(cnt, { v: sim.mismatched, duration: 3.6, ease: 'steps(24)', onUpdate: () => { tagN.textContent = Math.round(cnt.v).toLocaleString('en-US'); } }, 18);
+  tl.fromTo(tag4.parentNode, { y: -260, rotation: -6, svgOrigin: '280 70' }, { y: 0, rotation: -2, duration: 0.6, ease: 'back.out(1.4)' }, 17.6);
+
+  // 5 · the hand sweeps in, finds the one coin, the coin rises into the lens
+  gsap.set(hero, { x: 480, y: 428 });
+  gsap.set(burst, { x: 480, y: 428, scale: 0 });
+  tl.fromTo(hand, { x: 1500, y: 470 }, { x: 1000, y: 470, duration: 1.0, ease: 'steps(6)' }, 23.2);
+  cue(23.2, 'slide');
+  tl.to(hand, { x: 820, y: 560, duration: 0.8, ease: 'steps(5)' }, 24.3);
+  tl.to(hand, { x: 670, y: 618, duration: 0.9, ease: 'steps(5)' }, 25.2);
+  tl.to(burst, { scale: 1, rotation: 20, duration: 0.5, ease: 'back.out(2)' }, 26.0);
+  cue(26.0, 'sparkle');
+  tl.to(hero, { y: 330, scale: 1.6, duration: 0.7, ease: 'back.out(1.8)', svgOrigin: '0 0' }, 26.2)
+    .to(hand, { y: 520, duration: 0.7, ease: 'steps(4)' }, 26.2)
+    .to(burst, { y: 330, duration: 0.7, ease: 'steps(4)' }, 26.2);
+  tl.to(burst, { rotation: 60, duration: 2.3, ease: 'none' }, 26.5);
+
+  // 6 · strips slide together, the coin drops into the notch, the stamp lands
+  tl.fromTo(fixStrips[0], { x: -120, rotation: -6, svgOrigin: '440 340' }, { x: 0, rotation: 0, duration: 0.7, ease: 'steps(5)' }, 28.6);
+  tl.fromTo(fixStrips[2], { x: 120, rotation: 6, svgOrigin: '840 340' }, { x: 0, rotation: 0, duration: 0.7, ease: 'steps(5)' }, 28.6);
+  cue(28.6, 'slide');
+  tl.fromTo(c6, { y: -420, rotation: -180, svgOrigin: '440 430' }, { y: 0, rotation: 0, duration: 0.7, ease: 'bounce.out' }, 29.6);
+  cue(30.05, 'click');
+  tl.fromTo(tot6.parentNode, { y: 160 }, { y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 30.4);
+  gsap.set(stamp, { x: 1010, y: 300, scale: 0, rotation: -16 });
+  tl.fromTo(stamp, { scale: 2.2, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: -12, duration: 0.25, ease: 'power3.in' }, 31.0);
+  cue(31.25, 'stamp');
+  tl.fromTo(s6, { x: 0 }, { keyframes: [{ x: -7, duration: 0.05 }, { x: 6, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 31.25);
+  confetti.forEach((g, i) => {
+    const a = (i / confetti.length) * Math.PI * 2;
+    tl.fromTo(g, { x: 1010, y: 300, rotation: 0, opacity: 0 }, { x: 1010 + Math.cos(a) * (150 + (i % 4) * 30), y: 300 + Math.sin(a) * (120 + (i % 3) * 30) + 60, rotation: 200 + i * 40, opacity: 1, duration: 0.8, ease: 'power2.out' }, 31.25);
+  });
+
+  // 7 · the end card assembles piece by piece
+  words.forEach((g, i) => { tl.fromTo(g, { y: -320, rotation: (i - 1) * 6, svgOrigin: '300 200' }, { y: 0, rotation: (i - 1) * -1.5, duration: 0.45, ease: 'back.out(1.5)' }, 33.3 + i * 0.3); cue(33.45 + i * 0.3, 'pop'); });
+  gsap.set(sticker, { x: 1000, y: 300 });
+  tl.fromTo(sticker, { scale: 0, rotation: -90 }, { scale: 1, rotation: 10, duration: 0.6, ease: 'back.out(2)' }, 34.3);
+  cue(34.4, 'tink');
+  tl.fromTo(url, { y: 200 }, { y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 34.8);
+  cue(34.9, 'pop');
+  tl.to(sticker, { rotation: 4, duration: 2.4, ease: 'sine.inOut' }, 35);
+  tl.set({}, {}, END);
+
+  // captions, a pure function of time
+  const caps = [
+    [0.6, 2.9, 'Every checkout ends with a receipt.'],
+    [3.0, 5.2, 'This one is wrong by <b>one cent</b>.'],
+    [5.8, 8.1, 'Split $10 across three lines. Round each one…'],
+    [8.2, 10.8, `…and a cent falls out: <b>${money(sumNaive)}</b>.`],
+    [11.4, 14.0, 'The cart and the ERP both do the maths right.'],
+    [14.1, 16.7, 'Just not in the <b>same place</b>.'],
+    [17.4, 22.7, 'Across 10,000 orders, about <b>one in three</b> disagree.'],
+    [23.4, 25.7, 'A tester doesn’t round the problem away.'],
+    [25.8, 28.2, 'We go and <b>find the cent</b>.'],
+    [28.8, 30.8, 'Give the leftover cent to one line, <b>on purpose</b>.'],
+    [30.9, 32.7, 'Then test that <b>every system agrees</b>.'],
+  ];
+  const cap = document.getElementById('cap');
+  let shown = null;
+
+  // paper grain: one fixed noise sheet, multiplied over the frame
+  (() => {
+    const cv = document.getElementById('grain');
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(1280, 720);
+    const r = rng(77);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 214 + r() * 41;
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v - 4; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.globalAlpha = 0.08;                                    // a few long fibres
+    for (let k = 0; k < 900; k++) { ctx.strokeStyle = r() > 0.5 ? '#fff' : '#9a9a9a'; ctx.beginPath(); const x = r() * 1280, y = r() * 720, a = r() * Math.PI; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); ctx.stroke(); }
+  })();
+
+  // Stop motion: objects move on twos (12 steps a second) and every hand-placed piece shifts a hair on each step.
+  const STEP = 1 / 12;
+  window.__duration = END;
+  window.__cues = cues;
+  window.__seek = (t) => {
+    const ts = Math.floor(t / STEP + 1e-6) * STEP;
+    tl.seek(ts, false);
+    const step = Math.round(ts / STEP);
+    for (const j of jits) {
+      const r = rng(j.seed + step * 131);
+      j.g.setAttribute('transform', `translate(${((r() - 0.5) * 1.6 * j.amount).toFixed(2)},${((r() - 0.5) * 1.6 * j.amount).toFixed(2)}) rotate(${((r() - 0.5) * 0.5 * j.amount).toFixed(3)} 640 360)`);
+    }
+    const c = caps.find((x) => t >= x[0] && t < x[1]);
+    if (c !== shown) { cap.innerHTML = c ? c[2] : ''; shown = c; }
+    if (!c) { cap.style.visibility = 'hidden'; return; }
+    cap.style.visibility = 'visible';
+    cap.style.opacity = String(Math.max(0, Math.min(1, (t - c[0]) / 0.3, (c[1] - t) / 0.25)));
+  };
+  window.__poster = 9.95;
+  window.ready = async () => { await Promise.all([document.fonts.load('900 40px Anybody'), document.fonts.load('600 20px "Schibsted Grotesk"')]); window.__seek(0); return document.fonts.check('900 40px Anybody') && document.fonts.check('600 20px "Schibsted Grotesk"'); };
+  window.__seek(0);
+</script>
+</body>
+</html>

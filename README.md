@@ -87,8 +87,19 @@ the no-JavaScript fallback. The blog loads React but not GSAP, and has its own s
 
 - `src/blog/money.js` does every calculation in integer minor units; `src/blog/money.test.mjs` pins every figure the article
   states, so `npm test` fails if a change would make the prose wrong.
-- The film and social card are rendered from `scripts/blog-film/` (`node scripts/blog-film/render.mjs`, about 2 minutes;
-  needs `npm install` in `scripts/film` and ffmpeg). Its numbers come from the same `money.js`.
+- The film is a papercut stop-motion piece (`scripts/blog-film/papercut.html`: torn-edge paper layers, depth shadows, grain,
+  motion on twos) with a synthesised score and paper/coin effects (`scripts/blog-film/music.py`, numpy only). Its numbers come
+  from the same `money.js`. Regenerate, with ffmpeg and `npm install` done in `scripts/film`:
+
+  ```bash
+  W=/tmp/cent && mkdir -p $W
+  node scripts/blog-film/render.mjs --page papercut.html --out $W --events          # sound cues -> $W/cues.json
+  python3 scripts/blog-film/music.py $W/cues.json $W/mix.wav [voice.wav]           # score + effects (+ voice, ducked)
+  node scripts/blog-film/render.mjs --page papercut.html --audio $W/mix.wav --no-og # film-720.mp4/.webm + poster, ~3 min
+  node scripts/blog-film/render.mjs --preview 3,9 --page papercut.html --out $W     # stills only
+  ```
+
+  `film.html` and `og.html` are the earlier flat film and the social card (`render.mjs` without `--page` renders those).
 - New note: copy a folder under `blog/`, add it to `pages` in `vite.config.js`, list it in `blog/index.html` and `public/sitemap.xml`.
 
 ## Intro film

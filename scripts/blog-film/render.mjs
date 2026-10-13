@@ -58,10 +58,14 @@ const ffmpeg = (args, input) => new Promise((resolve, reject) => {
   if (input) input(p.stdin);
 });
 
-const film = await open('/scripts/blog-film/film.html', 1280, 720);
+const film = await open(`/scripts/blog-film/${arg('page') || 'film.html'}`, 1280, 720);
 const duration = await film.evaluate(() => window.__duration);
 
-if (preview) {
+if (process.argv.includes('--events')) {
+  // the film's sound cues, for music.py
+  writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, cues: await film.evaluate(() => window.__cues || []) }, null, 1));
+  console.log('cues written');
+} else if (preview) {
   for (const t of preview.split(',').map(Number)) {
     await film.evaluate((s) => window.__seek(s), t);
     writeFileSync(join(out, `preview-${t}.png`), await film.screenshot({ type: 'png' }));
@@ -79,18 +83,25 @@ if (preview) {
     }
     stdin.end();
   });
-  await ffmpeg(['-i', master, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(out, 'film-720.mp4')]);
-  await ffmpeg(['-i', master, '-c:v', 'libvpx-vp9', '-crf', '36', '-b:v', '0', '-row-mt', '1', '-an', join(out, 'film-720.webm')]);
+  // --audio <wav> muxes a soundtrack in (music.py writes one); without it the film is silent.
+  const audio = arg('audio');
+  const aIn = audio ? ['-i', audio] : [];
+  await ffmpeg(['-i', master, ...aIn, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+    ...(audio ? ['-c:a', 'aac', '-b:a', '160k', '-shortest'] : ['-an']), join(out, 'film-720.mp4')]);
+  await ffmpeg(['-i', master, ...aIn, '-c:v', 'libvpx-vp9', '-crf', '36', '-b:v', '0', '-row-mt', '1',
+    ...(audio ? ['-c:a', 'libopus', '-b:a', '128k', '-shortest'] : ['-an']), join(out, 'film-720.webm')]);
   // The poster is the receipt scene with the caption hidden, so the Play button never sits on top of a caption.
-  await film.evaluate(() => { window.__seek(13.5); document.getElementById('cap').style.visibility = 'hidden'; });
+  await film.evaluate(() => { window.__seek(window.__poster ?? 13.5); document.getElementById('cap').style.visibility = 'hidden'; });
   const still = join(tmpdir(), 'cent-film-poster.png');
   writeFileSync(still, await film.screenshot({ type: 'png' }));
   await ffmpeg(['-i', still, '-c:v', 'libwebp', '-quality', '82', join(out, 'poster.webp')]);
   console.log('film done');
 
-  const og = await open('/scripts/blog-film/og.html', 1200, 630);
-  writeFileSync(join(out, 'og.png'), await og.screenshot({ type: 'png' }));
-  console.log('og.png done');
+  if (!process.argv.includes('--no-og')) {
+    const og = await open('/scripts/blog-film/og.html', 1200, 630);
+    writeFileSync(join(out, 'og.png'), await og.screenshot({ type: 'png' }));
+    console.log('og.png done');
+  }
 }
 
 await browser.close();
