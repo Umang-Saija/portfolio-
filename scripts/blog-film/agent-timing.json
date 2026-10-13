@@ -1,0 +1,120 @@
+{
+ "source": "raj-agent.mp3",
+ "duration": 49.58,
+ "scenes": [
+  {
+   "film": 0.0,
+   "filmLen": 6.5,
+   "start": 0.0,
+   "len": 6.86
+  },
+  {
+   "film": 6.5,
+   "filmLen": 6.0,
+   "start": 6.86,
+   "len": 6.0
+  },
+  {
+   "film": 12.5,
+   "filmLen": 7.0,
+   "start": 12.86,
+   "len": 7.68
+  },
+  {
+   "film": 19.5,
+   "filmLen": 7.0,
+   "start": 20.54,
+   "len": 7.31
+  },
+  {
+   "film": 26.5,
+   "filmLen": 7.0,
+   "start": 27.85,
+   "len": 7.22
+  },
+  {
+   "film": 33.5,
+   "filmLen": 7.0,
+   "start": 35.07,
+   "len": 7.14
+  },
+  {
+   "film": 40.5,
+   "filmLen": 5.5,
+   "start": 42.21,
+   "len": 7.37
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.4,
+   "to": 3.43,
+   "html": "Ask an AI agent the same question twice…"
+  },
+  {
+   "from": 3.42,
+   "to": 6.72,
+   "html": "…and you get two different answers. <b>Both can be right.</b>"
+  },
+  {
+   "from": 7.31,
+   "to": 10.3,
+   "html": "So a test that wants <b>one exact sentence</b>…"
+  },
+  {
+   "from": 10.29,
+   "to": 12.33,
+   "html": "…fails good answers all day."
+  },
+  {
+   "from": 13.31,
+   "to": 15.68,
+   "html": "Test what must be true instead."
+  },
+  {
+   "from": 15.67,
+   "to": 20.4,
+   "html": "The order number, the right date, a next step, and <b>no made-up policy</b>."
+  },
+  {
+   "from": 20.99,
+   "to": 23.34,
+   "html": "Then try to break it on purpose."
+  },
+  {
+   "from": 23.33,
+   "to": 27.71,
+   "html": "Hidden instructions, fake urgency, <b>questions it should refuse</b>."
+  },
+  {
+   "from": 28.3,
+   "to": 31.27,
+   "html": "And don’t trust the sentence. <b>Check the action.</b>"
+  },
+  {
+   "from": 31.26,
+   "to": 34.93,
+   "html": "It said “refund issued”. Did it ever call the refund tool?"
+  },
+  {
+   "from": 35.52,
+   "to": 37.96,
+   "html": "Run every test many times."
+  },
+  {
+   "from": 37.95,
+   "to": 42.07,
+   "html": "Nine in ten a run passes eight in a row <b>less than half the time</b>."
+  },
+  {
+   "from": 42.66,
+   "to": 44.71,
+   "html": "How to test an AI agent."
+  },
+  {
+   "from": 44.7,
+   "to": 48.49,
+   "html": "Read the field note at <b>umangsaija.in/blog</b>"
+  }
+ ]
+}

@@ -69,8 +69,8 @@ def load(path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
 
 
-def phrases(x, want, floor_db=-38, min_gap=0.12, pad=0.04):
-    """Split the take into `want` phrases at its `want - 1` longest pauses, so a comma's short breath never splits a line."""
+def chunks(x, floor_db=-38, min_gap=0.12):
+    """Every stretch of speech in the take, split at any pause of min_gap seconds or more."""
     hop = int(0.01 * SR)
     frames = x[: len(x) // hop * hop].reshape(-1, hop)
     loud = np.sqrt(np.mean(frames ** 2, axis=1)) > 10 ** (floor_db / 20)
@@ -83,19 +83,56 @@ def phrases(x, want, floor_db=-38, min_gap=0.12, pad=0.04):
         elif start is not None:
             quiet += 1
             if quiet * hop / SR >= min_gap:
-                spans.append((start, i - quiet + 1))
+                spans.append((start * hop / SR, (i - quiet + 1) * hop / SR))
                 start, quiet = None, 0
     if start is not None:
-        spans.append((start, len(loud)))
-    if len(spans) < want:
-        return [(max(0, a * hop / SR - pad), min(len(x) / SR, b * hop / SR + pad)) for a, b in spans]
-    gaps = sorted(range(len(spans) - 1), key=lambda i: spans[i + 1][0] - spans[i][1], reverse=True)[: want - 1]
-    cuts = sorted(gaps)
-    merged, s0 = [], 0
-    for c in cuts + [len(spans) - 1]:
-        merged.append((spans[s0][0], spans[c][1]))
-        s0 = c + 1
-    return [(max(0, a * hop / SR - pad), min(len(x) / SR, b * hop / SR + pad)) for a, b in merged]
+        spans.append((start * hop / SR, len(loud) * hop / SR))
+    return spans
+
+
+def spoken_len(html):
+    """How long a line takes to say, in characters of its words (tags and punctuation stripped)."""
+    import re
+    return max(1, len(re.sub(r'[^A-Za-z0-9 ]', '', re.sub(r'<[^>]+>', '', html))))
+
+
+def phrases(x, lines, pad=0.04):
+    """
+    Group the take's speech chunks into one phrase per script line. A narrator pauses at full stops and commas as well
+    as between lines, so the longest pauses alone can split a line in two. Instead, choose the grouping whose phrase
+    lengths best match the lines' lengths in characters, preferring real pauses at the line breaks (dynamic programming
+    over contiguous groups).
+    """
+    sp = chunks(x)
+    n, want = len(sp), len(lines)
+    if n < want:
+        return [(max(0, a - pad), b + pad) for a, b in sp]
+    weights = [spoken_len(t) for _, t in lines]
+    speech = sum(b - a for a, b in sp)
+    rate = speech / sum(weights)                     # seconds of speech per character, for this take
+    INF = float('inf')
+    best = [[INF] * (want + 1) for _ in range(n + 1)]
+    back = [[0] * (want + 1) for _ in range(n + 1)]
+    best[0][0] = 0.0
+    for k in range(1, want + 1):
+        for j in range(k, n - (want - k) + 1):
+            for i in range(k - 1, j):
+                if best[i][k - 1] == INF:
+                    continue
+                dur = sp[j - 1][1] - sp[i][0]
+                exp = weights[k - 1] * rate
+                cost = ((dur - exp) / exp) ** 2
+                if j < n:
+                    cost -= 0.6 * (sp[j][0] - sp[j - 1][1])  # a longer pause after the phrase is a likelier line break
+                if best[i][k - 1] + cost < best[j][k]:
+                    best[j][k] = best[i][k - 1] + cost
+                    back[j][k] = i
+    out, j = [], n
+    for k in range(want, 0, -1):
+        i = back[j][k]
+        out.append((max(0, sp[i][0] - pad), min(len(x) / SR, sp[j - 1][1] + pad)))
+        j = i
+    return out[::-1]
 
 
 def main():
@@ -103,7 +140,7 @@ def main():
     film = FILMS[sys.argv[sys.argv.index('--film') + 1] if '--film' in sys.argv else 'cent']
     LINES, DESIGN = film['lines'], film['design']
     x = load(src)
-    found = phrases(x, len(LINES))
+    found = phrases(x, LINES)
     if len(found) != len(LINES):
         sys.exit(f'found {len(found)} phrases in the take, the script has {len(LINES)}: adjust floor_db/min_gap, or re-record with clear pauses')
 
