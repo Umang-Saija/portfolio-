@@ -3,6 +3,8 @@
  *
  *   GET  /api/slots?from=<ISO>&to=<ISO>   open 30-minute starts as UTC ISO strings
  *   POST /api/book  { start, name, email, notes, tz }
+ *   GET  /api/love?note=<slug>            { count, loved } for a field note
+ *   POST /api/love  { note, on }          love or un-love it; one heart per visitor per note
  *
  * Cal.com holds the calendar, sends the invite and makes the video link. This file only asks it for times
  * and books one, so the Cal.com API key (the CAL_API_KEY secret) never reaches the browser.
@@ -101,10 +103,71 @@ async function book(request, env) {
   return json({ error: 'upstream', status: r.status }, 502);
 }
 
+// ───────── Love reacts on the field notes ─────────
+// One Durable Object per note holds its count and the hashed visitors who loved it. A visitor is a SHA-256 of the
+// note, their IP and their browser's user agent with a salt, so the store never holds an IP or anything readable.
+export const NOTES = ['where-did-the-cent-go', 'testing-ai-agents'];
+const loveHits = new Map();
+const loveThrottled = (ip) => {
+  const now = Date.now(); const hits = (loveHits.get(ip) || []).filter((t) => now - t < 600000);
+  hits.push(now); loveHits.set(ip, hits);
+  if (loveHits.size > 2000) loveHits.clear();
+  return hits.length > 40;
+};
+async function visitorId(request, note, env) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const ua = request.headers.get('user-agent') || '';
+  const bytes = new TextEncoder().encode(`${env.LOVE_SALT || 'umangsaija.in field notes'}|${note}|${ip}|${ua}`);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+async function love(request, env, url) {
+  if (!env.LOVES) return json({ error: 'not_configured' }, 503);
+  let note = url.searchParams.get('note');
+  let on;
+  if (request.method === 'POST') {
+    let b;
+    try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
+    note = b.note;
+    on = b.on;
+    if (typeof on !== 'boolean') return json({ error: 'bad_on' }, 400);
+    if (loveThrottled(request.headers.get('cf-connecting-ip') || 'unknown')) return json({ error: 'slow_down' }, 429);
+  }
+  if (!NOTES.includes(note)) return json({ error: 'bad_note' }, 400);
+  const who = await visitorId(request, note, env);
+  const stub = env.LOVES.get(env.LOVES.idFromName(note));
+  const r = await stub.fetch('https://love.internal/', { method: 'POST', body: JSON.stringify({ op: on === undefined ? 'read' : 'set', who, on }) });
+  return json(await r.json());
+}
+
+/** The Durable Object behind one note's hearts. Its storage is transactional, so concurrent loves never lose a count. */
+export class Loves {
+  constructor(state) { this.storage = state.storage; }
+  async fetch(request) {
+    const { op, who, on } = await request.json();
+    const key = `v:${who}`;
+    let count = (await this.storage.get('count')) || 0;
+    let loved = Boolean(await this.storage.get(key));
+    if (op === 'set' && on !== loved) {
+      loved = on;
+      count = Math.max(0, count + (on ? 1 : -1));
+      if (on) await this.storage.put(key, 1); else await this.storage.delete(key);
+      await this.storage.put('count', count);
+    }
+    return new Response(JSON.stringify({ count, loved }), { headers: { 'content-type': 'application/json' } });
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (pathname === '/api/love') {
+      if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
+      if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'not_found' }, 404);
+      try { return await love(request, env, url); } catch { return json({ error: 'server' }, 500); }
+    }
     if (!env.CAL_API_KEY) return json({ error: 'not_configured' }, 503);
     if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
     try {

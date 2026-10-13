@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>How to test an AI agent (social card)</title>
+<style>
+  @font-face { font-family: 'Anybody'; src: url('/src/fonts/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+  @font-face { font-family: 'Schibsted Grotesk'; src: url('/src/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #0a8396; color: #fff; font-family: 'Schibsted Grotesk', sans-serif; position: relative; -webkit-font-smoothing: antialiased; }
+  h1 { position: absolute; left: 64px; top: 64px; width: 860px; font-family: 'Anybody'; font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; font-size: 76px; }
+  h1 mark { background: #ffb7cb; color: #0b0c12; padding: 0 10px; border-radius: 10px; }
+  p { position: absolute; left: 68px; bottom: 54px; font-size: 27px; font-weight: 700; }
+  p span { display: inline-block; margin-left: 14px; padding: 4px 16px; border-radius: 999px; background: #0b0c12; color: #ffb7cb; font-size: 21px; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'Anybody'; font-weight: 800; }
+  .sticker { position: absolute; right: 70px; top: 300px; width: 220px; height: 220px; border-radius: 50%; background: #ffb7cb; color: #0b0c12; rotate: 10deg;
+             display: grid; place-items: center; text-align: center; box-shadow: 0 0 0 9px #fff, 14px 16px 0 9px #0b0c12; font-family: 'Anybody'; font-weight: 900; font-stretch: 120%; line-height: 0.9; }
+  .sticker b { display: block; font-size: 96px; }
+  .sticker small { display: block; font-size: 17px; letter-spacing: 0.08em; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <h1>How to test an AI agent that never answers the same way <mark>twice</mark></h1>
+  <div class="sticker"><div><b>≠</b><small>SAME QUESTION</small></div></div>
+  <p>Rubrics, red-teaming and traces · Umang Saija <span>Field note</span></p>
+  <script>window.ready = async () => { await document.fonts.load('900 40px Anybody'); return document.fonts.check('900 40px Anybody'); };</script>
+</body>
+</html>

@@ -15,6 +15,16 @@ const widgets = {
   tax: () => import('./widgets/TaxToggle'),
   drift: () => import('./widgets/DriftSim'),
   kit: () => import('./widgets/TestKit'),
+  // How to test an AI agent
+  asktwice: () => import('./widgets/AskTwice'),
+  traces: () => import('./widgets/TraceCheck'),
+  redteam: () => import('./widgets/RedTeam'),
+  reliability: () => import('./widgets/Reliability'),
+  agentkit: () => import('./widgets/AgentKit'),
+  // love reacts, on every note
+  love: () => import('./widgets/Love'),
+  'love-pill': () => import('./widgets/LovePill'),
+  'love-count': () => import('./widgets/LoveCount'),
 };
 
 document.querySelectorAll('[data-widget]').forEach(async (el) => {
@@ -22,7 +32,7 @@ document.querySelectorAll('[data-widget]').forEach(async (el) => {
   if (!load) return;
   const { default: Widget } = await load();
   el.classList.add('is-live');
-  createRoot(el).render(<Widget />);
+  createRoot(el).render(<Widget {...el.dataset} />);
 });
 
 // The film downloads nothing until Play (preload="none"); native controls take over once it plays.

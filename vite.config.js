@@ -11,6 +11,7 @@ const pages = {
   main: resolve(__dirname, 'index.html'),
   blog: resolve(__dirname, 'blog/index.html'),
   'blog-cent': resolve(__dirname, 'blog/where-did-the-cent-go/index.html'),
+  'blog-agents': resolve(__dirname, 'blog/testing-ai-agents/index.html'),
 };
 
 export default defineConfig({

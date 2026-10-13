@@ -83,7 +83,8 @@ the no-JavaScript fallback. The blog loads React but not GSAP, and has its own s
 
 | Note | What is in it |
 |------|---------------|
-| [Where did the cent go?](https://umangsaija.in/blog/where-did-the-cent-go/) | Money bugs in checkout: floats, rounding rules, discount splits, tax, refunds. Seven widgets, a 48-second film and a 12-case test kit. |
+| [Where did the cent go?](https://umangsaija.in/blog/where-did-the-cent-go/) | Money bugs in checkout: floats, rounding rules, discount splits, tax, refunds. Seven widgets, a narrated papercut film and a 12-case test kit. |
+| [How to test an AI agent](https://umangsaija.in/blog/testing-ai-agents/) | Rubrics vs exact match, LLM judges, tool-call traces, OWASP LLM red-teaming, pass^k. A simulated agent (`src/blog/agent.js`, pinned by `agent.test.mjs`), five widgets, the papercut film “The answer machine” (`scripts/blog-film/agent.html`) and a 12-case kit. |
 
 - `src/blog/money.js` does every calculation in integer minor units; `src/blog/money.test.mjs` pins every figure the article
   states, so `npm test` fails if a change would make the prose wrong.
@@ -102,6 +103,12 @@ the no-JavaScript fallback. The blog loads React but not GSAP, and has its own s
   ```
 
   `film.html` and `og.html` are the earlier flat film and the social card (`render.mjs` without `--page` renders those).
+- **Love reacts.** Every note has a heart (header pill and end-of-note panel; counts on the index). `/api/love` on the Worker
+  keeps one heart per visitor per note in a SQLite-backed Durable Object (`Loves`, bound as `LOVES` in `wrangler.jsonc`). A visitor
+  is a salted SHA-256 of note, IP and user agent, so no IP is stored; set a `LOVE_SALT` secret to change the salt. New notes must be
+  added to `NOTES` in `worker/index.js`. Without the binding the hearts still work per device, with no count.
+- Voice: `python3 scripts/blog-film/voice-timing.py <take.mp3> <dir> --film agent` (or `cent`) splits a take at its longest pauses,
+  one phrase per script line, and writes the timing file that film follows.
 - New note: copy a folder under `blog/`, add it to `pages` in `vite.config.js`, list it in `blog/index.html` and `public/sitemap.xml`.
 
 ## Intro film

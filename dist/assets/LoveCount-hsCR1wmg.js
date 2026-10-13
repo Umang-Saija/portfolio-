@@ -1,0 +1,1 @@
+import{j as s}from"./react-CcFTH3wM.js";import{u as a,H as t}from"./Love-BFoUzVae.js";function i({note:n}){const{count:e,live:o,loved:l}=a(n);return!o||e===null?null:s.jsxs("span",{className:`lovecount ${l?"is-loved":""}`,"aria-label":`${e} hearts`,children:[s.jsx(t,{filled:l||e>0})," ",s.jsx("span",{className:"num",children:e.toLocaleString("en-US")})]})}export{i as default};

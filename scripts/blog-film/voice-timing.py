@@ -1,6 +1,6 @@
 """Fit the papercut film to a voiceover take.
 
-usage: python3 voice-timing.py <voice.mp3|wav> <out-dir>
+usage: python3 voice-timing.py <voice.mp3|wav> <out-dir> [--film cent|agent]
 
 Finds the spoken phrases in the take by its pauses (one phrase per sentence of the script below), places each scene's
 phrases just after that scene's paper wipe, and lengthens a scene where its lines need more room than the film gave it.
@@ -19,8 +19,9 @@ import numpy as np
 SR = 48000
 HERE = Path(__file__).parent
 
-# The script, one entry per phrase, with the scene it belongs to and its caption (<b> marks the highlight).
-LINES = [
+# Each film: its script, one entry per phrase (the scene it belongs to and its caption, <b> marks the highlight), where
+# its scenes start as designed (film seconds), and the timing file the film page reads.
+CENT_LINES = [
     (1, 'Every checkout ends with a receipt.'),
     (1, 'This one is wrong by <b>one cent</b>.'),
     (2, 'Split $10 across three lines.'),
@@ -37,8 +38,26 @@ LINES = [
     (7, 'Where did the cent go?'),
     (7, 'Read the field note at <b>umangsaija.in/blog</b>'),
 ]
-# The film as designed: where each scene starts (film seconds) and how long it is.
-DESIGN = [0.0, 5.5, 11.0, 17.0, 23.0, 28.5, 33.0, 37.5]
+AGENT_LINES = [
+    (1, 'Ask an AI agent the same question twice…'),
+    (1, '…and you get two different answers. <b>Both can be right.</b>'),
+    (2, 'So a test that wants <b>one exact sentence</b>…'),
+    (2, '…fails good answers all day.'),
+    (3, 'Test what must be true instead.'),
+    (3, 'The order number, the right date, a next step, and <b>no made-up policy</b>.'),
+    (4, 'Then try to break it on purpose.'),
+    (4, 'Hidden instructions, fake urgency, <b>questions it should refuse</b>.'),
+    (5, 'And don’t trust the sentence. <b>Check the action.</b>'),
+    (5, 'It said “refund issued”. Did it ever call the refund tool?'),
+    (6, 'Run every test many times.'),
+    (6, 'Nine in ten a run passes eight in a row <b>less than half the time</b>.'),
+    (7, 'How to test an AI agent.'),
+    (7, 'Read the field note at <b>umangsaija.in/blog</b>'),
+]
+FILMS = {
+    'cent': {'lines': CENT_LINES, 'design': [0.0, 5.5, 11.0, 17.0, 23.0, 28.5, 33.0, 37.5], 'out': 'papercut-timing.json'},
+    'agent': {'lines': AGENT_LINES, 'design': [0.0, 6.5, 12.5, 19.5, 26.5, 33.5, 40.5, 46.0], 'out': 'agent-timing.json'},
+}
 LEAD = [0.45, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]   # seconds from a scene's cut to its first word (the wipe clears at +0.34)
 TAIL = 0.45                                     # silence before the next wipe starts
 END_HOLD = 1.4                                  # the end card stays up after the last word
@@ -50,7 +69,8 @@ def load(path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
 
 
-def phrases(x, floor_db=-38, min_gap=0.22, pad=0.04):
+def phrases(x, want, floor_db=-38, min_gap=0.12, pad=0.04):
+    """Split the take into `want` phrases at its `want - 1` longest pauses, so a comma's short breath never splits a line."""
     hop = int(0.01 * SR)
     frames = x[: len(x) // hop * hop].reshape(-1, hop)
     loud = np.sqrt(np.mean(frames ** 2, axis=1)) > 10 ** (floor_db / 20)
@@ -67,13 +87,23 @@ def phrases(x, floor_db=-38, min_gap=0.22, pad=0.04):
                 start, quiet = None, 0
     if start is not None:
         spans.append((start, len(loud)))
-    return [(max(0, a * hop / SR - pad), min(len(x) / SR, b * hop / SR + pad)) for a, b in spans]
+    if len(spans) < want:
+        return [(max(0, a * hop / SR - pad), min(len(x) / SR, b * hop / SR + pad)) for a, b in spans]
+    gaps = sorted(range(len(spans) - 1), key=lambda i: spans[i + 1][0] - spans[i][1], reverse=True)[: want - 1]
+    cuts = sorted(gaps)
+    merged, s0 = [], 0
+    for c in cuts + [len(spans) - 1]:
+        merged.append((spans[s0][0], spans[c][1]))
+        s0 = c + 1
+    return [(max(0, a * hop / SR - pad), min(len(x) / SR, b * hop / SR + pad)) for a, b in merged]
 
 
 def main():
     src, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    film = FILMS[sys.argv[sys.argv.index('--film') + 1] if '--film' in sys.argv else 'cent']
+    LINES, DESIGN = film['lines'], film['design']
     x = load(src)
-    found = phrases(x)
+    found = phrases(x, len(LINES))
     if len(found) != len(LINES):
         sys.exit(f'found {len(found)} phrases in the take, the script has {len(LINES)}: adjust floor_db/min_gap, or re-record with clear pauses')
 
@@ -114,7 +144,7 @@ def main():
         'scenes': [{'film': DESIGN[i], 'filmLen': design_len[i], 'start': out_start[i], 'len': out_len[i]} for i in range(7)],
         'captions': captions,
     }
-    (HERE / 'papercut-timing.json').write_text(json.dumps(timing, indent=1, ensure_ascii=False) + '\n')
+    (HERE / film['out']).write_text(json.dumps(timing, indent=1, ensure_ascii=False) + '\n')
     print(f'{len(found)} phrases; film {total:.2f}s; scenes ' + ', '.join(f'{s:.2f}+{l:.2f}' for s, l in zip(out_start, out_len)))
 
 

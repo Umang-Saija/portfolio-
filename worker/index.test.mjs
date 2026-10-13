@@ -1,7 +1,7 @@
 // Run with: node --test worker/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from './index.js';
+import worker, { Loves } from './index.js';
 
 const KEY = 'cal_live_SECRET_TEST_KEY';
 const env = { CAL_API_KEY: KEY, CAL_USERNAME: 'umang-saija-tazqba', CAL_EVENT_SLUG: '30min', ASSETS: { fetch: async () => new Response('asset') } };
@@ -120,4 +120,42 @@ test('book: slows down one visitor who keeps trying', async () => {
 
 test('unknown /api paths are 404', async () => {
   assert.equal((await worker.fetch(req('/api/nope'), env)).status, 404);
+});
+
+// ───────── love reacts ─────────
+// A pretend Durable Object namespace: one Loves instance per note, each with in-memory storage.
+function lovesNamespace() {
+  const objects = new Map();
+  const storage = () => { const m = new Map(); return { get: async (k) => m.get(k), put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); } }; };
+  return {
+    idFromName: (n) => n,
+    get: (id) => {
+      if (!objects.has(id)) objects.set(id, new Loves({ storage: storage() }));
+      const o = objects.get(id);
+      return { fetch: (u, init) => o.fetch(new Request(u, init)) };
+    },
+  };
+}
+const loveEnv = () => ({ ...env, LOVES: lovesNamespace() });
+const lovePost = (body, ip = '2.2.2.2', ua = 'Firefox') => req('/api/love', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip, 'user-agent': ua }, body: JSON.stringify(body) });
+const loveGet = (note, ip = '2.2.2.2', ua = 'Firefox') => req(`/api/love?note=${note}`, { headers: { 'cf-connecting-ip': ip, 'user-agent': ua } });
+
+test('love: counts one heart per visitor, and un-love takes it back', async () => {
+  const e = loveEnv();
+  assert.deepEqual(await (await worker.fetch(loveGet('testing-ai-agents'), e)).json(), { count: 0, loved: false });
+  assert.deepEqual(await (await worker.fetch(lovePost({ note: 'testing-ai-agents', on: true }), e)).json(), { count: 1, loved: true });
+  assert.deepEqual(await (await worker.fetch(lovePost({ note: 'testing-ai-agents', on: true }), e)).json(), { count: 1, loved: true }, 'loving twice is still one heart');
+  assert.deepEqual(await (await worker.fetch(lovePost({ note: 'testing-ai-agents', on: true }, '3.3.3.3'), e)).json(), { count: 2, loved: true });
+  assert.deepEqual(await (await worker.fetch(loveGet('testing-ai-agents', '9.9.9.9'), e)).json(), { count: 2, loved: false });
+  assert.deepEqual(await (await worker.fetch(lovePost({ note: 'testing-ai-agents', on: false }), e)).json(), { count: 1, loved: false });
+  assert.deepEqual(await (await worker.fetch(loveGet('where-did-the-cent-go'), e)).json(), { count: 0, loved: false }, 'each note counts on its own');
+});
+
+test('love: works without the booking key, refuses unknown notes, other sites and bad input', async () => {
+  const e = { ...loveEnv(), CAL_API_KEY: undefined };
+  assert.equal((await worker.fetch(loveGet('where-did-the-cent-go'), e)).status, 200);
+  assert.equal((await worker.fetch(loveGet('not-a-note'), e)).status, 400);
+  assert.equal((await worker.fetch(lovePost({ note: 'testing-ai-agents', on: 'yes' }), e)).status, 400);
+  assert.equal((await worker.fetch(req('/api/love?note=testing-ai-agents', { headers: { 'sec-fetch-site': 'cross-site' } }), e)).status, 403);
+  assert.equal((await worker.fetch(loveGet('testing-ai-agents'), { ...env, LOVES: undefined })).status, 503);
 });

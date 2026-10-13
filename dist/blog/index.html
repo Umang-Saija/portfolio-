@@ -14,11 +14,11 @@
     <meta property="og:title" content="Field notes on testing · Umang Saija" />
     <meta property="og:description" content="Interactive articles on testing checkouts, commerce platforms, data and AI features. Things to play with, and test kits to take away." />
     <meta property="og:url" content="https://umangsaija.in/blog/" />
-    <meta property="og:image" content="https://umangsaija.in/assets/blog/where-did-the-cent-go/og.png" />
+    <meta property="og:image" content="https://umangsaija.in/assets/blog/testing-ai-agents/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://umangsaija.in/assets/blog/where-did-the-cent-go/og.png" />
+    <meta name="twitter:image" content="https://umangsaija.in/assets/blog/testing-ai-agents/og.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -34,6 +34,13 @@
         "blogPost": [
           {
             "@type": "TechArticle",
+            "headline": "How to test an AI agent that never answers the same way twice",
+            "url": "https://umangsaija.in/blog/testing-ai-agents/",
+            "datePublished": "2026-10-13",
+            "image": "https://umangsaija.in/assets/blog/testing-ai-agents/og.png"
+          },
+          {
+            "@type": "TechArticle",
             "headline": "Where did the cent go? Testing money in checkout",
             "url": "https://umangsaija.in/blog/where-did-the-cent-go/",
             "datePublished": "2026-10-13",
@@ -44,9 +51,9 @@
     </script>
     <script type="module" crossorigin src="/assets/tokens-rfZxb_UV.js"></script>
     <script type="module" crossorigin src="/assets/react-CcFTH3wM.js"></script>
-    <script type="module" crossorigin src="/assets/main-kD0WZYlz.js"></script>
+    <script type="module" crossorigin src="/assets/main-DBr_S02I.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/tokens-DyPsW-Uc.css">
-    <link rel="stylesheet" crossorigin href="/assets/main-BTySH-if.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-8wf4SrsX.css">
   </head>
   <body>
     <a class="skip" href="#notes">Skip to the notes</a>
@@ -72,13 +79,23 @@
 
       <section id="notes" class="sheet sheet--chalk" aria-label="All field notes">
         <div class="notes">
-          <a class="note" href="/blog/where-did-the-cent-go/">
-            <div class="note__cover"><img src="/assets/blog/where-did-the-cent-go/poster.webp" alt="" width="1280" height="720" /></div>
+          <a class="note" href="/blog/testing-ai-agents/">
+            <div class="note__cover"><img src="/assets/blog/testing-ai-agents/poster.webp" alt="" width="1280" height="720" /></div>
             <div>
-              <div class="note__tags"><span class="is-new">New</span><span>Checkout</span><span>Money</span><span>Interactive</span></div>
+              <div class="note__tags"><span class="is-new">New</span><span>AI agents</span><span>Evaluation</span><span>Interactive</span></div>
+              <h2>How to test an AI agent that never answers the same way twice</h2>
+              <p>Rubrics instead of exact matches, adversarial prompts mapped to the OWASP LLM Top 10, and checking the action, not the sentence. With an agent you can break.</p>
+              <p class="note__meta"><time datetime="2026-10-13">13 October 2026</time> · 13 min read · 46 s papercut film <span data-widget="love-count" data-note="testing-ai-agents"></span></p>
+              <span class="btn btn--sun note__go">Read the note</span>
+            </div>
+          </a>
+          <a class="note" href="/blog/where-did-the-cent-go/">
+            <div class="note__cover"><img src="/assets/blog/where-did-the-cent-go/poster.webp" alt="" width="1280" height="720" loading="lazy" /></div>
+            <div>
+              <div class="note__tags"><span>Checkout</span><span>Money</span><span>Interactive</span></div>
               <h2>Where did the cent go?</h2>
               <p>Two calculations, both correct, one cent apart. Floats, rounding rules, discount splits, tax and refunds, with five things to play with and a twelve-case test kit.</p>
-              <p class="note__meta"><time datetime="2026-10-13">13 October 2026</time> · 12 min read · 42 s papercut film</p>
+              <p class="note__meta"><time datetime="2026-10-13">13 October 2026</time> · 12 min read · 42 s papercut film <span data-widget="love-count" data-note="where-did-the-cent-go"></span></p>
               <span class="btn btn--sun note__go">Read the note</span>
             </div>
           </a>
@@ -87,7 +104,6 @@
         <div class="next">
           <h2>On the bench next</h2>
           <ul>
-            <li><b>How to test an AI agent that never answers the same way twice</b>Rubrics instead of exact matches, adversarial prompts, and checking the action, not the sentence.<small>Agents</small></li>
             <li><b>The ZIP code that sends you to the wrong store</b>Boundaries, geocoding and the edge of the map, from testing a store finder for a retailer with 100+ stores.<small>Shopify</small></li>
             <li><b>Your API is correct and still too slow</b>Response-time budgets, what to measure, and how to write the recommendation a developer will actually act on.<small>APIs</small></li>
           </ul>

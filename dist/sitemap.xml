@@ -27,4 +27,14 @@
       <image:title>Where did the cent go? Testing money in checkout</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://umangsaija.in/blog/testing-ai-agents/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://umangsaija.in/assets/blog/testing-ai-agents/og.png</image:loc>
+      <image:title>How to test an AI agent that never answers the same way twice</image:title>
+    </image:image>
+  </url>
 </urlset>

@@ -192,17 +192,47 @@ def fx_pop():
     return band(n, 400, 3000) * env(n, 0.0005, 0.012) * 0.6 + 0.5 * np.sin(2 * np.pi * 190 * t) * env(n, 0.001, 0.05)
 
 
+def fx_buzz():
+    n = int(0.35 * SR)
+    t = t_(n)
+    return 0.35 * np.sign(np.sin(2 * np.pi * 110 * t)) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 8 * t))) * env(n, 0.005, 0.2)
+
+
+def fx_alarm():
+    out = np.zeros(int(1.5 * SR))
+    for k in range(4):
+        n = int(0.22 * SR)
+        t = t_(n)
+        s = 0.3 * np.sin(2 * np.pi * (880 if k % 2 == 0 else 660) * t) * env(n, 0.004, 0.12)
+        i = int(k * 0.3 * SR)
+        out[i:i + n] += s
+    return out
+
+
+def fx_chime(c):
+    scale = [77, 79, 81, 82, 84, 86, 88, 89]                 # F major, climbing a step per lantern
+    return glock(hz(scale[c.get('n', 0) % len(scale)]), 1.4) * 0.45
+
+
+def fx_curtain(dur):
+    n = int((dur + 0.2) * SR)
+    t = t_(n)
+    return band(n, 300, 5000) * np.sin(np.pi * np.clip(t / (dur + 0.15), 0, 1)) * 0.5
+
+
 FX = {
     'wipe': lambda c: fx_wipe(), 'print': lambda c: fx_print(c.get('dur', 1.8)), 'tink': lambda c: fx_tink(0.6), 'blip': lambda c: fx_blip(),
     'snip': lambda c: fx_snip(), 'bounce': lambda c: fx_bounce(), 'roll': lambda c: fx_roll(c.get('dur', 2)), 'fall': lambda c: fx_fall(),
     'tinkFar': lambda c: fx_tink(0.18, 0.7), 'pile': lambda c: fx_pile(c.get('dur', 4)), 'slide': lambda c: fx_slide(),
     'sparkle': lambda c: fx_sparkle(), 'click': lambda c: fx_click(), 'stamp': lambda c: fx_stamp(), 'pop': lambda c: fx_pop(),
+    'buzz': lambda c: fx_buzz(), 'alarm': lambda c: fx_alarm(), 'chime': fx_chime, 'curtain': lambda c: fx_curtain(c.get('dur', 1.1)),
 }
 
 # ── the arrangement ──
 CHORDS = {  # bass root, chord tones (MIDI)
     'C': (36, [60, 64, 67]), 'Am': (45, [57, 60, 64]), 'F': (41, [57, 60, 65]), 'G': (43, [59, 62, 67]),
     'Dm': (38, [57, 62, 65]), 'E': (40, [56, 59, 64]),
+    'Bb': (34, [58, 62, 65]), 'Gm': (43, [55, 58, 62]), 'A': (45, [57, 61, 64]),
 }
 PLAN = [  # (start, end, chord, section)
     (0.0, 2.4, 'C', 'A'), (2.4, 4.8, 'Am', 'A'), (4.8, 7.2, 'F', 'A'), (7.2, 9.6, 'G', 'A'), (9.6, 11.0, 'C', 'A'),
@@ -211,6 +241,19 @@ PLAN = [  # (start, end, chord, section)
     (28.5, 30.0, 'C', 'D'), (30.0, 31.25, 'F', 'D'), (31.25, 32.4, 'G', 'D'), (32.4, 33.3, 'C', 'D'),
     (33.3, 37.5, 'C', 'E'),
 ]
+
+# "The answer machine": a quirky F major for the machine and the stencil, D minor while the tricksters try it,
+# a tense ostinato behind the curtain, a climb under the lanterns and an F major close.
+AGENT_PLAN = [
+    (0.0, 1.6, 'F', 'A'), (1.6, 3.2, 'Dm', 'A'), (3.2, 4.8, 'Bb', 'A'), (4.8, 6.5, 'C', 'A'),
+    (6.5, 8.0, 'F', 'A'), (8.0, 9.5, 'Dm', 'A'), (9.5, 11.0, 'Bb', 'A'), (11.0, 12.5, 'C', 'A'),
+    (12.5, 14.25, 'F', 'D'), (14.25, 16.0, 'C', 'D'), (16.0, 17.75, 'Dm', 'D'), (17.75, 19.5, 'Bb', 'D'),
+    (19.5, 21.25, 'Dm', 'B'), (21.25, 23.0, 'Bb', 'B'), (23.0, 24.75, 'Gm', 'B'), (24.75, 26.5, 'A', 'B'),
+    (26.5, 33.5, 'A', 'C'),
+    (33.5, 35.25, 'Dm', 'D'), (35.25, 37.0, 'Bb', 'D'), (37.0, 38.75, 'C', 'D'), (38.75, 40.5, 'F', 'D'),
+    (40.5, 46.0, 'F', 'E'),
+]
+PLANS = {'cent': PLAN, 'agent': AGENT_PLAN}
 
 
 def place(bus, start, sig, gain=1.0, pan=0.0):
@@ -239,10 +282,11 @@ def warp(scenes):
     return f2o
 
 
-def build(duration, cues, scenes=None):
+def build(duration, cues, scenes=None, score='cent'):
     n = int((duration + 0.5) * SR)
     w = warp(scenes)
-    plan = [(w(a), w(b) if b < 37.4 else duration, name, sec) for (a, b, name, sec) in PLAN]
+    base = PLANS[score]
+    plan = [(w(a), w(b) if i < len(base) - 1 else duration, name, sec) for i, (a, b, name, sec) in enumerate(base)]
     music = np.zeros((2, n))
     fx = np.zeros((2, n))
     for (a, b, name, sec) in plan:
@@ -328,7 +372,7 @@ def main():
     voice_path = sys.argv[3] if len(sys.argv) > 3 else None
     spec = json.load(open(cues_path))
     duration = spec['duration']
-    music, fx = build(duration, spec['cues'], spec.get('scenes'))
+    music, fx = build(duration, spec['cues'], spec.get('scenes'), spec.get('score', 'cent'))
     music = reverb(music, wet=0.22)
     fx = reverb(fx, wet=0.12)
     mix = 0.8 * music + fx

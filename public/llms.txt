@@ -9,6 +9,7 @@ Umangkumar Saija is an ISTQB-certified QA Analyst at Anatta Design (since August
 - Home: https://umangsaija.in/
 - Résumé (PDF): https://umangsaija.in/resume.pdf
 - Field notes (blog): https://umangsaija.in/blog/
+- How to test an AI agent that never answers the same way twice (Oct 2026): https://umangsaija.in/blog/testing-ai-agents/ — rubric grading instead of exact matches, LLM-as-judge and its biases, checking tool-call traces, red-teaming mapped to the OWASP Top 10 for LLM Applications 2025, and pass^k reliability, with a twelve-case test kit (CSV: https://umangsaija.in/assets/blog/testing-ai-agents/ai-agent-test-kit.csv)
 - Where did the cent go? Testing money in checkout (Oct 2026): https://umangsaija.in/blog/where-did-the-cent-go/ — floats, rounding rules, discount allocation, tax rounding and refunds, with a twelve-case test kit (CSV: https://umangsaija.in/assets/blog/where-did-the-cent-go/money-test-kit.csv)
 
 ## Contact

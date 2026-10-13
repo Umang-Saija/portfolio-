@@ -28,8 +28,11 @@ const FPS = 30;
 mkdirSync(out, { recursive: true });
 
 // The test kit's CSV, for readers without JavaScript. The BOM makes Excel read it as UTF-8.
-const { toCSV } = await import(join(root, 'src/blog/kit.js'));
-writeFileSync(join(out, 'money-test-kit.csv'), `\ufeff${toCSV()}\r\n`);
+// (only for the money note's films; the agent note's CSV comes from src/blog/agent-kit.js)
+if (!arg('page') || arg('page') === 'papercut.html') {
+  const { toCSV } = await import(join(root, 'src/blog/kit.js'));
+  writeFileSync(join(out, 'money-test-kit.csv'), `\ufeff${toCSV()}\r\n`);
+}
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
@@ -63,7 +66,7 @@ const duration = await film.evaluate(() => window.__duration);
 
 if (process.argv.includes('--events')) {
   // the film's sound cues, for music.py
-  writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, scenes: await film.evaluate(() => window.__scenes || null), cues: await film.evaluate(() => window.__cues || []) }, null, 1));
+  writeFileSync(join(out, 'cues.json'), JSON.stringify({ duration, score: await film.evaluate(() => window.__score || 'cent'), scenes: await film.evaluate(() => window.__scenes || null), cues: await film.evaluate(() => window.__cues || []) }, null, 1));
   console.log('cues written');
 } else if (preview) {
   for (const t of preview.split(',').map(Number)) {
@@ -98,7 +101,7 @@ if (process.argv.includes('--events')) {
   console.log('film done');
 
   if (!process.argv.includes('--no-og')) {
-    const og = await open('/scripts/blog-film/og.html', 1200, 630);
+    const og = await open(`/scripts/blog-film/${arg('og') || 'og.html'}`, 1200, 630);
     writeFileSync(join(out, 'og.png'), await og.screenshot({ type: 'png' }));
     console.log('og.png done');
   }
