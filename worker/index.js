@@ -8,8 +8,11 @@
  *
  * Cal.com holds the calendar, sends the invite and makes the video link. This file only asks it for times
  * and books one, so the Cal.com API key (the CAL_API_KEY secret) never reaches the browser.
+ * After a booking, worker/email.js sends the guest a confirmation in the site's design (only when RESEND_API_KEY is set).
  * Everything else is passed to the static site (ASSETS).
  */
+import { sendConfirmation } from './email.js';
+
 const CAL_DEFAULT = 'https://api.cal.com/v2';
 const calBase = (env) => env.CAL_BASE || CAL_DEFAULT; // CAL_BASE is only ever set in local tests
 const SLOTS_VERSION = '2024-09-04';
@@ -75,7 +78,14 @@ const throttled = (ip) => {
   return hits.length > 4;
 };
 
-async function book(request, env) {
+/** The video link of a booking, once Cal.com has made it. */
+const meetOf = (d) => [d?.meetingUrl, d?.location].find((u) => /^https:\/\//.test(u || '')) || '';
+const findMeet = (env) => async (uid) => {
+  const r = await fetch(`${calBase(env)}/bookings/${encodeURIComponent(uid)}`, { headers: calHeaders(env, BOOKINGS_VERSION) });
+  return r.ok ? meetOf((await r.json()).data) : '';
+};
+
+async function book(request, env, ctx) {
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
   const name = String(b.name || '').trim(); const email = String(b.email || '').trim(); const notes = String(b.notes || '').trim();
@@ -97,7 +107,11 @@ async function book(request, env) {
   };
   const r = await fetch(`${calBase(env)}/bookings`, { method: 'POST', headers: calHeaders(env, BOOKINGS_VERSION), body: JSON.stringify(body) });
   const text = await r.text();
-  if (r.ok) return json({ ok: true });
+  if (r.ok) {
+    let d = {}; try { d = JSON.parse(text).data || {}; } catch { /* booked all the same */ }
+    ctx?.waitUntil?.(sendConfirmation(env, { name, email, tz, start: body.start, end: d.end, uid: d.uid, meet: meetOf(d) }, findMeet(env)));
+    return json({ ok: true });
+  }
   // Someone else got the time first (Cal.com words this a few ways)
   if (r.status === 409 || /already|not available|no_available|unavailable|booked/i.test(text)) return json({ error: 'taken' }, 409);
   return json({ error: 'upstream', status: r.status }, 502);
@@ -179,7 +193,7 @@ export default {
     if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
     try {
       if (pathname === '/api/slots' && request.method === 'GET') return await slots(new URL(request.url), env, ctx);
-      if (pathname === '/api/book' && request.method === 'POST') return await book(request, env);
+      if (pathname === '/api/book' && request.method === 'POST') return await book(request, env, ctx);
       return json({ error: 'not_found' }, 404);
     } catch {
       return json({ error: 'server' }, 500);

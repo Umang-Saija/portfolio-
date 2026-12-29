@@ -25,3 +25,16 @@ The Worker only asks it for times and books one, so the Cal.com key never reache
 
 The form has a hidden trap field, the Worker allows a few bookings per visitor per ten minutes, and it only answers requests from the site itself.
 In Cal.com, also set a limit under the event's **Limits** (for example a maximum number of bookings per day) so nobody can fill every slot.
+
+## The designed confirmation email (optional, free)
+
+After a booking, `worker/email.js` sends the guest a confirmation in the site's design through Resend. It is off until the
+secret exists, and a failed email never affects the booking.
+
+1. Create a free account at resend.com.
+2. Domains → add `umangsaija.in` → "Sign in to Cloudflare" adds the DNS records. Wait for "Verified".
+3. API Keys → create one with "Sending access" only.
+4. Cloudflare → Workers → this site → Settings → Variables and Secrets → add a secret named `RESEND_API_KEY`.
+
+Cal.com still sends its own email, which carries the calendar invite. The clock pictures are in `public/email/`, one for
+every half hour. Never commit the key.
