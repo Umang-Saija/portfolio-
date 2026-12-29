@@ -36,9 +36,9 @@ export const looking = ({ root, $, on, off, calm, touch, ph, eye, go, live }) =>
 
   // ---- asking the server
   const post = (u, b) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), signal: ctl.signal });
-  const fill = () => practice.replace(/%i_(\w+)%/g, (_, n) => lo.dataset[n] || '');
+  const fill = () => practice.replace(/%i_(\w+)%/g, (_, n) => { try { return new URL(lo.dataset[n], document.baseURI).href; } catch (e) { return lo.dataset[n] || ''; } });
   const open = async (v) => {
-    if (!own) { await new Promise((r) => setTimeout(r, 900)); return { html: fill(), facts: { url: location.origin.replace(/^null$|^http:.*/, 'https://umangsaija.in') + PRACTICE, ms: 240, robots: '' } }; }
+    if (!own) { await new Promise((r) => setTimeout(r, 900)); return { html: fill(), facts: { url: 'https://umangsaija.in' + PRACTICE, ms: 240, robots: '' } }; }
     const r = await post('/api/look', { url: v }), x = r.headers.get('x-look'); if (!x) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error || 'server'), { status: j.status, at: j.url, why: `answer ${r.status}` }); }
     const facts = JSON.parse(decodeURIComponent(x)), b = new Uint8Array(await r.arrayBuffer()), head = new TextDecoder('latin1').decode(b.subarray(0, 3000)), cs = /charset\s*=\s*["']?([\w-]+)/i.exec(facts.type || '')?.[1] || /<meta[^>]+charset\s*=\s*["']?\s*([\w-]+)/i.exec(head)?.[1] || 'utf-8'; let t; try { t = new TextDecoder(cs); } catch (e) { t = new TextDecoder(); } return { html: t.decode(b), facts };
   };
