@@ -51,7 +51,7 @@ export function proof(S, when) {
   const place = (node) => {
     if (typeof node === 'string') return parts[node] || parts.address; if (map.has(node)) return map.get(node);
     const inn = [...node.querySelectorAll('*')].find((x) => map.has(x)); if (inn) return map.get(inn);
-    const t = cut(nameOf(node) || node.textContent || '', 44), icon = node.matches(BTN + ',a'), chip = el('span', `lo-ch${t ? '' : ' no'}`, t || (icon ? 'No name' : node.localName === 'img' ? 'Picture' : 'Empty')); map.set(node, chip);
+    const t = cut(nameOf(node) || node.textContent || '', 44), icon = node.matches(BTN + ',a'), chip = el('span', `lo-ch${t ? '' : ' no'}`, t || (icon ? 'No name' : node.localName === 'img' ? 'Picture' : 'Field')); map.set(node, chip);
     for (let p = node.parentElement; p; p = p.parentElement) { if (boxes.has(p)) { boxes.get(p).append(chip); return chip; } if (map.has(p) && !boxes.has(p) && p !== S.doc.body) { map.get(p).after(chip); return chip; } }
     let last = flow[0][1]; for (const [n, e] of flow) if (n && n.compareDocumentPosition(node) & 4) last = e; last.after(chip); return chip;
   };
