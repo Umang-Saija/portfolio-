@@ -125,7 +125,8 @@ export function walkHere(url, env) {
     try {
       const pause = last + 21000 - Date.now(); last = Math.max(Date.now(), last + 21000); if (pause > 45000) { emit({ t: 'end', error: 'busy' }); return; } if (pause > 0) { emit({ t: 'queue', ms: pause }); await new Promise((r) => setTimeout(r, pause)); }
       if (gone) return; if (!axe) axe = await (await env.ASSETS.fetch('https://umangsaija.in/look/axe.js')).text();
-      const a = await env.BROWSER.fetch(HOST, { method: 'POST' }), t = await a.text(); if (a.status !== 200) { emit({ t: 'end', error: /time limit|exceeded for today/i.test(t) ? 'used_up' : a.status === 429 ? 'busy' : 'no_browser', why: t.slice(0, 160) }); return; }
+      let a, t; for (let i = 0; ; i++) { a = await env.BROWSER.fetch(HOST, { method: 'POST' }); t = await a.text(); const s = +a.headers.get('retry-after') || 21; if (a.status !== 429 || /time limit|exceeded for today/i.test(t) || i > 1 || s > 40 || gone) { if (a.status === 429 && !/time limit/i.test(t)) t = `${t} (time limit for today? wait ${s})`; break; } emit({ t: 'queue', ms: s * 1000 }); await new Promise((r) => setTimeout(r, s * 1000)); last = Date.now(); }
+      if (a.status !== 200) { emit({ t: 'end', error: /time limit|exceeded for today/i.test(t) ? 'used_up' : a.status === 429 ? 'busy' : 'no_browser', why: t.slice(0, 160) }); return; }
       const id = JSON.parse(t).sessionId, r = await env.BROWSER.fetch(`${HOST}/${id}`, { headers: { Upgrade: 'websocket' } }); ws = r.webSocket; if (!ws) { emit({ t: 'end', error: 'no_browser', why: `connect ${r.status}` }); return; } ws.accept();
       const conn = { send: (d) => ws.send(d) }; ws.addEventListener('message', (e) => conn.onmessage?.(e.data)); ws.addEventListener('close', () => conn.onclose?.());
       const cap = setTimeout(() => { try { ws.close(); } catch {} }, 115000);
