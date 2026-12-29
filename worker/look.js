@@ -3,12 +3,15 @@
  * visitor would, and hands its code to the visitor's own browser, which does the checking (src/look/checks.js).
  *
  *   POST /api/look   { url }     the page's code as plain text, with facts about the answer in the x-look header
+ *   POST /api/walk   { url }     a real phone-size Chrome walks the store (worker/walk.js); answers line by line as it goes
  *   POST /api/probe  { items }   up to 16 addresses from that page: do they answer, how heavy are they
  *
  * It is not a general-purpose proxy: only same-site requests, only public web addresses, no cookies or logins, HTML only,
  * a size limit, and a small allowance per visitor and per day. It says who it is, and if a site does not want robots it
  * stops there. Nothing about the address or the page is stored.
  */
+import { walk } from './walk.js';
+
 const AGENT = 'Mozilla/5.0 (compatible; UmangSaijaLook/1.0; +https://umangsaija.in/look/)';
 export const MAX_BYTES = 4 * 1024 * 1024;
 const ITEMS = 16, HOPS = 5, OWN = /^(www\.)?umangsaija\.in$/;
@@ -96,8 +99,38 @@ export async function probe(request, env, json) {
 /** Runs inside the Durable Object. Counts live in memory; only the day's total is written down. */
 export async function allow(box, storage, { take, who: w }) {
   const now = Date.now(), v = (box.get(w) || []).filter((x) => now - x.t < 3600000);
+  if (take === 'walk') { const l = v.filter((x) => x.w).length, n = v[v.length - 1]; if (!n || n.w || l >= 4) return false; n.w = 1; return true; } // a visitor gets four of these an hour
   if (take === 'probe') { const l = v[v.length - 1]; if (!l || l.p <= 0) return false; l.p--; return true; }
   const day = new Date(now).toISOString().slice(0, 10), d = (await storage.get('look:day')) || {}, n = d.day === day ? d.n : 0;
   if (v.length >= 12 || n >= 1500) return false;
   v.push({ t: now, p: 6 }); box.set(w, v); if (box.size > 5000) box.clear(); await storage.put('look:day', { day, n: n + 1 }); return true;
+}
+
+// ───────── the walk ─────────
+/** Hands the address to the Durable Object that owns the browser, and passes its lines straight on. */
+export async function walkRoute(request, env, json) {
+  let b; try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
+  const url = publicUrl(b?.url); if (!url) return json({ error: 'bad_url' }, 400);
+  if (!env.BROWSER || !env.LOVES) return json({ error: 'no_browser' }, 503);
+  if (!(await allowed(request, env, 'walk'))) return json({ error: 'slow_down' }, 429);
+  return env.LOVES.get(env.LOVES.idFromName('look:walk')).fetch('https://look.internal/', { method: 'POST', body: JSON.stringify({ op: 'walk', url: url.href }) });
+}
+const HOST = 'https://browser.internal/v1/devtools/browser';
+let axe = null, last = 0;
+/** Runs inside the Durable Object, which may think for longer than a Worker. One browser at a time: the free plan gives ten minutes a day. */
+export function walkHere(url, env) {
+  const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder(); let gone = false, ws = null;
+  const emit = (o) => { if (!gone) w.write(enc.encode(`${JSON.stringify(o)}\n`)).catch(() => { gone = true; try { ws?.close(); } catch {} }); };
+  (async () => {
+    try {
+      const pause = last + 21000 - Date.now(); last = Math.max(Date.now(), last + 21000); if (pause > 45000) { emit({ t: 'end', error: 'busy' }); return; } if (pause > 0) { emit({ t: 'queue', ms: pause }); await new Promise((r) => setTimeout(r, pause)); }
+      if (gone) return; if (!axe) axe = await (await env.ASSETS.fetch('https://umangsaija.in/look/axe.js')).text();
+      const a = await env.BROWSER.fetch(HOST, { method: 'POST' }), t = await a.text(); if (a.status !== 200) { emit({ t: 'end', error: /time limit|exceeded for today/i.test(t) ? 'used_up' : a.status === 429 ? 'busy' : 'no_browser', why: t.slice(0, 160) }); return; }
+      const id = JSON.parse(t).sessionId, r = await env.BROWSER.fetch(`${HOST}/${id}`, { headers: { Upgrade: 'websocket' } }); ws = r.webSocket; if (!ws) { emit({ t: 'end', error: 'no_browser', why: `connect ${r.status}` }); return; } ws.accept();
+      const conn = { send: (d) => ws.send(d) }; ws.addEventListener('message', (e) => conn.onmessage?.(e.data)); ws.addEventListener('close', () => conn.onclose?.());
+      const cap = setTimeout(() => { try { ws.close(); } catch {} }, 58000);
+      try { await walk(conn, url, emit, { axe, limit: 45000 }); } finally { clearTimeout(cap); try { ws.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); } catch {} setTimeout(() => { try { ws.close(); } catch {} }, 300); await env.BROWSER.fetch(`${HOST}/${id}`, { method: 'DELETE' }).catch(() => {}); }
+    } catch (e) { emit({ t: 'end', error: 'broke', why: String(e?.message || e).slice(0, 200) }); } finally { w.close().catch(() => {}); }
+  })();
+  return new Response(readable, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-encoding': 'identity' } });
 }

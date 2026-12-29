@@ -12,6 +12,8 @@
     "run_worker_first": ["/api/*"]
   },
   // Love reacts on the field notes: one SQLite-backed Durable Object per note (worker/index.js, class Loves)
+  // A real Chrome for "Let me look at your store" (worker/walk.js). The free plan has ten minutes of it a day.
+  "browser": { "binding": "BROWSER" },
   "durable_objects": { "bindings": [{ "name": "LOVES", "class_name": "Loves" }] },
   "migrations": [{ "tag": "v1-loves", "new_sqlite_classes": ["Loves"] }],
   // Not secret. The secrets are set in the Cloudflare dashboard: GOOGLE_SCRIPT_URL and GOOGLE_SCRIPT_KEY (or CAL_API_KEY, the old way).

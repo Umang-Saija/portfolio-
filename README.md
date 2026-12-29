@@ -58,9 +58,15 @@ Intro film piano: Salamander Grand Piano by Alexander Holm, [CC BY 3.0](https://
 
 ## Let me look at your store (`/look/`)
 
-A visitor gives one address. `worker/look.js` opens that public page once and streams its code back; the visitor's own
-browser does the checking (`src/checks.js`), draws the paper proof (`src/proof.js`) and shows the findings (`src/look.js`).
-Every check stays quiet unless the code proves it. Nothing about the address or the page is stored.
+A visitor gives one address and gets at most five bugs, each with a photo, steps, and what should happen.
 
-Limits: 12 looks an hour for each visitor, 1,500 a day for everyone (`allow` in `worker/look.js`). If a site does not let
-automated visitors in, it stops there and says so. The practice store with planted mistakes is `src/practice.html`.
+- `worker/walk.js` is the tester: a real phone-size Chrome (Cloudflare Browser Run, the `BROWSER` binding) opens the front
+  page on 4G, tries the links, opens a product, taps Add to cart and opens the cart. It never goes to checkout, and it
+  empties the cart it filled. Every bug is checked a second time before it counts.
+- `worker/look.js` opens the page's code once and runs the walk inside the Durable Object, one browser at a time.
+- `src/checks.js` reads the code in the visitor's own browser, `src/report.js` picks the five worst, `src/look.js` shows them.
+- `test/store.mjs` is a pretend store whose bugs can be switched on one by one.
+
+Limits: the free plan gives ten browser minutes a day, about 20 to 30 tests. After that the page says so and only reads the
+code. A visitor gets four full tests an hour. If a site does not let automated visitors in, the test stops and says so.
+Accessibility rules come from axe-core (MPL-2.0, `public/look/axe.js`).
