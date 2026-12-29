@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { confirmation, firstName, sendConfirmation } from './email.js';
+import { confirmation, firstName, invite, sendConfirmation } from './email.js';
 
 const base = { name: 'Priya Shah', email: 'priya@example.com', tz: 'Asia/Kolkata', start: '2027-01-05T05:00:00.000Z', end: '2027-01-05T05:30:00.000Z', uid: 'abc123', meet: 'https://meet.google.com/abc-defg-hij' };
 
@@ -32,4 +32,11 @@ test('email: off without a key, and a Resend outage never throws', async () => {
   assert.equal(await sendConfirmation({}, base, async () => ''), 'off'); const old = globalThis.fetch, log = console.error; console.error = () => {};
   globalThis.fetch = async () => { throw new Error('down'); };
   try { assert.equal(await sendConfirmation({ RESEND_API_KEY: 'x' }, base, async () => ''), 'failed'); } finally { globalThis.fetch = old; console.error = log; }
+});
+
+test('email: the calendar invite is valid and cannot be broken by what a visitor types', () => {
+  const i = invite({ ...base, name: 'Zoë', email: 'zoe@example.com\r\nATTENDEE:mailto:x@evil.example', now: new Date('2026-12-29T12:00:00Z') });
+  for (const l of ['METHOD:REQUEST', 'UID:abc123', 'DTSTART:20270105T050000Z', 'DTEND:20270105T053000Z', 'LOCATION:https://meet.google.com/abc-defg-hij']) assert.ok(i.includes(`${l}\r\n`), l);
+  assert.ok(!/\r\nATTENDEE:mailto/.test(i)); for (const l of i.split('\r\n')) assert.ok(new TextEncoder().encode(l).length <= 75, l);
+  assert.ok(confirmation({ ...base, single: true }).html.includes('this one email is all you need')); assert.ok(!confirmation({ ...base, single: true }).text.includes('Cal.com.'));
 });

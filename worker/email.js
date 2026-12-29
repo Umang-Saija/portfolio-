@@ -21,10 +21,26 @@ const clock = (start, tz) => {
   return `${SITE}/email/clock-${String(h).padStart(2, '0')}${+p.minute < 30 ? '00' : '30'}.jpg`;
 };
 
-export function confirmation({ name, start, end, tz, meet, uid }) {
+const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+const icsText = (s) => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&');
+/** Calendar lines may be 75 bytes at most; longer ones continue on the next line after a space. */
+const fold = (l) => { const out = []; let cur = '', n = 0; for (const c of l) { const b = new TextEncoder().encode(c).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += c; n += b; } return [...out, cur].join('\r\n'); };
+
+/** The calendar invite itself, so the guest needs no second email. */
+export function invite({ name, email, start, end, meet, uid, change = '', now = new Date() }) {
+  const s = new Date(start), e = new Date(end || s.getTime() + 18e5), join = httpsUrl(meet), who = firstName(name) || 'Guest', to = String(email).replace(/[\s"<>;,]/g, '');
+  return ['BEGIN:VCALENDAR', 'PRODID:-//Umang Saija//Booking//EN', 'VERSION:2.0', 'CALSCALE:GREGORIAN', 'METHOD:REQUEST', 'BEGIN:VEVENT', `UID:${String(uid).replace(/[^\w@.-]/g, '')}`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(s)}`, `DTEND:${stamp(e)}`, 'SEQUENCE:0', 'STATUS:CONFIRMED',
+    'SUMMARY:Call with Umang Saija', `ORGANIZER;CN=Umang Saija:mailto:${REPLY}`, `ATTENDEE;CN=${who};ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${to}`,
+    ...(join ? [`LOCATION:${icsText(join)}`] : []), `DESCRIPTION:${icsText([join && `Join: ${join}`, change && `Change or cancel: ${change}`].filter(Boolean).join('\n'))}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Call with Umang Saija', 'TRIGGER:-PT15M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+}
+
+/** `single` means this is the only email the guest gets, with the calendar invite attached. */
+export function confirmation({ name, start, end, tz, meet, uid, single = false }) {
   const s = new Date(start), e = new Date(end || s.getTime() + 18e5), f = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o });
   const day = f({ weekday: 'long', day: 'numeric', month: 'long' }).format(s).replace(',', ''), t = f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const time = `${t.format(s)} to ${t.format(e)}`, zone = `${tz.split('/').pop().replace(/_/g, ' ')} time`, hi = firstName(name), join = httpsUrl(meet), change = uid ? `https://cal.com/booking/${encodeURIComponent(uid)}` : '';
+  const cal = single ? 'The calendar invite is attached, so this one email is all you need.' : 'The calendar invite comes in a separate email from Cal.com.';
   const H = "font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:-.5px;", B = 'font-family:Arial,Helvetica,sans-serif;';
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>Your call with Umang Saija</title>
@@ -43,10 +59,10 @@ export function confirmation({ name, start, end, tz, meet, uid }) {
     : `<p style="margin:0;${B}font-size:17px;line-height:26px;color:#2A0508;">The video link is in your calendar invite.</p>`}</td></tr>
 <tr><td class="px" style="padding:36px 44px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:4px solid #2A0508;padding-top:22px;${H}font-size:22px;line-height:28px;color:#2A0508;">Bring one worry</td></tr>
 <tr><td style="padding-top:8px;${B}font-size:17px;line-height:27px;color:#2A0508;">Think of the part of your launch that worries you most. A link to it helps too: reply to this email and I’ll look before we talk.</td></tr></table></td></tr>
-<tr><td class="px" style="padding:26px 44px 40px;${B}font-size:15px;line-height:24px;color:#6B3B40;">The calendar invite comes in a separate email from Cal.com.${change ? ` Need another time? <a href="${esc(change)}" style="color:#C41509;font-weight:bold;">Change or cancel the call</a>.` : ''}</td></tr>
+<tr><td class="px" style="padding:26px 44px 40px;${B}font-size:15px;line-height:24px;color:#6B3B40;">${cal}${change ? ` Need another time? <a href="${esc(change)}" style="color:#C41509;font-weight:bold;">Change or cancel the call</a>.` : ''}</td></tr>
 <tr><td class="px" bgcolor="#2A0508" style="background:#2A0508;padding:28px 44px;${B}font-size:15px;line-height:26px;color:#FFF6EC;"><b style="${H}font-size:18px;">Umang Saija</b><br>QA analyst, Ahmedabad<br><a href="${SITE}/" style="color:#FFF6EC;">umangsaija.in</a> &nbsp; <a href="https://www.linkedin.com/in/umang-saija-141358245" style="color:#FFF6EC;">LinkedIn</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [`${hi ? `Hi ${hi}, your` : 'Your'} call with Umang Saija is set.`, '', day, `${time} (${zone})`, '', join ? `Join the video call: ${join}` : 'The video link is in your calendar invite.', '', 'Bring one worry: the part of your launch that worries you most. Reply with a link to it and I’ll look before we talk.', '', 'The calendar invite comes in a separate email from Cal.com.', ...(change ? [`Change or cancel: ${change}`] : []), '', 'Umang Saija', SITE].join('\n');
+  const text = [`${hi ? `Hi ${hi}, your` : 'Your'} call with Umang Saija is set.`, '', day, `${time} (${zone})`, '', join ? `Join the video call: ${join}` : 'The video link is in your calendar invite.', '', 'Bring one worry: the part of your launch that worries you most. Reply with a link to it and I’ll look before we talk.', '', cal, ...(change ? [`Change or cancel: ${change}`] : []), '', 'Umang Saija', SITE].join('\n');
   return { subject: `Your call with Umang: ${day}, ${t.format(s)}`, html, text };
 }
 
