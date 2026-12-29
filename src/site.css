@@ -220,6 +220,10 @@ body{margin:0;background:#2A0508}
 @media (min-width:901px){.bkp .ov.fm{width:min(54vw,1010px)}}
 .qt .w{white-space:nowrap}
 .bpv{margin-top:26px;font-size:17px;opacity:.85}.ct3 .bpv button,.bpv button{background:none;border:0;padding:12px 6px;color:#FFF6EC;font:700 17px 'Saija Text',sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em;cursor:pointer}
+/* squarer windows: the words sit on a dark floor, clear of the sweater */
+@media (min-width:901px) and (max-aspect-ratio:3/2){.hero:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(0deg,rgba(26,3,6,.92) 10%,rgba(26,3,6,.60) 48%,transparent);z-index:2;pointer-events:none}.hero .tx,.hero .ac{color:#FFF3E4}}
+.nogl .rm{background:#F8EBDD url(/s/hw.9d85e5c2.webp) center/cover}@media (max-aspect-ratio:3/2){.nogl .rm{background-image:url(/s/hm.b0d8c376.webp)}}@media (max-width:900px){.nogl .rm{background:#F8EBDD url(/s/ht.7ab4ec07.webp) center/cover}}
+@media (max-aspect-ratio:3/2){.nogl .rm{background-size:100% auto;background-position:center bottom}}@media (max-width:900px){.nogl .rm{background-size:cover;background-position:center top}}
 
 
 /* the notes on the live site: the full text, its sources, films and hearts */
