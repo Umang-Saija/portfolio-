@@ -67,6 +67,6 @@ A visitor gives one address and gets at most five bugs, each with a photo, steps
 - `src/checks.js` reads the code in the visitor's own browser, `src/report.js` picks the five worst, `src/look.js` shows them.
 - `test/store.mjs` is a pretend store whose bugs can be switched on one by one.
 
-Limits: the free plan gives ten browser minutes a day, about 20 to 30 tests. After that the page says so and only reads the
+Limits: the free plan gives ten browser minutes a day, about ten tests. After that the page says so and only reads the
 code. A visitor gets four full tests an hour. If a site does not let automated visitors in, the test stops and says so.
 Accessibility rules come from axe-core (MPL-2.0, `public/look/axe.js`).

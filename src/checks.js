@@ -37,10 +37,12 @@ export function inspect(html, facts, now = new Date()) {
   const baseEl = doc.querySelector('base[href]'), base = (baseEl && abs(baseEl.getAttribute('href'), url)?.href) || url.href, meta = (n) => { const m = $$(doc, 'meta').find((x) => (x.getAttribute('name') || x.getAttribute('property') || '').toLowerCase() === n); return m ? clean(m.getAttribute('content')) : null; };
   const title = clean(doc.querySelector('head > title, title')?.textContent), body = doc.body, ld = $$(doc, 'script[type="application/ld+json"]').map((s) => s.textContent), scripts = $$(doc, 'script[src]').map((s) => s.getAttribute('src')); $$(doc, 'noscript').forEach((n) => n.remove());
   const http = url.protocol === 'https:' ? $$(doc, 'script[src],iframe[src],link[rel~="stylesheet"][href],img[src],source[src],video[src],audio[src]').filter((e) => /^http:\/\//i.test((e.getAttribute('src') || e.getAttribute('href') || '').trim())) : [];
-  $$(doc, 'script,style').forEach((n) => n.remove());
+  // the page as it is, styles and all, with every piece numbered, for when it has to be shown without the test phone
+  $$(doc, 'script,meta[http-equiv],base').forEach((n) => n.remove()); $$(doc, 'body *').forEach((e, i) => e.setAttribute('data-us', i)); $$(doc, 'img[data-src]:not([src]),img[data-src][src^="data:"]').forEach((e) => { const q = picture(e, base); if (q) e.setAttribute('src', q.u); }); const page = doc.documentElement.outerHTML;
+  $$(doc, 'style').forEach((n) => n.remove());
   const text = clean(body?.textContent), wall = /^(just a moment|attention required|access denied|pardon our interruption|robot or human|are you a robot|security check|verifying you are human)/i.test(title);
   const lock = /\/password\/?$/.test(url.pathname) || (doc.querySelector('form[action*="/password"]') && /password/i.test(body?.className + ' ' + title + ' ' + text.slice(0, 400)) && text.length < 1500);
-  const thin = text.length < 220 && scripts.length > 0, S = { doc, url, base, title, facts, found, ok, thin, state: wall ? 'blocked' : lock ? 'password' : 'ok', desc: meta('description') || '', share: null, counts: {} }; if (S.state !== 'ok') return S;
+  const thin = text.length < 220 && scripts.length > 0, S = { doc, page, url, base, title, facts, found, ok, thin, state: wall ? 'blocked' : lock ? 'password' : 'ok', desc: meta('description') || '', share: null, counts: {} }; if (S.state !== 'ok') return S;
 
   // ---- can people and Google find it
   const robots = [meta('robots'), meta('googlebot'), facts.robots].filter(Boolean).join(', ');
