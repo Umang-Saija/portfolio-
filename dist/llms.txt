@@ -7,6 +7,14 @@ Umangkumar Saija is an ISTQB-certified QA Analyst at Anatta Design (since August
 ## Pages
 
 - Home: https://umangsaija.in/
+- About, certifications and work history: https://umangsaija.in/about/
+- Project, wholesale wine ordering: https://umangsaija.in/work/wholesale-wine/
+- Project, customer data (Data Cloud): https://umangsaija.in/work/customer-data/
+- Project, Shopify rebuild: https://umangsaija.in/work/shopify-rebuild/
+- Project, sites for many countries: https://umangsaija.in/work/many-countries/
+- Project, travel booking: https://umangsaija.in/work/travel-booking/
+- Contact: https://umangsaija.in/contact/
+- Book a 30-minute call: https://umangsaija.in/book/
 - Résumé (PDF): https://umangsaija.in/resume.pdf
 - Field notes (blog): https://umangsaija.in/blog/
 - How to test an AI agent that never answers the same way twice (Oct 2026): https://umangsaija.in/blog/testing-ai-agents/ — rubric grading instead of exact matches, LLM-as-judge and its biases, checking tool-call traces, red-teaming mapped to the OWASP Top 10 for LLM Applications 2025, and pass^k reliability, with a twelve-case test kit (CSV: https://umangsaija.in/assets/blog/testing-ai-agents/ai-agent-test-kit.csv)
