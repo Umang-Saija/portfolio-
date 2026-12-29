@@ -9,7 +9,7 @@ Personal portfolio of **Umangkumar Saija**, ISTQB-certified QA Analyst at Anatta
 - **Pages:** plain HTML in `pages/`, one file per address, readable without JavaScript.
 - **Motion and 3D:** three.js and Lenis, in `src/`. One graphics engine per page, shared by every 3D section.
 - **Hosting:** Cloudflare Workers. The committed `dist/` folder is served as static files; one small Worker (`worker/index.js`) answers `/api/*` for booking and hearts.
-- **Booking:** Cal.com API v2 behind the Worker, so the API key never reaches the browser. See [`BOOKING.md`](BOOKING.md).
+- **Booking:** straight into Umang's Google Calendar through his own Google script (`google/Code.gs`), with one designed email per booking. Cal.com is the fallback until the script is connected. See [`BOOKING.md`](BOOKING.md).
 
 ## Pages
 
@@ -28,7 +28,7 @@ The old `/#book` link still works: it goes to `/book/`.
 ```bash
 npm install
 npm run build      # writes dist/
-npm test           # Worker tests, against a pretend Cal.com
+npm test           # Worker and Google script tests, against pretend services
 npx wrangler dev   # the site and the Worker together, on this computer
 ```
 
@@ -47,7 +47,7 @@ src/page.js       the interactive bits inside notes, and the hearts
 src/site.css      all styles
 public/s/         pictures, fonts and media, named by content so browsers can keep them for good
 public/assets/    older images, films and test kits that other sites and notes link to
-worker/           /api/slots, /api/book and /api/love, with tests
+worker/           /api/slots, /api/book, /api/call and /api/love, the emails, with tests
 ```
 
 The previous site is kept in the branch `old-site`.

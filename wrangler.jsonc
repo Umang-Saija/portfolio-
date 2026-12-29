@@ -14,8 +14,10 @@
   // Love reacts on the field notes: one SQLite-backed Durable Object per note (worker/index.js, class Loves)
   "durable_objects": { "bindings": [{ "name": "LOVES", "class_name": "Loves" }] },
   "migrations": [{ "tag": "v1-loves", "new_sqlite_classes": ["Loves"] }],
-  // Not secret. The API key is the CAL_API_KEY secret, set in the Cloudflare dashboard.
+  // Not secret. The secrets are set in the Cloudflare dashboard: GOOGLE_SCRIPT_URL and GOOGLE_SCRIPT_KEY (or CAL_API_KEY, the old way).
   "vars": {
+    // When people can book, in India time. Days: 0 is Sunday, 1 is Monday, 6 is Saturday.
+    "HOURS": { "days": [1, 2, 3, 4, 5], "from": "09:00", "to": "17:00", "minutes": 30, "notice_hours": 2, "ahead_days": 28 },
     "CAL_USERNAME": "umang-saija-tazqba",
     "CAL_EVENT_SLUG": "30min"
   }

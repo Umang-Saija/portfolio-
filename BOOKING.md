@@ -1,40 +1,39 @@
-# Booking ("Book a call")
+# Booking
 
-Every "Book a call" link opens `/book/` (`pages/book/index.html`, `src/book.js`). It reads open times from the Worker, books one, and shows the result on the same page. If the times cannot load, it says so and gives the email address; it never shows made-up times on umangsaija.in. On any other address without the Worker it shows sample times, marked as a preview.
-
-## How it works
+Guests book on `/book/` and change or cancel on `/book/change/`. No booking company is involved: the call goes straight into Umang's Google Calendar, with a Meet link, and the guest gets **one** email in the site's design with the calendar invite attached.
 
 ```
-browser  ->  /api/slots, /api/book  (worker/index.js, same Cloudflare Worker as the site)  ->  Cal.com API v2
+browser -> /api/slots, /api/book, /api/call (worker/) -> Google script (google/Code.gs) -> Calendar, Meet, Gmail
 ```
 
-Cal.com keeps the calendar, blocks busy times, makes the Google Meet link and emails the invite.
-The Worker only asks it for times and books one, so the Cal.com key never reaches the browser.
+Until `GOOGLE_SCRIPT_URL` and `GOOGLE_SCRIPT_KEY` are both set, the Worker uses Cal.com as before (`CAL_API_KEY`).
 
-- `worker/index.js`: the two endpoints. Everything else is served from `dist/`.
-- `worker/index.test.mjs`: `npm test`. Runs the Worker against a pretend Cal.com.
-- `wrangler.jsonc`: `run_worker_first: ["/api/*"]` means only `/api/*` wakes the Worker; `vars` holds the Cal.com username and event slug (not secret).
-- **Secret:** `CAL_API_KEY`, set in the Cloudflare dashboard under the Worker's **Settings > Variables and secrets** (the runtime one, not the one under Builds).
+## Connect Google (once)
 
-## Contract
+1. Signed in as saijaumang@gmail.com, open **script.new**. Delete what is there, paste all of `google/Code.gs`, and save.
+2. Left side, **Services > +**, choose **Google Calendar API**, **Add**.
+3. At the top choose the function **setup** and press **Run**. Allow access. Google warns that the app is not verified, because it is your own script: **Advanced > Go to ... (unsafe) > Allow**.
+4. The log says "Everything works" and shows a key. Keep it private.
+5. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. **Deploy**, then copy the web app URL (it ends in `/exec`).
+6. Cloudflare > the site's Worker > **Settings > Variables and secrets**, add two **secrets**: `GOOGLE_SCRIPT_URL` (the URL) and `GOOGLE_SCRIPT_KEY` (the key). Deploy.
+7. Book a call from another email address to check it. To go back to Cal.com, delete the two secrets.
 
-- `GET /api/slots?from=<ISO>&to=<ISO>` returns `{ "slots": ["2026-10-08T04:30:00.000Z", ...] }` (UTC, 30-minute starts).
-- `POST /api/book` with `{ start, name, email, notes, tz }` returns `{ "ok": true }`, or `409 { "error": "taken" }`, or `429` when one visitor tries too often.
+"Anyone" lets the website reach the script. It answers nothing without the key.
+If `google/Code.gs` changes: paste it again, then **Deploy > Manage deployments > Edit > New version**. The URL stays the same.
 
-## Keeping spam out
+## Everyday use
 
-The form has a hidden trap field, the Worker allows a few bookings per visitor per ten minutes, and it only answers requests from the site itself.
-In Cal.com, also set a limit under the event's **Limits** (for example a maximum number of bookings per day) so nobody can fill every slot.
+- **Take time off:** put a busy event in Google Calendar. The time disappears from the site within a minute or two.
+- **Change the hours:** edit `HOURS` in `wrangler.jsonc`. Days: 0 is Sunday, 1 is Monday. India time.
+- **Change or cancel a call:** use the link in the "New call" email, and the guest gets the designed email. From Google Calendar it works too, with Google's own email.
 
-## The designed confirmation email (optional, free)
+## Limits that keep spam out
 
-After a booking, `worker/email.js` sends the guest a confirmation in the site's design through Resend. It is off until the
-secret exists, and a failed email never affects the booking.
+A hidden trap field, a few tries per visitor every ten minutes, at most two coming calls per guest, and 40 bookings and changes a day. The guest's note is only ever sent to Umang.
 
-1. Create a free account at resend.com.
-2. Domains → add `umangsaija.in` → "Sign in to Cloudflare" adds the DNS records. Wait for "Verified".
-3. API Keys → create one with "Sending access" only.
-4. Cloudflare → Workers → this site → Settings → Variables and Secrets → add a secret named `RESEND_API_KEY`.
+## Files
 
-Cal.com still sends its own email, which carries the calendar invite. The clock pictures are in `public/email/`, one for
-every half hour. Never commit the key.
+- `worker/google.js`: hours, open times, and the calls to the script. `worker/email.js`: the emails and the invite.
+- `google/Code.gs`: the script. If Gmail cannot send, it lets Google send its own invitation, so a guest is never left without one.
+- `public/email/`: the clock pictures, one for every half hour, and the cancelled one.
+- `npm test` runs the real script against a pretend Calendar and Gmail.

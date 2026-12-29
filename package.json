@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "wrangler dev",
-    "test": "node --test worker/index.test.mjs worker/email.test.mjs"
+    "test": "node --test worker/index.test.mjs worker/google.test.mjs"
   },
   "dependencies": {
     "lenis": "1.3.32",
