@@ -51,7 +51,7 @@ export const more = ({ THREE, kit, paint, inst, C, V3, rnd, mergeGeometries, Rou
   };
   /* ---------- eyes */
   const LOOK = `vec3 c0 = iA.xyz; c0.y += sin( uT * .8 + iB.x * 6.28 ) * .045 * iA.w; c0 += push( c0, 1.7 ) * .28; vec3 tg = uLk - c0; float sac = floor( uT * ( .5 + iB.x ) + iB.y * 9. ); tg += vec3( sin( sac * 12.7 ), cos( sac * 7.3 ), 0. ) * .55; vec3 zz = normalize( tg );
-      float bt = fract( uT * ( .10 + .12 * iB.x ) + iB.y ), bl = max( smoothstep( 0., .018, bt ) * smoothstep( .055, .03, bt ), uShut );`;
+      float bt = fract( uT * ( .10 + .12 * iB.x ) + iB.y ), bl = max( smoothstep( 0., .018, bt ) * ( 1. - smoothstep( .03, .055, bt ) ), uShut );`;
   const eyes = (list, o) => {
     const S = kit({ hot: '#FFF6EC', deep: '#F4E4D4', sh: [o.sx || 0, 0, o.sw || 5.4, 2.4], cy: 3.4, free: 0, spin: .3, dive: o.dive, marks: o.marks, nry: o.nry }); S.U.uFogC.value.set(...C('#F3DCC8'));
     const n = list.length, A = [], B = [], D = [], L = []; for (const e of list) { A.push(e.x, e.y, e.z, e.r); B.push(e.s ?? Math.random(), (e.x * 7.13 + e.y * 3.7 + 90) % 1, e.sq ?? 0, 0); D.push(...C(e.c), 0); L.push(...C(e.l), 0); }

@@ -52,7 +52,7 @@ function run(root, api) {
   const PG = (a) => a.dataset.p || (/([^/]+)\.dc\.html/.exec(a.getAttribute('href') || '') || [])[1] || ''; on(window, 'pageshow', (e) => { if (e.persisted) { ext.lid.open(); } });
   // the logo, or a link to the page you are already on: the eyelid shuts, and you are back at the top
   on(root, 'click', (e) => { const a = e.target.closest('a[aria-current]'); if (!a || !PG(a) || (home && a.dataset.work != null) || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); if (mn.classList.contains('on')) menu(false); const up = () => { if (ln) ln.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); }; if (scrollY < 60 || !ldr || ext.lid.busy) return up(); ext.lid.shut(PG(a), calm ? 60 : 650, () => { up(); setTimeout(() => { if (!dead) { up(); ext.lid.open(); } }, 160); }); }, true);
-  on(root, 'click', (e) => { const a = e.target.closest('a[href]'); if (!a || !PG(a) || a.getAttribute('aria-current') || (home && a.dataset.work != null) || e.metaKey || e.ctrlKey || e.shiftKey || !ldr || a.dataset.go) return; e.preventDefault(); e.stopPropagation(); if (ext.lid.busy) return; document.documentElement.style.overflow = ''; ext.lid.shut(PG(a), calm ? 60 : 900, () => { a.dataset.go = 1; a.click(); delete a.dataset.go; setTimeout(() => { if (!dead) ext.lid.open(); }, 3000); }); }, true);
+  on(root, 'click', (e) => { const a = e.target.closest('a[href]'); if (!a || !PG(a) || a.getAttribute('aria-current') || (home && a.dataset.work != null) || e.metaKey || e.ctrlKey || e.shiftKey || !ldr || a.dataset.go) return; e.preventDefault(); e.stopPropagation(); if (ext.lid.busy) return; document.documentElement.style.overflow = ''; ext.lid.shut(PG(a), calm ? 60 : 900, () => { a.dataset.go = 1; a.click(); delete a.dataset.go; setTimeout(() => { if (!dead) ext.lid.open(); }, 12000); }); }, true);
 
   // ---- the portrait room
   const rmE = q('.rm'), kind = rmE && rmE.dataset.k; let room = null, roomOk = !rmE, eye = [W / 2, H * .43], trail = null, act = 0, slowN = 0;
@@ -177,7 +177,7 @@ function run(root, api) {
     raf = requestAnimationFrame(tick); const dt = Math.min(.06, (n - last) / 1000 || .016), tt = (n - now0) / 1000; last = n; if (document.hidden || !api.on) return; if (ln) ln.raf(n);
     sx += (mx - sx) * (1 - Math.pow(.01, dt)); sy += (my - sy) * (1 - Math.pow(.01, dt)); if (Math.abs(mx - sx) < .001) sx = mx; if (Math.abs(my - sy) < .001) sy = my;
     if (ldr && !fin && gate) gateDraw(dt);
-    else if (ldr && !opened) { shown = Math.min(prog * (roomOk ? 1 : .96), shown + dt * 1.25); ext.lid.load(shown); if (shown >= 1 && !enter) { enter = 1; setTimeout(open, 60); } }
+    else if (ldr && !opened) { shown = Math.min(prog * (roomOk ? 1 : .96), shown + dt * (ext.lid.hop ? 3 : 1.25)); ext.lid.load(shown); if (shown >= 1 && !enter) { enter = 1; setTimeout(open, 60); } }
     if (play) { const u = T - EX, i = Math.floor(u / SL), t = u - i * SL; ay += dt * H * (T < EX ? .5 : t > .8 && t < PLAY ? .30 : .60); window.scrollTo(0, ay); if (ay > film.offsetTop + (LEN - .02) * H) stop(); }
     page(dt, tt); setTone(); if (fin || !gate) { if (film) filmDraw(dt, tt); lvDraw(dt); pinDraw(dt, tt); mdDraw(dt); vsDraw(dt); } else if (fs > ILEN - .3) roomDraw(dt, tt);
   };

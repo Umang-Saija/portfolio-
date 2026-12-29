@@ -7,7 +7,7 @@ const vec3 RED = vec3( 1.0000, 0.9216, 0.8388 ), DEEP = vec3( 0.9047, 0.7758, 0.
 float h( vec2 p ){ return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); }
 void main(){
   vec2 s = vec2( gl_FragCoord.x, R.y * D - gl_FragCoord.y ) / D, p = ( s - e ) / z + e, q = p / R, c = vec2( side, .5 );
-  float pool = exp( -( pow( ( q.x - side ) / .42, 2. ) + pow( ( q.y - .36 ) / .55, 2. ) ) ) * fl;
+  float pool = exp( -( pow( abs( ( q.x - side ) / .42 ), 2. ) + pow( abs( ( q.y - .36 ) / .55 ), 2. ) ) ) * fl;
   vec3 col = mix( DEEP * ( .82 + .18 * fl ), RED, pool ); col *= 1. - .16 * pow( clamp( ( q.y - .62 ) / .38, 0., 1. ), 1.4 );
   // portrait with a little real depth
   vec2 u = ( p - P.xy ) / P.zw; vec2 hd = ( u - vec2( .4946, .345 ) ) / vec2( .150, .300 ); float r2 = dot( hd, hd ), nz = sqrt( clamp( 1. - r2, 0., 1. ) ); float dp = nz * .9 + smoothstep( .55, .9, u.y ) * .35;
@@ -19,7 +19,7 @@ void main(){
   float bw = pow( t.r, 2.2 ), alb = pow( t.g, 2.2 ) * 2.2; vec2 rm = texture2D( tr, clamp( v, .001, .999 ) ).rg;
   vec3 man = vec3( bw ) * ( .16 + .84 * fl ) + RED * .030 * exp( -bw * 9. ) * fl + DEEP * ( rm.x * .10 + rm.y * .22 ) * fl;
   // the red line of light
-  float bend = ( t.b * 32. - 16. ) / 800., dl = abs( v.y - ( by + bend - ( v.x - .4946 ) * .0112 ) ), hw = .0206, k = 1. - smoothstep( hw * .93, hw * 1.07, dl ), core = exp( -pow( dl / ( hw * .55 ), 2. ) ), ends = smoothstep( .385, .41, v.x ) * ( 1. - smoothstep( .582, .606, v.x ) );
+  float bend = ( t.b * 32. - 16. ) / 800., dl = abs( v.y - ( by + bend - ( v.x - .4946 ) * .0112 ) ), hw = .0206, k = 1. - smoothstep( hw * .93, hw * 1.07, dl ), core = exp( -pow( abs( dl / ( hw * .55 ) ), 2. ) ), ends = smoothstep( .385, .41, v.x ) * ( 1. - smoothstep( .582, .606, v.x ) );
   float r = k * alb * ( 1.05 + .45 * core ) * 2.5 * on * ends, sp = ( exp( -dl / hw * .55 ) * .20 + exp( -dl / hw * .16 ) * .05 ) * on * ends, rt = r + sp * ( .35 + 1.2 * alb ), rr = 1. - exp( -rt * 1.6 ), ht = pow( clamp( ( rt - 2.2 ) / 3., 0., 1. ), 1.5 );
   man = man * ( 1. - k * .96 * on * ends ) + vec3( rr * 1.05, rr * .006 + ht * .28, rr * .012 + ht * .20 );
   col = mix( wall, man, a );
