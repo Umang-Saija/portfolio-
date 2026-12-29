@@ -1,5 +1,6 @@
 // Book a call, and change or cancel one. On his own site both read and write real times through /api. Anywhere else
 // they show sample times and say so: nothing is sent.
+import { found } from './look.js';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, IST = 5.5 * 36e5, HALF = 18e5, MAIL = 'saijaumang@gmail.com', own = /(^|\.)umangsaija\.in$/.test(location.hostname);
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata', fmt = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o });
 const key = (d) => fmt({ year: 'numeric', month: '2-digit', day: '2-digit' }).format(d), clk = (d) => fmt({ hour: '2-digit', minute: '2-digit' }).format(d), long = (d) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(d);
@@ -33,6 +34,7 @@ const booker = ({ root, on, scene, fit }) => {
   const P = picker(q('.bd'), q('.bt0'), (day, d) => { msg.textContent = ''; say2(q('.bs0'), ['Let’s talk on ', [day ? long(day) : 'a day you pick', day], ' at ', [d ? clk(d) : 'a time you pick', d], '.']); turn(scene, d, day); });
   const show = (keep) => { if (!P.set(slots, keep)) msg.textContent = `No open times right now. Please email ${MAIL}.`; q('.bn0').textContent = real ? '' : 'Design preview with sample times. Nothing is sent.'; q('.bz').textContent = zone; go.textContent = 'Book it'; fit?.(); };
   const down = () => { msg.textContent = `Open times did not load. Please try again, or email ${MAIL}.`; };
+  if (nt && !nt.value) nt.value = found();
   if (own) go.disabled = true; else { slots = sample(); show(); }
   load().then((s) => { if (dead) return; if (!s) { if (own) down(); return; } real = true; slots = s; show(); go.disabled = false; }).catch(() => { if (own && !dead) down(); });
   on(f, 'input', () => { msg.textContent = ''; });

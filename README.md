@@ -55,3 +55,12 @@ The previous site is kept in the branch `old-site`.
 ## Credits
 
 Intro film piano: Salamander Grand Piano by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+## Let me look at your store (`/look/`)
+
+A visitor gives one address. `worker/look.js` opens that public page once and streams its code back; the visitor's own
+browser does the checking (`src/checks.js`), draws the paper proof (`src/proof.js`) and shows the findings (`src/look.js`).
+Every check stays quiet unless the code proves it. Nothing about the address or the page is stored.
+
+Limits: 12 looks an hour for each visitor, 1,500 a day for everyone (`allow` in `worker/look.js`). If a site does not let
+automated visitors in, it stops there and says so. The practice store with planted mistakes is `src/practice.html`.

@@ -8,6 +8,7 @@ import { Vault } from './live2.js'; import { Say as Prism } from './say.js';
 import { Intro, TIME, LEN as ILEN } from './intro.js';
 import { extras } from './extras.js';
 import { booking } from './book.js';
+import { looking } from './look.js';
 const $ = (r, s) => Array.from(r.querySelectorAll(s));
 const EX = 1.3, SL = 1.95, WP = .42, PLAY = SL - WP, SIDE = [-.16, .30, -.30, .30, -.34]; // film timing, in screens of scroll
 const mem = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return window['_' + k]; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} window['_' + k] = v; } };
@@ -167,11 +168,12 @@ function run(root, api) {
   const rds = $(root, '.rd').map((e) => ({ e, w: $(e, '.w'), n: -1 })), trk = $(root, '.trk').map((e) => ({ e, cy: e.querySelector('.cy'), p: $(e, '.pn'), k: 0 }));
   trk.forEach((t) => { t.L = Math.max(1.6, (t.p.length - 1) * .62); t.e.style.height = (t.L + 1) * 100 + 'vh'; });
   const ext = extras({ root, $, on, off, touch, calm, hd, mbt, mn, ph });
+  const lk = looking({ root, $, on, off, calm, touch, ph, eye: ext.eye, go: goto, live: () => live && (fin || !gate) });
   const page = (dt, tt) => {
     const y = scrollY; if (Math.abs(y - py) > 3) { hd.classList.toggle('up', y > py && y > H * .35 && !mn.classList.contains('on')); vel = lerp(vel, Math.abs(y - py), .3); py = y; } else vel *= .9;
     for (const r of rds) { const b = r.e.getBoundingClientRect(); if (b.top > H + 50 || (b.bottom < -50 && r.n >= r.w.length)) continue; const st = r.e.dataset.k ? +r.e.dataset.k : cl((H * .88 - b.top) / (b.height + H * .36)), n = Math.round(st * r.w.length); if (n !== r.n) { r.n = n; r.w.forEach((w, i) => { w.className = i < n ? 'w lit' : 'w'; }); } }
     for (const t of trk) { const b = t.e.getBoundingClientRect(); if (b.bottom < 0 || b.top > H) continue; const to = cl(-b.top / (b.height - H)); t.k += (to - t.k) * (calm ? 1 : 1 - Math.pow(.002, dt)); const n = t.p.length, w = t.p[0].offsetWidth, st = ph() ? 34 : 38, R = (w / 2 + 26) / Math.tan(st / 2 * Math.PI / 180), u0 = t.k * (n - 1), i0 = Math.floor(u0), a = i0 + io3(cl((u0 - i0 - .22) / .56)); t.cy.style.transform = `translateZ(${-R}px) rotateX(${(-3 + sy * -4).toFixed(2)}deg) rotateY(${(-a * st + sx * 7).toFixed(2)}deg)`; t.p.forEach((p, i) => { if (!p._s || p._R !== R) { p._R = R; p._s = 1; p.style.transform = `rotateY(${i * st}deg) translateZ(${R}px)`; } p.classList.toggle('lit', Math.abs(a - i) < .5); }); }
-    ext.lid.frame(dt, tt); ext.frame({ hero: home && T < EX, dt, tt, W, H, mx, my, sx, sy, vel, y, live: live && (fin || !gate), film, hot });
+    ext.lid.frame(dt, tt); ext.frame({ hero: home && T < EX, dt, tt, W, H, mx, my, sx, sy, vel, y, live: live && (fin || !gate), film, hot }); lk.frame(dt, tt, W, H, mx, my, hot);
   };
   // header ink follows whatever is under it
   const tones = $(root, 'section:not(.ref), .arw, .film, .nx, .ft, .mq'); const artw = q('.arw'); let inArt = false, artBg = ''; for (let e = artw; e && !artBg; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/, 0\)$|transparent/.test(c)) artBg = c; } let tone = null; const setTone = () => { let l = false; for (const e of tones) { const b = e.getBoundingClientRect(); if (b.top <= 40 && b.bottom > 40) { if (e === film) l = home ? T < EX * .75 : spec ? solo !== 'letter' && solo !== 'clock' && !(solo === 'eyes' && T > 1.0) : false; else if (e.classList.contains('md')) l = ZL && mk < ZL - .75; else if (e === vs) l = vsT !== 1; else l = e.matches('.br,.pal,.sp,.ln1,.arw'); break; } } if (mn.classList.contains('on')) l = false; const w = artw && !mn.classList.contains('on') && artw.getBoundingClientRect().top <= 40 && artw.getBoundingClientRect().bottom > 40; if (w !== inArt) { inArt = w; hd.style.background = w ? artBg : ''; } if (l !== tone) { tone = l; hd.classList.toggle('lt', !!l); } const fb = film && film.getBoundingClientRect(); hd.classList.toggle('overtext', !(fb && fb.top <= 40 && fb.bottom > 40) && !mn.classList.contains('on')); };

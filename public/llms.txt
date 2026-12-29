@@ -13,6 +13,7 @@ Umangkumar Saija is an ISTQB-certified QA Analyst at Anatta Design (since August
 - Project, Shopify rebuild: https://umangsaija.in/work/shopify-rebuild/
 - Project, sites for many countries: https://umangsaija.in/work/many-countries/
 - Project, travel booking: https://umangsaija.in/work/travel-booking/
+- Let me look at your store: https://umangsaija.in/look/ — a free check. Paste a store page’s address and it marks real problems on it (broken links, missing pictures, broken text, what hides it from Google), each with proof. One page, seen from outside, nothing saved.
 - Contact: https://umangsaija.in/contact/
 - Book a 30-minute call: https://umangsaija.in/book/
 - Résumé (PDF): https://umangsaija.in/resume.pdf

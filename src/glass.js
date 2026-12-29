@@ -20,7 +20,7 @@ export const glass = ({ root, on, off, touch, calm, hd, mbt }) => {
   const nav = hd.querySelector('nav'), gp = document.createElement('i'); gp.className = 'gp'; gp.setAttribute('aria-hidden', 'true'); hd.prepend(gp); const gLogo = gp.cloneNode(); gLogo.className = 'gp glogo'; hd.prepend(gLogo);
   const lay = () => { const e = mbt.getBoundingClientRect(), n = nav.getBoundingClientRect(), wide = nav.offsetParent !== null; hd.style.setProperty('--gf', (wide ? e.right - nav.offsetLeft - hd.getBoundingClientRect().left + 34 : e.width + 22).toFixed(0) + 'px'); hd.style.setProperty('--gl', (hd.querySelector('.nm0').offsetWidth + 36).toFixed(0) + 'px'); hd.style.setProperty('--gc', (e.width + 24).toFixed(0) + 'px'); };
   lay(); on(window, 'resize', lay); document.fonts?.ready.then(lay);
-  const all = [gp, gLogo, ...root.querySelectorAll('.cap .go, .pf, .tl, .cur b')]; all.forEach((e) => e.classList.add('gls'));
+  const all = [gp, gLogo, ...root.querySelectorAll('.cap .go, .pf, .tl, .cur b, .lo-bar')]; all.forEach((e) => e.classList.add('gls'));
   const tm = new Map(), fit = (e) => { const w = Math.round(e.offsetWidth), h = Math.round(e.offsetHeight); if (w < 24 || h < 20) return; if (!BEND || w > 1900) return set(e, FROST); const r = Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, h / 2, w / 2); set(e, `url(#${lens(w, h, r)})`); };
   const ro = new ResizeObserver((L) => L.forEach(({ target: e }) => { if (tm.has(e)) set(e, FROST); clearTimeout(tm.get(e)); tm.set(e, setTimeout(() => fit(e), 110)); })); all.forEach((e) => ro.observe(e)); off.push(() => ro.disconnect());
   // the light on the rim turns with the pointer, or with the scroll on a phone

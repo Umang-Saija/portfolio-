@@ -7,12 +7,14 @@
  *   POST /api/love  { note, on, v }       love or un-love it; one heart per visitor per note
  *
  *   POST /api/call  { id, op, start }     the change page: op is get, move or cancel
+ *   POST /api/look, /api/probe            "Let me look at your store" (worker/look.js)
  *
  * Bookings go straight into Umang's Google Calendar through his own script (worker/google.js, google/Code.gs), which also
  * sends the one email in the site's design. Until its two secrets are set, Cal.com does the job as before.
  * Everything else is passed to the static site (ASSETS).
  */
 import * as google from './google.js';
+import { allow, look, probe } from './look.js';
 
 const CAL_DEFAULT = 'https://api.cal.com/v2';
 const calBase = (env) => env.CAL_BASE || CAL_DEFAULT; // CAL_BASE is only ever set in local tests
@@ -154,9 +156,10 @@ async function love(request, env, url) {
 
 /** The Durable Object behind one note's hearts. Its storage is transactional, so concurrent loves never lose a count. */
 export class Loves {
-  constructor(state) { this.storage = state.storage; }
+  constructor(state) { this.storage = state.storage; this.box = new Map(); }
   async fetch(request) {
-    const { op, who, on } = await request.json();
+    const m = await request.json(), { op, who, on } = m;
+    if (op === 'allow') return new Response(JSON.stringify({ ok: await allow(this.box, this.storage, m) }), { headers: { 'content-type': 'application/json' } });
     const key = `v:${who}`;
     let count = (await this.storage.get('count')) || 0;
     let loved = Boolean(await this.storage.get(key));
@@ -179,6 +182,11 @@ export default {
       if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
       if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'not_found' }, 404);
       try { return await love(request, env, url); } catch { return json({ error: 'server' }, 500); }
+    }
+    if (pathname === '/api/look' || pathname === '/api/probe') {
+      if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
+      if (request.method !== 'POST') return json({ error: 'not_found' }, 404);
+      try { return await (pathname === '/api/look' ? look : probe)(request, env, json); } catch (e) { console.error('look', e?.message); return json({ error: 'server' }, 500); }
     }
     const own = google.usesGoogle(env);
     if (!own && !env.CAL_API_KEY) return json({ error: 'not_configured' }, 503);
