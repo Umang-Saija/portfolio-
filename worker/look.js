@@ -47,7 +47,7 @@ const failed = (e) => (e?.name === 'TimeoutError' || e?.name === 'AbortError' ? 
 
 const who = async (request, env) => { const ip = request.headers.get('cf-connecting-ip') || 'unknown', b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.LOVE_SALT || 'umangsaija.in look'}|${ip}`)); return [...new Uint8Array(b)].slice(0, 12).map((x) => x.toString(16).padStart(2, '0')).join(''); };
 /** The allowance is kept by one Durable Object: 12 looks an hour for each visitor, 1,500 a day for everyone, 6 probes for each look. */
-async function allowed(request, env, take) {
+export async function allowed(request, env, take) {
   if (!env.LOVES) return true;
   const r = await env.LOVES.get(env.LOVES.idFromName('look:allowance')).fetch('https://look.internal/', { method: 'POST', body: JSON.stringify({ op: 'allow', take, who: await who(request, env) }) });
   return (await r.json()).ok;
@@ -100,6 +100,7 @@ export async function probe(request, env, json) {
 export async function allow(box, storage, { take, who: w }) {
   const now = Date.now(), v = (box.get(w) || []).filter((x) => now - x.t < 3600000);
   if (take === 'walk') { const l = v.filter((x) => x.w).length, n = v[v.length - 1]; if (!n || n.w || l >= 4) return false; n.w = 1; return true; } // a visitor gets four of these an hour
+  if (take === 'paper') { const k = `pp:${w}`, h = (box.get(k) || []).filter((t) => now - t < 3600000), dy = new Date(now).toISOString().slice(0, 10), u = (await storage.get('paper:day')) || {}, m = u.day === dy ? u.n : 0; if (h.length >= 6 || m >= 90) return false; h.push(now); box.set(k, h); await storage.put('paper:day', { day: dy, n: m + 1 }); return true; } // six books an hour for one visitor
   if (take === 'probe') { const l = v[v.length - 1]; if (!l || l.p <= 0) return false; l.p--; return true; }
   const day = new Date(now).toISOString().slice(0, 10), d = (await storage.get('look:day')) || {}, n = d.day === day ? d.n : 0;
   if (v.length >= 12 || n >= 1500) return false;

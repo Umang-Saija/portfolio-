@@ -85,3 +85,14 @@ and up to three of his projects as trailers. It ends on the booking button.
 - Nothing about who opens a link is counted or stored. The pages ask search engines to stay away.
 - `/for/demo` is a practice film for a made-up store.
 - **Lost password:** put the SHA-256 of a new code in `SETUP` (`worker/premiere.js`), publish, and open `/make/#<the new code>`. The films stay.
+
+## Your website, in paper (`/paper/`)
+
+A visitor types a website. A real browser opens its front page once and cuts it into pieces: the name, the big picture,
+the headline, buttons, pictures, more words and the whole page. The pieces stand up as a 3D pop-up book in that site's
+own colours. The last page is blank: "Your next launch goes here."
+
+- `worker/paper.js` cuts (each piece is photographed alone, with nothing behind it). The pieces stay in Cloudflare's cache for one day, so a second visitor gets the book at once.
+- `src/paper.scene.js` is the book. Every piece is glued to the lower page and stays parallel to the upper one, the way real pop-ups work, so it folds flat when a page turns. `src/paper.js` is the page around it.
+- Limits: six books an hour for one visitor, ninety a day for everyone, and Cloudflare's ten free browser minutes a day, shared with `/look/` and `/make/`.
+- `public/paper/practice.txt` holds the pieces of a made-up shop. `?flat` shows the version without 3D. `score/paper.py` writes and plays the sounds.

@@ -53,3 +53,8 @@ test('probe: needs a look first, tries a bad answer twice, and reads sizes, hops
   assert.deepEqual(items.map((i) => i.s), [200, 404, 200, 301, 200, 0]); assert.equal(items[2].len, 900000); assert.equal(items[3].to, 'https://shop.com/'); assert.equal(items[4].text, 'User-agent: *'); assert.ok(!seen.some((x) => x.includes('127.0.0.1')));
   for (let i = 0; i < 5; i++) await post('/api/probe', { items: [{ u: 'https://shop.com/gone' }] }); assert.equal((await post('/api/probe', { items: [{ u: 'https://shop.com/gone' }] })).status, 429);
 });
+
+test('paper: refuses private addresses and other websites, says when there is no browser, and stops after six in an hour', async () => {
+  const { post, box } = world({}); assert.equal((await post('/api/paper', { url: 'http://127.0.0.1/' })).status, 400); assert.equal((await post('/api/paper', { url: 'shop.com' }, '9.9.9.9', { 'sec-fetch-site': 'cross-site' })).status, 403); assert.equal((await (await post('/api/paper', { url: 'shop.com' })).json()).error, 'no_browser');
+  const { allow } = await import('./look.js'), b = new Map(), st = { get: async (k) => box.get(k), put: async (k, v) => void box.set(k, v) }; for (let i = 0; i < 6; i++) assert.equal(await allow(b, st, { take: 'paper', who: 'a' }), true); assert.equal(await allow(b, st, { take: 'paper', who: 'a' }), false); assert.equal(await allow(b, st, { take: 'paper', who: 'b' }), true);
+});

@@ -12,6 +12,7 @@ const map = {
   '%PAGE%': await put('page', 'js', await out('src/page.js')),
   '%PREMIERE%': await put('premiere', 'js', await out('src/premiere.page.js')),
   '%MAKE%': await put('make', 'js', await out('src/make.js')),
+  '%PAPER%': await put('paper', 'js', await out('src/paper.js')),
   '%CSS%': await put('site', 'css', await out('src/site.css', { external: ['/s/*'] })),
 };
 // the four letter files, for the pages that do not use the big style sheet

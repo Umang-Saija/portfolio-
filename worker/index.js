@@ -8,6 +8,7 @@
  *
  *   POST /api/call  { id, op, start }     the change page: op is get, move or cancel
  *   /for/<name>, /api/premiere              "A premiere for one person" (worker/premiere.js)
+ *   POST /api/paper { url }                 "Your website, in paper" (worker/paper.js)
  *   POST /api/look, /probe, /walk           "Let me look at your store" (worker/look.js)
  *
  * Bookings go straight into Umang's Google Calendar through his own script (worker/google.js, google/Code.gs), which also
@@ -17,6 +18,7 @@
 import * as google from './google.js';
 import { allow, look, probe, walkHere, walkRoute } from './look.js';
 import * as premiere from './premiere.js';
+import * as paper from './paper.js';
 
 const CAL_DEFAULT = 'https://api.cal.com/v2';
 const calBase = (env) => env.CAL_BASE || CAL_DEFAULT; // CAL_BASE is only ever set in local tests
@@ -163,6 +165,7 @@ export class Loves {
     if (new URL(request.url).pathname.startsWith('/pm/')) return premiere.store(request, this.storage, this.box);
     const m = await request.json(), { op, who, on } = m;
     if (op === 'photo') return premiere.photoHere(m, this.env);
+    if (op === 'paper') return paper.here(m, this.env);
     if (op === 'walk') return walkHere(m.url, this.env);
     if (op === 'allow') return new Response(JSON.stringify({ ok: await allow(this.box, this.storage, m) }), { headers: { 'content-type': 'application/json' } });
     const key = `v:${who}`;
@@ -197,6 +200,11 @@ export default {
       if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
       if (request.method !== 'POST') return json({ error: 'not_found' }, 404);
       try { return await ({ '/api/look': look, '/api/probe': probe, '/api/walk': walkRoute })[pathname](request, env, json); } catch (e) { console.error('look', e?.message); return json({ error: 'server' }, 500); }
+    }
+    if (pathname === '/api/paper') {
+      if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
+      if (request.method !== 'POST') return json({ error: 'not_found' }, 404);
+      try { return await paper.route(request, env, ctx, json); } catch (e) { console.error('paper', e?.message); return json({ error: 'server' }, 500); }
     }
     const own = google.usesGoogle(env);
     if (!own && !env.CAL_API_KEY) return json({ error: 'not_configured' }, 503);
