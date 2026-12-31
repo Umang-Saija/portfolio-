@@ -81,6 +81,7 @@ and up to three of his projects as trailers. It ends on the booking button.
 - `src/premiere.js` tells the story, `src/cinema.js` builds the room, `src/glyphs.json` holds the letter shapes. Without 3D the same story is a page of pictures (`?flat` shows it).
 - `/make/` (`src/make.js`) is Umang's private page. He signs in with his own password, fills in the name, the website and the message, sees the film while he types, and gets the link.
 - `worker/premiere.js` keeps the films, checks the sign-in and serves the pages. `worker/photo.js` photographs the website once, in a real browser, as a computer and as a phone see it.
+- It plays by itself (the eye stops it), with the projects' own 3D scenes as trailers (`public/premiere/*.mp4`, recorded with `score/record-scenes.js`) and an original score (`score/score.py` writes and plays every note; `src/sound.js` mixes it to where the film is). Browsers allow sound only after a tap.
 - Nothing about who opens a link is counted or stored. The pages ask search engines to stay away.
 - `/for/demo` is a practice film for a made-up store.
 - **Lost password:** put the SHA-256 of a new code in `SETUP` (`worker/premiere.js`), publish, and open `/make/#<the new code>`. The films stay.
