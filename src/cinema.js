@@ -23,7 +23,7 @@ void main(){ vec3 p = position, n = normal; vL = position;
 #endif
   vec4 w = modelMatrix * vec4( p, 1. ); n = normalize( mat3( modelMatrix ) * n ); if ( uMir > .5 ){ w.y = -w.y; n.y = -n.y; } vN = n; vW = w.xyz; vC = aC; vM = aM; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const SOLID_F = `uniform vec3 uKey, uKeyB, uRed, uSeat, uAmb; uniform float uMir, uScan, uLit, uHouse, uT, uName; uniform vec4 uScr; varying vec3 vN, vW, vC, vM, vL; ${NOISE} ${OUT}
-void main(){ vec3 N = normalize( vN ), P = vW, V = normalize( cameraPosition - P ); if ( uMir > .5 ){ P.y = -P.y; N.y = -N.y; V.y = -V.y; } if ( dot( N, V ) < 0. && uMir < .5 ) N = -N;
+void main(){ vec3 N = normalize( vN ), P = vW, V = normalize( cameraPosition - P ); if ( uMir > .5 ){ P.y = -P.y; if ( P.y < -.004 ) discard; N.y = -N.y; V.y = -V.y; } if ( dot( N, V ) < 0. && uMir < .5 ) N = -N;
   vec3 col = vec3( 0. ); float nv = clamp( dot( N, V ), 0., 1. ), fr = pow( 1. - nv, 4. );
   // the screen is a lamp: two halves, each with the colour it is showing
   for ( int i = 0; i < 2; i++ ){ vec3 q = vec3( clamp( P.x, -uScr.x, uScr.x ), uScr.y + uScr.z * ( i == 0 ? .5 : -.5 ), uScr.w ), L = q - P; float d = length( L ); L /= d; float f = max( L.z * -1., 0. ); vec3 k = ( i == 0 ? uKey : uKeyB ); float at = f * 46. / ( 14. + d * d * .55 ); vec3 H = normalize( L + V );
@@ -169,7 +169,7 @@ export class Cinema {
   /** Where on a picture the screen looks: cover for short pictures, a slow scroll for tall ones. */
   frame(p, k, zoom, out) { const a = this.sc.w / this.sc.h; let w = 1, h = p.a / a; if (h > 1) { w = 1 / h; h = 1; } w /= zoom; h /= zoom; const x = cl(p.focus - w / 2, 0, 1 - w), tall = 1 - h, y = p.a < 1.2 || tall > .3 ? tall * (1 - k) : tall / 2; out.set(x, y, w, h); return 1 - (y + h / 2); }
   glow(p, y, half) { const at = (v) => { const i = cl(v, 0, .999) * p.col.length, a = Math.floor(i), b = Math.min(p.col.length - 1, a + 1), f = i - a; return p.col[a].map((q, n) => lerp(q, p.col[b][n], f)); }; return [at(y - half), at(y + half)]; }
-  size(w, h) { this.w = w; this.h = h; const d = Math.min(devicePixelRatio || 1, this.touch ? 1.75 : 1.5, Math.sqrt(3.2e6 / (w * h))) * this.q; this.r.setPixelRatio(d); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.shape(w / h < .82); this.dust.material.uniforms.uPx.value = d; }
+  size(w, h) { this.w = w; this.h = h; const d = Math.min(devicePixelRatio || 1, this.touch ? 1.75 : 1.5, Math.sqrt(3.2e6 / (w * h))) * this.q; const [a, b] = this.ext || [0, 0]; this.r.setPixelRatio(d); this.r.setSize(w, h + a + b, false); this.cam.aspect = w / h; if (a + b) this.cam.setViewOffset(w, h, 0, -a, w, h + a + b); else if (this.cam.view) this.cam.clearViewOffset(); this.shape(w / h < .82); this.dust.material.uniforms.uPx.value = d; }
   pace(dt) { this.n = (this.n || 0) + 1; if (this.n < 90 || dt > .058 || window.__hq) return; if (dt > .026) { this.slow++; this.good = 0; } else { this.slow = Math.max(0, this.slow - .6); this.good = dt < .0185 ? (this.good || 0) + 1 : 0; } if (this.slow > 50 && this.q > .6) { this.slow = 0; this.good = -900; this.q = Math.max(.6, this.q * .86); this.size(this.w, this.h); } else if (this.good > 420 && this.q < 1) { this.good = 0; this.q = Math.min(1, this.q * 1.1); this.size(this.w, this.h); } }
   draw() { this.r.render(this.scene, this.cam); }
   end() { this.r.dispose(); this.r.forceContextLoss?.(); }
