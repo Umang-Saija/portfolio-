@@ -27,6 +27,8 @@ export const snip = (img, { edge = 11, solid = false, most = 1100 } = {}) => {
 };
 /** The strong colours inside a picture, for a page that is black and white everywhere else. */
 export const tones = (img) => { const [c, x] = canvas(40, 40); x.drawImage(img, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 40).data, m = new Map(); for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; const v = [d[i], d[i + 1], d[i + 2]]; if (sat(v) < .5 || lum(v) < .16 || lum(v) > .86) continue; const k = v.map((q) => q >> 5).join(), o = m.get(k) || { n: 0, s: [0, 0, 0] }; o.n++; v.forEach((q, j) => { o.s[j] += q; }); m.set(k, o); } return [...m.values()].filter((o) => o.n > 26).sort((a, b) => b.n - a.n).slice(0, 2).map((o) => o.s.map((q) => Math.round(q / o.n))); };
+/** Nothing to see: one flat colour, or see-through. */
+export const bare = (img) => { const [, x] = canvas(24, 24); x.drawImage(img, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let lo = 255, hi = 0, on = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 60) continue; on++; const v = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); } return on < 60 || hi - lo < 9; };
 /** Light words on white paper cannot be read: they are printed on a slip of their own colour's opposite. */
 const pale = (c) => { const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 40) if (d[i + 3] > 200) { const l = (.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]) / 255; if (l < .985 || Math.abs(d[i] - 255) > 3) { s += l; n++; } } return n < 20 || s / n > .8; };
 
