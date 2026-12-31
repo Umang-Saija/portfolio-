@@ -66,7 +66,7 @@ const TYPE = { 'content-type': 'application/x-ndjson; charset=utf-8', 'x-content
 /** Cuts a page, or hands out the pieces cut earlier the same day. They stay in Cloudflare's cache for a day and nowhere else. */
 export async function route(request, env, ctx, json) {
   let b; try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
-  const url = publicUrl(b?.url); if (!url) return json({ error: 'bad_url' }, 400); if (!env.BROWSER || !env.LOVES) return json({ error: 'no_browser' }, 503);
+  const url = publicUrl(b?.url); for (const k of [...(url?.searchParams.keys() || [])]) if (/^(utm_|srsltid|gclid|gbraid|wbraid|gad_|fbclid|msclkid|ttclid|igsh|mc_|_ga|_gl|ref|si$)/i.test(k)) url.searchParams.delete(k); if (!url) return json({ error: 'bad_url' }, 400); if (!env.BROWSER || !env.LOVES) return json({ error: 'no_browser' }, 503);
   const store = typeof caches !== 'undefined' ? caches.default : null, key = new Request(`https://umangsaija.in/api/paper/cut?v=6&u=${encodeURIComponent(url.href)}`), old = store && await store.match(key); if (old) return new Response(old.body, { headers: { ...TYPE, 'cache-control': 'no-store', 'x-cut': 'earlier' } });
   if (!(await allowed(request, env, 'paper'))) return json({ error: 'slow_down' }, 429);
   const r = await env.LOVES.get(env.LOVES.idFromName('look:walk')).fetch('https://look.internal/', { method: 'POST', body: JSON.stringify({ op: 'paper', url: url.href }) }); if (!store || !ctx?.waitUntil) return r;
