@@ -23,6 +23,7 @@ window.Studio = function (root) {
 function run(root, api) {
   const off = [], on = (t, e, f, o) => { if (!t) return; t.addEventListener(e, f, o); off.push(() => t.removeEventListener(e, f, o)); };
   words(root);
+  $(root, '.ppv').forEach((v) => { const t = innerWidth < 901; v.muted = true; if (t) v.poster = v.dataset.tp; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const io = new IntersectionObserver((e) => { const s = e[e.length - 1].isIntersecting; if (s) { if (!v.src) v.src = t ? v.dataset.t : v.dataset.w; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '200px' }); io.observe(v); off.push(() => { io.disconnect(); v.pause(); }); });
   let dead = false, raf = 0, W = innerWidth, H = innerHeight, mx = 0, my = 0, sx = 0, sy = 0, hot = -9e9, last = performance.now(), now0 = last, py = scrollY, vel = 0, live = false;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, ph = () => W < 900, wait = (t) => new Promise((r) => setTimeout(r, t));
   const q = (s) => root.querySelector(s), hd = q('.hd'), mbt = q('.mbt'), mn = q('.mn'), ldr = q('.ldr'), gl = works(); off.push(hold());
