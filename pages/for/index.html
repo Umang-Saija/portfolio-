@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A premiere by Umang Saija</title>
+<meta name="description" content="A short film, made for one person.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0204">
+<!--og-->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+%FONTS%
+:root{color-scheme:only dark;--red:#FF2413;--bone:#FFF3E4;--ez:cubic-bezier(.2,.9,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0B0204;-webkit-text-size-adjust:100%}
+body{background:#0B0204;color:var(--bone);font:500 17px/1.5 'Saija Text',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.pm-v{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0B0204}
+.pm-v canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+.lit .pm-v canvas{opacity:1}
+.pm-ld{position:absolute;left:50%;top:50%;width:calc(var(--ld,.05)*100%);height:3px;margin-top:-1.5px;transform:translateX(-50%);background:var(--red);box-shadow:0 0 34px 6px #ff241366;transition:opacity .5s .1s}
+.lit .pm-ld{opacity:0}
+.pm-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pm-o{position:absolute;left:0;top:0;right:0;height:100vh;height:100svh;pointer-events:none}
+.pm-c>*{position:absolute;left:50%;bottom:max(6.5vh,30px);transform:translate3d(-50%,var(--y,22px),0);width:min(1180px,calc(100% - 44px));opacity:0;visibility:hidden;text-align:center;text-wrap:balance}
+.pm-c h2,.pm-l{font-family:'Saija','Zal',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.04;color:var(--bone);font-size:clamp(28px,4.3vw,64px);text-shadow:0 2px 30px #0B0204aa}
+.pm-c>.lf{left:max(5vw,24px);right:auto;bottom:auto;top:50%;transform:translate3d(0,calc(-50% + var(--y,22px)),0);width:min(46vw,640px);text-align:left}
+.pm-l.sm{font-size:clamp(20px,2.2vw,32px)}
+.pm-s span{display:inline;font-weight:600;font-size:clamp(22px,2.5vw,38px);line-height:1.42;color:#FFF7EC;background:#0B0204d9;padding:.12em .42em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pm-w p{margin:10px auto 0;max-width:600px;color:#FFE9D8;text-shadow:0 1px 14px #0B0204}
+.pm-w .bt{margin-top:18px;pointer-events:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--bone);color:#2A0508;font:800 16px/1.2 'Saija','Zal',system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .3s}
+.bt:before{content:"";position:absolute;inset:0;background:#E5190A;z-index:-1;transform:translateX(-101%);transition:transform .5s var(--ez)}
+@media(hover:hover){.bt:hover{color:#fff}.bt:hover:before{transform:none}}
+:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+.pm-e{position:absolute;inset:0;opacity:0;visibility:hidden;text-align:center}
+.pm-e h2{position:absolute;left:50%;bottom:calc(50% + 46px);transform:translateX(-50%);width:min(1240px,calc(100% - 40px));font-family:'Saija','Zal',system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:clamp(36px,6.6vw,104px);text-wrap:balance;overflow-wrap:anywhere}
+.pm-e div{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);width:min(700px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;gap:20px;pointer-events:auto}
+.pm-e .bt{min-height:74px;padding:18px 38px;font-size:clamp(18px,1.6vw,22px)}
+.pm-e p a{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding:10px 0}
+.pm-e p span{display:inline-block;margin:0 14px}
+.pm-g{position:absolute;left:max(24px,2.2vw);top:max(20px,env(safe-area-inset-top));z-index:3;font:800 22px/.86 'Saija','Zal',system-ui,sans-serif;letter-spacing:-.05em;text-decoration:none;color:var(--bone);padding:8px 0;opacity:0;transition:opacity .8s}
+.on .pm-g,.flat .pm-g{opacity:1}
+.pm-k{position:absolute;left:50%;bottom:max(4vh,22px);width:2px;height:64px;margin-left:-1px;background:#ffffff26;opacity:0;transition:opacity .6s;overflow:hidden}
+.pm-k.on{opacity:1}
+.pm-k:after{content:"";position:absolute;left:0;right:0;height:40%;background:var(--bone);animation:k 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes k{from{transform:translateY(-110%)}to{transform:translateY(270%)}}
+.pm-k span{position:absolute;width:1px;height:1px;overflow:hidden}
+@media(max-aspect-ratio:82/100){.pm-c>.lf{left:50%;top:auto;bottom:max(6vh,44px);transform:translate3d(-50%,var(--y,22px),0);width:calc(100% - 40px);text-align:center}}
+@media(max-width:700px){.pm-c>*{bottom:max(9vh,64px);width:calc(100% - 36px)}.pm-c h2,.pm-l{font-size:clamp(28px,9vw,44px)}.pm-l.sm{font-size:21px}.pm-w{bottom:max(4.5vh,30px)!important}.pm-w p{font-size:16px;line-height:1.42}.pm-w .bt{margin-top:14px;min-height:50px}.pm-e h2{font-size:clamp(34px,11.5vw,60px);bottom:calc(50% + 40px)}.pm-g{font-size:19px}.pm-e p{display:grid;justify-items:center}.pm-e p span{display:none}}
+@media(prefers-reduced-motion:reduce){.pm-k:after{animation:none;height:100%}.bt,.bt:before{transition:none}}
+/* a phone without 3D reads the same story as a page */
+.flat .pm-v{position:static;height:auto;background:linear-gradient(#3A0812,#160206)}.flat .pm-o{position:static;height:auto}.flat .pm-ld,.flat .pm-k{display:none}
+.flat .pm-c>*,.flat .pm-e,.flat .pm-e h2,.flat .pm-e div{position:static;transform:none;opacity:1;visibility:visible;margin:0 auto}
+.flat .pm-c{padding:0 0 10vh}.flat .pm-c>*{margin-bottom:26px}.pm-f0{min-height:92vh;min-height:92svh;display:grid;align-content:center;gap:34px;font:800 clamp(38px,9vw,120px)/1 'Saija','Zal',system-ui,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}.pm-f0 i{height:4px;background:var(--red)}.pm-f0 b,.pm-f0 strong{font-weight:800}
+.flat .pm-c img{display:block;width:min(1000px,100%);margin:0 auto 26px;max-height:78vh;object-fit:cover;object-position:top}.flat .pm-w{padding-top:7vh}.flat .pm-e{padding:12vh 20px 14vh;background:#4A0B18}.flat .pm-e h2{margin-bottom:34px}.flat .pm-h{display:none}
+</style>
+</head>
+<body>
+<main class="pm"><a class="pm-g" href="/" aria-label="Umang Saija, home">Umang<br>Saija</a>
+<div class="pm-t"><div class="pm-v"><canvas aria-hidden="true"></canvas><div class="pm-ld"></div><h1 class="pm-h">A premiere by Umang Saija</h1>
+<div class="pm-o"><div class="pm-c"></div><section class="pm-e"><h2></h2><div><a class="bt" href="/book/">Book a 30-minute call</a><p><a href="mailto:saijaumang@gmail.com">saijaumang@gmail.com</a><span></span><a href="/">See the whole site</a></p></div></section><div class="pm-k"><span>Scroll down</span></div></div>
+</div></div></main>
+<noscript><p style="padding:20vh 24px;text-align:center">This film needs JavaScript. You can write to Umang at saijaumang@gmail.com.</p></noscript>
+<script type="application/json" id="pd">{}</script>
+<script defer src="%PREMIERE%"></script>
+</body>
+</html>

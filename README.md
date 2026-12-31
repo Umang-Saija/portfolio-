@@ -19,6 +19,7 @@ Personal portfolio of **Umangkumar Saija**, ISTQB-certified QA Analyst at Anatta
 | `/about/`, `/contact/`, `/book/` | `pages/<name>/index.html` |
 | `/work/...` (five projects) | `pages/work/<project>/index.html` |
 | `/blog/` and two notes | `pages/blog/...` |
+| `/for/<name>`, `/make/` | `pages/for/`, `pages/make/` (see below) |
 | anything unknown | `pages/404.html` |
 
 The old `/#book` link still works: it goes to `/book/`.
@@ -70,3 +71,16 @@ A visitor gives one address and gets at most five bugs, each with a photo, steps
 Limits: the free plan gives ten browser minutes a day, about ten tests. After that the page says so and only reads the
 code. A visitor gets four full tests an hour. If a site does not let automated visitors in, the test stops and says so.
 Accessibility rules come from axe-core (MPL-2.0, `public/look/axe.js`).
+
+## A premiere for one person (`/for/<name>`)
+
+One link, one person. The page is a cinema shaped like an eye: a velvet curtain with their name, the name as giant 3D
+letters, an empty hall with one reserved seat, their own website on the big screen, a message from Umang as subtitles,
+and up to three of his projects as trailers. It ends on the booking button.
+
+- `src/premiere.js` tells the story, `src/cinema.js` builds the room, `src/glyphs.json` holds the letter shapes. Without 3D the same story is a page of pictures (`?flat` shows it).
+- `/make/` (`src/make.js`) is Umang's private page. He signs in with his own password, fills in the name, the website and the message, sees the film while he types, and gets the link.
+- `worker/premiere.js` keeps the films, checks the sign-in and serves the pages. `worker/photo.js` photographs the website once, in a real browser, as a computer and as a phone see it.
+- Nothing about who opens a link is counted or stored. The pages ask search engines to stay away.
+- `/for/demo` is a practice film for a made-up store.
+- **Lost password:** put the SHA-256 of a new code in `SETUP` (`worker/premiere.js`), publish, and open `/make/#<the new code>`. The films stay.

@@ -10,8 +10,13 @@ const put = async (name, ext, bytes) => { const f = `/s/${name}.${hash(bytes)}.$
 const map = {
   '%APP%': await put('app', 'js', await out('src/app.js')),
   '%PAGE%': await put('page', 'js', await out('src/page.js')),
+  '%PREMIERE%': await put('premiere', 'js', await out('src/premiere.page.js')),
+  '%MAKE%': await put('make', 'js', await out('src/make.js')),
   '%CSS%': await put('site', 'css', await out('src/site.css', { external: ['/s/*'] })),
 };
+// the four letter files, for the pages that do not use the big style sheet
+const woff = (await readdir('public/s')).filter((f) => f.endsWith('.woff2')), face = (fam, f, w) => `@font-face{font-family:'${fam}';src:url(/s/${woff.find((x) => x.startsWith(`${f}.`))}) format('woff2');font-weight:${w};font-display:swap}`;
+map['%FONTS%'] = face('Saija Text', 'sta', '200 599') + face('Saija Text', 'stb', '600 900') + face('Saija', 'sj', '700 900') + face('Zal', 'zal', '200 900');
 let n = 0;
 for (const f of await readdir('pages', { recursive: true })) {
   if (!f.endsWith('.html')) continue;

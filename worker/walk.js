@@ -104,8 +104,10 @@ const Q = {
 };
 const RULES = ['button-name', 'link-name', 'image-alt', 'input-image-alt', 'label', 'select-name', 'color-contrast', 'meta-viewport', 'html-has-lang', 'input-button-name', 'aria-hidden-focus'];
 
+export const PAGE = lib;
+
 /** One tab, set up as a phone. */
-class Tab {
+export class Tab {
   constructor(c, s) { this.c = c; this.s = s; this.req = new Map(); this.bad = []; this.errs = []; this.got = 0; this.files = []; this.frames = []; c.h.add((m) => { if (m.sessionId === s) this.on(m.method, m.params); }); }
   send(m, p, ms) { return this.c.send(m, p, this.s, ms); }
   /** What the phone shows right now, a few times a second. The last picture of a movement always arrives. */

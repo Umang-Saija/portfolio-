@@ -7,6 +7,7 @@
  *   POST /api/love  { note, on, v }       love or un-love it; one heart per visitor per note
  *
  *   POST /api/call  { id, op, start }     the change page: op is get, move or cancel
+ *   /for/<name>, /api/premiere              "A premiere for one person" (worker/premiere.js)
  *   POST /api/look, /probe, /walk           "Let me look at your store" (worker/look.js)
  *
  * Bookings go straight into Umang's Google Calendar through his own script (worker/google.js, google/Code.gs), which also
@@ -15,6 +16,7 @@
  */
 import * as google from './google.js';
 import { allow, look, probe, walkHere, walkRoute } from './look.js';
+import * as premiere from './premiere.js';
 
 const CAL_DEFAULT = 'https://api.cal.com/v2';
 const calBase = (env) => env.CAL_BASE || CAL_DEFAULT; // CAL_BASE is only ever set in local tests
@@ -158,7 +160,9 @@ async function love(request, env, url) {
 export class Loves {
   constructor(state, env) { this.env = env; this.storage = state.storage; this.box = new Map(); }
   async fetch(request) {
+    if (new URL(request.url).pathname.startsWith('/pm/')) return premiere.store(request, this.storage, this.box);
     const m = await request.json(), { op, who, on } = m;
+    if (op === 'photo') return premiere.photoHere(m, this.env);
     if (op === 'walk') return walkHere(m.url, this.env);
     if (op === 'allow') return new Response(JSON.stringify({ ok: await allow(this.box, this.storage, m) }), { headers: { 'content-type': 'application/json' } });
     const key = `v:${who}`;
@@ -178,7 +182,12 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
+    if (pathname.startsWith('/for/')) { try { return await premiere.page(request, env); } catch (e) { console.error('for', e?.message); return new Response('Something went wrong. Please open the link again in a minute.', { status: 500 }); } }
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (pathname === '/api/premiere' || pathname.startsWith('/api/premiere/')) {
+      if (request.method !== 'GET' && !sameSite(request)) return json({ error: 'forbidden' }, 403);
+      try { return await premiere.api(request, env); } catch (e) { console.error('premiere', e?.message); return json({ error: 'server' }, 500); }
+    }
     if (pathname === '/api/love') {
       if (!sameSite(request)) return json({ error: 'forbidden' }, 403);
       if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'not_found' }, 404);

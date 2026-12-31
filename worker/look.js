@@ -118,19 +118,19 @@ export async function walkRoute(request, env, json) {
 const HOST = 'https://browser.internal/v1/devtools/browser';
 let axe = null, last = 0;
 /** Runs inside the Durable Object, which may think for longer than a Worker. One browser at a time: the free plan gives ten minutes a day. */
-export function walkHere(url, env) {
+export function walkHere(url, env, job) {
   const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder(); let gone = false, ws = null;
-  const emit = (o) => { if (!gone) w.write(enc.encode(`${JSON.stringify(o)}\n`)).catch(() => { gone = true; try { ws?.close(); } catch {} }); };
+  const emit = (o) => { if (!gone) w.write(enc.encode(`${JSON.stringify(o)}\n`)).catch(() => { gone = true; if (!job) try { ws?.close(); } catch {} }); };
   (async () => {
     try {
       const pause = last + 21000 - Date.now(); last = Math.max(Date.now(), last + 21000); if (pause > 45000) { emit({ t: 'end', error: 'busy' }); return; } if (pause > 0) { emit({ t: 'queue', ms: pause }); await new Promise((r) => setTimeout(r, pause)); }
-      if (gone) return; if (!axe) axe = await (await env.ASSETS.fetch('https://umangsaija.in/look/axe.js')).text();
-      let a, t; for (let i = 0; ; i++) { a = await env.BROWSER.fetch(HOST, { method: 'POST' }); t = await a.text(); const s = +a.headers.get('retry-after') || 21; if (a.status !== 429 || /time limit|exceeded for today/i.test(t) || i > 1 || s > 40 || gone) { if (a.status === 429 && !/time limit/i.test(t)) t = `${t} (time limit for today? wait ${s})`; break; } emit({ t: 'queue', ms: s * 1000 }); await new Promise((r) => setTimeout(r, s * 1000)); last = Date.now(); }
+      if (gone && !job) return; if (!job && !axe) axe = await (await env.ASSETS.fetch('https://umangsaija.in/look/axe.js')).text();
+      let a, t; for (let i = 0; ; i++) { a = await env.BROWSER.fetch(HOST, { method: 'POST' }); t = await a.text(); const s = +a.headers.get('retry-after') || 21; if (a.status !== 429 || /time limit|exceeded for today/i.test(t) || i > 1 || s > 40 || (gone && !job)) { if (a.status === 429 && !/time limit/i.test(t)) t = `${t} (time limit for today? wait ${s})`; break; } emit({ t: 'queue', ms: s * 1000 }); await new Promise((r) => setTimeout(r, s * 1000)); last = Date.now(); }
       if (a.status !== 200) { emit({ t: 'end', error: /time limit|exceeded for today/i.test(t) ? 'used_up' : a.status === 429 ? 'busy' : 'no_browser', why: t.slice(0, 160) }); return; }
       const id = JSON.parse(t).sessionId, r = await env.BROWSER.fetch(`${HOST}/${id}`, { headers: { Upgrade: 'websocket' } }); ws = r.webSocket; if (!ws) { emit({ t: 'end', error: 'no_browser', why: `connect ${r.status}` }); return; } ws.accept();
       const conn = { send: (d) => ws.send(d) }; ws.addEventListener('message', (e) => conn.onmessage?.(e.data)); ws.addEventListener('close', () => conn.onclose?.());
       const cap = setTimeout(() => { try { ws.close(); } catch {} }, 115000);
-      try { await walk(conn, url, emit, { axe, limit: 95000 }); } finally { clearTimeout(cap); try { ws.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); } catch {} setTimeout(() => { try { ws.close(); } catch {} }, 300); await env.BROWSER.fetch(`${HOST}/${id}`, { method: 'DELETE' }).catch(() => {}); }
+      try { await (job ? job(conn, emit) : walk(conn, url, emit, { axe, limit: 95000 })); } finally { clearTimeout(cap); try { ws.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); } catch {} setTimeout(() => { try { ws.close(); } catch {} }, 300); await env.BROWSER.fetch(`${HOST}/${id}`, { method: 'DELETE' }).catch(() => {}); }
     } catch (e) { emit({ t: 'end', error: 'broke', why: String(e?.message || e).slice(0, 200) }); } finally { w.close().catch(() => {}); }
   })();
   return new Response(readable, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-encoding': 'identity' } });

@@ -34,7 +34,7 @@ const booker = ({ root, on, scene, fit }) => {
   const P = picker(q('.bd'), q('.bt0'), (day, d) => { msg.textContent = ''; say2(q('.bs0'), ['Let’s talk on ', [day ? long(day) : 'a day you pick', day], ' at ', [d ? clk(d) : 'a time you pick', d], '.']); turn(scene, d, day); });
   const show = (keep) => { if (!P.set(slots, keep)) msg.textContent = `No open times right now. Please email ${MAIL}.`; q('.bn0').textContent = real ? '' : 'Design preview with sample times. Nothing is sent.'; q('.bz').textContent = zone; go.textContent = 'Book it'; fit?.(); };
   const down = () => { msg.textContent = `Open times did not load. Please try again, or email ${MAIL}.`; };
-  if (nt && !nt.value) nt.value = found();
+  if (nt && !nt.value) { const who = (new URLSearchParams(location.search).get('for') || '').slice(0, 40).trim(); nt.value = found() || (who ? `I watched the film you made for ${who}.` : ''); }
   if (own) go.disabled = true; else { slots = sample(); show(); }
   load().then((s) => { if (dead) return; if (!s) { if (own) down(); return; } real = true; slots = s; show(); go.disabled = false; }).catch(() => { if (own && !dead) down(); });
   on(f, 'input', () => { msg.textContent = ''; });

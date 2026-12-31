@@ -8,8 +8,8 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Only /api/* wakes the Worker; every other request is served straight from dist
-    "run_worker_first": ["/api/*"]
+    // Only /api/* and the personal films wake the Worker; every other request is served straight from dist
+    "run_worker_first": ["/api/*", "/for/*"]
   },
   // Love reacts on the field notes: one SQLite-backed Durable Object per note (worker/index.js, class Loves)
   // A real Chrome for "Let me look at your store" (worker/walk.js). The free plan has ten minutes of it a day.
